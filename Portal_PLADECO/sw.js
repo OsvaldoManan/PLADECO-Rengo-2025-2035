@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v69.92
+// PLADECO Rengo 2025-2035 · Service Worker v69.93
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v69.93: v45.385 - Propuesta E1: botón «Accesibilidad» visible en la barra superior y en la barra inferior del celular (reemplaza «Tema», que pasa al panel). El panel reúne tamaño de texto, tema, alto contraste, lectura fácil y voz, y suma cuatro ayudas: más espacio en el texto, enlaces subrayados, detener animaciones y gráficos con tramas. Foco de teclado visible de 3 px en todo el portal. No cambia textos ni datos.
 // v69.92: v45.384 - Propuesta D, etapa 5: el ícono del eje acompaña a «Eje N» en chips, etiquetas y filtros (ejes 1, 2, 4 y 6). Los ejes 3 y 5 quedan sin ícono hasta que SECPLAC fije sus nombres. No cambia textos ni datos.
 // v69.91: v45.383 - Propuesta D, etapa 4: los emojis que hacen de ícono dentro de las secciones (tarjetas, indicadores, fases del cronograma, zonas, etiquetas, pie de página) se muestran como íconos de línea del sprite. 31 íconos nuevos. Los datos, atributos y gráficos de canvas no se tocan.
 // v69.90: v45.382 - v45.382 · [visual-flechas] flechas con función: conectores de flujo dibujados, chevrones de navegación (capítulo, anterior/siguiente, volver arriba, recorrido), tendencias con ícono y palabra, descarga con ícono; 32 flechas decorativas al final de enlaces internos retiradas. Propuesta D, etapa 3.
 // v69.89: v45.381 - v45.381 · [visual-iconos] controles repetidos con íconos de línea: enlace a sección, favorito, imprimir, notas Lectura/Implicancia, tema, Secciones, carruseles y minimapa. Propuesta D, etapa 2.
-// v69.88: v45.380 - v45.380 · [visual-logos] escudo municipal + filete + logo PLADECO (versiones blancas) en barra superior, celular y pie de página; logo en negro al imprimir. Propuesta D, etapa 1.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v69.92';
-const RELEASE='v45.384'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v69.93';
+const RELEASE='v45.385'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
