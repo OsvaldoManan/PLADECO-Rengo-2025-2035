@@ -27,7 +27,22 @@ el botón de alto contraste del panel de accesibilidad (🌙) y el saludo del as
 | ❮ ❯ | minimapa y carruseles | anterior / siguiente |
 | 🔬 | minimapa plegado | abrir minimapa |
 
-## 2. Íconos propios de componentes
+## 2. Íconos propios de componentes · HECHO en v45.383
+
+Las secciones 2 y 3 se resolvieron con una capa que cambia el emoji por el ícono de línea del sprite al
+mostrarse (script «EMOJIS DE COMPONENTES A ÍCONOS DE LÍNEA», objeto `window.iconosEmoji`). No se
+reescribieron los datos: los campos `icon`/`emoji`, los atributos (`title`, `aria-label`), las listas
+desplegables, los campos de texto y los gráficos de canvas conservan el emoji. La tabla de equivalencias
+está en `window.iconosEmoji.mapa` (≈90 emojis, 31 íconos nuevos en el sprite).
+
+Quedan como están, a propósito:
+- `★☆` de `.rc-stars` (valoración); «★» solo se cambia en `.sc-icon` y `.ds-icon`.
+- Signos de interfaz: ✕ ✓ ✗ ↵ ⇅ ⇵ ↔ ⇄ ↗ ➤ ➔ ↻, el ▶ de acordeones (`.sv-acc-chevron`, `.gr-instr-arrow`)
+  y del botón de video (`.yt-play`), y ©.
+- ♙ y ☰ (no son emojis de color; se ven como texto).
+- Emojis dentro de gráficos de canvas (Chart.js): un SVG no se puede dibujar ahí.
+
+Verificación: recorrido de las 75 vistas; quedan visibles solo ©, ▶ de interfaz y los signos de arriba.
 
 | Sección | Componente (clase) | Íconos |
 |---|---|---|
@@ -61,7 +76,7 @@ el botón de alto contraste del panel de accesibilidad (🌙) y el saludo del as
 | documentos | tarjetas | 🏥 |
 | pie de página | `.footer-about-ico` | 🌱 🧒 |
 
-## 3. Emojis que un script antepone a un texto
+## 3. Emojis que un script antepone a un texto · HECHO en v45.383 (misma capa)
 
 Vienen de campos `icon` o de plantillas. Al cambiarlos por íconos de línea, quitar también el emoji
 de la plantilla.

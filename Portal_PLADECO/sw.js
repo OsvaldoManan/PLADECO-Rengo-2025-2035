@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v69.90
+// PLADECO Rengo 2025-2035 · Service Worker v69.91
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v69.91: v45.383 - Propuesta D, etapa 4: los emojis que hacen de ícono dentro de las secciones (tarjetas, indicadores, fases del cronograma, zonas, etiquetas, pie de página) se muestran como íconos de línea del sprite. 31 íconos nuevos. Los datos, atributos y gráficos de canvas no se tocan.
 // v69.90: v45.382 - v45.382 · [visual-flechas] flechas con función: conectores de flujo dibujados, chevrones de navegación (capítulo, anterior/siguiente, volver arriba, recorrido), tendencias con ícono y palabra, descarga con ícono; 32 flechas decorativas al final de enlaces internos retiradas. Propuesta D, etapa 3.
 // v69.89: v45.381 - v45.381 · [visual-iconos] controles repetidos con íconos de línea: enlace a sección, favorito, imprimir, notas Lectura/Implicancia, tema, Secciones, carruseles y minimapa. Propuesta D, etapa 2.
 // v69.88: v45.380 - v45.380 · [visual-logos] escudo municipal + filete + logo PLADECO (versiones blancas) en barra superior, celular y pie de página; logo en negro al imprimir. Propuesta D, etapa 1.
 // v69.87: v45.379 - v45.379 · [visual-contraste] contraste AA automático (498→3 textos en claro, 377→4 en oscuro), escala de espacios --esp-1…8, largo de línea y sangría en celular. Propuesta C de Claude Design.
-// v69.86: v45.378 - v45.378 · [contenido-C1] inventario de nombres y colores de los 6 ejes (docs/inventario-nombres-ejes.md), discrepancia 'ejes-nomenclatura' y window.EJES_OFICIALES pendiente de SECPLAC. No se cambió ningún nombre.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v69.90';
-const RELEASE='v45.382'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v69.91';
+const RELEASE='v45.383'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
