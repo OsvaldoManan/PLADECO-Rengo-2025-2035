@@ -1,0 +1,80 @@
+# Emojis que funcionan como íconos · pendientes para la etapa visual
+
+Origen: corrección de contenido C5 (v45.375, 08-12-2026), rama `mejora-visual`.
+
+En C5 se quitaron los emojis de **títulos, párrafos, listas, enlaces y mensajes del asistente**:
+101 bloques de texto HTML y 117 cadenas del asistente. Los que siguen **no se tocaron** porque
+cumplen función de ícono de interfaz o vienen de campos de datos `icon`/`emoji`. La etapa visual
+(Claude Design) debe reemplazarlos por íconos de línea del sistema de diseño (sprite `#ico-…`,
+trazo 1,7 px, `currentColor`), sin cambiar textos ni datos.
+
+Inventario tomado en el navegador abriendo las 75 vistas.
+
+## 1. Controles repetidos en todas las secciones
+
+| Ícono | Dónde | Función |
+|---|---|---|
+| 🔗 | junto al título de cada sección (lo agrega un script) | enlace permanente a la sección |
+| ☆ / ★ | junto al título | Agregar a Mi PLADECO (favorito) |
+| 🖨 | barra de la sección | imprimir |
+| 📖 · 🎯 | notas «Lectura» e «Implicancia PLADECO» | rótulo de cada nota |
+| ☀️ / 🌙 | barra superior | cambiar tema |
+| ☰ | barra inferior móvil | Secciones |
+| ❮ ❯ | minimapa y carruseles | anterior / siguiente |
+| 🔬 | minimapa plegado | abrir minimapa |
+
+## 2. Íconos propios de componentes
+
+| Sección | Componente (clase) | Íconos |
+|---|---|---|
+| historia | `.hist-marker-icon` | 🚆 🍇 |
+| educacion | tarjetas | 🧭 🏫 🔬 🎧 |
+| censo | indicadores | 👪 ♿ 🏥 💡 |
+| diagnostico-institucional | tarjetas | 🎬 ⚗️ 🚀 |
+| etnografia, voz, argumentario | `.ds-icon`, `.sc-icon` | ★ ✎ |
+| voz | `.rc-stars` (valoración) | ★★★☆☆ |
+| voz | `.fq-icon` | 🚀 🚨 |
+| ict-espacios-publicos | `.ict-zona-icon`, `.ict-ins-icon`, filtros | 🏛 🏘 🌆 🌿 📊 ☰ ♻ ⭐ |
+| seguridad-vial | `.sv-acard-ico`, `.sv-acc-ico` | 🏙️ 📍 🚗 📉 💥 ⚠️ 🛣️ 🚦 🚸 💡 🌾 🚲 📊 |
+| mbht-bienestar | dimensión | 🛣️ |
+| analisis-estrategico-censo | índices | 🏋 🚰 📱 👪 |
+| proyeccion-poblacion, antes-despues | tarjetas | 🔮 |
+| sociedad-civil | tarjetas | 🌿 💧 🚌 |
+| suenos | tarjetas | 🌟 |
+| voz-institucional | `.voz-nna-emoji` | 👧 👦 |
+| coherencia | `.coh-tipo-icon` | ⚓ ⛓ 🌱 |
+| erd | tarjetas | 🗨️ 💧 🍇 |
+| resumen | grupos prioritarios | 👶 ♀ ♿ 🚀 |
+| sna, sna-gobernanza | leyenda y tarjetas | ★ 🔭 🌎 |
+| financiamiento | `.fc-icon` | 🌃 🌁 |
+| faq-concejo | tarjetas | 🔥 🗳 |
+| institucional | tarjetas | ✏️ ♙ ⚡ 📱 🌏 |
+| galeria | categorías | 📷 🏪 🌾 ⚽ |
+| encuesta | botón | 🗳️ |
+| participa | canales | 📧 📺 📍 📮 |
+| presupuesto-participativo | tarjetas | 📰 🎥 |
+| datos-abiertos | tarjetas | 📋 |
+| documentos | tarjetas | 🏥 |
+| pie de página | `.footer-about-ico` | 🌱 🧒 |
+
+## 3. Emojis que un script antepone a un texto
+
+Vienen de campos `icon` o de plantillas. Al cambiarlos por íconos de línea, quitar también el emoji
+de la plantilla.
+
+| Sección | Componente | Ejemplo |
+|---|---|---|
+| cronograma-gantt | `.cg-list-card-title`, `.cg-ptitle` (campo `icon` de cada fase, ~línea 28007) | 📋 Recopilación de Información… |
+| cronograma-gantt | `.cg-list-card-period` y fechas | 📅 / 🕑 Ago S3 2025 → … |
+| cronograma-gantt | hitos | 🏆 Hito · Documento de Actualización… |
+| ict-espacios-publicos | `.ict-zpill`, `.ict-mtog-name`, botón «Perfil Zonal» | 🏛 Centro Urbano · 📍 Perfil Zonal |
+| seguridad-vial | `.sv-tag` (fuente de financiamiento y plazo) | 💰 FNDR… · 🕒 Corto (2026) |
+| analisis-estrategico-censo | `.anest-recom-loc` | 📍 El Baluarte (0,644)… |
+| voz-institucional | `.voz-cita` | 🗣 «Acá cada unidad funciona…» |
+| coherencia | `.coh-seq-tens` | ⚠ Si A sin B… |
+| participa | antigüedad de los reportes | ⏱ 191d atrás |
+
+## 4. Fuera de alcance de C5
+
+- Campos `emoji:` de `V40_CAPITULOS` (~línea 33310): íconos de capítulo para la navegación.
+- Textos en atributos (`aria-label`, `title`): no se modificaron.
