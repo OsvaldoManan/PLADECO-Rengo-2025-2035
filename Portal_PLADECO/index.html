@@ -7284,6 +7284,8 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
       <button class="tn-util" type="button" id="tnTheme" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-moon"></use></svg></button>
       <span class="tn-utils-sep" aria-hidden="true"></span>
       <button class="tn-util lf-toggle" type="button" id="lfToggle" title="Lectura Fácil" aria-label="Activar o desactivar el modo Lectura Fácil" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-book"></use></svg></button>
+      <!-- v45.385 · [visual-accesibilidad] · Propuesta E1: botón con nombre que abre el panel de accesibilidad. Lectura Fácil pasa al panel; su conmutador #lfToggle queda en el DOM (oculto) porque lf-mode.js y el menú móvil lo usan. -->
+      <button class="tn-util tn-a11y-btn" type="button" id="tnA11y" aria-label="Accesibilidad" aria-haspopup="dialog" aria-controls="a11yPanel" aria-expanded="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-access"></use></svg><span>Accesibilidad</span></button>
       <span class="tn-utils-sep tn-only-desktop" aria-hidden="true"></span>
       <!-- v45.333 · §8 · "Presentar" se traslada del boton FLOTANTE (esquina inferior izquierda,
            tapaba contenido junto al asistente de la esquina derecha) a la barra de utilidades.
@@ -22257,12 +22259,21 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
 </div>
 
 <!-- v45.129 · FAB de accesibilidad eliminado para evitar duplicidad con el icono al lado de la lupa en el topbar. Las funciones toggleA11y, a11ySetSize, a11yToggleContrast, etc. siguen disponibles via Command Palette (Ctrl+K -> "Accesibilidad") y el panel se construye dinamicamente cuando se invoca. -->
-<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle" aria-hidden="true" style="display:none">
-  <h5 id="a11yTitle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-gear"></use></svg> Accesibilidad</h5>
-  <div class="a11y-row"><span>Tama&ntilde;o texto</span><div class="a11y-buttons"><button onclick="a11ySetSize('normal')" id="a11yBtnN" aria-label="Tamaño de texto normal" title="Normal">A</button><button onclick="a11ySetSize('large')" id="a11yBtnL" aria-label="Tamaño de texto grande" title="Grande">A+</button><button onclick="a11ySetSize('xlarge')" id="a11yBtnXL" aria-label="Tamaño de texto muy grande" title="Muy grande">A++</button></div></div>
-  <div class="a11y-row"><span>Alto contraste</span><div class="a11y-buttons"><button onclick="a11yToggleContrast()" id="a11yBtnC" aria-label="Alternar alto contraste" title="Alternar alto contraste">&#127769;</button></div></div>
-  <div class="a11y-row"><span>Leer en voz</span><div class="a11y-buttons"><button onclick="a11yToggleTTS()" id="a11yBtnTTS" aria-label="Activar lectura en voz alta: haz clic en un texto para escucharlo" title="Click en cualquier texto para escucharlo">&#128264;</button><button onclick="a11yStopTTS()" class="danger" aria-label="Detener lectura en voz alta" title="Detener lectura">&#9209;&#65039;</button></div></div>
-  <div class="a11y-row" style="border-top:1px solid var(--border);margin-top:6px;padding-top:10px"><button onclick="a11yReset()" style="width:100%;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--border);padding:6px;border-radius:var(--r-sm);cursor:pointer" class="danger">&#8634; Restablecer</button></div>
+<div class="acc-panel" id="a11yPanel" role="dialog" aria-modal="false" aria-labelledby="a11yTitle" hidden>
+  <div class="acc-head"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-access"></use></svg><h2 id="a11yTitle">Accesibilidad</h2><button type="button" class="acc-close" id="a11yClose" aria-label="Cerrar el panel de accesibilidad"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="acc-nota">Tus elecciones se guardan en este dispositivo.</p>
+  <div class="acc-row"><span class="acc-txt"><b>Tamaño del texto</b></span><div class="acc-seg" role="group" aria-label="Tamaño del texto">
+    <button type="button" onclick="a11ySetSize('normal')" id="a11yBtnN" aria-label="Texto normal" style="font-size:13px">A</button><button type="button" onclick="a11ySetSize('large')" id="a11yBtnL" aria-label="Texto grande" style="font-size:16px">A</button><button type="button" onclick="a11ySetSize('xlarge')" id="a11yBtnXL" aria-label="Texto muy grande" style="font-size:19px">A</button></div></div>
+  <div class="acc-row"><span class="acc-txt"><b>Tema</b></span><div class="acc-seg" role="group" aria-label="Tema">
+    <button type="button" id="a11yTemaClaro" aria-pressed="false" aria-label="Tema claro"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-sun"></use></svg><span>Claro</span></button><button type="button" id="a11yTemaOscuro" aria-pressed="false" aria-label="Tema oscuro"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-moon"></use></svg><span>Oscuro</span></button></div></div>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yBtnC" aria-label="Alto contraste"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-eye"></use></svg><span class="acc-txt"><b>Alto contraste</b><small>Fondo negro, texto blanco y enlaces subrayados</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yLF" aria-label="Lectura fácil"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-book"></use></svg><span class="acc-txt"><b>Lectura fácil</b><small>Resumen de cada sección en palabras simples</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yBtnTTS" aria-label="Leer en voz alta"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-megaphone"></use></svg><span class="acc-txt"><b>Leer en voz alta</b><small>Toca un texto para escucharlo</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yEsp" aria-label="Más espacio en el texto"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-note"></use></svg><span class="acc-txt"><b>Más espacio en el texto</b><small>Más aire entre líneas, letras y palabras</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11ySub" aria-label="Subrayar los enlaces"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-link"></use></svg><span class="acc-txt"><b>Subrayar los enlaces</b><small>Los enlaces se reconocen sin depender del color</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yMov" aria-label="Detener animaciones"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clock"></use></svg><span class="acc-txt"><b>Detener animaciones</b><small>Sin movimiento al abrir, desplazar o cargar gráficos</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yTra" aria-label="Gráficos con tramas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chart"></use></svg><span class="acc-txt"><b>Gráficos con tramas</b><small>Rayas y puntos además del color, para distinguir partes</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-reset" onclick="a11yReset()">Volver a la configuración inicial</button>
 </div>
 
 <!-- F12: Presentation Mode -->
@@ -30572,7 +30583,7 @@ let cmdIdx=-1, cmdQuery='', cmdCat=null;
    Al cerrar sin elegir (Esc, fondo), el foco vuelve al control que abrió la paleta; al elegir, lo recibe el encabezado
    de la vista abierta (motor de vistas). */
 var CMD_ACCIONES=[
-  {id:'a11y',name:'Accesibilidad',svg:'gear',desc:'Tamaño del texto, alto contraste y lectura en voz alta',run:function(){ if(typeof toggleA11y==='function') toggleA11y(); }},
+  {id:'a11y',name:'Accesibilidad',svg:'gear',desc:'Tamaño del texto, tema, contraste, lectura fácil, voz, espaciado, enlaces, animaciones y tramas',run:function(){ if(typeof toggleA11y==='function') toggleA11y(); }},
   {id:'tema',name:'Cambiar tema (claro u oscuro)',svg:'moon',desc:'Alterna el modo de visualización',run:function(){ if(typeof window.alternarTema==='function') window.alternarTema(); }},
   {id:'tour',name:'Tour guiado',svg:'flag',desc:'Recorrido por las herramientas del portal',run:function(){ if(typeof startTour==='function') startTour(); }},
   {id:'atajos',name:'Atajos de teclado',svg:'info',desc:'Lista de atajos y el interruptor de los de una sola tecla',run:function(){ if(typeof openKbdCheat==='function') openKbdCheat(); }}
@@ -40508,8 +40519,8 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
   <button class="mbn-btn" type="button" id="mbnSecciones" onclick="toggleMobileDrawer()" aria-label="Secciones" aria-expanded="false" aria-controls="mobileDrawer">
     <span class="mbn-ico"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-menu"></use></svg></span><span class="mbn-lbl">Secciones</span>
   </button>
-  <button class="mbn-btn" type="button" onclick="if(window.alternarTema){alternarTema();}else if(typeof toggleDark==='function'){toggleDark();}" aria-label="Tema">
-    <span class="mbn-ico"><span class="mbn-tema-claro"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-moon"></use></svg></span><span class="mbn-tema-oscuro"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-sun"></use></svg></span></span><span class="mbn-lbl">Tema</span>
+  <button class="mbn-btn" type="button" id="mbnA11y" aria-label="Accesibilidad" aria-haspopup="dialog" aria-controls="a11yPanel" aria-expanded="false">
+    <span class="mbn-ico"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-access"></use></svg></span><span class="mbn-lbl">Accesibilidad</span>
   </button>
   <!-- v45.356 · [flotantes] · §2.21 · punto fijo para abrir el asistente en móvil (el clic lo atiende [data-abre-asistente]) -->
   <button class="mbn-btn" type="button" id="mbnAsistente" data-abre-asistente aria-label="Abrir el asistente PLADECO">
@@ -47387,6 +47398,158 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.385 · [visual-accesibilidad] · PANEL DE ACCESIBILIDAD VISIBLE (Propuesta E1) ═══
+     Botón «Accesibilidad» en la barra superior y en la barra inferior del celular. El panel reúne las ayudas que ya
+     existían (tamaño, alto contraste, voz, lectura fácil, tema) y suma cuatro: más espacio en el texto, enlaces
+     subrayados, detener animaciones y gráficos con tramas (Chart.js). Todo se guarda en localStorage.
+     Base para todo el portal: foco de teclado visible de 3 px. No cambia textos ni datos. -->
+<style id="visual-accesibilidad">
+.tn-utils-group .tn-util.tn-a11y-btn{width:auto;padding:0 12px 0 9px;gap:7px;border:1.5px solid rgba(74,222,128,.75);border-radius:999px;font-size:13px;font-weight:600;font-family:inherit;white-space:nowrap}
+.tn-utils-group .tn-util.tn-a11y-btn .ico{width:18px;height:18px;color:#4ade80}
+.tn-utils-group .tn-util.tn-a11y-btn[aria-expanded="true"]{background:rgba(74,222,128,.16)}
+#lfToggle,#lfToggle + .tn-utils-sep{display:none!important}
+#a11yPanel.acc-panel{position:fixed;top:64px;right:16px;z-index:10050;width:min(390px,calc(100vw - 32px));max-height:calc(100vh - 84px);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--card,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e2e8f0);border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.28);padding:14px 18px 16px;font-size:15px;line-height:1.4;--acc-mute:#475569;--acc-on:#15803d;--acc-sel:#1f3864;--acc-sel-txt:#fff}
+body.dark #a11yPanel.acc-panel{--acc-mute:#cbd5e1;--acc-on:#22c55e;--acc-sel:#e2e8f0;--acc-sel-txt:#0f172a}
+#a11yPanel[hidden]{display:none!important}
+@media(max-width:768px){#a11yPanel.acc-panel{top:auto;bottom:calc(70px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:calc(100vh - 150px);border-radius:16px}}
+.acc-head{display:flex;align-items:center;gap:10px}
+.acc-head>.ico{width:24px;height:24px;color:var(--acc-on)}
+.acc-head h2{flex:1;margin:0!important;font-size:19px!important;line-height:1.2;color:inherit!important;border:0!important;padding:0!important}
+.acc-close{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:10px;color:inherit;cursor:pointer}
+.acc-close .ico{width:22px;height:22px}
+.acc-nota{margin:0 0 6px!important;font-size:13px!important;color:var(--acc-mute)!important}
+.acc-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--border,#e2e8f0)}
+.acc-txt{flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}
+.acc-txt b{font-weight:600;font-size:15px}
+.acc-txt small{font-size:12.5px;line-height:1.35;color:var(--acc-mute)}
+.acc-seg{display:flex;gap:4px}
+.acc-seg button{min-width:44px;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--border,#cbd5e1);background:transparent;color:inherit;border-radius:10px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.acc-seg button .ico{width:17px;height:17px}
+.acc-seg button.active,.acc-seg button[aria-pressed="true"]{background:var(--acc-sel);border-color:var(--acc-sel);color:var(--acc-sel-txt)}
+.acc-sw{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;margin:0;background:none;border:0;border-top:1px solid var(--border,#e2e8f0);border-radius:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.acc-sw>.ico{width:22px;height:22px;flex:none;color:var(--acc-mute)}
+.acc-pista{width:44px;height:26px;border-radius:999px;background:#94a3b8;position:relative;flex:none;transition:background .15s}
+.acc-pista::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.acc-sw[aria-checked="true"] .acc-pista{background:var(--acc-on)}
+.acc-sw[aria-checked="true"] .acc-pista::after{transform:translateX(18px)}
+.acc-sw[aria-checked="true"]>.ico{color:var(--acc-on)}
+.acc-reset{width:100%;min-height:44px;margin-top:10px;border:1.5px solid var(--border,#cbd5e1);background:transparent;color:inherit;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+/* ayudas nuevas */
+body.a11y-espaciado main :is(p,li,dd,dt,td,th,blockquote,figcaption,label,small,.lead){line-height:1.85!important;letter-spacing:.035em!important;word-spacing:.12em!important}
+body.a11y-subrayar a{text-decoration-line:underline!important;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+body.a11y-sin-mov *,body.a11y-sin-mov *::before,body.a11y-sin-mov *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* base: foco de teclado visible en todo el portal */
+body :focus-visible{outline:3px solid #1d4ed8!important;outline-offset:2px!important}
+body.dark :focus-visible,.top-nav :focus-visible,.mobile-bottom-nav :focus-visible{outline-color:#93c5fd!important}
+@media print{#a11yPanel,.tn-a11y-btn{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var B=document.body, K='pladeco-a11y-';
+  var OPC={a11yEsp:'espaciado',a11ySub:'subrayar',a11yMov:'sin-mov',a11yTra:'tramas'};
+  function $(id){return document.getElementById(id);}
+  function guardado(k){try{return localStorage.getItem(K+k);}catch(_){return null;}}
+  function guardar(k,v){try{localStorage.setItem(K+k,v?'1':'0');}catch(_){}}
+  var animOrig=null;
+  function aplicar(clase,on){
+    B.classList.toggle('a11y-'+clase,on);
+    if(window.Chart&&Chart.defaults){
+      if(clase==='sin-mov'){ if(animOrig===null)animOrig=Chart.defaults.animation; Chart.defaults.animation=on?false:animOrig; }
+      if(clase==='tramas'||clase==='sin-mov'){ try{Object.values(Chart.instances||{}).forEach(function(c){c.update(clase==='sin-mov'?'none':undefined);});}catch(_){} }
+    }
+  }
+  /* tramas para Chart.js: el patrón se pinta sobre el color original, así el color sigue diciendo lo mismo */
+  var cache={};
+  function patron(color,i){
+    var k=color+'|'+(i%6); if(cache[k])return cache[k];
+    var c=document.createElement('canvas');c.width=c.height=12;var x=c.getContext('2d');
+    x.fillStyle=color;x.fillRect(0,0,12,12);x.strokeStyle='rgba(255,255,255,.8)';x.fillStyle='rgba(255,255,255,.85)';x.lineWidth=2;
+    switch(i%6){
+      case 0:break;
+      case 1:x.beginPath();x.moveTo(0,12);x.lineTo(12,0);x.moveTo(-3,3);x.lineTo(3,-3);x.moveTo(9,15);x.lineTo(15,9);x.stroke();break;
+      case 2:x.beginPath();x.arc(6,6,2,0,7);x.fill();break;
+      case 3:x.beginPath();x.moveTo(0,6);x.lineTo(12,6);x.stroke();break;
+      case 4:x.beginPath();x.moveTo(6,0);x.lineTo(6,12);x.stroke();break;
+      case 5:x.beginPath();x.moveTo(0,0);x.lineTo(12,12);x.moveTo(12,0);x.lineTo(0,12);x.stroke();break;
+    }
+    return cache[k]=x.createPattern(c,'repeat');
+  }
+  var plugin={id:'a11yTramas',beforeUpdate:function(chart){
+    var on=B.classList.contains('a11y-tramas');
+    (chart.data.datasets||[]).forEach(function(ds,di){
+      if(on){
+        var tipo=ds.type||chart.config.type;
+        if((tipo==='line'||tipo==='radar')&&!ds.fill)return;
+        if(!ds.__a11yBg)ds.__a11yBg={v:ds.backgroundColor};
+        var bg=ds.__a11yBg.v;
+        if(Array.isArray(bg))ds.backgroundColor=bg.map(function(c,i){return typeof c==='string'?patron(c,i):c;});
+        else if(typeof bg==='string')ds.backgroundColor=patron(bg,di);
+      }else if(ds.__a11yBg){ds.backgroundColor=ds.__a11yBg.v;delete ds.__a11yBg;}
+    });
+  }};
+  if(window.Chart&&Chart.register){try{Chart.register(plugin);}catch(_){}}
+
+  var panel=$('a11yPanel'),abridor=null;
+  function abridores(){return [$('tnA11y'),$('mbnA11y')].filter(Boolean);}
+  function sync(){
+    var c=B.classList.contains('a11y-contrast'),lf=B.hasAttribute('data-lf'),tts=B.classList.contains('a11y-tts-active'),d=B.classList.contains('dark');
+    var est={a11yBtnC:c,a11yLF:lf,a11yBtnTTS:tts};
+    Object.keys(OPC).forEach(function(id){est[id]=B.classList.contains('a11y-'+OPC[id]);});
+    Object.keys(est).forEach(function(id){var b=$(id);if(b)b.setAttribute('aria-checked',est[id]?'true':'false');});
+    if($('a11yTemaClaro'))$('a11yTemaClaro').setAttribute('aria-pressed',d?'false':'true');
+    if($('a11yTemaOscuro'))$('a11yTemaOscuro').setAttribute('aria-pressed',d?'true':'false');
+    ['a11yBtnN','a11yBtnL','a11yBtnXL'].forEach(function(id){var b=$(id);if(b)b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false');});
+  }
+  function abrir(desde){
+    abridor=desde||null;panel.hidden=false;sync();
+    abridores().forEach(function(b){b.setAttribute('aria-expanded','true');});
+    var f=panel.querySelector('.acc-seg button.active')||panel.querySelector('button');if(f)f.focus();
+  }
+  function cerrar(volver){
+    if(panel.hidden)return;panel.hidden=true;
+    abridores().forEach(function(b){b.setAttribute('aria-expanded','false');});
+    if(volver!==false&&abridor)abridor.focus();
+  }
+  window.toggleA11y=function(){panel.hidden?abrir(document.activeElement):cerrar();};
+  var resetOrig=window.a11yReset;
+  window.a11yReset=function(){
+    Object.keys(OPC).forEach(function(id){aplicar(OPC[id],false);guardar(OPC[id],false);});
+    if(B.hasAttribute('data-lf')&&$('lfToggle'))$('lfToggle').click();
+    if(typeof resetOrig==='function')resetOrig();
+    sync();
+  };
+  function iniciar(){
+    if(!panel)return;
+    /* estado guardado; si el sistema pide menos movimiento y nadie eligió, empieza activado */
+    Object.keys(OPC).forEach(function(id){
+      var v=guardado(OPC[id]),on=v==='1';
+      if(v===null&&OPC[id]==='sin-mov'&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)on=true;
+      if(on)aplicar(OPC[id],true);
+    });
+    abridores().forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();panel.hidden?abrir(b):cerrar();});});
+    $('a11yClose').addEventListener('click',function(){cerrar();});
+    panel.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.id==='a11yBtnC'){a11yToggleContrast();}
+      else if(b.id==='a11yBtnTTS'){a11yToggleTTS();}
+      else if(b.id==='a11yLF'){var l=$('lfToggle');if(l)l.click();}
+      else if(OPC[b.id]){var on=!B.classList.contains('a11y-'+OPC[b.id]);aplicar(OPC[b.id],on);guardar(OPC[b.id],on);}
+      else if(b.id==='a11yTemaClaro'||b.id==='a11yTemaOscuro'){
+        var quiere=b.id==='a11yTemaOscuro';
+        if(quiere!==B.classList.contains('dark')){var t=$('tnTheme');if(t)t.click();else if(window.alternarTema)alternarTema();}
+      }
+      setTimeout(sync,60);
+    });
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden){cerrar();}});
+    document.addEventListener('click',function(e){if(!e.isTrusted)return;if(!panel.hidden&&!panel.contains(e.target)&&!e.target.closest('#tnA11y,#mbnA11y'))cerrar(false);});
+    new MutationObserver(function(){if(!panel.hidden)sync();}).observe(B,{attributes:true,attributeFilter:['class','data-lf']});
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+})();
+</script>
+
 <!-- ═══ v45.384 · [visual-iconos-ejes] · ÍCONO DEL EJE EN CHIPS, ETIQUETAS Y FILTROS (Propuesta D, etapa 5) ═══
      Pone el ícono del eje (sprite ico-eje-N) delante de «Eje N» en chips, etiquetas y filtros del PLADECO, para
      reconocer el eje sin depender solo del color. No cambia el texto ni los datos.
