@@ -548,11 +548,12 @@
         if (!sec || sec.querySelector(':scope > .sg-ruta')) return;
         sec.classList.add('sg-con-molde');
         /* ruta */
-        var ruta = '<nav class="sg-ruta" aria-label="Secciones del capítulo ' + esc(ch.roman) + '">' +
+        /* más de 9 secciones no caben con nombre: solo números, con el nombre como título y texto accesible */
+        var ruta = '<nav class="sg-ruta' + (n > 9 ? ' sg-ruta--larga' : '') + '" aria-label="Secciones del capítulo ' + esc(ch.roman) + '">' +
           '<p class="sg-ruta-ctx"><span>Capítulo ' + esc(ch.roman) + ' · ' + esc(mc.corto || ch.name) + '</span>' +
           '<span class="sg-ruta-pos">Sección ' + (i + 1) + ' de ' + n + '</span></p><ol class="sg-ruta-pasos">' +
           us.map(function (u, j) {
-            return '<li' + (j < i ? ' class="sg-hecho"' : '') + '><a href="#' + esc(u.id) + '"' + (j === i ? ' aria-current="step"' : '') + '>' +
+            return '<li' + (j < i ? ' class="sg-hecho"' : '') + '><a href="#' + esc(u.id) + '"' + (j === i ? ' aria-current="step"' : '') + ' title="' + esc(cortoDe(u)) + '">' +
               '<span class="sg-ruta-n" aria-hidden="true">' + (j + 1) + '</span><span class="sg-ruta-nom">' + esc(cortoDe(u)) + '</span></a></li>';
           }).join('') + '</ol></nav>';
         sec.insertAdjacentHTML('afterbegin', ruta);
