@@ -8,6 +8,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v69.89: v45.381 - v45.381 · [visual-iconos] controles repetidos con íconos de línea: enlace a sección, favorito, imprimir, notas Lectura/Implicancia, tema, Secciones, carruseles y minimapa. Propuesta D, etapa 2.
 - v69.88: v45.380 - v45.380 · [visual-logos] escudo municipal + filete + logo PLADECO (versiones blancas) en barra superior, celular y pie de página; logo en negro al imprimir. Propuesta D, etapa 1.
 - v69.87: v45.379 - v45.379 · [visual-contraste] contraste AA automático (498→3 textos en claro, 377→4 en oscuro), escala de espacios --esp-1…8, largo de línea y sangría en celular. Propuesta C de Claude Design.
 - v69.86: v45.378 - v45.378 · [contenido-C1] inventario de nombres y colores de los 6 ejes (docs/inventario-nombres-ejes.md), discrepancia 'ejes-nomenclatura' y window.EJES_OFICIALES pendiente de SECPLAC. No se cambió ningún nombre.
