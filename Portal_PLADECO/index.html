@@ -10046,7 +10046,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       </div>
       <!-- Filtros y búsqueda -->
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
-        <input id="citasSearch" type="text" placeholder="&#128269; Buscar en las citas (e.g., manual, burnout, salud)..." style="flex:1;min-width:240px;padding:9px 14px;border-radius:7px;border:1px solid var(--border);font-size:12px;font-family:inherit;background:var(--card);color:var(--text)" oninput="filtrarCitas()">
+        <input id="citasSearch" aria-label="Buscar en las citas" type="text" placeholder="&#128269; Buscar en las citas (e.g., manual, burnout, salud)..." style="flex:1;min-width:240px;padding:9px 14px;border-radius:7px;border:1px solid var(--border);font-size:12px;font-family:inherit;background:var(--card);color:var(--text)" oninput="filtrarCitas()">
         <div id="citasFilters" style="display:flex;flex-wrap:wrap;gap:5px">
           <button class="cita-fchip active" data-cat="all" onclick="filtrarCitasCat('all',this)" style="padding:6px 12px;border-radius:14px;border:1px solid var(--border);background:#6087c7;color:#fff;font-size:11px;font-weight:700;cursor:pointer">Todas (16)</button>
           <button class="cita-fchip" data-cat="Cultura" onclick="filtrarCitasCat('Cultura',this)" style="padding:6px 12px;border-radius:14px;border:1px solid #c0392b;background:#fff;color:#c0392b;font-size:11px;font-weight:700;cursor:pointer">Cultura</button>
@@ -11285,9 +11285,9 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
     <div class="ict-cat-ctrl">
       <div class="ict-search-wrap">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input class="ict-sinput" id="ictSearchInput" placeholder="Buscar espacio&hellip;" oninput="ictSetSearch(this.value)">
+        <input class="ict-sinput" id="ictSearchInput" aria-label="Buscar espacio público" placeholder="Buscar espacio&hellip;" oninput="ictSetSearch(this.value)">
       </div>
-      <select class="ict-fsel" id="ictTipoFilter" onchange="ictSetTipo(this.value)"><option value="">Todas las tipolog&iacute;as</option></select>
+      <select class="ict-fsel" id="ictTipoFilter" aria-label="Filtrar por tipología de espacio" onchange="ictSetTipo(this.value)"><option value="">Todas las tipolog&iacute;as</option></select>
       <div class="ict-vtog">
         <button class="ict-vbtn active" id="ict-vbtn-t" type="button" onclick="ictSetView('table')">&#9776; Tabla</button>
         <button class="ict-vbtn" id="ict-vbtn-c" type="button" onclick="ictSetView('cards')">&#8862; Tarjetas</button>
@@ -14179,6 +14179,218 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
       <div class="graf-int-wrap" style="height:280px"><canvas id="chartDelictualInt"></canvas></div>
     </div>
   </div>
+  <!-- v45.366 · [fuentes-publicas] · Rengo en fuentes públicas: consultas directas, desde el navegador, a servicios
+       del Estado con datos abiertos y CORS (probados el 08-12-2026). Sin claves ni datos personales. Si un servicio no
+       responde, la ficha lo dice y deja el enlace a la fuente; ninguna cifra del PLADECO depende de estas consultas. -->
+  <div class="fp-wrap" id="fuentesPublicas" aria-labelledby="fpH">
+    <div class="fp-head">
+      <h3 id="fpH">Rengo en fuentes p&uacute;blicas</h3>
+      <p>Datos que el portal consulta directamente a servicios del Estado cada vez que abres esta secci&oacute;n. Complementan el diagn&oacute;stico con informaci&oacute;n actualizada por cada instituci&oacute;n; no reemplazan las cifras del PLADECO.</p>
+      <p class="fp-estado" id="fpEstado" role="status" aria-live="polite">Las consultas se hacen al llegar a esta secci&oacute;n.</p>
+    </div>
+
+    <article class="fp-panel fp-panel--ancho" aria-labelledby="fpInvH">
+      <h4 id="fpInvH">Inversi&oacute;n del Gobierno Central con destino Rengo</h4>
+      <p class="fp-sub" id="fpInvSub">Monto identificado y devengado acumulado en la Ley de Presupuestos, por iniciativa con c&oacute;digo BIP.</p>
+      <div class="fp-body" id="fpInv"><p class="fp-cargando">Consultando a la Direcci&oacute;n de Presupuestos&hellip;</p></div>
+      <p class="fp-fuente">Fuente: <a href="https://datos.gob.cl/dataset/4d2ef1b2-474e-4cf6-b9dc-fa306929d718" target="_blank" rel="noopener">DIPRES, Ejecuci&oacute;n presupuestaria de iniciativas de inversi&oacute;n (datos.gob.cl)</a><span id="fpInvCorte"></span></p>
+    </article>
+
+    <div class="fp-grid">
+      <article class="fp-panel" aria-labelledby="fpSalH">
+        <h4 id="fpSalH">Red de salud en la comuna</h4>
+        <div class="fp-body" id="fpSal"><p class="fp-cargando">Consultando al Ministerio de Salud&hellip;</p></div>
+        <p class="fp-fuente">Fuente: <a href="https://datos.gob.cl/dataset/establecimientos-de-salud-vigentes" target="_blank" rel="noopener">MINSAL&ndash;DEIS, Establecimientos de salud vigentes (datos.gob.cl)</a></p>
+      </article>
+
+      <article class="fp-panel" aria-labelledby="fpIncH">
+        <h4 id="fpIncH">Incendios forestales, temporada 2024&ndash;2025</h4>
+        <div class="fp-body" id="fpInc"><p class="fp-cargando">Consultando a la IDE del Ministerio de Agricultura&hellip;</p></div>
+        <p class="fp-fuente">Fuente: <a href="https://ide.minagri.gob.cl/" target="_blank" rel="noopener">CONAF, capa de incendios en IDE MINAGRI&ndash;CIREN</a></p>
+      </article>
+
+      <article class="fp-panel" aria-labelledby="fpCamH">
+        <h4 id="fpCamH">Campamentos y vivienda social</h4>
+        <div class="fp-body" id="fpCam"><p class="fp-cargando">Consultando al Ministerio de Vivienda y Urbanismo&hellip;</p></div>
+        <p class="fp-fuente">Fuente: <a href="https://geoide.minvu.cl/" target="_blank" rel="noopener">MINVU, Catastro de campamentos y Catastro nacional de viviendas sociales (IDE MINVU)</a></p>
+      </article>
+
+      <article class="fp-panel" aria-labelledby="fpCliH">
+        <h4 id="fpCliH">Tiempo en Rengo hoy</h4>
+        <div class="fp-body" id="fpCli"><p class="fp-cargando">Consultando el pron&oacute;stico&hellip;</p></div>
+        <p class="fp-fuente">Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (servicio abierto, no institucional; la Direcci&oacute;n Meteorol&oacute;gica de Chile exige registro)</p>
+      </article>
+    </div>
+  </div>
+<style>
+/* v45.366 · [fuentes-publicas] */
+.fp-wrap{margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}
+.fp-head{max-width:760px;margin-bottom:20px}
+.fp-head h3{font-size:22px;line-height:1.25;margin:0 0 8px;color:var(--text)}
+.fp-head p{font-size:16px;line-height:1.6;color:var(--text2);margin:0 0 6px}
+.fp-head .fp-estado{font-size:14px;color:var(--text3)}
+.fp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.fp-panel{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;min-width:0}
+.fp-panel--ancho{margin-bottom:16px;border-left:4px solid var(--primary-light)}
+.fp-panel h4{font-size:17px;line-height:1.3;margin:0 0 6px;color:var(--text)}
+.fp-sub{font-size:14px;color:var(--text2);margin:0 0 12px;line-height:1.5}
+.fp-body{flex:1;font-size:15px;color:var(--text);line-height:1.55}
+.fp-cargando,.fp-error{color:var(--text2);font-size:14px;margin:0}
+.fp-error a{color:var(--primary-light);font-weight:600}
+.fp-fuente{font-size:13px;color:var(--text3);margin:14px 0 0;line-height:1.5}
+.fp-fuente a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.fp-cifra{font-size:30px;font-weight:700;line-height:1.1;color:var(--text);font-variant-numeric:tabular-nums;margin:0}
+.fp-cifra small{font-size:15px;font-weight:500;color:var(--text2);margin-left:4px}
+.fp-lista{list-style:none;margin:10px 0 0;padding:0}
+.fp-lista li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--border);font-size:14px}
+.fp-lista li:last-child{border-bottom:0}
+.fp-lista b{font-variant-numeric:tabular-nums;font-weight:600}
+.fp-tabla-wrap{overflow-x:auto}
+.fp-tabla{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.fp-tabla caption{text-align:left;font-size:14px;color:var(--text2);padding-bottom:8px}
+.fp-tabla th,.fp-tabla td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.fp-tabla th{font-weight:600;color:var(--text2);font-size:13px}
+.fp-tabla td.num,.fp-tabla th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fp-tabla tfoot td{font-weight:700;border-bottom:0}
+.fp-barra{display:block;height:6px;background:var(--border);border-radius:3px;margin-top:5px;min-width:80px}
+.fp-barra i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.fp-bip{font-size:12px;color:var(--text3);display:block}
+body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
+@media (max-width:600px){.fp-panel{padding:16px}.fp-cifra{font-size:26px}}
+</style>
+<script>
+/* v45.366 · [fuentes-publicas] · consultas a datos abiertos del Estado (CORS abierto, sin clave). */
+(function(){
+  var raiz=document.getElementById('fuentesPublicas'); if(!raiz) return;
+  var CKAN='https://datos.gob.cl/api/3/action/';
+  var PKG_DIPRES='4d2ef1b2-474e-4cf6-b9dc-fa306929d718';
+  var RES_SALUD='2c44d782-3365-44e3-aefb-2c8b8363a1bc';
+  var nf=new Intl.NumberFormat('es-CL');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function num(v){ if(typeof v==='number') return v; return Number(String(v||'0').replace(/\./g,'').replace(',','.'))||0; }
+  function qs(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(o[k]);}).join('&');}
+  function pedir(url){
+    var ctl=('AbortController' in window)?new AbortController():null;
+    var t=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
+    return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); },
+      function(e){ clearTimeout(t); throw e; });
+  }
+  function fallo(id,quien,url){
+    document.getElementById(id).innerHTML='<p class="fp-error">No fue posible consultar a '+esc(quien)+' en este momento. Puedes revisar el dato directamente en <a href="'+esc(url)+'" target="_blank" rel="noopener">la fuente</a>.</p>';
+  }
+  var ok=0, total=5;
+  function listo(bien){ if(bien) ok++; total--; if(total===0){
+    var h=new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'});
+    document.getElementById('fpEstado').textContent='Consultado hoy a las '+h+': '+ok+' de 5 fuentes respondieron.';
+  }}
+
+  /* 1 · DIPRES: recurso más reciente "en pesos" del conjunto acumulado del año */
+  function inversion(){
+    return pedir(CKAN+'package_show?'+qs({id:PKG_DIPRES})).then(function(p){
+      var rs=(p.result&&p.result.resources||[]).filter(function(r){ return /en pesos/i.test(r.name||'') && r.datastore_active; });
+      if(!rs.length) throw new Error('sin recurso');
+      rs.sort(function(a,b){ return String(b.last_modified||b.created).localeCompare(String(a.last_modified||a.created)); });
+      var rec=rs[0];
+      return pedir(CKAN+'datastore_search?'+qs({resource_id:rec.id,filters:JSON.stringify({'Nombre Comuna Destino':'Rengo'}),limit:200})).then(function(d){ return {rec:rec,rows:d.result.records}; });
+    }).then(function(o){
+      var rows=o.rows.slice().sort(function(a,b){ return num(b['Suma de Monto Identificado Ley de Pptos.'])-num(a['Suma de Monto Identificado Ley de Pptos.']); });
+      if(!rows.length) throw new Error('sin filas');
+      var mon=(rows[0]['Moneda']||'Miles de pesos'), ti=0, td=0;
+      var cuerpo=rows.map(function(r){
+        var i=num(r['Suma de Monto Identificado Ley de Pptos.']), dv=num(r['Suma de Monto Devengado Ley de Pptos.']); ti+=i; td+=dv;
+        var pct=i>0?Math.round(dv/i*100):0;
+        return '<tr><td>'+esc(r['Nombre Proyecto'])+'<span class="fp-bip">BIP '+esc(r['Codigo BIP'])+'</span></td>'
+          +'<td>'+esc(r['Nombre Partida'])+'</td>'
+          +'<td class="num">'+nf.format(i)+'</td><td class="num">'+nf.format(dv)
+          +'<span class="fp-barra" aria-hidden="true"><i style="width:'+Math.min(pct,100)+'%"></i></span></td>'
+          +'<td class="num">'+pct+'%</td></tr>';
+      }).join('');
+      var pctT=ti>0?Math.round(td/ti*100):0;
+      document.getElementById('fpInv').innerHTML='<div class="fp-tabla-wrap" tabindex="0" role="region" aria-label="Tabla de inversión del Gobierno Central en Rengo"><table class="fp-tabla">'
+        +'<caption>'+rows.length+' iniciativas. Montos en '+esc(String(mon).toLowerCase())+'.</caption>'
+        +'<thead><tr><th scope="col">Iniciativa</th><th scope="col">Partida</th><th scope="col" class="num">Identificado</th><th scope="col" class="num">Devengado</th><th scope="col" class="num">Avance</th></tr></thead>'
+        +'<tbody>'+cuerpo+'</tbody>'
+        +'<tfoot><tr><td colspan="2">Total</td><td class="num">'+nf.format(ti)+'</td><td class="num">'+nf.format(td)+'</td><td class="num">'+pctT+'%</td></tr></tfoot></table></div>';
+      var corte=(o.rec.name||'').replace(/\s*en pesos\s*/i,'').trim();
+      document.getElementById('fpInvCorte').textContent=corte?(' · corte: '+corte.replace(/^Inversiones a /i,'')):'';
+      listo(true);
+    }).catch(function(){ fallo('fpInv','la Dirección de Presupuestos','https://datos.gob.cl/dataset/'+PKG_DIPRES); listo(false); });
+  }
+
+  /* 2 · MINSAL: establecimientos vigentes en la comuna (código 06115) */
+  function salud(){
+    return pedir(CKAN+'datastore_search?'+qs({resource_id:RES_SALUD,filters:JSON.stringify({ComunaCodigo:'06115'}),limit:200})).then(function(d){
+      var rs=d.result.records.filter(function(r){ return !/cerrad/i.test(r.EstadoFuncionamiento||''); });
+      if(!rs.length) throw new Error('vacío');
+      var porTipo={}, urg=0, pub=0;
+      rs.forEach(function(r){ var t=r.TipoEstablecimientoGlosa||'Otro'; porTipo[t]=(porTipo[t]||0)+1; if(r.TieneServicioUrgencia==='SI') urg++; if(/^p[uú]blico$/i.test(r.TipoSistemaSaludGlosa||'')) pub++; });
+      var tipos=Object.keys(porTipo).sort(function(a,b){ return porTipo[b]-porTipo[a]; });
+      document.getElementById('fpSal').innerHTML='<p class="fp-cifra">'+rs.length+'<small>establecimientos en funcionamiento</small></p>'
+        +'<p class="fp-sub" style="margin:6px 0 0">'+urg+' con servicio de urgencia · '+pub+' públicos y '+(rs.length-pub)+' privados</p>'
+        +'<ul class="fp-lista">'+tipos.map(function(t){ return '<li><span>'+esc(t.replace(/\s*\([^)]*\)/,''))+'</span><b>'+porTipo[t]+'</b></li>'; }).join('')+'</ul>';
+      listo(true);
+    }).catch(function(){ fallo('fpSal','el Ministerio de Salud','https://datos.gob.cl/dataset/establecimientos-de-salud-vigentes'); listo(false); });
+  }
+
+  /* 3 · CONAF vía IDE MINAGRI: incendios en la comuna, temporada publicada en la capa */
+  function incendios(){
+    var base='https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer/0/query?';
+    return pedir(base+qs({where:"UPPER(comuna)='RENGO'",outFields:'nombre,superficie,causa_gene',returnGeometry:'false',orderByFields:'superficie DESC',f:'json'})).then(function(d){
+      var fs=(d.features||[]).map(function(f){ return f.attributes; });
+      if(!fs.length) throw new Error('vacío');
+      var ha=fs.reduce(function(s,a){ return s+(Number(a.superficie)||0); },0);
+      var causas={}; fs.forEach(function(a){ var c=String(a.causa_gene||'Sin dato').replace(/^\s*[\d.]+\s*-\s*/,''); causas[c]=(causas[c]||0)+1; });
+      var cs=Object.keys(causas).sort(function(a,b){ return causas[b]-causas[a]; }).slice(0,4);
+      document.getElementById('fpInc').innerHTML='<p class="fp-cifra">'+fs.length+'<small>incendios</small></p>'
+        +'<p class="fp-sub" style="margin:6px 0 0">'+nf.format(Math.round(ha*10)/10)+' hectáreas afectadas en total</p>'
+        +'<ul class="fp-lista">'+cs.map(function(c){ return '<li><span>'+esc(c.charAt(0).toUpperCase()+c.slice(1).toLowerCase())+'</span><b>'+causas[c]+'</b></li>'; }).join('')+'</ul>';
+      listo(true);
+    }).catch(function(){ fallo('fpInc','la IDE del Ministerio de Agricultura','https://ide.minagri.gob.cl/'); listo(false); });
+  }
+
+  /* 4 · MINVU: campamentos vigentes y viviendas sociales del catastro nacional */
+  function vivienda(){
+    var b='https://geoide.minvu.cl/server/rest/services/Catastros/';
+    var pc=pedir(b+'Catastros_campamentos/FeatureServer/1/query?'+qs({where:"UPPER(COM)='RENGO'",outFields:'NOM,HOGARESCAT,EST',returnGeometry:'false',f:'json'}));
+    var pv=pedir(b+'Catastro_Nacional_Viviendas_Sociales/FeatureServer/0/query?'+qs({where:"CUT='06115'",outStatistics:JSON.stringify([{statisticType:'count',onStatisticField:'OBJECTID',outStatisticFieldName:'n'},{statisticType:'sum',onStatisticField:'Total_viviendas',outStatisticFieldName:'v'}]),f:'json'}));
+    return Promise.all([pc,pv.catch(function(){ return null; })]).then(function(r){
+      var cam=(r[0].features||[]).map(function(f){ return f.attributes; }).filter(function(a){ return /vigente/i.test(a.EST||''); });
+      var hog=cam.reduce(function(s,a){ return s+(Number(a.HOGARESCAT)||0); },0);
+      var vs=r[1]&&r[1].features&&r[1].features[0]?r[1].features[0].attributes:null;
+      var html='<p class="fp-cifra">'+cam.length+'<small>campamentos vigentes</small></p>'
+        +'<p class="fp-sub" style="margin:6px 0 0">'+nf.format(hog)+' hogares catastrados</p>';
+      if(vs&&vs.n) html+='<ul class="fp-lista"><li><span>Conjuntos de vivienda social</span><b>'+nf.format(vs.n)+'</b></li><li><span>Viviendas en esos conjuntos</span><b>'+nf.format(vs.v||0)+'</b></li></ul>';
+      document.getElementById('fpCam').innerHTML=html;
+      listo(true);
+    }).catch(function(){ fallo('fpCam','el Ministerio de Vivienda y Urbanismo','https://geoide.minvu.cl/'); listo(false); });
+  }
+
+  /* 5 · Open-Meteo: condiciones actuales y extremos del día */
+  var WMO={0:'Despejado',1:'Mayormente despejado',2:'Parcialmente nublado',3:'Nublado',45:'Niebla',48:'Niebla',51:'Llovizna débil',53:'Llovizna',55:'Llovizna intensa',61:'Lluvia débil',63:'Lluvia',65:'Lluvia intensa',71:'Nieve débil',73:'Nieve',75:'Nieve intensa',80:'Chubascos',81:'Chubascos',82:'Chubascos fuertes',95:'Tormenta',96:'Tormenta con granizo',99:'Tormenta con granizo'};
+  function clima(){
+    return pedir('https://api.open-meteo.com/v1/forecast?'+qs({latitude:-34.4067,longitude:-70.8583,current:'temperature_2m,precipitation,weather_code,wind_speed_10m',daily:'temperature_2m_max,temperature_2m_min,precipitation_sum',timezone:'America/Santiago',forecast_days:1})).then(function(d){
+      var c=d.current||{}, dy=d.daily||{};
+      document.getElementById('fpCli').innerHTML='<p class="fp-cifra">'+Math.round(c.temperature_2m)+' °C<small>'+esc(WMO[c.weather_code]||'')+'</small></p>'
+        +'<ul class="fp-lista"><li><span>Máxima y mínima de hoy</span><b>'+Math.round(dy.temperature_2m_max[0])+' / '+Math.round(dy.temperature_2m_min[0])+' °C</b></li>'
+        +'<li><span>Lluvia prevista hoy</span><b>'+nf.format(dy.precipitation_sum?dy.precipitation_sum[0]:0)+' mm</b></li>'
+        +'<li><span>Viento</span><b>'+Math.round(c.wind_speed_10m)+' km/h</b></li></ul>';
+      listo(true);
+    }).catch(function(){ fallo('fpCli','Open-Meteo','https://open-meteo.com/'); listo(false); });
+  }
+
+  var hecho=false;
+  function arrancar(){ if(hecho) return; hecho=true;
+    document.getElementById('fpEstado').textContent='Consultando las fuentes…';
+    inversion(); salud(); incendios(); vivienda(); clima();
+  }
+  window.__fuentesPublicas=arrancar;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ if(es.some(function(e){ return e.isIntersecting; })){ io.disconnect(); arrancar(); } },{rootMargin:'300px'});
+    io.observe(raiz);
+  } else { arrancar(); }
+  window.addEventListener('beforeprint',arrancar);
+})();
+</script>
   <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuentes:</strong> Encuesta Ciudadana PLADECO 2025 (n=119) &bull; ICVU PUC-CChC 2015-2025 &bull; CEAD Fiscal&#237;a Nacional, Estad&#237;sticas Delictuales 2005-2024</div>
 </section>
 
@@ -14289,7 +14501,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
     <p>9 urbanas y 12 rurales con datos de población, inversión BIP y participación</p>
   </div>
   <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
-    <input type="text" id="uvSearchInput" placeholder="🔍 Buscar localidad..." oninput="filterUVTable()" style="flex:1;min-width:180px;padding:8px 14px;border:1px solid var(--border);border-radius:var(--rad-full,9999px);background:var(--card);color:var(--text);font-size:12px;outline:none">
+    <input type="text" id="uvSearchInput" aria-label="Buscar localidad" placeholder="🔍 Buscar localidad..." oninput="filterUVTable()" style="flex:1;min-width:180px;padding:8px 14px;border:1px solid var(--border);border-radius:var(--rad-full,9999px);background:var(--card);color:var(--text);font-size:12px;outline:none">
     <button onclick="filterUVTipo('all')" class="com-f-btn active" data-uvf="all">Todos</button>
     <button onclick="filterUVTipo('Urbano')" class="com-f-btn" data-uvf="Urbano">Urbano</button>
     <button onclick="filterUVTipo('Rural')" class="com-f-btn" data-uvf="Rural">Rural</button>
@@ -15127,7 +15339,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
     <p>FODA <strong>comunal consolidado</strong> (<strong>80 elementos</strong> del diagn&oacute;stico t&eacute;cnico-territorial): lo que funciona bien (Fortalezas), lo que debemos mejorar (Debilidades), las oportunidades de crecimiento y los riesgos a prevenir en Rengo. La mirada cualitativa desde la voz ciudadana est&aacute; en el <a href="#fodaEntrev">FODA cualitativo de entrevistas</a>.</p>
   </div>
   <div class="foda-controls">
-    <input type="text" id="fodaSearch" placeholder="Buscar en FODA..." oninput="filterFODA()">
+    <input type="text" id="fodaSearch" aria-label="Buscar en el análisis FODA" placeholder="Buscar en FODA..." oninput="filterFODA()">
     <button class="fbtn active" onclick="filterFODAType(this,'all')">Todos</button>
     <button class="fbtn" onclick="filterFODAType(this,'f')">Fortalezas</button>
     <button class="fbtn" onclick="filterFODAType(this,'d')">Debilidades</button>
@@ -19542,7 +19754,7 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
 
   <div class="glosario-toolbar">
     <div class="glosario-search-wrap">
-      <input type="search" id="glosarioSearch" placeholder="Buscar t&eacute;rmino, sigla o concepto..." autocomplete="off">
+      <input type="search" id="glosarioSearch" aria-label="Buscar término, sigla o concepto del glosario" placeholder="Buscar t&eacute;rmino, sigla o concepto..." autocomplete="off">
     </div>
     <div class="glosario-filters" id="glosarioFilters">
       <button class="active" data-cat="all">Todos <span class="gf-count">70</span></button>
@@ -21772,9 +21984,9 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
 <!-- v45.129 · FAB de accesibilidad eliminado para evitar duplicidad con el icono al lado de la lupa en el topbar. Las funciones toggleA11y, a11ySetSize, a11yToggleContrast, etc. siguen disponibles via Command Palette (Ctrl+K -> "Accesibilidad") y el panel se construye dinamicamente cuando se invoca. -->
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle" aria-hidden="true" style="display:none">
   <h5 id="a11yTitle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-gear"></use></svg> Accesibilidad</h5>
-  <div class="a11y-row"><span>Tama&ntilde;o texto</span><div class="a11y-buttons"><button onclick="a11ySetSize('normal')" id="a11yBtnN" title="Normal">A</button><button onclick="a11ySetSize('large')" id="a11yBtnL" title="Grande">A+</button><button onclick="a11ySetSize('xlarge')" id="a11yBtnXL" title="Muy grande">A++</button></div></div>
-  <div class="a11y-row"><span>Alto contraste</span><div class="a11y-buttons"><button onclick="a11yToggleContrast()" id="a11yBtnC" title="Alternar alto contraste">&#127769;</button></div></div>
-  <div class="a11y-row"><span>Leer en voz</span><div class="a11y-buttons"><button onclick="a11yToggleTTS()" id="a11yBtnTTS" title="Click en cualquier texto para escucharlo">&#128264;</button><button onclick="a11yStopTTS()" class="danger" title="Detener lectura">&#9209;&#65039;</button></div></div>
+  <div class="a11y-row"><span>Tama&ntilde;o texto</span><div class="a11y-buttons"><button onclick="a11ySetSize('normal')" id="a11yBtnN" aria-label="Tamaño de texto normal" title="Normal">A</button><button onclick="a11ySetSize('large')" id="a11yBtnL" aria-label="Tamaño de texto grande" title="Grande">A+</button><button onclick="a11ySetSize('xlarge')" id="a11yBtnXL" aria-label="Tamaño de texto muy grande" title="Muy grande">A++</button></div></div>
+  <div class="a11y-row"><span>Alto contraste</span><div class="a11y-buttons"><button onclick="a11yToggleContrast()" id="a11yBtnC" aria-label="Alternar alto contraste" title="Alternar alto contraste">&#127769;</button></div></div>
+  <div class="a11y-row"><span>Leer en voz</span><div class="a11y-buttons"><button onclick="a11yToggleTTS()" id="a11yBtnTTS" aria-label="Activar lectura en voz alta: haz clic en un texto para escucharlo" title="Click en cualquier texto para escucharlo">&#128264;</button><button onclick="a11yStopTTS()" class="danger" aria-label="Detener lectura en voz alta" title="Detener lectura">&#9209;&#65039;</button></div></div>
   <div class="a11y-row" style="border-top:1px solid var(--border);margin-top:6px;padding-top:10px"><button onclick="a11yReset()" style="width:100%;font-size:11px;font-weight:700;background:var(--card2);border:1px solid var(--border);padding:6px;border-radius:var(--r-sm);cursor:pointer" class="danger">&#8634; Restablecer</button></div>
 </div>
 
