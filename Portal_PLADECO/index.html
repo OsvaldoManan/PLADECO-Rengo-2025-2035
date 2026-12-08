@@ -7466,12 +7466,12 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
   <div class="chatbot-header">
     <img src="chatbot-dialogo.png" alt="Asistente PLADECO Rengo" width="38" height="38" loading="lazy" decoding="async">
     <div class="chatbot-header-info">
-      <h4>Asistente PLADECO Rengo</h4>
-      <span>&#9679; En l&iacute;nea &mdash; Datos Censo 2024</span>
+      <h4>Contigo Rengo</h4>
+      <span>Asistente del PLADECO 2025&ndash;2035</span>
     </div>
     <button type="button" class="chatbot-close" onclick="event.preventDefault();event.stopPropagation();if(typeof window.toggleChatbot==='function')window.toggleChatbot();return false;" aria-label="Cerrar el chat" title="Cerrar chat (ESC)">&times;</button>
   </div>
-  <div class="chatbot-disclaimer" role="note"><strong>Respuestas referenciales</strong> generadas automáticamente. La fuente oficial es el documento PLADECO; verifica los datos críticos.</div>
+  <div class="chatbot-disclaimer" role="note"><!-- v45.372 · [contenido-C6] · un solo aviso: antes decía «referenciales» aquí y «datos verificados» en el saludo --><strong>Respuestas automáticas.</strong> Respondo con datos publicados en este portal. Para decisiones, consulta el documento oficial del PLADECO.</div>
   <!-- v45.356 · [flotantes] · §2.21 · solo visible con html.asistente-oculto: deshace el cierre del botón flotante -->
   <div class="chatbot-restaurar" id="chatRestaurar"><span>El botón flotante del asistente está oculto.</span><button type="button" id="chatRestaurarFab">Volver a mostrarlo</button></div>
   <div class="chatbot-messages" id="chatMessages"></div>
@@ -31257,10 +31257,8 @@ function toggleChatbot(){
       const msgs=document.getElementById('chatMessages');
       if(msgs&&!msgs.children.length){
         try{
-          const h=new Date().getHours();
-          const saludo=h<12?'¡Buenos días! ☀️':h<20?'¡Buenas tardes! 👋':'¡Buenas noches! 🌙';
           if(typeof addBotMsg==='function'){
-            addBotMsg(saludo+' Soy **Contigo Rengo**, asistente del PLADECO 2025-2035.\n\nPuedo ayudarte con datos verificados sobre:\n• 📊 **Población y territorio** (Censo 2024 · '+(window.datosClave?datosClave.poblacionFmt:'63.620')+' hab)\n• 🎯 **Ejes, metas y políticas** del plan\n• 💰 **Inversión y proyectos** (cartera SUBDERE · '+(window.datosClave?datosClave.proyectosSubdere:110)+' iniciativas)\n• 🗺️ **Tu unidad vecinal** o localidad\n• 🌐 **Red de gobernanza** (41 actores · 74 vínculos)\n• 📍 **Navegación** por las 75 secciones del portal\n\n⚠️ Mis respuestas provienen exclusivamente de los **datos oficiales** del PLADECO. Si necesitas algo fuera de este alcance, te derivaré al equipo de SECPLAC.\n\n💡 Escribe una **localidad** para datos específicos, o usa el botón 🔍 para buscar.');
+            addBotMsg(chatDynGreeting()); /* v45.372 · [contenido-C6] · saludo breve, único (antes 14 líneas con emojis y «datos verificados») */
           }
           if(typeof showSuggestions==='function')showSuggestions();
         }catch(e){console.warn('[chatbot] error al agregar saludo:',e);}
@@ -31276,11 +31274,14 @@ function addBotMsg(text,secId){
   const msgs=document.getElementById('chatMessages');
   const d=document.createElement('div');
   d.className='chatbot-msg bot';
-  let html='<strong>🤖 Contigo Rengo</strong>'+formatChat(text);
+  let html='<strong>Contigo Rengo</strong>'+formatChat(text);
   if(secId){
     const secEl=document.getElementById(secId);
-    const secTitle=secEl?secEl.querySelector('.sec-header')?.textContent?.trim()||secId:secId;
-    html+='<br><button class="chat-nav-btn" onclick="chatNavigate(\''+secId+'\')">📍 Ir a '+secTitle+'</button>';
+    /* v45.372 · [contenido-C6] · solo el título de la sección: antes tomaba todo .sec-header (título, bajada e insignias pegados) */
+    const tEl=secEl&&(secEl.querySelector('.sec-header h2, .sec-header h1, .sec-header h3')||secEl.querySelector('h2'));
+    let tTxt=secId; if(tEl){const c=tEl.cloneNode(true); c.querySelectorAll('a,button,[aria-hidden="true"],.sr-only,.visually-hidden').forEach(x=>x.remove()); tTxt=c.textContent;}
+    const secTitle=tTxt.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').replace(/\s+/g,' ').trim()||secId;
+    html+='<br><button class="chat-nav-btn" onclick="chatNavigate(\''+secId+'\')">Ir a '+secTitle+'</button>';
   }
   d.innerHTML=html;
   msgs.appendChild(d);
@@ -31431,8 +31432,9 @@ function chatDynUV(){
 }
 function chatDynGreeting(){
   const h=new Date().getHours();
-  const saludo=h<12?'¡Buenos días! ☀️':h<20?'¡Buenas tardes! 👋':'¡Buenas noches! 🌙';
-  return saludo+' Soy **Contigo Rengo**, asistente del PLADECO 2025-2035.\n\nPuedo ayudarte con datos verificados sobre:\n• 📊 Población y territorio (Censo 2024)\n• 🎯 Ejes, metas y políticas del plan\n• 🗺️ Tu unidad vecinal o localidad\n• 🌐 Red de gobernanza\n• 📍 Navegación por el portal\n\n⚠️ Mis respuestas provienen de datos oficiales verificados.';
+  const saludo=h<12?'Buenos días.':h<20?'Buenas tardes.':'Buenas noches.';
+  /* v45.372 · [contenido-C6] · tres líneas: quién es, qué responde, cómo empezar */
+  return saludo+' Soy **Contigo Rengo**, asistente del PLADECO 2025-2035.\n\nRespondo sobre población y territorio, ejes y metas del plan, inversión, unidades vecinales y secciones del portal.\n\nEscribe tu pregunta o elige una de las sugerencias.';
 }
 /* ── Localidad lookup (dynamic from CENSO_VULNERABILIDAD) ── */
 function chatLookupLocalidad(q){
