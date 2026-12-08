@@ -40083,6 +40083,112 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
   }catch(e){}
 })();
 </script>
+<!-- ═══ v45.389 · [reorg-fusiones] · VISTAS CON PESTAÑAS (Reorganización, paso 2) ═══
+     Une vistas del mismo tipo en una sola vista con pestañas, SIN mover el HTML de cada vista ni cambiar su contenido:
+     antes del motor de vistas, cada <section> de window.FUSIONES pasa a ser un panel dentro de una sección anfitriona
+     nueva, que queda en el lugar de la primera. Cada panel conserva su id, sus clases y su CSS acotado, así que siguen
+     funcionando sin cambios los getElementById de los dibujos, el buscador y los enlaces antiguos (#faq, #poa, #dpv-…):
+     el motor los resuelve a la vista anfitriona y abre el panel que contiene el destino (window.__fxAbrir).
+     · Dirección: #anfitriona/clave (registro window.__pvSub, el mismo de #matriz/ejeN).
+     · Al abrir un panel: corre los dibujos registrados para el id del panel (__pvDibujarVista), reajusta los gráficos
+       Chart.js y los mapas Leaflet que contiene (creados ocultos miden 0) y emite «fx:panel».
+     · Sin motor de vistas (?vista=completa o fallo) no se une nada: el documento fluye como antes.
+     · Las pestañas usan la forma única de v45.388 (clases fx-tabs/fx-tab registradas en visual-pestanas).
+     Detalle y redirecciones: docs/reorganizacion/00-consolidado.md y grupo-F-gestion-consulta.md §2.6. -->
+<style id="reorg-fusiones">
+.fx-host > .sec-header{margin-bottom:var(--esp-4,16px)}
+.fx-host .fx-panel > section{padding:0!important;margin:0!important;max-width:none!important;border:0!important;box-shadow:none!important;background:none!important;min-height:0!important}
+.fx-host .fx-panel > section > .sec-header > h2{font-size:1.35rem}
+.fx-host .fx-panel[hidden]{display:none!important}
+.fx-host .fx-panel{padding-top:var(--esp-5,24px)}
+@media print{.fx-host .fx-panel[hidden]{display:block!important}.fx-host .fx-tabs{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  /* [anfitriona, título, descripción, [[clave, id del panel, rótulo de la pestaña], …]] */
+  window.FUSIONES=[
+    ['preguntas','Preguntas frecuentes y glosario','Las dudas más habituales sobre el PLADECO y el significado de cada sigla y término técnico del portal.',
+      [['vecinos','faq','Preguntas frecuentes'],['glosario','glosario','Glosario']]],
+    ['descargas','Documentos y datos abiertos','Los entregables del proceso y los conjuntos de datos del diagnóstico, para consultar, descargar y reutilizar.',
+      [['documentos','documentos','Documentos'],['datos','datos-abiertos','Datos abiertos']]],
+    ['anexos','Anexos técnicos','El detalle para revisar y auditar: cómo se hizo el diagnóstico y la programación anual de las 225 acciones.',
+      [['metodologia','metodologia','Metodología'],['poa','poa','Plan Operativo Anual']]],
+    ['acerca','Acerca del portal','Privacidad, licencia y cómo se construyó el portal, material para aprender sobre planificación comunal y el uso del sitio.',
+      [['portal','institucional','El portal'],['aprende','educacion','Aprende'],['pulso','visitas','Pulso del portal']]]
+  ];
+  if(/[?&]vista=completa\b/.test(location.search))return;
+  var main=document.getElementById('main-content');if(!main)return;
+  function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  var HOSTS={};
+  window.__pvSub=window.__pvSub||{};
+  function activar(hid,clave,escribir){
+    var H=HOSTS[hid];if(!H)return false;
+    var k=-1;for(var i=0;i<H.p.length;i++){if(H.p[i][0]===clave)k=i;}
+    if(k<0)return false;
+    H.activa=clave;
+    for(i=0;i<H.p.length;i++){
+      var on=(i===k),tab=H.tabs[i],pan=H.panels[i];
+      tab.classList.toggle('active',on);tab.setAttribute('aria-selected',on?'true':'false');tab.tabIndex=on?0:-1;
+      if(on){pan.removeAttribute('hidden');}else{pan.setAttribute('hidden','');}
+    }
+    redibujar(H.p[k][1],H.panels[k]);
+    if(escribir){try{history.replaceState(null,'','#'+hid+'/'+clave);}catch(e){}}
+    try{document.dispatchEvent(new CustomEvent('fx:panel',{detail:{host:hid,clave:clave,id:H.p[k][1]}}));}catch(e){}
+    return true;
+  }
+  function redibujar(id,pan){
+    setTimeout(function(){
+      try{if(window.__pvDibujarVista)window.__pvDibujarVista(id);}catch(e){}
+      try{var R=window.Chart&&(window.Chart.__real||window.Chart),I=R&&R.instances;if(I){Object.keys(I).forEach(function(n){var c=I[n];try{if(c&&c.canvas&&pan.contains(c.canvas))c.resize();}catch(x){}});}}catch(e){}
+      try{(window.__leafletMaps||[]).forEach(function(m){try{if(m&&m._container&&pan.contains(m._container))m.invalidateSize(true);}catch(x){}});}catch(e){}
+    },60);
+  }
+  /* el motor llama a esto antes de mostrar un destino: abre el panel (y los paneles anidados) que lo contienen */
+  window.__fxAbrir=function(t){
+    var n=t,abiertos=0;
+    while(n&&n!==main){
+      if(n.classList&&n.classList.contains('fx-panel')){var h=n.getAttribute('data-fx-host'),c=n.getAttribute('data-fx');if(HOSTS[h]&&HOSTS[h].activa!==c){activar(h,c,false);abiertos++;}}
+      n=n.parentElement;
+    }
+    return abiertos;
+  };
+  window.FUSIONES.forEach(function(F){
+    var hid=F[0];if(document.getElementById(hid))return;
+    var p=F[3].filter(function(x){var s=document.getElementById(x[1]);return s&&s.parentElement===main;});
+    if(p.length<2)return;
+    var primera=document.getElementById(p[0][1]);
+    var host=document.createElement('section');
+    host.id=hid;host.className='fx-host';host.setAttribute('data-nav-title',F[1]);
+    var lid=hid+'-fx-tabs';
+    host.innerHTML='<div class="sec-header"><h2>'+esc(F[1])+'</h2><p>'+esc(F[2])+'</p></div>'+
+      '<div class="fx-tabs" role="tablist" id="'+lid+'" aria-label="'+esc(F[1])+'">'+
+      p.map(function(x,i){return '<button type="button" class="fx-tab'+(i?'':' active')+'" role="tab" id="'+hid+'-tab-'+x[0]+'" aria-controls="'+hid+'-panel-'+x[0]+'" aria-selected="'+(i?'false':'true')+'" tabindex="'+(i?'-1':'0')+'" data-fx="'+x[0]+'">'+esc(x[2])+'</button>';}).join('')+
+      '</div>';
+    main.insertBefore(host,primera);
+    var H={p:p,tabs:[],panels:[],activa:p[0][0]};
+    p.forEach(function(x,i){
+      var s=document.getElementById(x[1]);
+      var pan=document.createElement('div');
+      pan.className='fx-panel';pan.id=hid+'-panel-'+x[0];pan.setAttribute('role','tabpanel');
+      pan.setAttribute('aria-labelledby',hid+'-tab-'+x[0]);pan.setAttribute('data-fx',x[0]);pan.setAttribute('data-fx-host',hid);
+      if(i)pan.setAttribute('hidden','');
+      host.appendChild(pan);pan.appendChild(s);
+      H.panels.push(pan);H.tabs.push(document.getElementById(hid+'-tab-'+x[0]));
+    });
+    HOSTS[hid]=H;
+    host.querySelector('.fx-tabs').addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('.fx-tab'):null;if(!b)return;
+      activar(hid,b.getAttribute('data-fx'),true);
+    });
+    window.__pvSub[hid]={
+      aplicar:function(sub){activar(hid,String(sub||'').split('/')[0],false);},
+      estado:function(){return HOSTS[hid].activa;}
+    };
+  });
+  window.__fxHosts=HOSTS;
+})();
+</script>
 <script>
 /* Motor de vistas v45.69 — portada + vistas por SECCIÓN. Tolerante a fallos:
    ante cualquier error desactiva el modo y el portal vuelve al scroll único. */
@@ -40381,6 +40487,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
       if(!tgt){return false;}
       var v=viewOf(tgt);
       if(v===null){return false;}
+      try{if(window.__fxAbrir){window.__fxAbrir(tgt);}if(tgt.parentElement&&tgt.parentElement.classList.contains('fx-panel')){tgt=tgt.parentElement.parentElement;}}catch(e){}   /* v45.389 · [reorg-fusiones] · abre el panel que contiene el destino; una vista unida (#faq) lleva al inicio de su anfitriona, con las pestañas a la vista */
       if(sub){try{var r=window.__pvSub&&window.__pvSub[id];if(r&&typeof r.aplicar==='function'){r.aplicar(sub);}}catch(e){}}
       var yMem=(volviendo&&v!=='portada'&&units[v].id===id&&typeof memo[id]==='number')?memo[id]:null;
       /* v45.362 · [interaccion] · (2) un destino interior de la sección (no la sección ni el divisor del capítulo) recibe el foco */
@@ -47449,8 +47556,8 @@ body.dark .pt-lista .pt-tab.pt-activa{box-shadow:inset 0 3px 0 var(--dom,#22c55e
 <script>
 (function(){
   'use strict';
-  var LISTAS='.x-tabs,.sc-tab-nav,.ethno-tabs,.ict-tabs-nav,.anest-tab-nav,.ana-tabs,.me-tab-bar,.erd-tabs,.prosp-tabs';
-  var TABS='.x-tab,.sc-tab-btn,.ethno-tab,.ict-tab-btn,.anest-tab-btn,.ana-tab,.me-tab-btn,.erd-tab,.gob-tab,.prosp-tab';
+  var LISTAS='.x-tabs,.sc-tab-nav,.ethno-tabs,.ict-tabs-nav,.anest-tab-nav,.ana-tabs,.me-tab-bar,.erd-tabs,.prosp-tabs,.fx-tabs';   /* v45.389 · + .fx-tabs (reorg-fusiones) */
+  var TABS='.x-tab,.sc-tab-btn,.ethno-tab,.ict-tab-btn,.anest-tab-btn,.ana-tab,.me-tab-btn,.erd-tab,.gob-tab,.prosp-tab,.fx-tab';
   var I=function(n){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+n+'"></use></svg>';};
   var n=0;
   function tabsDe(l){return [].filter.call(l.children,function(c){return c.matches(TABS);});}

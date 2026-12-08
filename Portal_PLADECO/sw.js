@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v69.96
+// PLADECO Rengo 2025-2035 · Service Worker v69.97
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v69.97: v45.389 - [reorg-fusiones] Reorganización, paso 2: vistas con pestañas. Mecanismo común (window.FUSIONES): une vistas del mismo tipo en una vista anfitriona con pestañas sin mover su HTML; cada panel conserva su id, el motor abre el panel del destino (enlaces antiguos #faq, #poa, #dpv-… siguen funcionando) y la dirección queda #anfitriona/clave. Primer grupo, Consulta y descargas: Preguntas frecuentes y glosario (faq, glosario), Documentos y datos abiertos (documentos, datos-abiertos), Anexos técnicos (metodologia, poa) y Acerca del portal (institucional, educacion, visitas). 75 → 70 vistas. Sin cambios de contenido ni cifras; ?vista=completa no cambia.
 // v69.96: v45.388 - [visual-pestanas] Propuesta E2: una sola forma de pestañas en los 10 grupos del portal (12 conjuntos). Escritorio: 44 px, activa unida al contenido, contador «N de M» y flechas cuando no caben, con desvanecido en el borde. Teclado ← → Inicio Fin; las pestañas <div> de Gráficos ahora son enfocables. Celular: selector con el nombre completo y botones Anterior/Siguiente. role=tab y aria-selected sincronizados. Emoji 🗺 → ícono mapa. Sin cambios de nombres ni contenido.
 // v69.95: v45.387 - Propuesta E5: en celular y tableta (hasta 768 px) se quitan los botones que flotaban sobre el texto (asistente, su «×», buscador y «volver arriba»): la barra inferior ya ofrece esos destinos. «Volver arriba» pasa al encabezado del menú de secciones. En computador no cambia nada.
 // v69.94: v45.386 - Etapa 4, cierre: los últimos emojis visibles pasan a íconos de línea: estrellas de valoración en Voz (con «N de 5 estrellas» para lectores de pantalla), pestaña Político en Etnografía, favoritos del menú lateral, botón enviar del asistente, saludo de respaldo del asistente (sin emojis, como C6) y botones de audio e índice de Lectura Fácil.
 // v69.93: v45.385 - Propuesta E1: botón «Accesibilidad» visible en la barra superior y en la barra inferior del celular (reemplaza «Tema», que pasa al panel). El panel reúne tamaño de texto, tema, alto contraste, lectura fácil y voz, y suma cuatro ayudas: más espacio en el texto, enlaces subrayados, detener animaciones y gráficos con tramas. Foco de teclado visible de 3 px en todo el portal. No cambia textos ni datos.
-// v69.92: v45.384 - Propuesta D, etapa 5: el ícono del eje acompaña a «Eje N» en chips, etiquetas y filtros (ejes 1, 2, 4 y 6). Los ejes 3 y 5 quedan sin ícono hasta que SECPLAC fije sus nombres. No cambia textos ni datos.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v69.96';
-const RELEASE='v45.388'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v69.97';
+const RELEASE='v45.389'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
