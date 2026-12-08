@@ -47294,6 +47294,117 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.379 · [visual-contraste] · CONTRASTE Y DISTRIBUCIÓN DE ESPACIOS ═══
+     Propuesta C del lienzo de Claude Design (Auditoría visual · Portal PLADECO Rengo). Medición previa en las
+     75 vistas: 498 textos bajo WCAG AA en tema claro y 377 en oscuro, casi todos colores de eje o de datos
+     usados como texto. (1) Ajuste automático: el texto visible que no alcanza 4,5:1 (3:1 si es grande) se
+     oscurece o aclara en su mismo tono hasta pasar; no toca rellenos, barras ni gráficos, y se recalcula al
+     cambiar de vista o de tema. (2) Escala de espacios --esp-1…8. (3) En celular, menos sangría anidada y
+     margen inferior para que los botones flotantes no tapen el final. Ningún texto ni dato cambia. -->
+<style id="visual-contraste-espacios">
+:root{--esp-1:4px;--esp-2:8px;--esp-3:12px;--esp-4:16px;--esp-5:24px;--esp-6:32px;--esp-7:48px;--esp-8:64px}
+.skip-link,body.dark .skip-link{background:#15803d !important;color:#fff !important}
+main section > h3:not(:first-child){margin-top:var(--esp-6) !important;margin-bottom:var(--esp-3) !important}
+.footer-about-lead,.footer-about-closing{max-width:70ch}
+p.hist-card-text{max-width:70ch}
+.ds-dl-btn span,.encuesta-qr-label{opacity:1 !important}
+section[id] > .sec-header p + p,.sec-header p + p,.glosario-term p + p,.sg-dg-nodo p + p,.sg-ha-texto p + p{margin-top:var(--esp-3) !important}
+main ul:not([class]) > li,main ol:not([class]) > li{max-width:75ch}
+@media (max-width:600px){
+  main section.reveal:not(#main-content){padding-left:var(--esp-1) !important;padding-right:var(--esp-1) !important}
+  .glosario-term,.arg-card,.hist-card,.mbht-dim-card,.anest-block,.viz-card{padding-left:var(--esp-4) !important;padding-right:var(--esp-4) !important}
+  .gr-section{padding-left:0 !important;padding-right:0 !important}
+  .gr-block,.gr-biblio-card,.ini-p{padding-left:var(--esp-3) !important;padding-right:var(--esp-3) !important}
+  main{padding-bottom:calc(56px + 96px) !important}
+}
+</style>
+<script>
+(function(){
+  'use strict';
+  var EXCLUIR='script,style,svg,code,pre,textarea,input,select,option,[aria-hidden="true"],.pv-off,[disabled],[aria-disabled="true"],.sr-only,.skip-link,.no-contraste';
+  var LETRA=/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9]/;
+  function rgb(s){var m=/rgba?\(([^)]+)\)/.exec(s||'');if(!m)return null;var p=m[1].split(/[\s,\/]+/).filter(Boolean).map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
+  function lin(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);}
+  function lum(c){return 0.2126*lin(c.r)+0.7152*lin(c.g)+0.0722*lin(c.b);}
+  function razon(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+  function mezcla(c,base,a){return {r:c.r*a+base.r*(1-a),g:c.g*a+base.g*(1-a),b:c.b*a+base.b*(1-a)};}
+  function fondoPagina(){var c=rgb(getComputedStyle(document.body).backgroundColor);return (c&&c.a>0)?c:{r:255,g:255,b:255};}
+  function fondo(el){
+    var capas=[],e=el;
+    while(e&&e.nodeType===1){
+      var cs=getComputedStyle(e);
+      if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+      var c=rgb(cs.backgroundColor);
+      if(c&&c.a>0){capas.push(c);if(c.a>=1)break;}
+      e=e.parentElement;
+    }
+    var base=(e&&e.nodeType===1)?{r:255,g:255,b:255}:fondoPagina();
+    for(var i=capas.length-1;i>=0;i--)base=mezcla(capas[i],base,capas[i].a);
+    return base;
+  }
+  function hsl(c){var r=c.r/255,g=c.g/255,b=c.b/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),h=0,s=0,l=(mx+mn)/2,d=mx-mn;
+    if(d){s=l>0.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6;}return {h:h,s:s,l:l};}
+  function rgbDe(h,s,l){function f(p,q,t){if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<1/2)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p;}
+    if(!s)return {r:l*255,g:l*255,b:l*255};var q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;return {r:f(p,q,h+1/3)*255,g:f(p,q,h)*255,b:f(p,q,h-1/3)*255};}
+  function hex(c){return '#'+[c.r,c.g,c.b].map(function(v){v=Math.round(Math.max(0,Math.min(255,v)));return (v<16?'0':'')+v.toString(16);}).join('');}
+  function ajustar(el){
+    var cs=getComputedStyle(el);
+    if(cs.visibility==='hidden'||cs.backgroundClip==='text'||cs.webkitBackgroundClip==='text')return;
+    var fg=rgb(cs.color);if(!fg||fg.a===0)return;
+    var bg=fondo(el);if(!bg)return;
+    var op=1,e=el;while(e&&e.nodeType===1){op*=+getComputedStyle(e).opacity;e=e.parentElement;}
+    if(op<0.95)return;
+    var f=mezcla(fg,bg,fg.a),r=razon(f,bg);
+    if(r<1.25)return;                               /* texto sobre foto o efecto: no medible */
+    var fs=parseFloat(cs.fontSize),fw=+cs.fontWeight||400;
+    var meta=(fs>=24||(fs>=18.66&&fw>=700))?3.1:4.6;
+    if(r>=meta-0.1)return;
+    /* Texto claro sobre botón o etiqueta de color: se oscurece el fondo (mismo tono) y el texto queda blanco. */
+    if(lum(f)>0.7){
+      var be=el,k=0;while(be&&k<3){var bc=rgb(getComputedStyle(be).backgroundColor);if(bc&&bc.a>=1)break;be=be.parentElement;k++;}
+      if(be&&k<3){var bx=hsl(bg);if(bx.s>0.25){var cb=bg,m=0;while(razon(f,cb)<meta&&m<100){bx.l=Math.max(0,bx.l-0.01);cb=rgbDe(bx.h,bx.s,bx.l);m++;}
+        if(!be.hasAttribute('data-contraste-fondo'))be.setAttribute('data-contraste-fondo',(be.style.getPropertyValue('background-color')||'')+'|'+(be.style.getPropertyPriority('background-color')||''));
+        be.style.setProperty('background-color',hex(cb),'important');return;}}
+    }
+    var x=hsl(f),dir=lum(bg)>0.18?-1:1,c=f,n=0;
+    while(razon(c,bg)<meta&&n<100){x.l=Math.max(0,Math.min(1,x.l+dir*0.01));c=rgbDe(x.h,x.s,x.l);n++;}
+    if(!el.hasAttribute('data-contraste'))el.setAttribute('data-contraste',(el.style.getPropertyValue('color')||'')+'|'+(el.style.getPropertyPriority('color')||''));
+    el.style.setProperty('color',hex(c),'important');
+  }
+  function restaurar(){
+    var lf=document.querySelectorAll('[data-contraste-fondo]');
+    for(var j=0;j<lf.length;j++){var ef=lf[j],of=ef.getAttribute('data-contraste-fondo').split('|');
+      ef.style.removeProperty('background-color');if(of[0])ef.style.setProperty('background-color',of[0],of[1]||'');ef.removeAttribute('data-contraste-fondo');}
+    var l=document.querySelectorAll('[data-contraste]');
+    for(var i=0;i<l.length;i++){var el=l[i],o=el.getAttribute('data-contraste').split('|');
+      el.style.removeProperty('color');if(o[0])el.style.setProperty('color',o[0],o[1]||'');el.removeAttribute('data-contraste');}
+  }
+  function revisar(){
+    var raiz=document.body,vistos=new Set(),tw=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),t;
+    while((t=tw.nextNode())){
+      var el=t.parentElement;if(!el||vistos.has(el))continue;vistos.add(el);
+      if(!LETRA.test(t.nodeValue))continue;
+      if(!el.getClientRects().length||el.closest(EXCLUIR))continue;
+      ajustar(el);
+    }
+  }
+  var pend=null;
+  function programar(ms){if(pend)return;pend=setTimeout(function(){pend=null;revisar();},ms||250);}   /* sin reinicio: la vista puede mutar sin pausa */
+  window.contrasteAuto={revisar:revisar,restaurar:restaurar};
+  function iniciar(){
+    programar(600);
+    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){if(ms[i].type==='childList'&&ms[i].addedNodes.length){programar();return;}}})
+      .observe(document.body,{childList:true,subtree:true});
+    var tema=document.body.className.indexOf('dark')>=0;
+    new MutationObserver(function(){var d=document.body.classList.contains('dark');if(d!==tema){tema=d;restaurar();programar(50);}})
+      .observe(document.body,{attributes:true,attributeFilter:['class']});
+    document.addEventListener('click',function(){programar(400);},true);
+    window.addEventListener('hashchange',function(){programar(300);});
+    window.addEventListener('resize',function(){programar(500);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+})();
+</script>
 <!-- v45.376 · [contenido-C2] · párrafos largos divididos en sus límites de oración: los que tenían margen 0 se separan -->
 <style id="contenido-c2">
 p.hist-card-text+p.hist-card-text,p.anest-lead+p.anest-lead,p.gr-biblio-text+p.gr-biblio-text,p.anest-block-sub+p.anest-block-sub{margin-top:.75em}
