@@ -159,7 +159,8 @@ self.addEventListener('fetch',function(e){
      no deben pasar por la cache del SW. Si la SW las maneja con
      stale-while-revalidate y la network falla, devuelve undefined y
      rompe la respuesta. Dejarlas pasar directo a network. */
-  var EXTERNAL_API_HOSTS=['api.open-meteo.com','air-quality-api.open-meteo.com','script.google.com','script.googleusercontent.com'];
+  var EXTERNAL_API_HOSTS=['api.open-meteo.com','air-quality-api.open-meteo.com','script.google.com','script.googleusercontent.com',
+    /* v45.366 · [fuentes-publicas] datos abiertos del Estado, siempre frescos */ 'datos.gob.cl','esri.ciren.cl','geoide.minvu.cl'];
   if(EXTERNAL_API_HOSTS.indexOf(url.hostname)>=0){
     return; /* permite que el navegador maneje el fetch directamente */
   }
