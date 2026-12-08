@@ -6969,6 +6969,9 @@ html body:not(#mv) .topnav .tn-tab-num{
 <symbol id="ico-chev-u" viewBox="0 0 24 24"><path d="m5.5 14.5 6.5-6.5 6.5 6.5"/></symbol>
 <symbol id="ico-chev-d" viewBox="0 0 24 24"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
 <symbol id="ico-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11l6-6 6 6"/></symbol>
+<symbol id="ico-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4.5-6.5Z"/><path d="M11.5 13.5 20 4"/></symbol>
+<symbol id="ico-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="ico-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
 <symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 5v13.5M6 13l6 6 6-6"/></symbol>
 <!-- v45.383 · [visual-iconos-secciones] · Propuesta D, etapa 4 -->
 <symbol id="ico-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-3.6-2.6-6-6.5-6 0 3.6 2.6 6 6.5 6Z"/><path d="M12 14.5c0-3 2.2-5 5.5-5 0 3-2.2 5-5.5 5Z"/></symbol>
@@ -7170,6 +7173,8 @@ body.dark .mbn-tema-claro{display:none}
 .kpi-alert .ico,.mc-trend .ico{width:12px;height:12px;stroke-width:2.2}
 /* v45.383 · [visual-iconos-secciones] · íconos que reemplazan emojis de componentes */
 .ico-emoji{vertical-align:-.15em}
+.rc-stars .ico{width:15px;height:15px;stroke-width:1.6}.rc-stars [role="img"]{display:inline-flex;gap:2px}
+.lf-audio-ico .ico{width:18px;height:18px}.chatbot-input-row button .ico{width:18px;height:18px}
 /* v45.384 · [visual-iconos-ejes] */
 .ico-eje{width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;flex:none}
 .hist-marker-icon .ico,.edu-icon .ico,.sc-icon .ico,.ds-icon .ico,.ck-icon .ico,.fq-icon .ico,.coh-tipo-icon .ico,.fc-icon .ico,.footer-about-ico .ico,.voz-nna-emoji .ico,.sv-acard-ico .ico,.sv-acc-ico .ico,.ict-zona-icon .ico,.ict-ins-icon .ico{width:1em;height:1em}
@@ -7568,7 +7573,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
   <div class="chatbot-suggestions" id="chatSugg"></div>
   <div class="chatbot-input-row">
     <input type="text" id="chatInput" placeholder="Pregunta sobre Rengo..." autocomplete="off" aria-label="Escribe tu pregunta sobre el PLADECO">
-    <button onclick="sendChatMessage()" aria-label="Enviar">&#10148;</button>
+    <button onclick="sendChatMessage()" aria-label="Enviar"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-send"></use></svg></button>
   </div>
 </div>
 <!-- v45.272 · ícono del lanzador en SVG (nítido, sin CLS); el PNG se conserva solo en el header del panel -->
@@ -7600,8 +7605,8 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
           if(msgs&&!msgs.children.length){
             /* Mensaje de bienvenida minimo (la version completa lo reemplaza si carga) */
             var h=new Date().getHours();
-            var saludo=h<12?'¡Buenos días! ☀️':h<20?'¡Buenas tardes! 👋':'¡Buenas noches! 🌙';
-            msgs.innerHTML='<div class="chatbot-msg bot"><strong>🤖 Contigo Rengo</strong><br>'+saludo+' Soy el asistente del PLADECO Rengo 2025-2035.<br><br>Puedes navegar por el portal o escribir tu pregunta abajo. El asistente completo se carga progresivamente.</div>';
+            var saludo=h<12?'Buenos días.':h<20?'Buenas tardes.':'Buenas noches.'; /* v45.386 · sin emojis, como el saludo de C6 */
+            msgs.innerHTML='<div class="chatbot-msg bot"><strong>Contigo Rengo</strong><br>'+saludo+' Soy el asistente del PLADECO Rengo 2025-2035.<br><br>Puedes navegar por el portal o escribir tu pregunta abajo. El asistente completo se carga progresivamente.</div>';
           }
           var inp=document.getElementById('chatInput');
           if(inp)setTimeout(function(){try{inp.focus();}catch(_){}},350);
@@ -7625,7 +7630,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
         setTimeout(function(){
           var r=document.createElement('div');
           r.className='chatbot-msg bot';
-          r.innerHTML='<strong>🤖 Contigo Rengo</strong><br>El sistema completo de respuestas se esta cargando. Mientras tanto, puedes explorar las 4 macro-partes del portal: <a href="#macro-introduccion">Introducción</a>, <a href="#macro-diagnostico">Diagnóstico</a>, <a href="#macro-planificacion">Planificación</a>, <a href="#macro-cierre">Cierre</a>.';
+          r.innerHTML='<strong>Contigo Rengo</strong><br>El sistema completo de respuestas se esta cargando. Mientras tanto, puedes explorar las 4 macro-partes del portal: <a href="#macro-introduccion">Introducción</a>, <a href="#macro-diagnostico">Diagnóstico</a>, <a href="#macro-planificacion">Planificación</a>, <a href="#macro-cierre">Cierre</a>.';
           msgs.appendChild(r);
           msgs.scrollTop=msgs.scrollHeight;
         },400);
@@ -24031,7 +24036,9 @@ function renderRatingGrid(){
   el.innerHTML=EVAL_SERV.map(s=>{
     const pct=(s.avg/5*100).toFixed(0);
     const color=s.avg>=3.2?'#22c55e':s.avg>=2.8?'#f59e0b':'#ef4444';
-    const stars='★'.repeat(Math.round(s.avg))+'☆'.repeat(5-Math.round(s.avg));
+    /* v45.386 · [visual-iconos-secciones] · estrellas de línea (antes ★☆ como texto); el valor se anuncia en palabras */
+    const nE=Math.round(s.avg);
+    const stars=`<span role="img" aria-label="${nE} de 5 estrellas">`+'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-star-fill"></use></svg>'.repeat(nE)+'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-star"></use></svg>'.repeat(5-nE)+'</span>';
     return `<div class="rating-card"><div class="rc-val" style="color:${color}">${s.avg.toFixed(1)}</div><div class="rc-stars" style="color:${color}">${stars}</div><div class="rc-label">${s.name}</div><div class="rc-bar"><div class="rc-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
   }).join('');
 }
@@ -32855,7 +32862,7 @@ function renderFavs(){
   if(!favs.length){sb.classList.add('empty');return;}
   sb.classList.remove('empty');
   list.innerHTML=favs.map(function(f){
-    return '<a class="sf-link" href="#'+f.id+'"><span class="sf-ico">★</span><span>'+f.title+'</span></a>';
+    return '<a class="sf-link" href="#'+f.id+'"><span class="sf-ico"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-star-fill"></use></svg></span><span>'+f.title+'</span></a>';
   }).join('');
 }
 function initFavButtons(){
@@ -47609,7 +47616,7 @@ body.dark :focus-visible,.top-nav :focus-visible,.mobile-bottom-nav :focus-visib
     var p=t.parentElement;if(!p||p.closest(EXCLUIR))return;
     var v=t.nodeValue,m=RE.exec(v);if(!m)return;
     var base=m[1],nombre=MAPA[base];
-    if(base==='★'){ if(!p.closest('.sc-icon,.ds-icon'))return; nombre='star-fill'; }
+    if(base==='★'){ if(!p.closest('.sc-icon,.ds-icon,.ethno-tab'))return; nombre='star-fill'; }
     if(!nombre)return;
     var resto=t.splitText(m.index);resto.nodeValue=resto.nodeValue.slice(m[0].length);
     p.insertBefore(icono(nombre),resto);
