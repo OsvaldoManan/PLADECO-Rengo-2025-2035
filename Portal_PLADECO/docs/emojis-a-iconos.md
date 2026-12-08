@@ -10,7 +10,11 @@ trazo 1,7 px, `currentColor`), sin cambiar textos ni datos.
 
 Inventario tomado en el navegador abriendo las 75 vistas.
 
-## 1. Controles repetidos en todas las secciones
+## 1. Controles repetidos en todas las secciones · HECHO en v45.381
+
+Reemplazados por íconos de línea del sprite (`ico-link`, `ico-check`, `ico-star`, `ico-star-fill`, `ico-printer`,
+`ico-book`, `ico-target`, `ico-sun`, `ico-moon`, `ico-menu`, `ico-chev-l`, `ico-chev-r`, `ico-map`). Pendiente:
+el botón de alto contraste del panel de accesibilidad (🌙) y el saludo del asistente (☀️ 👋 🌙).
 
 | Ícono | Dónde | Función |
 |---|---|---|
