@@ -47267,6 +47267,33 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
   else iniciar();
 })();
 </script>
+
+<!-- ═══ v45.378 · [contenido-C1] · EJES OFICIALES · PENDIENTE SECPLAC ═══
+     El portal nombra y colorea los 6 ejes de varias formas (inventario en docs/inventario-nombres-ejes.md).
+     No se cambió ningún nombre ni color. EJES_OFICIALES queda vacío de nombres hasta que SECPLAC entregue la
+     lista oficial; la discrepancia queda en window.discrepanciasDatos ('ejes-nomenclatura'). -->
+<script>
+(function(){
+  'use strict';
+  window.EJES_OFICIALES = window.EJES_OFICIALES || {
+    estado:'PENDIENTE_SECPLAC',
+    nota:'Completar con la lista oficial de SECPLAC antes de unificar los textos del portal.',
+    ejes:[1,2,3,4,5,6].map(function(n){ return {numero:n, nombre:null, corto:null, color:null}; })
+  };
+  var D=window.discrepanciasDatos; if(!D || !D.push) return;
+  for(var i=0;i<D.length;i++){ if(D[i] && D[i].id==='ejes-nomenclatura') return; }
+  D.push({id:'ejes-nomenclatura', tema:'Nombres y colores de los 6 ejes', estado:'por validar',
+    valores:['Eje 1: Cuidado y Bienestar · Cultura, Turismo, Deporte y Bienestar Social · Desarrollo Social y Comunitario · Social y Salud · Desarrollo Social y Salud',
+             'Eje 2: Desarrollo Económico Local · Desarrollo Económico Comunal · Fomento Productivo · Económico',
+             'Eje 3: Educación · Educación y Capacitación · Educación y Capital Humano · Educación, Cultura y Deporte · Cuidados y Bienestar',
+             'Eje 4: Territorio · Ordenamiento Territorial y Medio Ambiente · Desarrollo Urbano e Infraestructura · Urbano y M.A. · Vivienda y Barrios',
+             'Eje 5: Seguridad Pública y Emergencias · Seguridad Ciudadana · Seguridad · Medio Ambiente y Sustentabilidad · Desarrollo Rural Territorial',
+             'Eje 6: Gestión Estratégica · Gestión Municipal Moderna · Innovación y Gestión Municipal · Gestión Municipal',
+             'Colores: dos paletas (variables --eje1…--eje6 y objetos de datos), ninguna oficial'],
+    nota:'El Eje 5 aparece como Seguridad y también como Medio Ambiente o Desarrollo Rural; el Eje 3 aparece como Educación y también como Cuidados y Bienestar. Inventario con líneas en Portal_PLADECO/docs/inventario-nombres-ejes.md.',
+    resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
+})();
+</script>
 <!-- v45.376 · [contenido-C2] · párrafos largos divididos en sus límites de oración: los que tenían margen 0 se separan -->
 <style id="contenido-c2">
 p.hist-card-text+p.hist-card-text,p.anest-lead+p.anest-lead,p.gr-biblio-text+p.gr-biblio-text,p.anest-block-sub+p.anest-block-sub{margin-top:.75em}
