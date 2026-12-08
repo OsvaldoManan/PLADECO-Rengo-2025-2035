@@ -8,6 +8,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v69.92: v45.384 - Propuesta D, etapa 5: el ícono del eje acompaña a «Eje N» en chips, etiquetas y filtros (ejes 1, 2, 4 y 6). Los ejes 3 y 5 quedan sin ícono hasta que SECPLAC fije sus nombres. No cambia textos ni datos.
 - v69.91: v45.383 - Propuesta D, etapa 4: los emojis que hacen de ícono dentro de las secciones (tarjetas, indicadores, fases del cronograma, zonas, etiquetas, pie de página) se muestran como íconos de línea del sprite. 31 íconos nuevos. Los datos, atributos y gráficos de canvas no se tocan.
 - v69.90: v45.382 - v45.382 · [visual-flechas] flechas con función: conectores de flujo dibujados, chevrones de navegación (capítulo, anterior/siguiente, volver arriba, recorrido), tendencias con ícono y palabra, descarga con ícono; 32 flechas decorativas al final de enlaces internos retiradas. Propuesta D, etapa 3.
 - v69.89: v45.381 - v45.381 · [visual-iconos] controles repetidos con íconos de línea: enlace a sección, favorito, imprimir, notas Lectura/Implicancia, tema, Secciones, carruseles y minimapa. Propuesta D, etapa 2.

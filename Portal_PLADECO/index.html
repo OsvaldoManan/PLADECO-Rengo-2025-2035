@@ -7170,6 +7170,8 @@ body.dark .mbn-tema-claro{display:none}
 .kpi-alert .ico,.mc-trend .ico{width:12px;height:12px;stroke-width:2.2}
 /* v45.383 · [visual-iconos-secciones] · íconos que reemplazan emojis de componentes */
 .ico-emoji{vertical-align:-.15em}
+/* v45.384 · [visual-iconos-ejes] */
+.ico-eje{width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;flex:none}
 .hist-marker-icon .ico,.edu-icon .ico,.sc-icon .ico,.ds-icon .ico,.ck-icon .ico,.fq-icon .ico,.coh-tipo-icon .ico,.fc-icon .ico,.footer-about-ico .ico,.voz-nna-emoji .ico,.sv-acard-ico .ico,.sv-acc-ico .ico,.ict-zona-icon .ico,.ict-ins-icon .ico{width:1em;height:1em}
 /* v45.380 · [visual-logos] · escudo municipal + filete + logo PLADECO (Propuesta D, etapa 1). Aquí, junto a la barra, para que no haya salto al cargar. */
 .tn-brand{gap:12px}
@@ -47385,6 +47387,45 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.384 · [visual-iconos-ejes] · ÍCONO DEL EJE EN CHIPS, ETIQUETAS Y FILTROS (Propuesta D, etapa 5) ═══
+     Pone el ícono del eje (sprite ico-eje-N) delante de «Eje N» en chips, etiquetas y filtros del PLADECO, para
+     reconocer el eje sin depender solo del color. No cambia el texto ni los datos.
+     Solo ejes 1, 2, 4 y 6: sus nombres coinciden en todo el portal. Los ejes 3 y 5 quedan sin ícono hasta que
+     SECPLAC fije sus nombres (ver discrepancia «ejes-nomenclatura»): el ícono del 5 (sirena, seguridad) no
+     calza con «Cultura, Deporte e Identidad», que el portal también usa para el Eje 5.
+     No se aplica a tablas ni a texto corrido (la tabla ERD usa la numeración de la estrategia regional). -->
+<script>
+(function(){
+  'use strict';
+  var CON_ICONO={1:1,2:1,4:1,6:1};
+  var SEL='.tz-chip,.mtr-chip,.arg-tag,.mc-eje,.od-eje,.nota-eje,.ficha-puente-card-eje,.is-linea-eje,.mbht-rec-eje,.mtr-eje,.com-title,.tz-eje-n';
+  var RE=/^\s*(?:Eje|EJE)\s*([1-6])\b/;
+  var NS='http://www.w3.org/2000/svg';
+  function poner(el){
+    if(el.dataset.ejeIco||el.querySelector('svg'))return;
+    var m=RE.exec(el.textContent);if(!m||!CON_ICONO[m[1]])return;
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),t;
+    while((t=tw.nextNode())&&!t.nodeValue.trim());
+    if(!t)return;
+    var s=document.createElementNS(NS,'svg');s.setAttribute('class','ico ico-eje');s.setAttribute('aria-hidden','true');s.setAttribute('viewBox','0 0 24 24');
+    var u=document.createElementNS(NS,'use');u.setAttribute('href','#ico-eje-'+m[1]);s.appendChild(u);
+    t.parentNode.insertBefore(s,t);el.dataset.ejeIco=m[1];
+  }
+  function aplicar(r){
+    if(!r||r.nodeType!==1)return;
+    if(r.matches&&r.matches(SEL))poner(r);
+    var l=r.querySelectorAll(SEL);for(var i=0;i<l.length;i++)poner(l[i]);
+  }
+  window.iconosEje={aplicar:aplicar};
+  function iniciar(){
+    aplicar(document.body);
+    new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var k=0;k<ms[i].addedNodes.length;k++)aplicar(ms[i].addedNodes[k]);})
+      .observe(document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+})();
+</script>
+
 <!-- ═══ v45.383 · [visual-iconos-secciones] · EMOJIS DE COMPONENTES A ÍCONOS DE LÍNEA (Propuesta D, etapa 4) ═══
      Los emojis que hacen de ícono vienen de HTML, de campos icon/emoji de los datos y de plantillas. En vez de
      reescribir cada cadena (muchas terminan en textContent, títulos o gráficos de canvas, donde un SVG no sirve), esta

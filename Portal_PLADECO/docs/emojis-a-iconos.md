@@ -97,3 +97,23 @@ de la plantilla.
 
 - Campos `emoji:` de `V40_CAPITULOS` (~línea 33310): íconos de capítulo para la navegación.
 - Textos en atributos (`aria-label`, `title`): no se modificaron.
+
+## 5. Ícono del eje en chips, etiquetas y filtros · HECHO en v45.384
+
+Script «ÍCONO DEL EJE EN CHIPS, ETIQUETAS Y FILTROS» (`window.iconosEje`). Pone `ico-eje-N` delante de
+«Eje N» en: `.tz-chip`, `.mtr-chip`, `.arg-tag`, `.mc-eje`, `.od-eje`, `.nota-eje`, `.ficha-puente-card-eje`,
+`.is-linea-eje`, `.mbht-rec-eje`, `.mtr-eje`, `.com-title`, `.tz-eje-n`. No cambia textos ni datos.
+
+- Solo ejes 1, 2, 4 y 6, cuyos nombres coinciden en estas etiquetas (social/comunidad, económico,
+  urbano/infraestructura, gestión municipal).
+- Ejes 3 y 5 quedan sin ícono hasta que SECPLAC fije sus nombres (discrepancia `ejes-nomenclatura`):
+  el ícono del Eje 5 (sirena, seguridad) no calza con «Cultura, Deporte e Identidad», que el portal también
+  usa para el Eje 5; el Eje 3 aparece como «Educación», «Cuidados y Bienestar» y «Ordenamiento Territorial y
+  Medio Ambiente». Para activarlos: agregar 3 y 5 a `CON_ICONO` y, si hace falta, cambiar `ico-eje-3`/`ico-eje-5`.
+- No se aplica a tablas ni texto corrido. La tabla de la ERD numera ejes de la estrategia regional
+  («Eje 1 Desarrollo Económico…»), que no son los del PLADECO.
+- Verificación: 75 vistas, sin íconos duplicados; selector de trazabilidad y filtros de metas siguen con
+  ícono tras redibujarse.
+
+Nota de revisión: la verificación de la etapa 4 se repitió recorriendo las 75 vistas por su id
+(`PV.units.map(u=>u.id)`); solo quedan visibles ↔ y ↗ (signos de interfaz), además de © y ▶.
