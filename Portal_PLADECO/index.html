@@ -40538,6 +40538,8 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Men&uacute; de secciones">
   <div class="md-header">
     <strong>Secciones del PLADECO</strong>
+    <!-- v45.387 · [visual-movil] · E5: «Volver arriba» deja de flotar sobre el texto y vive aquí -->
+    <button type="button" class="md-arriba" id="mdArriba"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-u"></use></svg>Volver arriba</button>
     <button type="button" onclick="toggleMobileDrawer()" aria-label="Cerrar">&times;</button>
   </div>
   <div class="md-body" id="mobileDrawerBody"></div>
@@ -47405,6 +47407,31 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.387 · [visual-movil] · CELULAR SIN BOTONES FLOTANTES (Propuesta E5) ═══
+     Hasta 768 px la barra inferior ya ofrece Inicio, Buscar, Secciones, Accesibilidad y Asistente. Los botones que
+     flotaban encima del texto (asistente, su «×» para ocultarlo, buscador y «volver arriba») se ocultan en ese tramo;
+     «Volver arriba» pasa al encabezado del menú de secciones. En pantallas más anchas no cambia nada. -->
+<style id="visual-movil-sin-flotantes">
+@media (max-width:768px){
+  #chatFab,#chatFabOcultar,#searchFab,#btnTop,.back-to-top{display:none!important}
+  .md-header{gap:8px}
+  .md-header strong{flex:1}
+  .md-header .md-arriba{width:auto;height:44px;padding:0 12px;gap:6px;font-size:13.5px;font-weight:600;font-family:inherit;color:var(--text);border:1.5px solid var(--border);border-radius:10px}
+  .md-header .md-arriba .ico{width:18px;height:18px}
+}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('mdArriba');if(!b)return;
+  b.addEventListener('click',function(){
+    if(typeof window.toggleMobileDrawer==='function')toggleMobileDrawer();
+    var lento=!document.body.classList.contains('a11y-sin-mov')&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.scrollTo({top:0,behavior:lento?'smooth':'auto'});
+    setTimeout(function(){var h=[].slice.call(document.querySelectorAll('main h1, main h2')).filter(function(x){return x.getClientRects().length;})[0];if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(e){}}},lento?450:30);
+  });
+})();
+</script>
+
 <!-- ═══ v45.385 · [visual-accesibilidad] · PANEL DE ACCESIBILIDAD VISIBLE (Propuesta E1) ═══
      Botón «Accesibilidad» en la barra superior y en la barra inferior del celular. El panel reúne las ayudas que ya
      existían (tamaño, alto contraste, voz, lectura fácil, tema) y suma cuatro: más espacio en el texto, enlaces
@@ -47660,7 +47687,7 @@ main ul:not([class]) > li,main ol:not([class]) > li{max-width:75ch}
   .glosario-term,.arg-card,.hist-card,.mbht-dim-card,.anest-block,.viz-card{padding-left:var(--esp-4) !important;padding-right:var(--esp-4) !important}
   .gr-section{padding-left:0 !important;padding-right:0 !important}
   .gr-block,.gr-biblio-card,.ini-p{padding-left:var(--esp-3) !important;padding-right:var(--esp-3) !important}
-  main{padding-bottom:calc(56px + 96px) !important}
+  main{padding-bottom:calc(56px + 32px + env(safe-area-inset-bottom,0px)) !important} /* v45.387 · E5: sin botones flotantes ya no hace falta reservar 96 px */
 }
 </style>
 <script>
