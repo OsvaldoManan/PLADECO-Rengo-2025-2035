@@ -7344,13 +7344,15 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
       return; /* el motor de vistas no cargó: la barra queda como está */
     }
     function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-    var SHORT=['Bienvenida','Diagnóstico','Territorio','Diagnóstico y participación de la sociedad civil','Planificación','Gobernanza','Seguimiento','Recursos','Memoria','Tu Turno','Cierre'];
+    /* v45.392 · [reorg-menu] · 9 capítulos por tipo de información (window.CAPITULOS_REORG) */
+    var SHORT=['El PLADECO','Rengo en datos','Tu territorio','Lo que dijo la comunidad','El plan','Cómo se cumple','Concejo Municipal','Participa','Consulta y descargas'];
+    (window.FUSIONES||[]).forEach(function(F){if(!SEC_EMOJI[F[0]]){SEC_EMOJI[F[0]]=SEC_EMOJI[F[3][0][1]]||navIco('doc');}});
     /* Mapeo a 4 macro-partes — íconos + colores institucionales */
     var MACROS=[
       {num:'01',name:'Introducción',icon:navIco('book'),color:'#1e3a8a',caps:[0]},
       {num:'02',name:'Diagnóstico',icon:navIco('search'),color:'#9a3412',caps:[1,2,3]},
       {num:'03',name:'Planificación',icon:navIco('target'),color:'#14532d',caps:[4,5,6]},
-      {num:'04',name:'Cierre',icon:navIco('flag'),color:'#1c304f',caps:[7,8,9,10]}
+      {num:'04',name:'Cierre',icon:navIco('flag'),color:'#1c304f',caps:[7,8]}
     ];
     var chs=PV.chapters,tabsHtml='',mhtml='';
     for(var mi=0;mi<MACROS.length;mi++){
@@ -7959,7 +7961,7 @@ html body #main-content#main-content p.macro-divider-desc{ max-width:var(--ancho
 
           <a href="#capitulo-1" class="qi-ruta-card" data-tone="violeta">
             <div class="qi-ruta-top"><span class="qi-ruta-time qi-ruta-inf">&#8734;</span><span class="qi-ruta-tag">Lectura completa</span></div>
-            <div class="qi-ruta-desc">11 cap&iacute;tulos &middot; 75 secciones &middot; Inicia en el Cap&iacute;tulo I</div>
+            <div class="qi-ruta-desc">9 cap&iacute;tulos &middot; 34 secciones &middot; Inicia en el Cap&iacute;tulo I</div>
           </a>
           <a href="#contexto" id="lfRouteCard" class="qi-ruta-card" data-tone="lf">
             <div class="qi-ruta-top"><span class="qi-ruta-time"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-book"></use></svg></span><span class="qi-ruta-tag">Lectura F&aacute;cil</span></div>
@@ -30653,7 +30655,7 @@ function cmdCapituloHtml(c){
   return '<div class="cmd-item" role="option" onclick="goToSection(\''+c.id+'\');closeCmdPalette()">'+
     '<span class="cmd-sec-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span>'+
     '<span class="cmd-sec-text"><span class="cmd-sec-name">Capítulo '+cmdEsc(c.roman||'')+' · '+cmdEsc(c.name)+'</span>'+(c.desc?'<span class="cmd-sec-desc">'+cmdEsc(c.desc)+'</span>':'')+'</span>'+
-    '<span class="cmd-sec-cat">'+c.units.length+' secciones</span></div>';
+    '<span class="cmd-sec-cat">'+c.units.length+(c.units.length===1?' sección':' secciones')+'</span></div>';
 }
 /* v45.362 · [interaccion] · revisión independiente · la capa retirada (#searchOverlay) rotulaba cada resultado del texto con
    su capítulo (.sr-cat, lo que el asistente llama «la categoría temática de cada resultado»); la paleta los listaba sin él.
@@ -31228,7 +31230,7 @@ const CHATBOT_QA=[
   {keys:['organizacion temas','7 grupos','introduccion al pladeco','gobernanza actores','seguimiento metas','proceso documentacion','grupos numerados','reorganizacion'],sec:null,cat:'pladeco',
    follow:['¿Qué es el PLADECO?','Equipo técnico','Sociedad civil','Galería'],
    /* v45.356 · [cifras] fix crítico 12 · en la lista de Planificación decía «Gestión · Argumentario + Comparador» */
-   ans:'**Estructura del Portal · 4 Macro-Partes (desde v45.102):**\n\nEl Portal PLADECO se organiza en 4 macro-partes navegables desde el topbar superior:\n\n**01 · Introducción** (azul)\n• Misión, Visión, Principios · Marco Legal · Encuesta Ciudadana · Mapa visual del proceso\n\n**02 · Diagnóstico** (ámbar)\n• Dashboard · Datos en Vivo · Censo 2024 · Mapa Interactivo · 21 UVs · Comparador · Desigualdad · ICT Espacios Públicos · MBHT Bienestar · Análisis Territorial Censo 2024 · NNA · Sociedad Civil · Voz · Sueños · FODA · Testimonios · Etnografía · **Voz Institucional** (nuevo v45.124) · Diagnóstico Institucional\n\n**03 · Planificación** (verde)\n• Matriz Estratégica + Teoría del Cambio · **Coherencia Interna** (nuevo v45.124) · ERD + Dependencias Supracomunales · ODS · Gestión · Fundamentos de las decisiones + Comparador PLADECO 2015-2024 ·Decisiones del Plan · Resumen · Diagnóstico Institucional · Compromisos + **Matriz Riesgo expandida** (v45.122) · Cronograma · Validación Concejo · FAQ Concejo · Semáforo\n\n**04 · Cierre** (violeta)\n• Institucional + **Protocolo de Actualización** (v45.122) · Galería · Transparencia · Participa · **Calculadora UV** (nuevo v45.124) · Educación · Documentos + **Bitácora de Versiones** (v45.122) · Glosario · FAQ\n\n**11 capítulos · 53+ secciones · Quick Index completo en la portada.**'},
+   ans:'**Estructura del Portal PLADECO:**\n\nEl portal se organiza en **4 partes** y **9 capítulos**, ordenados por tipo de información. Varias secciones tienen pestañas que reúnen contenidos del mismo tipo.\n\n01 **Introducción** — I. El PLADECO: qué es, misión y visión, cómo se hizo el plan e historia de Rengo\n02 **Diagnóstico** — II. Rengo en datos (indicadores, población, economía, brechas, bienestar territorial) · III. Tu territorio (tu barrio, espacios públicos, seguridad, tránsito) · IV. Lo que dijo la comunidad (voz vecinal, niños y jóvenes, diagnóstico institucional, galería)\n03 **Planificación** — V. El plan (resumen, por qué este plan, FODA y escenarios, decisiones, matriz, trazabilidad, región y ODS) · VI. Cómo se cumple (metas, gestión, recursos, red de actores) · VII. Concejo Municipal\n04 **Cierre** — VIII. Participa · IX. Consulta y descargas (preguntas, glosario, documentos, datos abiertos, anexos técnicos, acerca del portal)\n\nNavega con la barra superior, el buscador o el menú de Secciones (en celular).'},
 
   {keys:['embalse','bollenar','rio claro','junta vigilancia','regantes','agua riego','sequia 20 anos'],sec:'sociedad-civil',cat:'participacion',
    follow:['Red SNA','Crisis hídrica','Sociedad civil','FODA por actor'],
@@ -31363,9 +31365,9 @@ const CHATBOT_QA=[
    follow:['Análisis estratégico censal','Calculadora por UV','Vulnerabilidad','Brecha urbano-rural'],
    ans:'**MBHT — Modelo de Bienestar Humano Territorial:**\n\nÍndice que mide calidad de vida combinando 4 dimensiones a nivel de manzana censal:\n\n**4 dimensiones:**\n• Habitabilidad (calidad vivienda + hacinamiento)\n• Servicios básicos (agua, alcantarillado, electricidad)\n• Conectividad (acceso vial + transporte + digital)\n• Medio ambiente (áreas verdes + calidad ambiental)\n\n**Resolución**: Dato a nivel de **manzana censal** (826 manzanas), no solo por localidad.\n\nLa Calculadora UV permite comparar antes/después por unidad vecinal con radar interactivo.\n\nUbicación: sección #mbht del portal.'},
 
-  {keys:['cuantas secciones','estructura portal','partes portal','capitulos','como navegar','75 secciones','68 secciones','53 secciones','4 partes'],sec:null,cat:null,
+  {keys:['cuantas secciones','estructura portal','partes portal','capitulos','como navegar','75 secciones','68 secciones','53 secciones','34 secciones','9 capitulos','4 partes'],sec:null,cat:null,
    follow:['Buscador del portal','FAQ','¿Qué es el PLADECO?','Tema claro/oscuro'],
-   ans:'**Estructura del Portal PLADECO:**\n\n**75 secciones** organizadas en **4 partes** y **11 capítulos**:\n\n01 **Introducción** — Bienvenida, Misión/Visión, Historia, Comparador de instrumentos, Proceso, Equipo\n02 **Diagnóstico** — Censo, Índices, 21 Unidades Vecinales, Mapa, NNA, Seguridad, Movilidad, FODA, Etnografía\n03 **Planificación** — Matriz, SNA, Gobernanza, Prospectiva 2035, Semáforo, Compromisos, Financiamiento, Inversión SUBDERE\n04 **Cierre** — Glosario, Fuentes, Galería, Calculadora UV\n\nNavega usando la barra superior, el buscador o el menú de Secciones (en móvil).'},
+   ans:'**Estructura del Portal PLADECO:**\n\nEl portal se organiza en **4 partes** y **9 capítulos**, ordenados por tipo de información. Varias secciones tienen pestañas que reúnen contenidos del mismo tipo.\n\n01 **Introducción** — I. El PLADECO: qué es, misión y visión, cómo se hizo el plan e historia de Rengo\n02 **Diagnóstico** — II. Rengo en datos (indicadores, población, economía, brechas, bienestar territorial) · III. Tu territorio (tu barrio, espacios públicos, seguridad, tránsito) · IV. Lo que dijo la comunidad (voz vecinal, niños y jóvenes, diagnóstico institucional, galería)\n03 **Planificación** — V. El plan (resumen, por qué este plan, FODA y escenarios, decisiones, matriz, trazabilidad, región y ODS) · VI. Cómo se cumple (metas, gestión, recursos, red de actores) · VII. Concejo Municipal\n04 **Cierre** — VIII. Participa · IX. Consulta y descargas (preguntas, glosario, documentos, datos abiertos, anexos técnicos, acerca del portal)\n\nNavega con la barra superior, el buscador o el menú de Secciones (en celular).'},
 
   {keys:['perfiles lectura','tiempo lectura','5 minutos','15 minutos','45 minutos','cuanto tiempo','ruta lectura','lectura minima','decisor'],sec:null,cat:null,
    follow:['Estructura del portal','¿Qué es el PLADECO?','Buscador del portal'],
@@ -33464,19 +33466,16 @@ function initComparador(){
    ══════════════════════════════════════════════════════════════════ */
 
 /* ── Datos de los 11 capítulos (mapeo cap-id → secciones) ── */
-var V40_CAPITULOS=[
-  {id:'capitulo-1',cap:'I',title:'Bienvenida y marco',emoji:'📝'},
-  {id:'capitulo-2',cap:'II',title:'Conoce tu comuna',emoji:'📍'},
-  {id:'capitulo-3',cap:'III',title:'Análisis territorial',emoji:'📊'},
-  {id:'capitulo-4',cap:'IV',title:'Voz de la comunidad',emoji:'🗣️'},
-  {id:'capitulo-5',cap:'V',title:'Hacia dónde vamos',emoji:'🎯'},
-  {id:'capitulo-6',cap:'VI',title:'Quiénes lo construyen',emoji:'🏛️'},
-  {id:'capitulo-7',cap:'VII',title:'Cómo lo mediremos',emoji:'📈'},
-  {id:'capitulo-8',cap:'VIII',title:'Recursos y aprendizaje',emoji:'📚'},
-  {id:'capitulo-9',cap:'IX',title:'Memoria del proceso',emoji:'🎥'},
-  {id:'capitulo-10',cap:'X',title:'¡Tu turno!',emoji:'⚡'},
-  /* Capítulo XI · ERD eliminado en v45.4: la sección #erd se trasladó al Capítulo V después de #matriz */
-  {id:'capitulo-11',cap:'XI',title:'Cierre y transparencia',emoji:'🏆'}
+var V40_CAPITULOS=[   /* v45.392 · [reorg-menu] · 9 capítulos (antes 11) */
+  {id:'capitulo-1',cap:'I',title:'El PLADECO',emoji:'📝'},
+  {id:'capitulo-2',cap:'II',title:'Rengo en datos',emoji:'📊'},
+  {id:'capitulo-3',cap:'III',title:'Tu territorio',emoji:'📍'},
+  {id:'capitulo-4',cap:'IV',title:'Lo que dijo la comunidad',emoji:'🗣️'},
+  {id:'capitulo-5',cap:'V',title:'El plan',emoji:'🎯'},
+  {id:'capitulo-6',cap:'VI',title:'Cómo se cumple',emoji:'📈'},
+  {id:'capitulo-7',cap:'VII',title:'Concejo Municipal',emoji:'🏛️'},
+  {id:'capitulo-8',cap:'VIII',title:'Participa',emoji:'⚡'},
+  {id:'capitulo-9',cap:'IX',title:'Consulta y descargas',emoji:'📚'}
 ];
 
 /* ── A3. Barra de progreso de scroll global ── */
@@ -40101,6 +40100,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
 .fx-host .fx-panel > section > .sec-header > h2{font-size:1.35rem}
 .fx-host .fx-panel[hidden]{display:none!important}
 .fx-host .fx-panel{padding-top:var(--esp-5,24px)}
+.fx-nota{margin:var(--esp-3,12px) 0;padding:12px 16px;border-left:3px solid var(--accent,#15803d);background:var(--card2,rgba(148,163,184,.08));border-radius:8px;font-size:14px;line-height:1.55;color:var(--text,#0f172a)}
 @media print{.fx-host .fx-panel[hidden]{display:block!important}.fx-host .fx-tabs{display:none!important}}
 </style>
 <script>
@@ -40132,7 +40132,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     ['recursos','Con qué recursos cuenta Rengo','Las finanzas del municipio, la cuenta pública, cómo se financia el plan y los proyectos en cartera. Cada pestaña usa su propia base de medición: revisa la fuente de cada cifra.',
       [['municipio','situacion-financiera','Finanzas del municipio'],['cuenta-publica','cuenta-publica','Cuenta pública'],['plan','financiamiento','Financiamiento del plan'],['subdere','inversion-subdere','Cartera SUBDERE'],['bip','inversion-bip-sni','Cartera BIP (ejemplos)']],'financiamiento'],
     ['concejo','Concejo Municipal','Lo que revisa, pregunta y exige el Concejo Municipal antes y después de votar el PLADECO.',
-      [['validacion','validacion-concejo','Validación'],['preguntas','faq-concejo','Preguntas del Concejo'],['compromisos','compromisos','Compromisos y riesgos']],'validacion-concejo'],
+      [['validacion','validacion-concejo','Validación'],['preguntas','faq-concejo','Preguntas del Concejo'],['compromisos','compromisos','Compromisos y riesgos'],['despues','despues-aprobar','Después de aprobar']],'validacion-concejo'],
     ['red-actores','Red de actores','Quiénes sostienen el plan. Son dos redes distintas: los actores del proceso y las direcciones municipales según las acciones.',
       [['gobernanza','sna-gobernanza','Red de gobernanza'],['municipal','sna','Co-responsabilidad municipal']],'sna'],
     ['como-se-hizo','Cómo se hizo el plan','Cuándo y con quién se elaboró el PLADECO: calendario, comisiones por eje y equipo.',
@@ -40140,19 +40140,53 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     ['indicadores','Indicadores de Rengo','Los indicadores de la comuna hoy, su evolución en el tiempo y sus gráficos por tema.',
       [['hoy','dashboard','Hoy'],['tiempo','datos-vivo','En el tiempo'],['tema','graficos','Por tema']]],
     ['metas-seguimiento','Metas y seguimiento','El semáforo de las metas del plan y su trayectoria año a año.',
-      [['semaforo','semaforo','Semáforo de metas'],['trayectoria','metas-trayectoria','Año a año']]],
+      [['semaforo','semaforo','Semáforo de metas'],['trayectoria','metas-trayectoria','Año a año']],null,
+      '<p class="fx-nota">La programación anual de las 225 acciones está en el <a href="#anexos/poa">Plan Operativo Anual</a>, dentro de Anexos técnicos. Los compromisos públicos del plan están en <a href="#concejo/compromisos">Concejo Municipal</a>.</p>'],
     ['gestion-plan','Gestión del plan','Las acciones del plan con sus responsables, su presupuesto estimado y sus horizontes de implementación.',
       [['gestion','gestion','Responsables y recursos'],['horizontes','visualizaciones-avanzadas','Horizontes']]],
     ['trazabilidad-coherencia','Trazabilidad y coherencia','Cómo cada dato del diagnóstico llega a una meta y cómo se relacionan entre sí las acciones del plan.',
       [['trazabilidad','trazabilidad','Trazabilidad'],['coherencia','coherencia','Coherencia']]],
     ['region-ods','Región y ODS','Cómo se articula el plan con la Estrategia Regional de Desarrollo y con los Objetivos de Desarrollo Sostenible.',
-      [['erd','erd','Estrategia regional'],['ods','ods-sec','ODS']]]
+      [['erd','erd','Estrategia regional'],['ods','ods-sec','ODS']]],
+    /* v45.392 · cuarto lote (grupos A, B, C y D). Estas vistas comparten cifras que no coinciden (población 2017,
+       registros de unidades vecinales, índices territoriales, participación): quedan una junto a otra, sin cambio,
+       y registradas en discrepanciasDatos (reorg-*) a la espera de SECPLAC. */
+    ['poblacion','Población de Rengo','Cuántos somos según el Censo 2024, cómo cambió la población desde 2017 y su proyección a 2035.',
+      [['hoy','censo','Hoy · Censo 2024'],['cambio','antes-despues','Antes y después'],['proyeccion','proyeccion-poblacion','Hacia 2035']],'censo'],
+    ['economia','Economía y posición regional','La economía, el empleo y la inversión en la comuna, y cómo se compara Rengo con las comunas vecinas.',
+      [['comuna','ficha-comunal','Economía y empleo'],['region','comparador','Frente a las comunas vecinas']]],
+    ['brechas','Brechas entre localidades','Dónde se concentran la vulnerabilidad y las diferencias dentro de la comuna, entre localidades y entre la ciudad y el campo.',
+      [['analisis','analisis-estrategico-censo','Análisis multidimensional'],['localidades','desigualdad','Diferencias entre localidades'],['urbano-rural','territorial-adv','Ciudad y campo']],'analisis-estrategico-censo'],
+    ['tu-barrio','Tu barrio o localidad','Busca tu barrio en el mapa, revisa su unidad vecinal, compárala con otras y mira las prioridades y lo que el plan propone.',
+      [['mapa','mapa','Mapa'],['unidades','territorio','Unidades vecinales'],['comparar','comparador-uv','Comparar'],['prioridades','territorios-prioritarios','Prioridades'],['con-el-plan','calculadora-uv','Con el plan'],['cuadernillo','cuadernillo','Cuadernillo']],'mapa'],
+    ['voces','Voz vecinal','Lo que dijeron vecinos y vecinas, sus sueños para Rengo 2035, las organizaciones de la sociedad civil y el trabajo de campo en los barrios.',
+      [['ciudadania','voz','Voz de la ciudadanía'],['suenos','suenos','Sueños 2035'],['organizaciones','sociedad-civil','Organizaciones'],['campo','etnografia','Trabajo de campo']],'voz'],
+    ['diagnostico-inst','Diagnóstico institucional','Lo que dicen funcionarios y directores municipales, quienes ejecutarán el plan.',
+      [['diagnostico','diagnostico-institucional','Diagnóstico'],['voz','voz-institucional','Voz institucional']],'diagnostico-institucional'],
+    ['plan-mirada','El plan en una mirada','El resumen ejecutivo del PLADECO y su panel de visualizaciones estratégicas.',
+      [['resumen','resumen','Resumen ejecutivo'],['panel','viz','Panel estratégico']],'resumen']
   ];
   if(/[?&]vista=completa\b/.test(location.search))return;
   var main=document.getElementById('main-content');if(!main)return;
   function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   var HOSTS={};
   window.__pvSub=window.__pvSub||{};
+  /* v45.392 · «Después de aprobar» (grupo F §2.3): la hoja de ruta institucional (hoy al final de #cronograma-gantt, con sus
+     data-hito) y el protocolo de actualización (#protocolo-actualizacion, en #institucional) se trasladan, sin cambios, a una
+     vista propia que pasa a ser pestaña del Concejo. En su lugar queda un enlace. */
+  (function(){
+    if(document.getElementById('despues-aprobar'))return;
+    var cg=document.getElementById('cronograma-gantt'),pr=document.getElementById('protocolo-actualizacion'),va=document.getElementById('validacion-concejo');
+    var hr=cg?cg.querySelector('[data-hito="aprobacion-concejo"]'):null;
+    while(hr&&hr.parentElement&&hr.parentElement!==cg){hr=hr.parentElement;}
+    if(!va||(!hr&&!pr))return;
+    var sec=document.createElement('section');sec.id='despues-aprobar';sec.className='reveal';
+    sec.innerHTML='<div class="sec-header"><h2>Después de aprobar el plan</h2><p>Los pasos previstos tras la entrega del documento y cómo se actualizará el PLADECO durante su vigencia.</p></div>';
+    function trasladar(el,txt){var n=document.createElement('p');n.className='fx-nota';n.innerHTML=txt;el.parentNode.insertBefore(n,el);sec.appendChild(el);}
+    if(hr){if(!hr.id)hr.id='hoja-ruta';trasladar(hr,'La ruta de aprobación e implementación está ahora en <a href="#concejo/despues">Concejo Municipal · Después de aprobar</a>.');}
+    if(pr){trasladar(pr,'El protocolo de actualización del PLADECO está ahora en <a href="#concejo/despues">Concejo Municipal · Después de aprobar</a>.');}
+    main.insertBefore(sec,va);
+  })();
   function activar(hid,clave,escribir){
     var H=HOSTS[hid];if(!H)return false;
     var k=-1;for(var i=0;i<H.p.length;i++){if(H.p[i][0]===clave)k=i;}
@@ -40197,7 +40231,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     host.innerHTML='<div class="sec-header"><h2>'+esc(F[1])+'</h2><p>'+esc(F[2])+'</p></div>'+
       '<div class="fx-tabs" role="tablist" id="'+lid+'" aria-label="'+esc(F[1])+'">'+
       p.map(function(x,i){return '<button type="button" class="fx-tab'+(i?'':' active')+'" role="tab" id="'+hid+'-tab-'+x[0]+'" aria-controls="'+hid+'-panel-'+x[0]+'" aria-selected="'+(i?'false':'true')+'" tabindex="'+(i?'-1':'0')+'" data-fx="'+x[0]+'">'+esc(x[2])+'</button>';}).join('')+
-      '</div>';
+      '</div>'+(F[5]||'');
     main.insertBefore(host,primera);
     var H={p:p,tabs:[],panels:[],activa:p[0][0]};
     p.forEach(function(x,i){
@@ -40222,6 +40256,73 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
   /* al abrir la vista anfitriona, dibuja el panel activo (POR_VISTA está indexado por el id del panel) */
   document.addEventListener('pv:vista',function(e){try{var H=HOSTS[e.detail&&e.detail.id];if(!H)return;for(var i=0;i<H.p.length;i++){if(H.p[i][0]===H.activa){redibujar(H.p[i][1],H.panels[i]);}}}catch(x){}});
   window.__fxHosts=HOSTS;
+})();
+</script>
+<!-- ═══ v45.392 · [reorg-menu] · MENÚ DE 9 CAPÍTULOS ORDENADOS POR TIPO DE INFORMACIÓN (Reorganización, paso 6) ═══
+     Antes del motor de vistas, reordena las vistas en 9 capítulos (docs/reorganizacion/00-consolidado.md §2). No mueve
+     contenido dentro de ninguna vista: traslada cada vista entera (la <section> y los elementos que la siguen hasta la
+     próxima vista, como hasta ahora los agrupaba el motor) bajo el separador de su capítulo nuevo. Se reutilizan los
+     separadores #capitulo-1 a #capitulo-9 con su nombre nuevo; #capitulo-10 y #capitulo-11 quedan guardados fuera del
+     recorrido. Las 4 partes (macro-divider) se conservan con su texto; solo cambia cuántos capítulos tiene cada una.
+     Una vista que no figure en la tabla queda al final del último capítulo, para que nada se pierda.
+     Sin motor de vistas (?vista=completa) el documento conserva el orden original. -->
+<script>
+(function(){
+  'use strict';
+  window.CAPITULOS_REORG=[
+    {parte:'macro-introduccion',caps:[
+      ['capitulo-1','I','El PLADECO','Qué es el plan, qué lo orienta, cómo se hizo y la historia de Rengo.',['que-es-pladeco','como-se-hizo','historia']]]},
+    {parte:'macro-diagnostico',caps:[
+      ['capitulo-2','II','Rengo en datos','Los indicadores de la comuna, su población, su economía y las brechas entre sus localidades.',['indicadores','poblacion','economia','brechas','mbht-bienestar']],
+      ['capitulo-3','III','Tu territorio','Tu barrio o localidad, los espacios públicos, la seguridad y el tránsito.',['tu-barrio','ict-espacios-publicos','seguridad-publica','transito-movilidad']],
+      ['capitulo-4','IV','Lo que dijo la comunidad','Las voces de vecinos y vecinas, niños, niñas y jóvenes, organizaciones y funcionarios municipales.',['voces','nna','diagnostico-inst','galeria']]]},
+    {parte:'macro-planificacion',caps:[
+      ['capitulo-5','V','El plan','Por qué este plan, de dónde partimos, qué decide y cómo se conecta con la región y los ODS.',['plan-mirada','por-que-este-plan','foda-escenarios','decisiones','matriz','trazabilidad-coherencia','region-ods']],
+      ['capitulo-6','VI','Cómo se cumple','Las metas y su seguimiento, quién ejecuta las acciones, con qué recursos y con qué red de actores.',['metas-seguimiento','gestion-plan','recursos','red-actores']],
+      ['capitulo-7','VII','Concejo Municipal','Lo que revisa, pregunta y exige el Concejo Municipal antes y después de votar el plan.',['concejo']]]},
+    {parte:'macro-cierre',caps:[
+      ['capitulo-8','VIII','Participa','Las formas de participar hoy en el PLADECO.',['participa-hoy']],
+      ['capitulo-9','IX','Consulta y descargas','Preguntas, glosario, documentos, datos abiertos, anexos técnicos y todo sobre el portal.',['preguntas','descargas','anexos','acerca','portal-cta']]]}
+  ];
+  if(/[?&]vista=completa\b/.test(location.search))return;
+  var main=document.getElementById('main-content');if(!main)return;
+  var kids=Array.prototype.slice.call(main.children);
+  var ini=-1,i;
+  for(i=0;i<kids.length;i++){var k=kids[i];if((k.classList&&(k.classList.contains('macro-divider')||k.classList.contains('group-divider')))&&/^(macro-|capitulo-\d+$)/.test(k.id||'')){ini=i;break;}}
+  if(ini<0)return;
+  /* segmentos: cada elemento de la zona de capítulos pertenece al último macro, separador o vista que lo precede */
+  var seg={},orden=[],clave=null;
+  function poner(c,el){if(!seg[c]){seg[c]=[];orden.push(c);}seg[c].push(el);}
+  for(i=ini;i<kids.length;i++){
+    var el=kids[i],id=el.id||'';
+    if(el.hasAttribute&&el.hasAttribute('data-pv-global')){continue;}
+    if(el.classList&&el.classList.contains('macro-divider')&&/^macro-/.test(id)){clave='m:'+id;}
+    else if(el.classList&&el.classList.contains('group-divider')&&/^capitulo-\d+$/.test(id)){clave='c:'+id;}
+    else if(el.tagName==='SECTION'&&id){clave='s:'+id;}
+    if(clave)poner(clave,el);
+  }
+  var usados={},nuevo=[],texto=function(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
+  function tomar(c){if(seg[c]&&!usados[c]){usados[c]=1;nuevo.push.apply(nuevo,seg[c]);return true;}return false;}
+  var ultimoCap=null;
+  window.CAPITULOS_REORG.forEach(function(P){
+    tomar('m:'+P.parte);
+    var mm=document.getElementById(P.parte),st=mm&&mm.querySelector('.macro-divider-meta strong'),sp=mm&&mm.querySelector('.macro-divider-meta span');
+    if(st){st.textContent=String(P.caps.length);}if(sp){sp.innerHTML=P.caps.length===1?'cap&iacute;tulo':'cap&iacute;tulos';}
+    P.caps.forEach(function(C){
+      var dv=document.getElementById(C[0]);if(!dv)return;
+      var lb=dv.querySelector('.group-divider-label');
+      if(lb){var ico=lb.querySelector('svg.ico');lb.setAttribute('data-cap',C[1]);lb.innerHTML=(ico?ico.outerHTML+' ':'')+texto(C[2])+'<span class="cap-sub">'+texto(C[3])+'</span>';}
+      tomar('c:'+C[0]);ultimoCap=C;
+      C[4].forEach(function(u){tomar('s:'+u);});
+    });
+  });
+  /* vistas no asignadas: al final del último capítulo */
+  orden.forEach(function(c){if(c.indexOf('s:')===0&&!usados[c]){tomar(c);if(window.console)console.warn('[reorg-menu] vista sin capítulo asignado:',c.slice(2));}});
+  /* separadores y partes que ya no se usan: guardados fuera del recorrido */
+  var guarda=document.createElement('div');guarda.id='capitulos-retirados';guarda.hidden=true;guarda.setAttribute('data-pv-global','');guarda.setAttribute('aria-hidden','true');
+  orden.forEach(function(c){if(!usados[c]){seg[c].forEach(function(e){guarda.appendChild(e);});}});
+  nuevo.forEach(function(e){main.appendChild(e);});
+  if(guarda.children.length)main.appendChild(guarda);
 })();
 </script>
 <script>
@@ -40353,7 +40454,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
         gh+='<section class="pv-parte">'+(P?('<div class="pv-parte-head"><span class="pv-parte-num" aria-hidden="true">'+esc(P.num)+'</span><div class="pv-parte-txt"><span class="pv-parte-label">'+esc(P.label)+'</span><h3 class="pv-parte-name">'+esc(P.title)+'</h3>'+(P.desc?'<p class="pv-parte-desc">'+esc(P.desc)+'</p>':'')+'</div></div>'):'')+'<div class="pv-portada-grid">';
         _pAb=pi;
       }
-      gh+='<a class="pv-card" href="#'+ch.id+'"><span class="pv-card-num">Capítulo '+(ch.roman||(ci+1))+' &middot; '+ch.units.length+' secciones</span><span class="pv-card-name">'+esc(ch.name)+'</span>'+(ch.desc?'<span class="pv-card-desc">'+esc(ch.desc)+'</span>':'')+'</a>';
+      gh+='<a class="pv-card" href="#'+ch.id+'"><span class="pv-card-num">Capítulo '+(ch.roman||(ci+1))+' &middot; '+ch.units.length+(ch.units.length===1?' sección':' secciones')+'</span><span class="pv-card-name">'+esc(ch.name)+'</span>'+(ch.desc?'<span class="pv-card-desc">'+esc(ch.desc)+'</span>':'')+'</a>';
     }
     if(_pAb!==-1) gh+='</div></section>'; else gh+='</div>';
     grid.innerHTML=gh;
@@ -47193,16 +47294,16 @@ window.DIAGRAMAS_CASO = (window.DIAGRAMAS_CASO && !window.DIAGRAMAS_CASO.nodeTyp
 <script>
 window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.nodeType) ? window.MOLDE_SECCIONES : {
   capitulos: {
-    'capitulo-2': { corto: 'Conoce tu comuna' },
-    'capitulo-3': { corto: 'Análisis territorial' },
-    'capitulo-4': { corto: 'Sociedad civil y participación' },
-    'capitulo-5': { corto: 'Planificación Estratégica' },
-    'capitulo-6': { corto: 'Equipo y gobernanza' },
-    'capitulo-7': { corto: 'Seguimiento y financiamiento' },
-    'capitulo-8': { corto: 'Recursos y aprendizaje' },
-    'capitulo-9': { corto: 'Memoria del proceso' },
-    'capitulo-10': { corto: 'Participa' },
-    'capitulo-11': { corto: 'Cierre y transparencia' }
+    /* v45.392 · [reorg-menu] · nombres cortos de los 9 capítulos nuevos */
+    'capitulo-1': { corto: 'El PLADECO' },
+    'capitulo-2': { corto: 'Rengo en datos' },
+    'capitulo-3': { corto: 'Tu territorio' },
+    'capitulo-4': { corto: 'Lo que dijo la comunidad' },
+    'capitulo-5': { corto: 'El plan' },
+    'capitulo-6': { corto: 'Cómo se cumple' },
+    'capitulo-7': { corto: 'Concejo Municipal' },
+    'capitulo-8': { corto: 'Participa' },
+    'capitulo-9': { corto: 'Consulta y descargas' }
   },
   secciones: {
     'ficha-comunal': {

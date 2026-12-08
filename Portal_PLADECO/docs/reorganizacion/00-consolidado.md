@@ -68,3 +68,21 @@ Todos los grupos llegaron a lo mismo:
 6. Nuevo menú de 9 secciones al final, cuando las vistas ya existan.
 
 Cada paso: commit propio en `mejora-visual`, revisión de sintaxis, `sw.js` y `CHANGELOG.md`. Publicar en `main` solo con aprobación.
+
+## 6. Estado de implementación (v45.389–v45.392)
+
+Hecho, sin cambiar contenido ni cifras:
+
+- 79 discrepancias registradas en `window.discrepanciasDatos` (`reorg-*`), fuente `discrepancias-nuevas.js`.
+- Mecanismo común `window.FUSIONES` (pestañas con dirección `#anfitriona/clave`, enlaces antiguos vigentes, redibujo al abrir).
+- 75 → 34 vistas en 9 capítulos (`window.CAPITULOS_REORG`), con las 4 partes conservadas.
+- «Después de aprobar» en Concejo: hoja de ruta (`#hoja-ruta`) y protocolo (`#protocolo-actualizacion`) trasladados.
+
+Pendiente (necesita contenido nuevo o decisión de SECPLAC):
+
+- Una sola copia de las cifras duplicadas (población 2017, índices territoriales, registros UV, ODS, montos).
+- Selector único de la ficha «Tu barrio» (cuatro registros de UV).
+- Vista nueva «Quiénes participaron» con la tabla de procedencia por instrumento (grupo D).
+- Repartir `viz` entre Resumen y Metas; bloque «Cuatro formas de medir el dinero» en Recursos.
+- Bloques «Esta sección en breve» para las vistas anfitrionas (molde).
+- Decisiones editoriales: correo personal en el borrador SECPLAC, «concejales aliados», promesas de «Participa».
