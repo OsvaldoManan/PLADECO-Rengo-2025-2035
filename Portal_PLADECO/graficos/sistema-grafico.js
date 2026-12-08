@@ -594,7 +594,7 @@
         } else {
           var sid = 'sg-sintesis-' + ch.id;
           cierre = '<section class="sg-sintesis" aria-labelledby="' + sid + '-t"><p class="sg-cierre-tema">Capítulo ' + esc(ch.roman) + ' en síntesis</p>' +
-            '<p class="sg-sintesis-tit" id="' + sid + '-t">Lo esencial de las ' + n + ' secciones</p><ol class="sg-sintesis-lista">' +
+            '<p class="sg-sintesis-tit" id="' + sid + '-t">' + (n === 1 ? 'Lo esencial de la sección' : 'Lo esencial de las ' + n + ' secciones') + '</p><ol class="sg-sintesis-lista">' +
             datos.map(function (x, j) {
               var c = x.conf && x.conf.cifras && x.conf.cifras[0];
               return '<li><a href="#' + esc(x.u.id) + '"><span class="sg-ruta-n" aria-hidden="true">' + (j + 1) + '</span><span class="sg-sintesis-nom">' + esc(cortoDe(x.u)) + '</span></a>' +
