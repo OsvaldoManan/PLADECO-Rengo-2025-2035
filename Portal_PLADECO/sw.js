@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v69.89
+// PLADECO Rengo 2025-2035 · Service Worker v69.90
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v69.90: v45.382 - v45.382 · [visual-flechas] flechas con función: conectores de flujo dibujados, chevrones de navegación (capítulo, anterior/siguiente, volver arriba, recorrido), tendencias con ícono y palabra, descarga con ícono; 32 flechas decorativas al final de enlaces internos retiradas. Propuesta D, etapa 3.
 // v69.89: v45.381 - v45.381 · [visual-iconos] controles repetidos con íconos de línea: enlace a sección, favorito, imprimir, notas Lectura/Implicancia, tema, Secciones, carruseles y minimapa. Propuesta D, etapa 2.
 // v69.88: v45.380 - v45.380 · [visual-logos] escudo municipal + filete + logo PLADECO (versiones blancas) en barra superior, celular y pie de página; logo en negro al imprimir. Propuesta D, etapa 1.
 // v69.87: v45.379 - v45.379 · [visual-contraste] contraste AA automático (498→3 textos en claro, 377→4 en oscuro), escala de espacios --esp-1…8, largo de línea y sangría en celular. Propuesta C de Claude Design.
 // v69.86: v45.378 - v45.378 · [contenido-C1] inventario de nombres y colores de los 6 ejes (docs/inventario-nombres-ejes.md), discrepancia 'ejes-nomenclatura' y window.EJES_OFICIALES pendiente de SECPLAC. No se cambió ningún nombre.
-// v69.85: v45.377 - CAPAS DE LECTURA: RESUMEN Y DETALLE (contenido C3 de la auditoria del 08-12-2026; rama mejora-visual, NO PUBLICADA). Las cinco vistas mas extensas muestran todo a la vez (POA ~6.770 palabras, Metodologia ~6.920, Inversion SUBDERE, Bienestar MBHT ~4.300, Matriz ~3.580). Se MARCA la estructura sin cambiar el aspecto: los bloques de detalle tecnico reciben data-capa=detalle desde una lista unica y editable, window.CAPAS_DETALLE (POA: tabla de las 225 acciones; Metodologia: datos pendientes de validacion; Inversion SUBDERE: lineas de inversion, filtros y tabla de los 110 proyectos; MBHT: ficha tecnica del mapa y las 6 recomendaciones desarrolladas; Matriz: ejemplo de iniciativa y 6 cadenas causales). Se aplica tambien a lo que los scripts dibujan despues (MutationObserver). Sin el detalle quedarian visibles ~940 palabras en POA y ~640 en Metodologia. La etapa visual decidira como plegarlos. Lista y puntos a revisar en docs/capas-detalle-c3.md. VERIFICADO: sintaxis 95 scripts, 0 errores; 14 bloques marcados en las 5 vistas; molde sin avisos.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v69.89';
-const RELEASE='v45.381'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v69.90';
+const RELEASE='v45.382'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
