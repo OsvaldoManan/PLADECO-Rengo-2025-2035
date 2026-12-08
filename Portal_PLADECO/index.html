@@ -9432,7 +9432,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
     <div class="ficha-puente-grid">
       <a href="#matriz" class="ficha-puente-card" style="border-top-color:#2d9a4d">
         <div class="ficha-puente-card-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-people"></use></svg></div>
-        <div class="ficha-puente-card-data">63.620 hab &middot; 13.8% +65a</div>
+        <div class="ficha-puente-card-data">63.620 hab &middot; 13,8% +65a</div>
         <div class="ficha-puente-card-title">Envejecimiento Demogr&#225;fico</div>
         <div class="ficha-puente-card-text">Programa Cl&#237;nica del Adulto Mayor + servicios de cuidado intergeneracional.</div>
         <div class="ficha-puente-card-eje">&rarr; Eje 1 &middot; Cuidado y Bienestar</div>
@@ -9472,7 +9472,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
 
       <a href="#matriz" class="ficha-puente-card" style="border-top-color:#071d36">
         <div class="ficha-puente-card-icon">&#127759;</div>
-        <div class="ficha-puente-card-data">38% formalidad &middot; 4.8% sal.m&#237;n.</div>
+        <div class="ficha-puente-card-data">38% formalidad &middot; 4,8% sal.m&#237;n.</div>
         <div class="ficha-puente-card-title">Formalizaci&#243;n y Calidad del Empleo</div>
         <div class="ficha-puente-card-text">62% empleo informal/honorarios. Pol&#237;tica de formalizaci&#243;n PyME y capacitaci&#243;n tributaria.</div>
         <div class="ficha-puente-card-eje">&rarr; Eje 2 &middot; Calidad del Empleo</div>
@@ -10035,7 +10035,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       <div class="viz-row" style="margin-bottom:18px">
         <div class="viz-card" style="padding:18px">
           <h3 style="font-size:14px;margin:0 0 6px"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg> FODA Institucional &middot; Cuadrantes</h3>
-          <div class="viz-sub" style="margin-bottom:10px">904 menciones distribuidas: 67.5% Fortalezas, 27.5% Debilidades, 3.9% Oportunidades, 1.1% Amenazas</div>
+          <div class="viz-sub" style="margin-bottom:10px">904 menciones distribuidas: 67,5% Fortalezas, 27,5% Debilidades, 3,9% Oportunidades, 1,1% Amenazas</div>
           <div style="position:relative;height:340px"><canvas id="chartInstFodaCuadrantes"></canvas></div>
         </div>
         <div class="viz-card" style="padding:18px">
@@ -11763,7 +11763,7 @@ body.dark .sv-tag{background:rgba(46,111,149,.22);color:#8fb6d6}body.dark .sv-ta
   function charts(){
     if(typeof Chart==='undefined')return;
     var txt=tk('--text2','#475569'),grid='rgba(128,128,128,.15)';
-    Chart.defaults.font.family="'Poppins',system-ui,sans-serif";Chart.defaults.color=txt;
+    Chart.defaults.font.family="'Poppins',system-ui,sans-serif";Chart.defaults.color=txt;Chart.defaults.locale='es-CL';
     var by=DATA.byYear;
     new Chart(document.getElementById('svEvolucion'),{data:{labels:by.map(function(d){return d.anio;}),
       datasets:[{type:'bar',label:'Siniestros',data:by.map(function(d){return d.siniestros;}),backgroundColor:'#2E6F95',borderRadius:5,order:2},
@@ -23075,7 +23075,7 @@ function renderPlazos(){
 function renderInclusion(){
   new Chart(document.getElementById('chartInclusion'),{type:'polarArea',data:{
     labels:INCL.labels,datasets:[{data:INCL.vals,backgroundColor:INCL.colors.map(c=>c+'88'),borderColor:INCL.colors,borderWidth:2,hoverBackgroundColor:INCL.colors.map(c=>c+'cc')}]
-  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200,easing:'easeOutQuart'},scales:{r:{ticks:{display:false},grid:{color:'rgba(0,0,0,.06)'}}},plugins:{legend:{position:'right',labels:{boxWidth:12,font:{size:11},usePointStyle:true}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,padding:10,callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1)}%)`}}}}});
+  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200,easing:'easeOutQuart'},scales:{r:{ticks:{display:false},grid:{color:'rgba(0,0,0,.06)'}}},plugins:{legend:{position:'right',labels:{boxWidth:12,font:{size:11},usePointStyle:true}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,padding:10,callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1).replace('.',',')}%)`}}}}});
 }
 
 // ── RENDER ODS BARS (animated on scroll) ──
@@ -24025,7 +24025,7 @@ function renderFinanc(){
   new Chart(document.getElementById('chartFinanc'),{type:'doughnut',data:{
     labels:['Municipal','FNDR','Sectorial'],
     datasets:[{data:[FINANC_ACC.Municipal,FINANC_ACC.FNDR,FINANC_ACC.Sectorial],backgroundColor:['#4361ee','#f59e0b','#22c55e'],borderWidth:3,borderColor:getComputedStyle(document.documentElement).getPropertyValue('--card').trim()||'#fff',hoverOffset:10}]
-  },options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1)}%)`}}}},plugins:[{id:'financCenter',afterDraw(chart){const{ctx:c,chartArea:{width,height,top,left}}=chart;c.save();c.font='800 20px system-ui';c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text')||'#1e293b';c.textAlign='center';c.textBaseline='middle';c.fillText('64.0%',left+width/2,top+height/2-6);c.font='600 9px system-ui';c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text2')||'#64748b';c.fillText('Municipal',left+width/2,top+height/2+10);c.restore();}}]});
+  },options:{responsive:true,maintainAspectRatio:false,cutout:'55%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1).replace('.',',')}%)`}}}},plugins:[{id:'financCenter',afterDraw(chart){const{ctx:c,chartArea:{width,height,top,left}}=chart;c.save();c.font='800 20px system-ui';c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text')||'#1e293b';c.textAlign='center';c.textBaseline='middle';c.fillText('64,0%',left+width/2,top+height/2-6);c.font='600 9px system-ui';c.fillStyle=getComputedStyle(document.body).getPropertyValue('--text2')||'#64748b';c.fillText('Municipal',left+width/2,top+height/2+10);c.restore();}}]});
 }
 function renderInclusion2(){
   new Chart(document.getElementById('chartInclusion2'),{type:'bar',data:{
@@ -24197,7 +24197,7 @@ function renderTablero(){
 // ── FRECUENCIA ACCIONES ──
 function renderFreqAcc(){
   new Chart(document.getElementById('chartFreqAcc'),{type:'doughnut',data:{labels:['Corto plazo (2025-2028): 112','Mediano plazo (2028-2032): 91','Largo plazo (2032-2035): 22'],datasets:[{data:[112,91,22],backgroundColor:['#22c55ecc','#f59e0bcc','#ef4444cc'],borderWidth:3,borderColor:getComputedStyle(document.documentElement).getPropertyValue('--card').trim()||'#fff',hoverOffset:10}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'50%',animation:{duration:1000},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1)}%)`}}}},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'50%',animation:{duration:1000},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1).replace('.',',')}%)`}}}},
     plugins:[{id:'freqCenter',afterDraw(c){const{ctx,chartArea:{width,height,top,left}}=c;ctx.save();ctx.font='800 22px system-ui';ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text')||'#1e293b';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('225',left+width/2,top+height/2-6);ctx.font='600 9px system-ui';ctx.fillStyle=getComputedStyle(document.body).getPropertyValue('--text2')||'#64748b';ctx.fillText('Acciones',left+width/2,top+height/2+10);ctx.restore();}}]});
 }
 
@@ -24515,7 +24515,7 @@ function renderAccEje(){
   new Chart(document.getElementById('chartAccEje'),{type:'bar',data:{
     labels:ejeNames,
     datasets:[{label:'Acciones',data:EJE_ACC_N,backgroundColor:ejeColors.map(c=>c+'cc'),borderColor:ejeColors,borderWidth:2,borderRadius:8,hoverBackgroundColor:ejeColors}]
-  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},scales:{y:{beginAtZero:true,grid:{color:getChartGridColor()},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:10,weight:'600'}}}},plugins:{legend:{display:false},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1)}%)`}}}}});
+  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:1200},scales:{y:{beginAtZero:true,grid:{color:getChartGridColor()},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:10,weight:'600'}}}},plugins:{legend:{display:false},tooltip:{backgroundColor:'#0f2940',cornerRadius:8,callbacks:{label:ctx=>`${ctx.raw} acciones (${(ctx.raw/225*100).toFixed(1).replace('.',',')}%)`}}}}});
 }
 function renderODSAcc(){
   const sorted=[
@@ -26710,7 +26710,7 @@ function renderAnalisisEstrategico(){
   var tQ=document.getElementById('anestTablaQuintil');
   if(tQ){
     tQ.innerHTML=ANEST_QUINTILES.map(function(r){
-      return '<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+r.color+';margin-right:6px;vertical-align:middle"></span>'+r.q+'</td><td class="anest-num">'+r.mz+'</td><td class="anest-num">'+r.pob.toLocaleString('es-CL')+'</td><td class="anest-num">'+r.pct.toFixed(1)+'%</td></tr>';
+      return '<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+r.color+';margin-right:6px;vertical-align:middle"></span>'+r.q+'</td><td class="anest-num">'+r.mz+'</td><td class="anest-num">'+r.pob.toLocaleString('es-CL')+'</td><td class="anest-num">'+r.pct.toFixed(1).replace('.',',')+'%</td></tr>';
     }).join('');
   }
   // ── Tabla 4: Brecha ──
@@ -28953,7 +28953,7 @@ function renderProyVarDistrital(){
     type:'bar',
     data:{labels:sorted.map(function(d){return d.n;}),
       datasets:[{label:'Variaci\u00f3n poblacional 2024 \u2192 2035 (%)',data:sorted.map(function(d){return d.var;}),backgroundColor:sorted.map(function(d){return d.var>=0?'rgba(22,163,74,.85)':'rgba(220,38,38,.85)';}),borderRadius:5}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var d=sorted[ctx.dataIndex];return d.n+' ('+d.t+'): '+(d.var>=0?'+':'')+d.var.toFixed(1)+'% &middot; '+d.p24.toLocaleString('es-CL')+' \u2192 '+d.p35.toLocaleString('es-CL')+' hab.';}}}},scales:{x:{title:{display:true,text:'Variaci\u00f3n porcentual (%)',font:{weight:'bold'}},ticks:{callback:function(v){return (v>=0?'+':'')+v+'%';}}},y:{ticks:{font:{size:10.5,weight:'600'}}}}}
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var d=sorted[ctx.dataIndex];return d.n+' ('+d.t+'): '+(d.var>=0?'+':'')+d.var.toFixed(1).replace('.',',')+'% &middot; '+d.p24.toLocaleString('es-CL')+' \u2192 '+d.p35.toLocaleString('es-CL')+' hab.';}}}},scales:{x:{title:{display:true,text:'Variaci\u00f3n porcentual (%)',font:{weight:'bold'}},ticks:{callback:function(v){return (v>=0?'+':'')+v+'%';}}},y:{ticks:{font:{size:10.5,weight:'600'}}}}}
   });
   _proyDone.var=true;
 }
@@ -29217,7 +29217,7 @@ function renderFichaComunal(){
   /* 1. DONUT SEXO · verde + naranja */
   var c1=document.getElementById('fichaChartSexo');
   if(c1 && !FICHA_CHARTS.sexo){
-    FICHA_CHARTS.sexo=new Chart(c1,{type:'doughnut',data:{labels:['Mujeres','Hombres'],datasets:[{data:[32695,30925],backgroundColor:[FC.green,FC.orange],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},options:{cutout:'68%',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+c.label+': '+c.parsed.toLocaleString('es-CL')+' ('+((c.parsed/63620)*100).toFixed(1)+'%)';}}}},animation:{animateRotate:true,duration:900}}});
+    FICHA_CHARTS.sexo=new Chart(c1,{type:'doughnut',data:{labels:['Mujeres','Hombres'],datasets:[{data:[32695,30925],backgroundColor:[FC.green,FC.orange],borderColor:'#fff',borderWidth:3,hoverOffset:6}]},options:{cutout:'68%',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return ' '+c.label+': '+c.parsed.toLocaleString('es-CL')+' ('+((c.parsed/63620)*100).toFixed(1).replace('.',',')+'%)';}}}},animation:{animateRotate:true,duration:900}}});
   }
 
   /* 2. MERCADO LABORAL barras horizontales */
@@ -29651,7 +29651,7 @@ function renderInstPanel(){
   if(typeof Chart==='undefined'){setTimeout(renderInstPanel,300);return;}
   var c1=document.getElementById('chartInstCategorias');
   if(c1 && !INST_CHARTS.cats){
-    INST_CHARTS.cats=new Chart(c1,{type:'doughnut',data:{labels:INST_DATA.categorias.labels,datasets:[{data:INST_DATA.categorias.values,backgroundColor:INST_DATA.categorias.colors,borderWidth:2,borderColor:'#fff'}]},options:Object.assign(chartCommon(),{cutout:'55%',plugins:Object.assign(chartCommon().plugins,{tooltip:{callbacks:{label:function(ctx){var t=INST_DATA.categorias.values.reduce((a,b)=>a+b,0);return ctx.label+': '+ctx.parsed+' resp. ('+((ctx.parsed/t)*100).toFixed(1)+'%)';}}}})})});
+    INST_CHARTS.cats=new Chart(c1,{type:'doughnut',data:{labels:INST_DATA.categorias.labels,datasets:[{data:INST_DATA.categorias.values,backgroundColor:INST_DATA.categorias.colors,borderWidth:2,borderColor:'#fff'}]},options:Object.assign(chartCommon(),{cutout:'55%',plugins:Object.assign(chartCommon().plugins,{tooltip:{callbacks:{label:function(ctx){var t=INST_DATA.categorias.values.reduce((a,b)=>a+b,0);return ctx.label+': '+ctx.parsed+' resp. ('+((ctx.parsed/t)*100).toFixed(1).replace('.',',')+'%)';}}}})})});
   }
   var c2=document.getElementById('chartInstFodaTotal');
   if(c2 && !INST_CHARTS.fodaT){
@@ -29705,7 +29705,7 @@ function renderInstFoda(){
   if(typeof Chart==='undefined'){setTimeout(renderInstFoda,300);return;}
   var c1=document.getElementById('chartInstFodaCuadrantes');
   if(c1 && !INST_CHARTS.fodaC){
-    INST_CHARTS.fodaC=new Chart(c1,{type:'pie',data:{labels:INST_DATA.fodaTotal.labels,datasets:[{data:INST_DATA.fodaTotal.values,backgroundColor:INST_DATA.fodaTotal.colors,borderWidth:2,borderColor:'#fff'}]},options:Object.assign(chartCommon(),{plugins:{legend:{position:'right',labels:{font:{size:12,weight:'700'},padding:10,usePointStyle:true}},tooltip:{callbacks:{label:function(ctx){var t=INST_DATA.fodaTotal.values.reduce((a,b)=>a+b,0);return ctx.label+': '+ctx.parsed+' ('+((ctx.parsed/t)*100).toFixed(1)+'%)';}}}}})});
+    INST_CHARTS.fodaC=new Chart(c1,{type:'pie',data:{labels:INST_DATA.fodaTotal.labels,datasets:[{data:INST_DATA.fodaTotal.values,backgroundColor:INST_DATA.fodaTotal.colors,borderWidth:2,borderColor:'#fff'}]},options:Object.assign(chartCommon(),{plugins:{legend:{position:'right',labels:{font:{size:12,weight:'700'},padding:10,usePointStyle:true}},tooltip:{callbacks:{label:function(ctx){var t=INST_DATA.fodaTotal.values.reduce((a,b)=>a+b,0);return ctx.label+': '+ctx.parsed+' ('+((ctx.parsed/t)*100).toFixed(1).replace('.',',')+'%)';}}}}})});
   }
   var c2=document.getElementById('chartInstFodaRadar');
   if(c2 && !INST_CHARTS.fodaR){
@@ -33288,10 +33288,10 @@ function renderComparadorInsight(selected){
   var avg=function(k){return others.reduce(function(s,c){return s+c[k];},0)/others.length;};
   var msgs=[];
   if(rengo.pob>avg('pob'))msgs.push('mayor población que el promedio de las comunas comparadas');
-  if(rengo.pobreza<avg('pobreza'))msgs.push('<strong>menor pobreza multidimensional</strong> ('+rengo.pobreza.toFixed(1)+'% vs '+avg('pobreza').toFixed(1)+'% promedio)');
+  if(rengo.pobreza<avg('pobreza'))msgs.push('<strong>menor pobreza multidimensional</strong> ('+rengo.pobreza.toFixed(1).replace('.',',')+'% vs '+avg('pobreza').toFixed(1).replace('.',',')+'% promedio)');
   if(rengo.idh>avg('idh'))msgs.push('<strong>mayor IDH comunal</strong> ('+rengo.idh.toFixed(2)+' vs '+avg('idh').toFixed(2)+' promedio)');
   if(rengo.esc>avg('esc'))msgs.push('escolaridad promedio superior ('+rengo.esc.toFixed(1)+' años vs '+avg('esc').toFixed(1)+')');
-  if(rengo.rural<avg('rural'))msgs.push('menor proporción rural ('+rengo.rural.toFixed(1)+'% vs '+avg('rural').toFixed(1)+'%) — capacidad de servicios concentrada');
+  if(rengo.rural<avg('rural'))msgs.push('menor proporción rural ('+rengo.rural.toFixed(1).replace('.',',')+'% vs '+avg('rural').toFixed(1).replace('.',',')+'%) — capacidad de servicios concentrada');
   el.innerHTML='<strong>📊 Análisis:</strong> Rengo destaca por '+(msgs.length?msgs.join('; ')+'. ':'mantenerse en valores cercanos al promedio del Valle de Cachapoal. ')+
     'Esto valida el énfasis del PLADECO 2025-2035 en cerrar brechas internas (urbano-rural) más que en superar el rezago regional.';
 }
@@ -46582,7 +46582,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       cifras: [
         { cifra: '63.620', texto: 'habitantes en 25.124 viviendas y 22.338 hogares', fuente: 'INE, Censo 2024' },
         { cifra: '1.568', texto: 'viviendas desocupadas, de un total de 25.124', fuente: 'INE, Censo 2024' },
-        { cifra: '5.3%', texto: 'de hacinamiento', fuente: 'INE, Censo 2024' }
+        { cifra: '5,3%', texto: 'de hacinamiento', fuente: 'INE, Censo 2024' }
       ],
       fuentes: 'INE, Censo 2024 · FONASA 2024 · índices de elaboración propia',
       corte: 'Censo 2024'
@@ -46657,8 +46657,8 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       pregunta: '¿Dónde, cuándo y por qué ocurren los siniestros de tránsito?',
       cifras: [
         { cifra: '905', texto: 'siniestros entre 2020 y 2024, con 5 personas fallecidas', fuente: 'CONASET · Carabineros' },
-        { cifra: '96.1%', texto: 'ocurre en zona urbana', fuente: 'CONASET · Carabineros' },
-        { cifra: '-21.2%', texto: 'de variación entre 2020 y 2024', fuente: 'CONASET · Carabineros' }
+        { cifra: '96,1%', texto: 'ocurre en zona urbana', fuente: 'CONASET · Carabineros' },
+        { cifra: '-21,2%', texto: 'de variación entre 2020 y 2024', fuente: 'CONASET · Carabineros' }
       ],
       fuentes: 'CONASET · Carabineros de Chile, siniestros de tránsito 2020–2024 (905 registros)',
       corte: '2020–2024'
@@ -46741,7 +46741,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
         { cifra: '24', texto: 'localidades ordenadas por vulnerabilidad (ICP)', fuente: 'Elaboración PLADECO con Censo 2024' }
       ],
       fuentes: 'ICP con datos del Censo 2024 · catastro SECPLAC de espacios públicos (abril 2026) · CONASET / Carabineros (2020–2024)',
-      nota: 'Espacios públicos y siniestros se asignan por cercanía (radio de 2.5 km): son contexto provisional.'
+      nota: 'Espacios públicos y siniestros se asignan por cercanía (radio de 2,5 km): son contexto provisional.'
     },
     'territorio': {
       corto: '21 unidades vecinales',
@@ -46764,7 +46764,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       pregunta: '¿Se ha repartido la inversión de forma pareja en el territorio?',
       cifras: [
         { cifra: '0.718', texto: 'es el índice de Gini de la inversión BIP: desigualdad alta (umbral 0.4)', fuente: 'BIP MIDESO' },
-        { cifra: '67.1%', texto: 'de los proyectos se concentra en 5 localidades', fuente: 'BIP MIDESO' },
+        { cifra: '67,1%', texto: 'de los proyectos se concentra en 5 localidades', fuente: 'BIP MIDESO' },
         { cifra: '1.182', texto: 'proyectos históricos registrados entre 1997 y 2025', fuente: 'BIP MIDESO' }
       ],
       fuentes: 'BIP, Banco Integrado de Proyectos MIDESO (1997-2025) · CASEN 2022 · INE, Censo 2024 · encuestas PLADECO'
@@ -47177,6 +47177,47 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
      nota:'Son fuentes distintas (censo y estimación INE/DEM), pero el portal no lo aclara al citarlas.',
      resolucion:'Indicar en cada cita qué fuente y qué definición de migrante se usa.'}
   ].forEach(function(d){ if(!ya[d.id]) D.push(d); });
+})();
+</script>
+<!-- ═══ v45.373 · [contenido-C4] · FORMATO NUMÉRICO CHILENO EN PANTALLA ═══
+     La norma del portal es punto de miles y coma decimal. Muchas cifras se arman por código desde
+     los datos (p. ej. agua_red:90.3 → «90.3%»). Esta capa corrige SOLO el texto que se muestra:
+     no toca los datos, ni estilos (anchos en %), ni atributos. Regla: un decimal de 1 o 2 cifras
+     escrito con punto, seguido de una unidad (%, pp, años, km, veces, x…) o después de «vs», pasa
+     a coma. Excluye código, campos de texto y lo marcado con .no-formato-cl. -->
+<script>
+(function(){
+  'use strict';
+  var RE_UNIDAD=/(^|[^\w.,\/:#])(-?\d{1,3})\.(\d{1,2})(?=\s?(?:%|pp\b|puntos\b|veces\b|x\b|años\b|km\b|hab\/km|m²|°C))/g;
+  var RE_VS=/(\bvs\.?\s)(\d{1,3})\.(\d{1,2})(?![\d.])/g;
+  var EXCLUIR='script,style,code,pre,textarea,[contenteditable],.no-formato-cl';
+  function corregir(t){ return t.replace(RE_UNIDAD,'$1$2,$3').replace(RE_VS,'$1$2,$3'); }
+  function nodo(n){
+    var p=n.parentElement; if(!p||p.closest(EXCLUIR))return;
+    var v=n.nodeValue; if(!v||v.indexOf('.')<0)return;
+    var w=corregir(v); if(w!==v)n.nodeValue=w;
+  }
+  function arbol(raiz){
+    if(!raiz)return;
+    if(raiz.nodeType===3){nodo(raiz);return;}
+    if(raiz.nodeType!==1||(raiz.closest&&raiz.closest(EXCLUIR)))return;
+    var tw=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),n;
+    while((n=tw.nextNode()))nodo(n);
+  }
+  window.formatoNumericoCL={corregir:corregir,aplicar:arbol};
+  function iniciar(){
+    if(window.Chart&&window.Chart.defaults)window.Chart.defaults.locale='es-CL';
+    arbol(document.body);
+    new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){
+        var m=ms[i];
+        if(m.type==='characterData')nodo(m.target);
+        else for(var k=0;k<m.addedNodes.length;k++)arbol(m.addedNodes[k]);
+      }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});
+  else iniciar();
 })();
 </script>
 
