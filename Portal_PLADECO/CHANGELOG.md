@@ -8,6 +8,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v69.94: v45.386 - Etapa 4, cierre: los últimos emojis visibles pasan a íconos de línea: estrellas de valoración en Voz (con «N de 5 estrellas» para lectores de pantalla), pestaña Político en Etnografía, favoritos del menú lateral, botón enviar del asistente, saludo de respaldo del asistente (sin emojis, como C6) y botones de audio e índice de Lectura Fácil.
 - v69.93: v45.385 - Propuesta E1: botón «Accesibilidad» visible en la barra superior y en la barra inferior del celular (reemplaza «Tema», que pasa al panel). El panel reúne tamaño de texto, tema, alto contraste, lectura fácil y voz, y suma cuatro ayudas: más espacio en el texto, enlaces subrayados, detener animaciones y gráficos con tramas. Foco de teclado visible de 3 px en todo el portal. No cambia textos ni datos.
 - v69.92: v45.384 - Propuesta D, etapa 5: el ícono del eje acompaña a «Eje N» en chips, etiquetas y filtros (ejes 1, 2, 4 y 6). Los ejes 3 y 5 quedan sin ícono hasta que SECPLAC fije sus nombres. No cambia textos ni datos.
 - v69.91: v45.383 - Propuesta D, etapa 4: los emojis que hacen de ícono dentro de las secciones (tarjetas, indicadores, fases del cronograma, zonas, etiquetas, pie de página) se muestran como íconos de línea del sprite. 31 íconos nuevos. Los datos, atributos y gráficos de canvas no se tocan.

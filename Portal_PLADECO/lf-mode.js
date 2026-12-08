@@ -43,7 +43,7 @@
     h+='<span class="lf-badge">&#9733; Lectura Fácil</span>';
     h+='<h2 class="lf-titulo">'+(pic?'<img class="lf-pic" src="'+pictoSrc(pic)+'" alt="" onerror="this.style.display=\'none\'">':'')+esc(entry.titulo_lf)+'</h2>';
     /* botón escuchar */
-    h+='<div class="lf-audio"><button type="button" class="lf-audio-btn" data-lf-audio aria-pressed="false"><span class="lf-audio-ico" aria-hidden="true">&#128266;</span> Escuchar esta sección</button></div>';
+    h+='<div class="lf-audio"><button type="button" class="lf-audio-btn" data-lf-audio aria-pressed="false"><span class="lf-audio-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-volume"></use></svg></span> Escuchar esta sección</button></div>';
     /* bloques */
     (entry.contenido_lf||[]).forEach(function(b){
       if(b.tipo==='parrafo'){h+='<p class="lf-bloque">'+withGlos(b.texto,words)+'</p>';}
@@ -67,7 +67,7 @@
   /* ── aviso honesto para secciones aún no adaptadas ── */
   function buildFallback(){
     var links=Object.keys(DATA.secciones).map(function(id){
-      return '<li>&#10148; <a href="#'+id+'">'+esc(DATA.secciones[id].titulo_lf)+'</a></li>';
+      return '<li><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-r"></use></svg> <a href="#'+id+'">'+esc(DATA.secciones[id].titulo_lf)+'</a></li>';
     }).join('');
     return '<div class="lf-fallback" role="status"><h3><span aria-hidden="true">&#9888;&#65039;</span> Esta sección todavía no está en Lectura Fácil</h3>'+
       '<p>Estamos preparando esta parte en Lectura Fácil, paso a paso.</p>'+
@@ -132,7 +132,7 @@
     return t.join('. ');
   }
   function stopAudio(){try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}speaking=false;updateAudioBtns(false);}
-  function updateAudioBtns(active){document.querySelectorAll('[data-lf-audio]').forEach(function(b){b.setAttribute('aria-pressed',active?'true':'false');b.innerHTML=active?'<span class="lf-audio-ico" aria-hidden="true">&#9209;&#65039;</span> Detener':'<span class="lf-audio-ico" aria-hidden="true">&#128266;</span> Escuchar esta sección';});}
+  function updateAudioBtns(active){document.querySelectorAll('[data-lf-audio]').forEach(function(b){b.setAttribute('aria-pressed',active?'true':'false');b.innerHTML=active?'<span class="lf-audio-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-stop"></use></svg></span> Detener':'<span class="lf-audio-ico" aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-volume"></use></svg></span> Escuchar esta sección';});}
   function speak(){
     if(!('speechSynthesis'in window)){announce('Tu navegador no permite leer en voz alta.');return;}
     if(speaking){stopAudio();return;}
