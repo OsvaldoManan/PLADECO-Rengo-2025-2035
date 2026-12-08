@@ -47407,6 +47407,151 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.388 · [visual-pestanas] · UNA SOLA FORMA DE PESTAÑAS (Propuesta E2) ═══
+     El portal tenía 10 diseños de pestañas (x-tab, sc-tab, ethno, ict, anest, ana, me, erd, gob, prosp). Esta capa les da
+     un mismo aspecto y comportamiento SIN tocar su lógica: cada familia sigue cambiando de panel con su propio clic.
+     · Escritorio: 44 px de alto, la activa unida al contenido (filete superior del color propio, --dom si lo hay).
+       Si no caben en una fila, se desplazan y aparece «2 de 7» con flechas anterior/siguiente.
+     · Teclado: ← → Inicio Fin mueven y activan; las pestañas que eran <div> pasan a ser enfocables.
+     · Celular (≤600 px): la fila se reemplaza por un selector con el nombre completo y botones Anterior/Siguiente.
+     · Lectores de pantalla: role=tablist/tab y aria-selected sincronizado con la pestaña activa (salvo las que ya
+       declaraban aria-pressed, que se dejan como están). No cambia nombres de pestañas ni contenido. -->
+<style id="visual-pestanas">
+.pt-lista{display:flex!important;flex-wrap:nowrap!important;gap:2px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;border-bottom:2px solid var(--border,#e2e8f0)!important;padding:0!important;margin:0 0 4px!important;background:none!important;border-radius:0!important;box-shadow:none!important;scroll-behavior:smooth}
+.pt-lista::-webkit-scrollbar{display:none}
+.pt-lista.pt-corte-der{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.pt-lista.pt-corte-izq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+.pt-lista.pt-corte-izq.pt-corte-der{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.pt-lista .pt-tab{flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:44px!important;height:auto!important;width:auto!important;min-width:0!important;padding:0 16px!important;margin:0 0 -2px!important;border:1px solid transparent!important;border-bottom:none!important;border-radius:10px 10px 0 0!important;background:transparent!important;color:var(--text2,#475569)!important;font:500 13.5px/1.2 inherit!important;font-family:inherit!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;box-shadow:none!important;transform:none!important;cursor:pointer;opacity:1!important;position:relative}
+.pt-lista .pt-tab:hover{color:var(--text,#0f172a)!important;background:var(--card2,rgba(148,163,184,.12))!important}
+.pt-lista .pt-tab.pt-activa{color:var(--text,#0f172a)!important;font-weight:700!important;background:var(--card,#fff)!important;border-color:var(--border,#e2e8f0)!important;box-shadow:inset 0 3px 0 var(--dom,#15803d)!important}
+body.dark .pt-lista .pt-tab.pt-activa{box-shadow:inset 0 3px 0 var(--dom,#22c55e)!important}
+.pt-lista .pt-tab .ico{width:17px;height:17px}
+.pt-ctrl{display:none;align-items:center;justify-content:flex-end;gap:6px;margin:4px 0 14px;font-size:12.5px;color:var(--text2,#475569)}
+.pt-ctrl.pt-visible{display:flex}
+.pt-ctrl button{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border,#cbd5e1);background:var(--card,transparent);color:var(--text,#0f172a);border-radius:8px;cursor:pointer;font:inherit;font-weight:600;padding:0 8px}
+.pt-ctrl button[disabled]{opacity:.4;cursor:default}
+.pt-ctrl .ico{width:16px;height:16px}
+.pt-movil{display:none}
+@media (max-width:600px){
+  .pt-lista{display:none!important}
+  .pt-ctrl{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;margin:4px 0 16px}
+  .pt-ctrl .pt-escritorio{display:none}
+  .pt-movil{display:flex;flex-direction:column;gap:8px}
+  .pt-movil label{font-size:12.5px;color:var(--text2,#475569)}
+  .pt-movil select{min-height:48px;width:100%;padding:0 40px 0 14px;font:700 15px/1.2 inherit;font-family:inherit;color:var(--text,#0f172a);background:var(--card,#fff);border:1.5px solid var(--border,#cbd5e1);border-radius:10px;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
+  .pt-movil .pt-pasos{display:flex;gap:8px}
+  .pt-movil .pt-pasos button{flex:1;min-height:44px;justify-content:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .pt-movil .pt-pasos button span{overflow:hidden;text-overflow:ellipsis}
+}
+@media print{.pt-ctrl{display:none!important}.pt-lista{display:flex!important;flex-wrap:wrap!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var LISTAS='.x-tabs,.sc-tab-nav,.ethno-tabs,.ict-tabs-nav,.anest-tab-nav,.ana-tabs,.me-tab-bar,.erd-tabs,.prosp-tabs';
+  var TABS='.x-tab,.sc-tab-btn,.ethno-tab,.ict-tab-btn,.anest-tab-btn,.ana-tab,.me-tab-btn,.erd-tab,.gob-tab,.prosp-tab';
+  var I=function(n){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+n+'"></use></svg>';};
+  var n=0;
+  function tabsDe(l){return [].filter.call(l.children,function(c){return c.matches(TABS);});}
+  function nombre(t){return (t.textContent||'').replace(/\s+/g,' ').trim().replace(/^[^\p{L}\p{N}¿¡]+/u,'');}
+  function idxActiva(ts){
+    for(var i=0;i<ts.length;i++)if(ts[i].classList.contains('active'))return i;
+    for(i=0;i<ts.length;i++)if(ts[i].getAttribute('aria-selected')==='true'&&!ts[i].classList.contains('pt-activa'))return i;
+    for(i=0;i<ts.length;i++)if(ts[i].getAttribute('aria-selected')==='true')return i;
+    return 0;}
+  function activar(l,i,foco){
+    var ts=tabsDe(l);if(!ts[i])return;
+    ts[i].click();
+    if(foco&&ts[i].offsetParent)ts[i].focus();
+    try{ts[i].scrollIntoView({block:'nearest',inline:'nearest'});}catch(e){}
+  }
+  function setA(el,k,v){if(el.getAttribute(k)!==v)el.setAttribute(k,v);}
+  function setC(el,k,on){if(el.classList.contains(k)!==!!on)el.classList.toggle(k,!!on);}
+  function setT(el,v){if(el.textContent!==v)el.textContent=v;}
+  function sync(l){
+    if(l._ptObs)l._ptObs.disconnect();
+    try{sync0(l);}finally{if(l._ptObs){l._ptObs.takeRecords();l._ptObs.observe(l,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-selected']});}}
+  }
+  function sync0(l){
+    var ts=tabsDe(l);if(!ts.length)return;
+    var a=idxActiva(ts),c=l._ptCtrl;
+    ts.forEach(function(t,i){
+      setC(t,'pt-tab',1);setC(t,'pt-activa',i===a);
+      if(t.tagName!=='BUTTON'&&!t.hasAttribute('tabindex'))t.setAttribute('tabindex','0');
+      if(!t.hasAttribute('aria-pressed')){setA(t,'role','tab');setA(t,'aria-selected',i===a?'true':'false');}
+    });
+    if(!l.hasAttribute('role')&&!ts.some(function(t){return t.hasAttribute('aria-pressed');}))l.setAttribute('role','tablist');
+    if(!c)return;
+    var corteDer=l.scrollLeft+l.clientWidth<l.scrollWidth-2,corteIzq=l.scrollLeft>2;
+    setC(l,'pt-corte-der',corteDer);setC(l,'pt-corte-izq',corteIzq);
+    setC(c,'pt-visible',l.scrollWidth>l.clientWidth+2);
+    setT(c.querySelector('.pt-n'),(a+1)+' de '+ts.length);
+    c.querySelector('.pt-ant').disabled=a===0;c.querySelector('.pt-sig').disabled=a===ts.length-1;
+    var sel=c.querySelector('select');
+    if(sel.options.length!==ts.length||[].some.call(sel.options,function(o,i){return o.text!==nombre(ts[i]);})){
+      sel.innerHTML='';ts.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.text=nombre(t);sel.appendChild(o);});
+    }
+    if(sel.value!==String(a))sel.value=String(a);
+    setT(c.querySelector('.pt-lbl'),'Estás viendo · '+(a+1)+' de '+ts.length);
+    var pa=c.querySelector('.pt-m-ant'),ps=c.querySelector('.pt-m-sig');
+    pa.disabled=a===0;ps.disabled=a===ts.length-1;
+    setT(ps.querySelector('span'),a<ts.length-1?nombre(ts[a+1]):'Siguiente');
+  }
+  function preparar(l){
+    if(l._pt||!tabsDe(l).length)return;
+    l._pt=1;l.classList.add('pt-lista');
+    var id='pt-'+(++n);
+    var c=document.createElement('div');c.className='pt-ctrl';
+    c.innerHTML='<span class="pt-escritorio pt-n" aria-hidden="true"></span>'
+      +'<button type="button" class="pt-escritorio pt-ant" aria-label="Pestaña anterior">'+I('chev-l')+'</button>'
+      +'<button type="button" class="pt-escritorio pt-sig" aria-label="Pestaña siguiente">'+I('chev-r')+'</button>'
+      +'<div class="pt-movil"><label class="pt-lbl" for="'+id+'"></label><select id="'+id+'"></select>'
+      +'<div class="pt-pasos"><button type="button" class="pt-m-ant">'+I('chev-l')+'<span>Anterior</span></button>'
+      +'<button type="button" class="pt-m-sig"><span>Siguiente</span>'+I('chev-r')+'</button></div></div>';
+    l.parentNode.insertBefore(c,l.nextSibling);l._ptCtrl=c;
+    var paso=function(d){var ts=tabsDe(l);var a=idxActiva(ts)+d;if(a>=0&&a<ts.length){activar(l,a,false);setTimeout(function(){sync(l);},40);}};
+    c.querySelector('.pt-ant').addEventListener('click',function(){paso(-1);});
+    c.querySelector('.pt-sig').addEventListener('click',function(){paso(1);});
+    c.querySelector('.pt-m-ant').addEventListener('click',function(){paso(-1);});
+    c.querySelector('.pt-m-sig').addEventListener('click',function(){paso(1);});
+    c.querySelector('select').addEventListener('change',function(){activar(l,+this.value,false);setTimeout(function(){sync(l);},40);});
+    l.addEventListener('keydown',function(e){
+      var t=e.target.closest(TABS);if(!t||t.parentNode!==l)return;
+      var ts=tabsDe(l),i=ts.indexOf(t),j=-1;
+      if(e.key==='ArrowRight')j=(i+1)%ts.length;else if(e.key==='ArrowLeft')j=(i-1+ts.length)%ts.length;
+      else if(e.key==='Home')j=0;else if(e.key==='End')j=ts.length-1;
+      else if((e.key==='Enter'||e.key===' ')&&t.tagName!=='BUTTON'){e.preventDefault();t.click();return;}
+      if(j<0)return;e.preventDefault();activar(l,j,true);
+    });
+    l.addEventListener('scroll',function(){sync(l);},{passive:true});
+    l._ptObs=new MutationObserver(function(){sync(l);});
+    /* las listas en vistas ocultas miden 0: recalcular cuando aparecen o cambian de ancho */
+    if(window.ResizeObserver)new ResizeObserver(function(){sync(l);}).observe(l);
+    sync(l);
+  }
+  function listas(r){
+    var out=[];if(!r||r.nodeType!==1)return out;
+    if(r.matches(LISTAS))out.push(r);
+    [].push.apply(out,[].slice.call(r.querySelectorAll(LISTAS)));
+    /* gob-tab no tiene contenedor con clase: se usa su padre */
+    [].forEach.call(r.querySelectorAll('.gob-tab'),function(t){if(out.indexOf(t.parentNode)<0)out.push(t.parentNode);});
+    if(r.matches('.gob-tab')&&out.indexOf(r.parentNode)<0)out.push(r.parentNode);
+    return out;
+  }
+  function aplicar(r){listas(r).forEach(function(l){if(!l.closest('#tnTabs'))preparar(l);});}
+  window.pestanasComunes={aplicar:aplicar,sync:sync};
+  function iniciar(){
+    aplicar(document.body);
+    new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.closest&&m.target.closest('.pt-ctrl,.pt-lista'))return;[].forEach.call(m.addedNodes,function(x){if(x.nodeType===1)aplicar(x.parentNode&&x.parentNode.nodeType===1?x.parentNode:x);});});}).observe(document.body,{childList:true,subtree:true});
+    var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){[].forEach.call(document.querySelectorAll('.pt-lista'),sync);},150);});
+    /* al cambiar de vista, recalcular cortes (las listas ocultas miden 0) */
+    window.addEventListener('hashchange',function(){setTimeout(function(){[].forEach.call(document.querySelectorAll('.pt-lista'),sync);},300);});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+})();
+</script>
+
 <!-- ═══ v45.387 · [visual-movil] · CELULAR SIN BOTONES FLOTANTES (Propuesta E5) ═══
      Hasta 768 px la barra inferior ya ofrece Inicio, Buscar, Secciones, Accesibilidad y Asistente. Los botones que
      flotaban encima del texto (asistente, su «×» para ocultarlo, buscador y «volver arriba») se ocultan en ese tramo;
@@ -47632,7 +47777,7 @@ body.dark :focus-visible,.top-nav :focus-visible,.mobile-bottom-nav :focus-visib
 <script>
 (function(){
   'use strict';
-  var MAPA={"🌱": "sprout", "🧒": "child", "👧": "child", "👦": "child", "👶": "child", "🚸": "child", "🕑": "clock", "🕒": "clock", "📅": "calendar", "💰": "money", "🗣": "quote", "🏛": "institution", "🚀": "rocket", "✎": "pencil", "🌿": "leaf", "🛣": "road", "⚠": "warning", "🚧": "warning", "🚨": "warning", "📋": "clipboard", "📖": "book", "🤝": "people", "📢": "megaphone", "🗃": "folder", "📚": "books", "🔎": "search", "🔭": "search", "🧐": "search", "🍇": "grapes", "👪": "people", "♿": "access", "🏥": "health", "💡": "bulb", "⭐": "star-fill", "🌟": "star-fill", "🏘": "home", "🌆": "buildings", "🏙": "buildings", "🌁": "buildings", "📊": "chart", "📍": "pin", "🌾": "wheat", "🔮": "trend", "🎥": "video", "🎬": "video", "📺": "video", "📧": "mail", "🏆": "trophy", "🚆": "train", "⚗": "flask", "🥺": "heart", "♻": "cycle", "🧹": "broom", "🚗": "car", "📉": "down", "💥": "bolt", "🔥": "bolt", "🚦": "traffic", "🚲": "bike", "🏋": "dumbbell", "🚰": "drop", "💧": "drop", "📱": "phone", "⚓": "anchor", "⛓": "link", "🗨": "chat", "🌊": "wave", "🌵": "sun", "🎣": "wave", "♀": "female", "🌃": "moon", "🗳": "vote", "📷": "camera", "🏪": "store", "⚽": "ball", "📰": "doc", "⚡": "bolt", "⌨": "keyboard", "🏫": "education", "🔬": "search", "🧭": "globe", "🌎": "globe", "🌏": "globe", "🌍": "globe", "✏": "pencil", "📮": "mail", "⏱": "clock", "🚌": "bus", "🎧": "headset"};
+  var MAPA={"🌱": "sprout", "🧒": "child", "👧": "child", "👦": "child", "👶": "child", "🚸": "child", "🕑": "clock", "🕒": "clock", "📅": "calendar", "💰": "money", "🗣": "quote", "🏛": "institution", "🚀": "rocket", "✎": "pencil", "🌿": "leaf", "🛣": "road", "⚠": "warning", "🚧": "warning", "🚨": "warning", "📋": "clipboard", "📖": "book", "🤝": "people", "📢": "megaphone", "🗃": "folder", "📚": "books", "🔎": "search", "🔭": "search", "🧐": "search", "🍇": "grapes", "👪": "people", "♿": "access", "🏥": "health", "💡": "bulb", "⭐": "star-fill", "🌟": "star-fill", "🏘": "home", "🌆": "buildings", "🏙": "buildings", "🌁": "buildings", "📊": "chart", "📍": "pin", "🌾": "wheat", "🔮": "trend", "🎥": "video", "🎬": "video", "📺": "video", "📧": "mail", "🏆": "trophy", "🚆": "train", "⚗": "flask", "🥺": "heart", "♻": "cycle", "🧹": "broom", "🚗": "car", "📉": "down", "💥": "bolt", "🔥": "bolt", "🚦": "traffic", "🚲": "bike", "🏋": "dumbbell", "🚰": "drop", "💧": "drop", "📱": "phone", "⚓": "anchor", "⛓": "link", "🗨": "chat", "🌊": "wave", "🌵": "sun", "🎣": "wave", "♀": "female", "🌃": "moon", "🗳": "vote", "📷": "camera", "🏪": "store", "⚽": "ball", "📰": "doc", "⚡": "bolt", "⌨": "keyboard", "🗺": "map", "🏫": "education", "🔬": "search", "🧭": "globe", "🌎": "globe", "🌏": "globe", "🌍": "globe", "✏": "pencil", "📮": "mail", "⏱": "clock", "🚌": "bus", "🎧": "headset"};
   var claves=Object.keys(MAPA).sort(function(a,b){return b.length-a.length;});
   var RE=new RegExp('('+claves.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|')+'|★)[\uFE0F\u200D]*(?:[\u{1F3FB}-\u{1F3FF}])?','u');
   var EXCLUIR='script,style,textarea,input,select,option,svg,canvas,title,[contenteditable],.no-iconos,#chatInput';
