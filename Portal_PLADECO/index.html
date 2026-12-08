@@ -6805,6 +6805,132 @@ html.nofx, html.nofx *, html.nofx ::before, html.nofx ::after { animation: none 
    ancho): su original se reemplazó por el bloque «JUSTIFICACIÓN SELECTIVA» (dentro de @media (min-width:64em) y sin
    !important). La clase solo la pone el script después de cargar, así que la primera pantalla no la necesita. */
 </style>
+<!-- v45.366 · [mejora-visual] · capa de presentación de la auditoría visual (08-12-2026): sin cambios de contenido. Ver auditoria en el CHANGELOG. -->
+<style id="mejora-visual">
+/* ═══ mejora-visual · propuesta de auditoría (no oficial) ═══════════════════════════════════════════
+   Capa de ajustes de presentación. No cambia texto, cifras, enlaces, identificadores ni estructura.
+   Especificidad: "body:not(#mv)" suma un id ficticio (siempre se cumple) para ganar a los bloques <style>
+   que vienen DESPUÉS en el <body> (63 bloques, incluido #sistema-visual-css al final del documento).
+   Paleta: punto de partida del encargo; el azul #1F3864 se conserva como color de identidad municipal
+   documentado en el código (--c-navy-base). Nada aquí debe presentarse como norma gráfica oficial. */
+
+/* §0 · Tokens propuestos (espacio de nombres --mv-* para no chocar con los 383 existentes) */
+:root{
+  --mv-azul:#17324D;        /* estructura, fondos oscuros          */
+  --mv-azul-mun:#1F3864;    /* identidad municipal (no modificar)  */
+  --mv-verde:#286453;       /* territorio, acción principal         */
+  --mv-ocre:#A66B16;        /* SOLO filetes y acentos: 4,43:1 sobre blanco, no apto para texto pequeño */
+  --mv-ocre-texto:#8A5A12;  /* ocre para texto: 5,91:1 sobre blanco */
+  --mv-fondo:#F5F7F8;
+  --mv-superficie:#FFFFFF;
+  --mv-texto:#243447;       /* 11,8:1 sobre --mv-fondo */
+  --mv-texto-2:#526170;     /* 5,9:1 sobre --mv-fondo  */
+  --mv-borde:#D8E0E5;
+  --mv-fs-meta:13px; --mv-fs-small:14.5px; --mv-fs-body:17px; --mv-fs-lead:19px;
+  --mv-fs-h3:21px; --mv-fs-h2:clamp(26px,1vw + 20px,34px); --mv-fs-h1:clamp(32px,2.2vw + 18px,50px);
+  --mv-r-sm:4px; --mv-r-md:8px; --mv-r-lg:12px;
+  --mv-sombra-1:0 1px 2px rgba(23,50,77,.06);
+  --mv-sombra-2:0 6px 18px rgba(23,50,77,.10);
+}
+
+/* §1 · Sin halos oscuros en títulos y bajadas de sección (herencia de v45.184, pensada para texto blanco
+   sobre fotografía; hoy el texto es oscuro sobre fondo claro y la sombra lo emborrona) */
+html body:not(#mv) .sec-header :is(h2,h3,p),
+html body:not(#mv) .sec-fuente,
+html body:not(#mv) .cifras-franja :is(.cf-titulo,.hero-stat .num){ text-shadow:none !important; }
+html body:not(#mv) .sec-header .badge{ box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; transform:none !important; }
+
+/* §2 · Bajada de sección en gris de lectura (no en verde de 18-23 px); enlaces legibles en claro */
+/* #mbht-bienestar queda fuera: su cabecera va en blanco sobre su propio degradado oscuro (línea ~37016) */
+html body:not(.dark):not(#mv) :not(#mbht-bienestar) > .sec-header p{ color:var(--mv-texto-2) !important; }
+html body:not(.dark):not(#mv) :not(#mbht-bienestar) > .sec-header p a{ color:var(--mv-verde) !important; }
+html body.dark:not(#mv) :not(#mbht-bienestar) > .sec-header p{ color:#c3ccd6 !important; }
+
+/* §3 · Rótulos sin mayúsculas forzadas ni tracking, con tamaño legible */
+html body:not(#mv) :is(.sec-header .badge,.pv-parte-label,.pv-card-num,.kpi .kpi-label,[class*="kicker"]){
+  text-transform:none !important; letter-spacing:.01em !important; font-size:var(--mv-fs-meta) !important; font-weight:600 !important;
+}
+
+/* §4 · Insignia de sección → rótulo institucional con filete ocre (en lugar de píldora pastel) */
+html body:not(#mv) :not(#mbht-bienestar) > .sec-header .badge{
+  background:none !important; border:0 !important; border-radius:0 !important;
+  padding:0 0 0 28px !important; position:relative; line-height:1.4 !important;
+}
+html body:not(#mv) :not(#mbht-bienestar) > .sec-header .badge::before{
+  content:""; position:absolute; left:0; top:50%; width:18px; height:2px; background:var(--mv-ocre);
+}
+html body:not(.dark):not(#mv) :not(#mbht-bienestar) > .sec-header .badge:not([class*="badge--"]){ color:var(--mv-ocre-texto) !important; }
+
+/* §5 · Tamaños mínimos en portada y tarjetas de datos (37 % de los textos de la portada estaban bajo 12 px) */
+html body:not(#mv) .pv-portada-head p{ font-size:15px !important; }
+html body:not(#mv) .pv-card-name{ font-size:16px !important; }
+html body:not(#mv) .hero-stat .lbl{ font-size:13px !important; }
+html body:not(#mv) .hero-stat .src{ font-size:12px !important; }
+html body:not(#mv) .hero-col-img figcaption{ font-size:13px !important; }
+html body:not(#mv) .kpi .kpi-detail{ font-size:13px !important; }
+html body:not(#mv) footer p{ font-size:13px !important; line-height:1.6 !important; }
+html body:not(.dark):not(#mv) .pv-parte-num{ color:#5d6b7c !important; }
+/* contraste del gris «muted» en tema claro (#94a3b8 = 2,56:1 sobre blanco, 27 usos como color de texto).
+   NO MEDIDO en navegador: verificar antes de integrar (ver intervención 13) */
+html body:not(.dark){ --text-muted:#64748b; }
+
+/* §6 · Portada: estado del plan como nota con filete, llamadas a la acción en una fila */
+@media (min-width:1100px){
+  html body:not(#mv) .hero .hero-col-txt .hero-estado{
+    align-items:flex-start !important; justify-content:flex-start !important; text-align:left !important;
+    background:none !important; border:0 !important; border-left:3px solid var(--mv-ocre) !important;
+    border-radius:0 !important; padding:2px 0 2px 14px !important; text-shadow:none !important;
+  }
+  html body:not(#mv) .hero-col-txt .hero-cta{ flex-wrap:nowrap !important; justify-content:flex-start !important; max-width:none !important; gap:8px !important; }
+  html body:not(#mv) .hero-col-txt .hcta{ padding:11px 15px !important; white-space:nowrap; }
+}
+html body:not(#mv) .hero .hero-estado{ text-shadow:none !important; }
+html body:not(#mv) .hero-col-img picture{ box-shadow:0 1px 2px rgba(0,0,0,.25) !important; }
+
+/* §7 · Movimiento: fuera los bucles decorativos; se quedan cargas, escritura del asistente y realces tras una acción */
+html body:not(#mv) .group-divider::after{
+  animation:none !important;
+  background:linear-gradient(90deg,var(--mv-azul-mun) 0 50%,var(--mv-verde) 50% 85%,var(--mv-ocre) 85% 100%) !important;
+  background-size:100% 100% !important;
+}
+html body:not(#mv) :is(.chatbot-fab,.hero-orb,.hero-scroll-hint,.construccion-img,.splash-orb,.tutorial-emoji,.mbht-hero,.mbht-hero-eyebrow-dot,.me-wip-banner,.cd-pulse,
+  .encuesta-cta-badge .pulse-dot,.sidebar-group.active-group > .sidebar-group-title::before){ animation:none !important; }
+html body:not(#mv) .hero-mesh::before, html body:not(#mv) .hero-mesh::after,
+html body:not(#mv) .construccion-card::before{ animation:none !important; }
+html body:not(#mv) :is(.tl-pladeco-item.tl-active .tl-p-dot,.proc-tl-status-dot.proc-tl-pulse,.survey-sync-dot){ animation-iteration-count:3 !important; }
+
+/* §8 · Capa flotante en teléfonos: aviso de instalación compacto */
+@media (max-width:768px){
+  html body:not(#mv) .pwa-install{ left:8px !important; right:8px !important; padding:8px 10px !important; gap:10px !important;
+    border-radius:var(--mv-r-md) !important; box-shadow:0 4px 14px rgba(0,0,0,.18) !important; }
+  html body:not(#mv) .pwa-install img{ width:32px !important; height:32px !important; }
+  html body:not(#mv) .pwa-install-txt strong{ font-size:14px !important; }
+  html body:not(#mv) .pwa-install-txt span{ font-size:12.5px !important; }
+  html body:not(#mv) .pwa-install-go{ min-height:40px !important; padding:8px 12px !important; }
+}
+
+/* §9 · Tarjetas que son enlace: realce sobrio, sin salto ni resplandor verde ni cambio a naranjo */
+@media (hover:hover){
+  html body:not(#mv) :is(.pv-card,.qi-ruta-card,.hero-stat):hover{ transform:none !important; box-shadow:var(--mv-sombra-2) !important; }
+  html body:not(#mv) .hero-stat:hover .num{ text-shadow:none !important; }
+  html body:not(#mv) .pv-card:hover{ border-left-color:var(--mv-verde) !important; }
+}
+html body:not(#mv) :is(.pv-card,.qi-ruta-card,.hero-stat):focus-visible{ outline:3px solid var(--mv-ocre); outline-offset:2px; }
+html body:not(#mv) .pv-card{ border-radius:var(--mv-r-md) !important; }
+
+/* §10 · «El portal en 60 segundos»: un solo acento en lugar de cinco colores */
+html body:not(#mv) #intro-rutas .ir-legacy div[style*="border-left:3px solid"]{ border-left-color:rgba(227,197,143,.55) !important; }
+html body:not(#mv) #intro-rutas .ir-legacy div[style*="text-transform:uppercase"]{
+  color:#e3c58f !important; text-transform:none !important; letter-spacing:.01em !important; font-size:13px !important;
+}
+html body:not(#mv) #intro-rutas .ir-legacy div[style*="font-size:11.5px"]{ font-size:13.5px !important; }
+
+/* §11 · Barra superior: números de parte en un solo tratamiento (filete claro), sin cuatro bloques de color */
+html body:not(#mv) .topnav .tn-tab-num{
+  background:transparent !important; color:#fff !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.42) !important;
+}
+</style>
 </head>
 <body>
 <!-- Sistema de iconos SVG de linea (un solo set, monocromatico, currentColor). Concepto de diseno · institucional.css -->
@@ -14256,7 +14382,14 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
 .fp-barra i{display:block;height:100%;border-radius:3px;background:var(--accent)}
 .fp-bip{font-size:12px;color:var(--text3);display:block}
 body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
-@media (max-width:600px){.fp-panel{padding:16px}.fp-cifra{font-size:26px}}
+.fp-tabla td{white-space:normal}
+@media (max-width:600px){.fp-panel{padding:16px}.fp-cifra{font-size:26px}
+  .fp-tabla{min-width:0}.fp-tabla thead{display:none}
+  .fp-tabla,.fp-tabla tbody,.fp-tabla tfoot,.fp-tabla tr,.fp-tabla td{display:block;width:auto}
+  .fp-tabla tr{padding:10px 0;border-bottom:1px solid var(--border)}
+  .fp-tabla td,.fp-tabla td.num{border:0;padding:2px 0;text-align:left;white-space:normal}
+  .fp-tabla td[data-l]::before{content:attr(data-l) ": ";color:var(--text2);font-weight:500}
+  .fp-barra{max-width:220px}}
 </style>
 <script>
 /* v45.366 · [fuentes-publicas] · consultas a datos abiertos del Estado (CORS abierto, sin clave). */
@@ -14300,17 +14433,17 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
         var i=num(r['Suma de Monto Identificado Ley de Pptos.']), dv=num(r['Suma de Monto Devengado Ley de Pptos.']); ti+=i; td+=dv;
         var pct=i>0?Math.round(dv/i*100):0;
         return '<tr><td>'+esc(r['Nombre Proyecto'])+'<span class="fp-bip">BIP '+esc(r['Codigo BIP'])+'</span></td>'
-          +'<td>'+esc(r['Nombre Partida'])+'</td>'
-          +'<td class="num">'+nf.format(i)+'</td><td class="num">'+nf.format(dv)
+          +'<td data-l="Partida">'+esc(r['Nombre Partida'])+'</td>'
+          +'<td class="num" data-l="Identificado">'+nf.format(i)+'</td><td class="num" data-l="Devengado">'+nf.format(dv)
           +'<span class="fp-barra" aria-hidden="true"><i style="width:'+Math.min(pct,100)+'%"></i></span></td>'
-          +'<td class="num">'+pct+'%</td></tr>';
+          +'<td class="num" data-l="Avance">'+pct+'%</td></tr>';
       }).join('');
       var pctT=ti>0?Math.round(td/ti*100):0;
       document.getElementById('fpInv').innerHTML='<div class="fp-tabla-wrap" tabindex="0" role="region" aria-label="Tabla de inversión del Gobierno Central en Rengo"><table class="fp-tabla">'
         +'<caption>'+rows.length+' iniciativas. Montos en '+esc(String(mon).toLowerCase())+'.</caption>'
         +'<thead><tr><th scope="col">Iniciativa</th><th scope="col">Partida</th><th scope="col" class="num">Identificado</th><th scope="col" class="num">Devengado</th><th scope="col" class="num">Avance</th></tr></thead>'
         +'<tbody>'+cuerpo+'</tbody>'
-        +'<tfoot><tr><td colspan="2">Total</td><td class="num">'+nf.format(ti)+'</td><td class="num">'+nf.format(td)+'</td><td class="num">'+pctT+'%</td></tr></tfoot></table></div>';
+        +'<tfoot><tr><td colspan="2">Total</td><td class="num" data-l="Identificado">'+nf.format(ti)+'</td><td class="num" data-l="Devengado">'+nf.format(td)+'</td><td class="num" data-l="Avance">'+pctT+'%</td></tr></tfoot></table></div>';
       var corte=(o.rec.name||'').replace(/\s*en pesos\s*/i,'').trim();
       document.getElementById('fpInvCorte').textContent=corte?(' · corte: '+corte.replace(/^Inversiones a /i,'')):'';
       listo(true);
