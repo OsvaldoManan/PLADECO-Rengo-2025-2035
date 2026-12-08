@@ -40106,7 +40106,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
 <script>
 (function(){
   'use strict';
-  /* [anfitriona, título, descripción, [[clave, id del panel, rótulo de la pestaña], …]] */
+  /* [anfitriona, título, descripción, [[clave, id del panel, rótulo de la pestaña], …], id de la vista donde se ubica (opcional)] */
   window.FUSIONES=[
     ['preguntas','Preguntas frecuentes y glosario','Las dudas más habituales sobre el PLADECO y el significado de cada sigla y término técnico del portal.',
       [['vecinos','faq','Preguntas frecuentes'],['glosario','glosario','Glosario']]],
@@ -40126,7 +40126,27 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     ['transito-movilidad','Tránsito y movilidad','La seguridad vial y los flujos de tránsito en los ejes de la comuna.',
       [['seguridad','seguridad-vial','Seguridad vial'],['movilidad','movilidad-vial','Flujos de tránsito']]],
     ['participa-hoy','Participa','Las formas de participar hoy en el PLADECO: la encuesta, los reportes y el presupuesto participativo.',
-      [['participa','participa','Cómo participar'],['encuesta','encuesta','Encuesta'],['presupuesto','presupuesto-participativo','Presupuesto participativo']]]
+      [['participa','participa','Cómo participar'],['encuesta','encuesta','Encuesta'],['presupuesto','presupuesto-participativo','Presupuesto participativo']]],
+    /* v45.391 · tercer lote, uniones medias (grupos A, E y F). Las cifras que no coinciden entre estas vistas quedan
+       registradas en discrepanciasDatos (reorg-*); aquí no se cambia ninguna. */
+    ['recursos','Con qué recursos cuenta Rengo','Las finanzas del municipio, la cuenta pública, cómo se financia el plan y los proyectos en cartera. Cada pestaña usa su propia base de medición: revisa la fuente de cada cifra.',
+      [['municipio','situacion-financiera','Finanzas del municipio'],['cuenta-publica','cuenta-publica','Cuenta pública'],['plan','financiamiento','Financiamiento del plan'],['subdere','inversion-subdere','Cartera SUBDERE'],['bip','inversion-bip-sni','Cartera BIP (ejemplos)']],'financiamiento'],
+    ['concejo','Concejo Municipal','Lo que revisa, pregunta y exige el Concejo Municipal antes y después de votar el PLADECO.',
+      [['validacion','validacion-concejo','Validación'],['preguntas','faq-concejo','Preguntas del Concejo'],['compromisos','compromisos','Compromisos y riesgos']],'validacion-concejo'],
+    ['red-actores','Red de actores','Quiénes sostienen el plan. Son dos redes distintas: los actores del proceso y las direcciones municipales según las acciones.',
+      [['gobernanza','sna-gobernanza','Red de gobernanza'],['municipal','sna','Co-responsabilidad municipal']],'sna'],
+    ['como-se-hizo','Cómo se hizo el plan','Cuándo y con quién se elaboró el PLADECO: calendario, comisiones por eje y equipo.',
+      [['calendario','cronograma-gantt','Calendario'],['comisiones','comisiones','Comisiones por eje'],['equipo','equipo','Equipo']]],
+    ['indicadores','Indicadores de Rengo','Los indicadores de la comuna hoy, su evolución en el tiempo y sus gráficos por tema.',
+      [['hoy','dashboard','Hoy'],['tiempo','datos-vivo','En el tiempo'],['tema','graficos','Por tema']]],
+    ['metas-seguimiento','Metas y seguimiento','El semáforo de las metas del plan y su trayectoria año a año.',
+      [['semaforo','semaforo','Semáforo de metas'],['trayectoria','metas-trayectoria','Año a año']]],
+    ['gestion-plan','Gestión del plan','Las acciones del plan con sus responsables, su presupuesto estimado y sus horizontes de implementación.',
+      [['gestion','gestion','Responsables y recursos'],['horizontes','visualizaciones-avanzadas','Horizontes']]],
+    ['trazabilidad-coherencia','Trazabilidad y coherencia','Cómo cada dato del diagnóstico llega a una meta y cómo se relacionan entre sí las acciones del plan.',
+      [['trazabilidad','trazabilidad','Trazabilidad'],['coherencia','coherencia','Coherencia']]],
+    ['region-ods','Región y ODS','Cómo se articula el plan con la Estrategia Regional de Desarrollo y con los Objetivos de Desarrollo Sostenible.',
+      [['erd','erd','Estrategia regional'],['ods','ods-sec','ODS']]]
   ];
   if(/[?&]vista=completa\b/.test(location.search))return;
   var main=document.getElementById('main-content');if(!main)return;
@@ -40169,7 +40189,8 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     var hid=F[0];if(document.getElementById(hid))return;
     var p=F[3].filter(function(x){var s=document.getElementById(x[1]);return s&&s.parentElement===main;});
     if(p.length<2)return;
-    var primera=document.getElementById(p[0][1]);
+    var ancla=F[4]&&p.some(function(x){return x[1]===F[4];})?F[4]:p[0][1];   /* v45.391 · lugar de la anfitriona: la vista indicada (por omisión, la primera pestaña) */
+    var primera=document.getElementById(ancla);
     var host=document.createElement('section');
     host.id=hid;host.className='fx-host';host.setAttribute('data-nav-title',F[1]);
     var lid=hid+'-fx-tabs';
