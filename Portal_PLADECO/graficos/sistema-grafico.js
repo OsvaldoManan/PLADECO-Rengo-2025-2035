@@ -484,6 +484,140 @@
     });
   }
 
+  /* ─────────────────────────────────────────────────────────────────────────
+     7 · MOLDE DE SECCIÓN (v45.367 · piloto en el Capítulo II)
+     Cada sección de un capítulo con molde (window.MOLDE_SECCIONES) recibe:
+     · ruta: dónde está el lector dentro del capítulo (sección N de M, con enlace a cada una);
+     · breve: la pregunta que responde, tres cifras clave, la «Lectura» y la «Implicancia PLADECO» de la
+       propia sección (el bloque .nota-seccion se TRASLADA al inicio, no se copia ni se reescribe) y
+       las fuentes principales, con enlace a las fuentes completas;
+     · cierre: la sección siguiente del capítulo y, en la última, la síntesis del capítulo.
+     Control: toda cifra, y todo número del texto que la acompaña, debe aparecer en el texto de su
+     sección (sin contar las piezas del molde). Varias secciones dibujan sus indicadores al abrirse,
+     así que cada cifra nace oculta y se muestra cuando se comprueba: al montar y al abrir la sección.
+     Lo que no se encuentra tras abrir la sección queda en window.sistemaGrafico.moldeAvisos. */
+  var moldeAvisos = [];
+  var MOLDE_PIEZAS = /(^|\s)(sg-ruta|sg-breve|sg-cierre|sg-sintesis)(\s|$)/;
+  function normal(t) { return String(t || '').replace(/[   ]/g, ' ').replace(/\s+/g, ' '); }
+  function numeros(t) { return String(t || '').match(/\d[\d.,]*\d|\d/g) || []; }
+  function textoPropio(sec) {
+    var t = '';
+    for (var k = sec.firstChild; k; k = k.nextSibling) {
+      if (k.nodeType === 1 && MOLDE_PIEZAS.test(k.className || '')) continue;
+      t += ' ' + (k.textContent || '');
+    }
+    return normal(t);
+  }
+  function faltantes(texto, c) {
+    return [c.cifra].concat(numeros(c.texto)).filter(function (n) { return texto.indexOf(normal(n)) < 0; });
+  }
+  var moldeRegistro = {};   /* id de sección → [{c, nodos:[...], ok}] */
+  function verificarSeccion(id, final) {
+    var reg = moldeRegistro[id], sec = document.getElementById(id);
+    if (!reg || !sec) return;
+    var texto = textoPropio(sec);
+    reg.forEach(function (r) {
+      if (r.ok) return;
+      var f = faltantes(texto, r.c);
+      if (!f.length) {
+        r.ok = true;
+        r.nodos.forEach(function (n) { n.hidden = false; });
+        for (var a = moldeAvisos.length - 1; a >= 0; a--) if (moldeAvisos[a].seccion === id && moldeAvisos[a].cifra === r.c.cifra) moldeAvisos.splice(a, 1);
+      } else if (final && !moldeAvisos.some(function (a) { return a.seccion === id && a.cifra === r.c.cifra; })) {
+        moldeAvisos.push({ seccion: id, cifra: r.c.cifra, noEncontrado: f });
+        if (window.console) console.warn('[molde] cifra no encontrada en #' + id + ':', r.c.cifra, f);
+      }
+    });
+    /* una lista sin cifras visibles no deja su contenedor vacío a la vista */
+    var ul = sec.querySelector('.sg-breve-cifras');
+    if (ul) ul.hidden = !ul.querySelector('li:not([hidden])');
+  }
+  function montarMolde() {
+    var M = window.MOLDE_SECCIONES;
+    if (!M || !M.capitulos || !M.secciones || !window.PV || !PV.chapters) return;
+    PV.chapters.forEach(function (ch) {
+      var mc = M.capitulos[ch.id]; if (!mc) return;
+      var us = ch.units, n = us.length;
+      var cortoDe = function (u) { var s = M.secciones[u.id]; return (s && s.corto) || sinPictogramas(u.name); };
+      var datos = us.map(function (u) { return { u: u, sec: document.getElementById(u.id), conf: M.secciones[u.id] }; });
+      datos.forEach(function (d) {
+        if (d.sec && d.conf && !moldeRegistro[d.u.id]) moldeRegistro[d.u.id] = (d.conf.cifras || []).map(function (c) { return { c: c, nodos: [], ok: false }; });
+      });
+      datos.forEach(function (d, i) {
+        var sec = d.sec, conf = d.conf;
+        if (!sec || sec.querySelector(':scope > .sg-ruta')) return;
+        sec.classList.add('sg-con-molde');
+        /* ruta */
+        var ruta = '<nav class="sg-ruta" aria-label="Secciones del capítulo ' + esc(ch.roman) + '">' +
+          '<p class="sg-ruta-ctx"><span>Capítulo ' + esc(ch.roman) + ' · ' + esc(mc.corto || ch.name) + '</span>' +
+          '<span class="sg-ruta-pos">Sección ' + (i + 1) + ' de ' + n + '</span></p><ol class="sg-ruta-pasos">' +
+          us.map(function (u, j) {
+            return '<li' + (j < i ? ' class="sg-hecho"' : '') + '><a href="#' + esc(u.id) + '"' + (j === i ? ' aria-current="step"' : '') + '>' +
+              '<span class="sg-ruta-n" aria-hidden="true">' + (j + 1) + '</span><span class="sg-ruta-nom">' + esc(cortoDe(u)) + '</span></a></li>';
+          }).join('') + '</ol></nav>';
+        sec.insertAdjacentHTML('afterbegin', ruta);
+        /* breve */
+        if (conf) {
+          var gid = 'sg-breve-' + sec.id;
+          var fte = sec.querySelectorAll('.sec-fuente'); fte = fte.length ? fte[fte.length - 1] : null;
+          if (fte && !fte.id) fte.id = sec.id + '-fuentes';
+          var pie = [];
+          if (conf.fuentes) pie.push('<span><strong>Fuentes principales:</strong> ' + esc(conf.fuentes) + '</span>');
+          if (conf.corte) pie.push('<span><strong>Corte:</strong> ' + esc(conf.corte) + '</span>');
+          if (conf.nota) pie.push('<span>' + esc(conf.nota) + '</span>');
+          if (fte) pie.push('<a href="#' + esc(fte.id) + '">Ver las fuentes completas</a>');
+          var breve = '<aside class="sg-breve" id="' + gid + '" aria-labelledby="' + gid + '-t">' +
+            '<p class="sg-breve-tema">Esta sección en breve</p>' +
+            '<p class="sg-breve-preg" id="' + gid + '-t">' + esc(conf.pregunta || cortoDe(d.u)) + '</p>' +
+            '<ul class="sg-breve-cifras">' + (conf.cifras || []).map(function (c, k) {
+              return '<li hidden data-molde-cifra="' + k + '"><span class="sg-breve-num">' + esc(c.cifra) + '</span><span class="sg-breve-txt">' + esc(c.texto) + '</span>' +
+                (c.fuente ? '<span class="sg-breve-fte">' + esc(c.fuente) + '</span>' : '') + '</li>';
+            }).join('') + '</ul>' +
+            '<div class="sg-breve-notas"></div>' +
+            (pie.length ? '<p class="sg-breve-pie">' + pie.join(' ') + '</p>' : '') +
+            '</aside>';
+          var cab = sec.querySelector(':scope > .sec-header');
+          if (cab) cab.insertAdjacentHTML('afterend', breve); else sec.querySelector(':scope > .sg-ruta').insertAdjacentHTML('afterend', breve);
+          var el = document.getElementById(gid);
+          [].forEach.call(el.querySelectorAll('[data-molde-cifra]'), function (li) { moldeRegistro[sec.id][+li.getAttribute('data-molde-cifra')].nodos.push(li); });
+          var nota = sec.querySelector('.nota-seccion');
+          if (nota) el.querySelector('.sg-breve-notas').appendChild(nota);
+        }
+        /* cierre */
+        var cierre;
+        if (i < n - 1) {
+          var sig = datos[i + 1], ps = sig.conf && sig.conf.pregunta;
+          cierre = '<nav class="sg-cierre" aria-label="Sección siguiente del capítulo"><p class="sg-cierre-tema">Sigue en este capítulo</p>' +
+            '<a class="sg-cierre-sig" href="#' + esc(sig.u.id) + '"><span class="sg-cierre-pos">Sección ' + (i + 2) + ' de ' + n + '</span>' +
+            '<span class="sg-cierre-nom">' + esc(sinPictogramas(sig.u.name)) + '</span>' + (ps ? '<span class="sg-cierre-preg">' + esc(ps) + '</span>' : '') + '</a></nav>';
+        } else {
+          var sid = 'sg-sintesis-' + ch.id;
+          cierre = '<section class="sg-sintesis" aria-labelledby="' + sid + '-t"><p class="sg-cierre-tema">Capítulo ' + esc(ch.roman) + ' en síntesis</p>' +
+            '<p class="sg-sintesis-tit" id="' + sid + '-t">Lo esencial de las ' + n + ' secciones</p><ol class="sg-sintesis-lista">' +
+            datos.map(function (x, j) {
+              var c = x.conf && x.conf.cifras && x.conf.cifras[0];
+              return '<li><a href="#' + esc(x.u.id) + '"><span class="sg-ruta-n" aria-hidden="true">' + (j + 1) + '</span><span class="sg-sintesis-nom">' + esc(cortoDe(x.u)) + '</span></a>' +
+                (x.conf && x.conf.pregunta ? '<span class="sg-sintesis-preg">' + esc(x.conf.pregunta) + '</span>' : '') +
+                (c ? '<span class="sg-sintesis-dato" hidden data-molde-sec="' + esc(x.u.id) + '"><strong>' + esc(c.cifra) + '</strong> ' + esc(c.texto) + '</span>' : '') + '</li>';
+            }).join('') + '</ol></section>';
+        }
+        var capNav = sec.querySelector(':scope > .cap-nav');
+        if (capNav) capNav.insertAdjacentHTML('beforebegin', cierre); else sec.insertAdjacentHTML('beforeend', cierre);
+        [].forEach.call(sec.querySelectorAll('.sg-sintesis [data-molde-sec]'), function (s) {
+          var r = moldeRegistro[s.getAttribute('data-molde-sec')]; if (r && r[0]) r[0].nodos.push(s);
+        });
+      });
+      datos.forEach(function (d) { verificarSeccion(d.u.id, false); });
+    });
+    /* al abrir una sección se vuelve a comprobar (indicadores dibujados al mostrarse y contadores animados) */
+    document.addEventListener('pv:vista', function (e) {
+      var id = e.detail && e.detail.id; if (!moldeRegistro[id]) return;
+      setTimeout(function () { verificarSeccion(id, false); }, 700);
+      setTimeout(function () { verificarSeccion(id, true); }, 3000);
+    });
+    try { var act = PV.actual && PV.actual(); if (moldeRegistro[act]) setTimeout(function () { verificarSeccion(act, true); }, 3000); } catch (e) {}
+  }
+
   function montar() {
     montarAperturas();
     montarIconosEjes();
@@ -491,8 +625,12 @@
     montarFichas();
     montarFotosAnotadas();
     montarDiagramas();
+    /* el molde lee las notas de sección y los indicadores que otras piezas del portal dibujan al
+       terminar la carga (window «load»): se monta después, para verificar las cifras sobre el texto final */
+    if (document.readyState === 'complete') montarMolde();
+    else window.addEventListener('load', function () { setTimeout(montarMolde, 0); }, { once: true });
   }
-  window.sistemaGrafico = { montar: montar };
+  window.sistemaGrafico = { montar: montar, moldeAvisos: moldeAvisos };
 
   function cuandoPV(fn, intentos) {
     if (window.PV && PV.chapters) return fn();

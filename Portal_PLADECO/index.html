@@ -46534,6 +46534,123 @@ window.DIAGRAMAS_CASO = (window.DIAGRAMAS_CASO && !window.DIAGRAMAS_CASO.nodeTyp
 })();
 </script>
 
+<!-- ═════════════════════════════════════════════════════════════════
+     v45.367 · [molde-seccion] · MOLDE DE SECCIÓN · datos editables (piloto: Capítulo II)
+     (rama mejora-visual, no publicada)
+
+     Cada sección del capítulo abre con la misma guía: la pregunta que responde, tres cifras clave,
+     la «Lectura» y la «Implicancia PLADECO» que la sección ya tenía al pie (se trasladan, no se
+     reescriben), las fuentes principales y un enlace a las fuentes completas. Cierra con un enlace a
+     la sección siguiente y, en la última, con la síntesis del capítulo.
+     Lo único redactado aquí son las preguntas. Las cifras se copian de la propia sección y el montaje
+     las comprueba: si una cifra o un número del texto no aparece en la sección, esa cifra no se
+     muestra y queda un aviso en window.sistemaGrafico.moldeAvisos. Para extender el molde a otro
+     capítulo basta con agregar su entrada (id del capítulo) y la de cada sección.
+═════════════════════════════════════════════════════════════════ -->
+<script>
+window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.nodeType) ? window.MOLDE_SECCIONES : {
+  capitulos: {
+    'capitulo-2': { corto: 'Conoce tu Comuna' }
+  },
+  secciones: {
+    'ficha-comunal': {
+      corto: 'Economía y empleo',
+      pregunta: '¿De qué vive Rengo y cuánto empleo e inversión hay en el horizonte?',
+      cifras: [
+        { cifra: '4.439', texto: 'empresas registradas', fuente: 'SII 2024' },
+        { cifra: '31.632', texto: 'personas en la fuerza de trabajo, de 57.301 en edad de trabajar', fuente: 'ENE · MIDESO 2024' },
+        { cifra: 'US$ 208M', texto: 'en 4 proyectos de inversión 2025–2029, con 531 empleos en fase de operación', fuente: 'CBC 2025' }
+      ],
+      fuentes: 'INE Censo 2024 · ENE 2024 · MIDESO 2024 · SII 2024 · BNE 2025 · CBC 2025',
+      corte: 'Datos 2024–2025'
+    },
+    'censo': {
+      corto: 'Censo 2024',
+      pregunta: '¿Cuántos somos, cómo vivimos y dónde se concentran las carencias?',
+      cifras: [
+        { cifra: '63.620', texto: 'habitantes en 25.124 viviendas y 22.338 hogares', fuente: 'INE, Censo 2024' },
+        { cifra: '1.568', texto: 'viviendas desocupadas, de un total de 25.124', fuente: 'INE, Censo 2024' },
+        { cifra: '5.3%', texto: 'de hacinamiento', fuente: 'INE, Censo 2024' }
+      ],
+      fuentes: 'INE, Censo 2024 · FONASA 2024 · índices de elaboración propia',
+      corte: 'Censo 2024'
+    },
+    'comparador': {
+      corto: 'Comparador regional',
+      pregunta: '¿Dónde se ubica Rengo frente a la región y a sus comunas vecinas?',
+      cifras: [
+        { cifra: '97,89%', texto: 'en transparencia activa, 1° regional', fuente: 'CPLT 2024' },
+        { cifra: '6,28%', texto: 'de captación de fondos externos, frente a 13,89% de promedio regional', fuente: 'Comparador del portal' },
+        { cifra: '30,7%', texto: 'de materialización de la inversión, desde 49,4% en la década anterior', fuente: 'BIP · cartera 2014-2025' }
+      ],
+      fuentes: 'INE 2024 · CASEN 2022 · SUBDERE-SINIM 2023 · PNUD 2024 · CPLT 2024 · BIP',
+      nota: 'Las cifras son aproximadas para fines comparativos del PLADECO.'
+    },
+    'diagnostico-institucional': {
+      corto: 'Diagnóstico institucional',
+      pregunta: '¿Cómo ven la Municipalidad quienes trabajan en ella?',
+      cifras: [
+        { cifra: '115', texto: 'funcionarios y directores entrevistados, con 1.855 respuestas analizadas', fuente: 'Entrevistas PLADECO' },
+        { cifra: '2.4:1', texto: 'menciones de fortalezas por cada debilidad (610 frente a 249)', fuente: 'Análisis etnográfico' },
+        { cifra: '55,9%', texto: 'de las respuestas trata la cultura organizacional', fuente: 'Análisis etnográfico' }
+      ],
+      fuentes: 'Entrevistas etnográficas a 101 funcionarios y 14 directores · 30 direcciones · 46 unidades'
+    },
+    'situacion-financiera': {
+      corto: 'Finanzas municipales',
+      pregunta: '¿Cuánto margen real tiene el municipio para invertir?',
+      cifras: [
+        { cifra: '75,2%', texto: 'de dependencia de transferencias del Estado central (deseable ≤60%)', fuente: 'Estados financieros' },
+        { cifra: '74,0%', texto: 'del gasto en personal, sobre el umbral de alerta de la CGR (≤70%)', fuente: 'Estados financieros' },
+        { cifra: '32,2%', texto: 'de ejecución de inversiones; era 76% en 2018', fuente: 'Estados financieros' }
+      ],
+      fuentes: 'Estados financieros auditados por la CGR · SINIM · BCN, Reporte Comunal 2024',
+      corte: 'Ejercicios 2018, 2021, 2023 y 2024'
+    },
+    'cuenta-publica': {
+      corto: 'Cuenta Pública',
+      pregunta: '¿Qué rindió el municipio en la última década?',
+      cifras: [
+        { cifra: '12', texto: 'cuentas públicas revisadas, 2013–2025', fuente: 'Municipalidad de Rengo' },
+        { cifra: '+$9.400M', texto: 'de patrimonio neto, desde −$1.460M (saneamiento)', fuente: 'Diagnóstico decenal SECPLAC' },
+        { cifra: '+900%', texto: 'de inversión en la cartera SECPLA', fuente: 'Diagnóstico decenal SECPLAC' }
+      ],
+      fuentes: '12 Cuentas Públicas 2013–2025 (Art. 67, Ley N° 18.695) · Diagnóstico decenal SECPLAC',
+      nota: 'Series de referencia, por validar contra cada cuenta.'
+    },
+    'etnografia': {
+      corto: 'Voces de terreno',
+      pregunta: '¿Qué se escucha en los barrios y en las instituciones?',
+      cifras: [
+        { cifra: '28', texto: 'descubrimientos clave, de más de 40 entrevistas en las 21 unidades vecinales', fuente: 'Trabajo de campo PLADECO 2025' },
+        { cifra: '330', texto: 'organizaciones vigentes, con baja articulación entre ellas', fuente: 'Catastro DIDECO 2025' },
+        { cifra: '54,4%', texto: 'de niñas, niños y adolescentes se siente inseguro en las calles', fuente: 'Diagnóstico Infancia 2025' }
+      ],
+      fuentes: 'Trabajo de campo PLADECO 2025 · 40+ entrevistas en profundidad · observación en 21 unidades vecinales'
+    }
+  }
+};
+/* Diferencias encontradas al preparar el molde (se registran, no se resuelven) */
+(function(){
+  var D = window.discrepanciasDatos; if(!D || !D.push) return;
+  var ya = {}; D.forEach(function(d){ if(d && d.id) ya[d.id] = 1; });
+  [
+    {id:'empresas-4439-anio', tema:'Año del registro de 4.439 empresas', estado:'por validar',
+     valores:['«SII 2024» en el Diagnóstico económico (#ficha-comunal)','«SII · padrón 2023» en el Comparador (#comparador)'],
+     nota:'La misma cifra lleva dos años de referencia distintos.',
+     resolucion:'Confirmar con el padrón del SII qué año corresponde a 4.439 empresas.'},
+    {id:'cplt-9789-anio', tema:'Año de la medición de transparencia activa (97,89%)', estado:'por validar',
+     valores:['«CPLT 2024» en el Comparador (#comparador)','«CPLT, 2025» en la Cuenta Pública (#cuenta-publica), que la ancla en la cuenta 2025'],
+     nota:'Puede tratarse de la medición 2024 informada en la cuenta de 2025; el portal no lo aclara.',
+     resolucion:'Indicar el año de la fiscalización del CPLT y el documento en que se informa.'},
+    {id:'encuesta-ciudadana-anio', tema:'Año de la Encuesta Ciudadana (n=119)', estado:'por validar',
+     valores:['«Encuesta ciudadana 2026, n=119» en Voces de terreno (#etnografia)','Encuesta Ciudadana PLADECO Rengo 2025, respuestas del 8-10-2025 al 10-12-2025 (graficos/LEEME.md)'],
+     nota:'El levantamiento ocurrió en 2025 según la procedencia del sistema gráfico.',
+     resolucion:'Unificar el rótulo de la encuesta.'}
+  ].forEach(function(d){ if(!ya[d.id]) D.push(d); });
+})();
+</script>
+
 <!-- ═══════════════════════════════════════════════════════════════════════════
      v45.357 · §11 · LA FOTO DE ENTRADA SOLO EN LA PORTADA (pendiente 2.33 de la auditoría)
      (rama revision-editorial, publicada en v45.359)
