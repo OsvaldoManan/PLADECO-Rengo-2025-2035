@@ -47227,6 +47227,46 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
   ].forEach(function(d){ if(!ya[d.id]) D.push(d); });
 })();
 </script>
+<!-- ═══ v45.377 · [contenido-C3] · CAPAS DE LECTURA: RESUMEN Y DETALLE ═══
+     Las cinco vistas más extensas (POA, Metodología, Inversión SUBDERE, Bienestar MBHT y Matriz) muestran
+     todo a la vez. Aquí solo se MARCA la estructura: los bloques de detalle técnico (tablas completas, notas
+     metodológicas, listados largos) reciben data-capa="detalle". No cambia cómo se ven: la etapa visual
+     decidirá cómo plegarlos. Resumen, cifras principales y lectura quedan sin marcar. La lista es editable
+     y se aplica también a lo que los scripts dibujan después (p. ej. la cartera SUBDERE). -->
+<script>
+window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
+  'poa':               ['.poa-table-wrap'],                          /* tabla de las 225 acciones */
+  'metodologia':       ['.dpv-wrap'],                                /* datos pendientes de validación, fichas completas */
+  'inversion-subdere': ['.is-lineas', '.is-toolbar', '.is-wrap'],    /* líneas de inversión y tabla de los 110 proyectos */
+  'mbht-bienestar':    ['.map-meta', '.mbht-rec-card'],              /* ficha técnica del mapa y las 6 recomendaciones desarrolladas */
+  'matriz':            ['.ini-wrap', '#teoria-cambio']               /* ejemplo de iniciativa y 6 cadenas causales */
+};
+(function(){
+  'use strict';
+  function marcar(){
+    var C=window.CAPAS_DETALLE, n=0;
+    Object.keys(C).forEach(function(id){
+      var sec=document.getElementById(id); if(!sec)return;
+      C[id].forEach(function(sel){
+        sec.querySelectorAll(sel).forEach(function(el){
+          if(el.getAttribute('data-capa')!=='detalle'){ el.setAttribute('data-capa','detalle'); }
+          n++;
+        });
+      });
+    });
+    return n;
+  }
+  window.capasDetalle={marcar:marcar};
+  function iniciar(){
+    marcar();
+    var t=null;
+    new MutationObserver(function(){ clearTimeout(t); t=setTimeout(marcar,300); })
+      .observe(document.getElementById('main-content')||document.body,{childList:true,subtree:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});
+  else iniciar();
+})();
+</script>
 <!-- v45.376 · [contenido-C2] · párrafos largos divididos en sus límites de oración: los que tenían margen 0 se separan -->
 <style id="contenido-c2">
 p.hist-card-text+p.hist-card-text,p.anest-lead+p.anest-lead,p.gr-biblio-text+p.gr-biblio-text,p.anest-block-sub+p.anest-block-sub{margin-top:.75em}
