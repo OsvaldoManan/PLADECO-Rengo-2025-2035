@@ -181,7 +181,7 @@ html.pv-arranque #hero:not(.pv-completo){visibility:hidden}
      Logo-Pladeco-Blanco-560.webp. Generados con Pillow a partir de los originales, que se conservan como respaldo.
      Chart.js se pide con prioridad baja: su etiqueta ya no está en el <head> sino junto a su primer uso (ver ahí). -->
 <link rel="preload" as="image" href="Entrada-Rengo-Color-Pladeco.webp" type="image/webp" fetchpriority="high">
-<link rel="preload" as="image" href="logo-pladeco-70.webp" type="image/webp">
+<link rel="preload" as="image" href="Logo-Pladeco-Blanco-560.webp" type="image/webp">
 <link rel="preload" as="image" href="escudo-rengo-blanco.svg">
 <link rel="preload" as="image" href="splash-logo-2026-280.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="script" href="vendor/chartjs/chart.umd.min.js" fetchpriority="low">
@@ -7105,6 +7105,26 @@ html body:not(#mv) .topnav .tn-tab-num{
 .tn-home-btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
 .tn-home-btn svg{display:block;width:17px;height:17px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.32))}
 @media(max-width:600px){.tn-home-btn{width:30px;height:30px}.tn-home-btn svg{width:15px;height:15px}}
+/* v45.380 · [visual-logos] · escudo municipal + filete + logo PLADECO (Propuesta D, etapa 1). Aquí, junto a la barra, para que no haya salto al cargar. */
+.tn-brand{gap:12px}
+.tn-brand .tn-logo-muni{height:36px;width:auto;display:block;flex-shrink:0}
+.tn-brand .tn-logo-pladeco{height:34px;width:auto;display:block;flex-shrink:0}
+.tn-logo-filete{display:block;width:1px;height:30px;background:rgba(255,255,255,.35);flex-shrink:0}
+.tn-pladeco-pill{padding:4px;gap:0}
+.footer-logos{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.footer-logos img{height:42px;width:auto;display:block}
+.footer-logos .tn-logo-filete{height:34px}
+@media(max-width:560px){
+  .tn-brand{gap:8px}
+  .tn-brand .tn-logo-muni{height:30px}
+  .tn-brand .tn-logo-pladeco{height:28px}
+  .tn-logo-filete{height:24px}
+}
+@media print{
+  .tn-brand img,.footer-logos img{filter:invert(1)}
+  .tn-logo-filete{background:#999 !important}
+}
+
 .tn-burger{display:none;width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);cursor:pointer;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
 /* v45.287 · BLOQUE 3 · sección "Apariencia y herramientas" del menú móvil (tema/búsqueda/Lectura Fácil) */
 .tn-mtools{padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.13);margin-top:4px}
@@ -7161,18 +7181,18 @@ section:not(.hero) p{max-width:var(--ancho-lectura,58ch)!important}
 body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
 </style>
 <header class="topnav" id="topnav">
-  <a href="#hero" class="tn-brand" aria-label="Inicio · PLADECO Rengo">
-    <img src="escudo-rengo-blanco.svg" alt="" width="20" height="33" decoding="async">
-    <span>PLADECO Rengo</span>
+  <!-- v45.380 · [visual-logos] · Propuesta D (Claude Design): escudo municipal y logo PLADECO juntos, separados por un
+       filete. Archivos oficiales sin modificar (versiones blancas: la barra es oscura en ambos temas). -->
+  <a href="#hero" class="tn-brand" aria-label="Inicio · PLADECO Rengo · Ilustre Municipalidad de Rengo">
+    <img class="tn-logo-muni" src="escudo-rengo-blanco.svg" alt="" width="173" height="71" decoding="async">
+    <span class="tn-logo-filete" aria-hidden="true"></span>
+    <img class="tn-logo-pladeco" src="Logo-Pladeco-Blanco-560.webp" alt="" width="560" height="306" decoding="async">
+    <span class="sr-only">PLADECO Rengo</span>
   </a>
   <!-- v45.150 · Pildora PLADECO + boton Home · v45.366: badge "En construccion" retirado -->
   <div class="tn-pladeco-pill">
     <!-- v45.362 · [carga] · WebP a 70×70 (el doble de los 35 px visibles; 3.616 bytes frente a 185.797 del PNG, que queda como
          respaldo). width/height declaran la proporción real (1:1) para que el hueco reservado no cambie al cargar. -->
-    <picture>
-      <source type="image/webp" srcset="logo-pladeco-70.webp">
-      <img src="logo-pladeco.png" alt="" width="70" height="70" loading="eager" decoding="async" aria-hidden="true">
-    </picture>
     <a href="#hero" class="tn-home-btn" title="Volver al inicio del portal" aria-label="Volver al inicio del portal">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 9.5L12 2l9 7.5V20a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2V9.5z"/>
@@ -21919,6 +21939,11 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
 <footer class="footer" role="contentinfo">
   <div class="footer-inner">
     <div class="footer-brand">
+      <div class="footer-logos">
+        <img src="escudo-rengo-blanco.svg" alt="Ilustre Municipalidad de Rengo" width="173" height="71" loading="lazy" decoding="async">
+        <span class="tn-logo-filete" aria-hidden="true"></span>
+        <img src="Logo-Pladeco-Blanco-560.webp" alt="PLADECO Rengo 2025-2035" width="560" height="306" loading="lazy" decoding="async">
+      </div>
       <strong>PLADECO Rengo 2025 &#8211; 2035</strong>
       <p>El PLADECO es el principal instrumento de planificaci&#243;n de la comuna: define hacia d&#243;nde avanza Rengo en la pr&#243;xima d&#233;cada y c&#243;mo se priorizan sus recursos e inversiones. Esta versi&#243;n 2025&#8211;2035 traduce la participaci&#243;n ciudadana de las 21 unidades vecinales &#8212;urbanas y rurales&#8212; en una hoja de ruta com&#250;n para el desarrollo de Rengo.</p>
     </div>
