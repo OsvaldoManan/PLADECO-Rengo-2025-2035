@@ -60,6 +60,8 @@
     }else{
       h+='<div class="lf-borrador"><span class="lf-borrador-ico" aria-hidden="true">&#9998;</span><span>Versión preliminar. Todavía la estamos revisando con vecinos y vecinas de Rengo.</span></div>';
     }
+    /* v45.393 · salida visible: el conmutador ya no está en la barra (v45.385) */
+    h+='<p class="lf-salir-fila"><button type="button" class="lf-salir" data-lf-salir>Ver el texto completo de esta sección</button></p>';
     h+='</div>';
     return h;
   }
@@ -71,7 +73,7 @@
     }).join('');
     return '<div class="lf-fallback" role="status"><h3><span aria-hidden="true">&#9888;&#65039;</span> Esta sección todavía no está en Lectura Fácil</h3>'+
       '<p>Estamos preparando esta parte en Lectura Fácil, paso a paso.</p>'+
-      '<p>Mientras tanto, ya puedes leer en Lectura Fácil:</p><ul>'+links+'</ul></div>';
+      '<p>Mientras tanto, ya puedes leer en Lectura Fácil:</p><ul>'+links+'</ul>'+'<p class="lf-salir-fila"><button type="button" class="lf-salir" data-lf-salir>Ver el texto completo de esta sección</button></p>'+'</div>';
   }
 
   /* ── aplica/limpia el modo en una sección concreta ── */
@@ -167,6 +169,13 @@
         return;
       }
       if(e.target.closest('[data-lf-audio]')){speak();}
+      var sal=e.target.closest('[data-lf-salir]');
+      if(sal){
+        var sec=sal.closest('section');
+        var t=document.getElementById('lfToggle');
+        if(on()){if(t)t.click();else disable();}
+        if(sec)setTimeout(function(){sec.scrollIntoView({block:'start'});},60);
+      }
     });
     /* navegación: re-inyectar (auto-reparable) tras que el motor de vistas asiente la sección */
     window.addEventListener('hashchange',function(){stopAudio();if(on()&&DATA)setTimeout(function(){decorateAdapted();maybeFallback();logView();},300);});

@@ -50,10 +50,7 @@ Todos los grupos llegaron a lo mismo:
 
 **Decisiones editoriales y de privacidad (verificadas en el código):**
 
-- El borrador de SECPLAC en `gestion` muestra un correo personal de Gmail de una autora (l. 16772).
-- El «banco de objeciones» de `faq-concejo` dice estar escrito para «concejales aliados» (l. 19635).
 - La cartera BIP son 10 proyectos de ejemplo (rotulados como tales) y se muestran como KPI junto a la cartera SUBDERE real.
-- «Participa»: el reporte ciudadano y el boletín responden «te contactaremos» pero solo se guardan en el navegador; la encuesta figura activa aunque la analizada cerró el 10-12-2025; el calendario anuncia una votación de presupuesto participativo que está «en evaluación».
 - Plazos 2026 de la ruta del Concejo escritos en futuro que ya pasaron; texto legal de 60 días y aprobación por silencio a confirmar por Secretaría Municipal.
 
 **Discrepancias nuevas:** los seis grupos suman más de 80 casos, cerca de 60 sin registrar en `window.discrepanciasDatos`. Cada documento de grupo los lista con las dos vistas citadas. Registrarlos es el primer paso de implementación, sin cambiar ninguna cifra.
@@ -85,4 +82,3 @@ Pendiente (necesita contenido nuevo o decisión de SECPLAC):
 - Vista nueva «Quiénes participaron» con la tabla de procedencia por instrumento (grupo D).
 - Repartir `viz` entre Resumen y Metas; bloque «Cuatro formas de medir el dinero» en Recursos.
 - Bloques «Esta sección en breve» para las vistas anfitrionas (molde).
-- Decisiones editoriales: correo personal en el borrador SECPLAC, «concejales aliados», promesas de «Participa».
