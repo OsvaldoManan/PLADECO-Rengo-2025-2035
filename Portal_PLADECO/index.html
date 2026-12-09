@@ -14430,6 +14430,146 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
     <button class="map-ctrl-btn" onclick="setMapLayer(this,'bip')">Proyectos BIP</button>
   </div>
   <div class="map-wrap" id="mapContainer"></div>
+  <!-- ═══ v45.405 · [capas-estado] · CAPAS OFICIALES DEL ESTADO SOBRE EL MAPA ═══
+       Servicios ArcGIS REST públicos de MINVU, MOP y MINAGRI/CIREN, probados el 9-12-2026: responden sin clave
+       y permiten la lectura desde este sitio (CORS). El portal pide al servidor de cada institución la imagen del
+       área visible (export) y, al tocar el mapa, los atributos del punto (identify). No se copia ni se modifica
+       ningún dato: si un servicio no responde, la capa lo informa y el resto del mapa sigue funcionando. -->
+  <div class="ce-panel" id="capasEstado">
+    <div class="ce-head">
+      <h3 id="ceTitulo">Capas oficiales del Estado</h3>
+      <p>Activa una capa para verla sobre el mapa. Toca el mapa para leer el detalle de ese punto. Los datos se consultan en vivo en el servidor de cada institución.</p>
+    </div>
+    <div class="ce-grid" role="group" aria-labelledby="ceTitulo" id="ceLista"></div>
+    <p class="ce-agua" id="ceEscasez" aria-live="polite">Consultando decretos de escasez h&iacute;drica de la DGA&hellip;</p>
+    <p class="ce-nota">Fuentes en vivo: MINVU, IDE MINVU (Planes Reguladores, l&iacute;mites urbanos y &aacute;reas de riesgo de los instrumentos de planificaci&oacute;n territorial); MOP, Sistema de Informaci&oacute;n Territorial (DGA, DOH y Vialidad); MINAGRI, IDE MINAGRI en servidor CIREN (suelos agrol&oacute;gicos CIREN 2023 e incendios forestales CONAF 2024-2025). La informaci&oacute;n normativa vigente es la de los instrumentos oficiales publicados.</p>
+  </div>
+  <style id="capas-estado-css">
+  #capasEstado{margin:14px 0 4px;padding:18px 20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px}
+  #capasEstado .ce-head h3{margin:0 0 4px;font-size:17px;color:#0F172A}
+  #capasEstado .ce-head p{margin:0 0 12px;color:#475569;font-size:14px}
+  #capasEstado .ce-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+  #capasEstado .ce-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:10px;cursor:pointer;min-height:44px}
+  #capasEstado .ce-item:has(input:checked){border-color:#1F3864;box-shadow:inset 3px 0 0 #1F3864}
+  #capasEstado .ce-item input{margin-top:3px;width:18px;height:18px;accent-color:#1F3864;flex:none}
+  #capasEstado .ce-txt{display:flex;flex-direction:column;gap:2px;font-size:14px;color:#0F172A;line-height:1.35}
+  #capasEstado .ce-txt strong{font-weight:700}
+  #capasEstado .ce-org{font-size:13px;color:#475569}
+  #capasEstado .ce-est{font-size:13px;color:#475569}
+  #capasEstado .ce-est[data-e="error"]{color:#B91C1C}
+  #capasEstado .ce-est[data-e="ok"]{color:#166534}
+  #capasEstado .ce-agua{margin:12px 0 0;padding:10px 12px;background:#FFFFFF;border:1px solid #E2E8F0;border-left:4px solid #0E7490;border-radius:8px;color:#0F172A;font-size:14px}
+  #capasEstado .ce-nota{margin:10px 0 0;font-size:13px;color:#475569;max-width:none!important}
+  .ce-pop{font-size:13px;max-width:280px;max-height:260px;overflow:auto}
+  .ce-pop h4{margin:0 0 4px;font-size:13px;color:#1F3864}
+  .ce-pop dl{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+  .ce-pop dt{color:#475569}
+  .ce-pop dd{margin:0;color:#0F172A}
+  </style>
+  <script id="capas-estado">
+  (function(){
+    'use strict';
+    var CAPAS=[
+      {id:'prc',  n:'Plan Regulador Comunal de Rengo', org:'MINVU · IDE MINVU', u:'https://geoide.minvu.cl/server/rest/services/IPT/PRC_OHiggins/MapServer', l:'37', op:.6},
+      {id:'lim',  n:'Límite urbano', org:'MINVU · IDE MINVU', u:'https://geoide.minvu.cl/server/rest/services/IPT/Limites_Urbanos/MapServer', l:'0', op:.9},
+      {id:'rie',  n:'Áreas de riesgo de los planes reguladores', org:'MINVU · IDE MINVU', u:'https://geoide.minvu.cl/server/rest/services/IPT/IPT_AREA_RIESGO/MapServer', l:'0,2', op:.75},
+      {id:'apr',  n:'Agua Potable Rural', org:'MOP · Dirección de Obras Hidráulicas', u:'https://rest-sit.mop.gob.cl/arcgis/rest/services/DOH/APR/MapServer', l:'0', op:1},
+      {id:'hid',  n:'Estaciones hidrométricas', org:'MOP · Dirección General de Aguas', u:'https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Red_Hidrometrica/MapServer', l:'0', op:1},
+      {id:'vial', n:'Red vial', org:'MOP · Dirección de Vialidad', u:'https://rest-sit.mop.gob.cl/arcgis/rest/services/VIALIDAD/Red_Vial_Chile/MapServer', l:null, op:.9},
+      {id:'sue',  n:'Suelos agrológicos (CIREN 2023)', org:'MINAGRI · CIREN', u:'https://esri.ciren.cl/server/rest/services/IDEMINAGRI/SUELOS_AGROLOGICOS/MapServer', l:'4', op:.55},
+      {id:'inc',  n:'Incendios forestales 2024-2025', org:'MINAGRI · CONAF (IDE MINAGRI)', u:'https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INCENDIOS/MapServer', l:'0,2', op:1}
+    ];
+    var OCULTOS=/^(objectid|fid|gid|mslink|shape.*|st_area.*|st_length.*|globalid|id_ide|utm_.*|x|y)$/i;
+    var activas={}, mapa=null;
+
+    function lista(){
+      var el=document.getElementById('ceLista'); if(!el||el.childElementCount) return;
+      el.innerHTML=CAPAS.map(function(c){
+        return '<label class="ce-item"><input type="checkbox" data-capa="'+c.id+'"><span class="ce-txt"><strong>'+c.n+'</strong><span class="ce-org">'+c.org+'</span><span class="ce-est" id="ceEst-'+c.id+'" aria-live="polite"></span></span></label>';
+      }).join('');
+      el.addEventListener('change',function(ev){
+        var cb=ev.target; if(!cb||!cb.dataset||!cb.dataset.capa) return;
+        var c=CAPAS.filter(function(x){return x.id===cb.dataset.capa;})[0];
+        if(cb.checked) activar(c); else desactivar(c);
+      });
+    }
+    function estado(c,txt,e){var s=document.getElementById('ceEst-'+c.id); if(s){s.textContent=txt; s.setAttribute('data-e',e||'');}}
+
+    function urlExport(c){
+      var b=mapa.getBounds(), z=mapa.getSize();
+      var sw=L.CRS.EPSG3857.project(b.getSouthWest()), ne=L.CRS.EPSG3857.project(b.getNorthEast());
+      return c.u+'/export?bbox='+[sw.x,sw.y,ne.x,ne.y].map(function(v){return v.toFixed(1);}).join(',')+
+        '&bboxSR=3857&imageSR=3857&size='+z.x+','+z.y+'&dpi=96&format=png32&transparent=true&f=image'+(c.l?'&layers=show:'+c.l:'');
+    }
+    function pintar(c){
+      var a=activas[c.id]; if(!a||!mapa) return;
+      var b=mapa.getBounds(), ov=L.imageOverlay(urlExport(c),b,{opacity:c.op,interactive:false,zIndex:400});
+      var tic=++a.tic; estado(c,'Cargando…');
+      ov.on('load',function(){ if(tic!==a.tic||!activas[c.id]){mapa.removeLayer(ov);return;} if(a.ov) mapa.removeLayer(a.ov); a.ov=ov; estado(c,'Visible en el mapa','ok'); });
+      ov.on('error',function(){ if(tic!==a.tic) return; mapa.removeLayer(ov); estado(c,'El servicio de la institución no respondió. Intenta más tarde.','error'); });
+      ov.addTo(mapa);
+    }
+    function activar(c){ activas[c.id]={tic:0,ov:null}; pintar(c); }
+    function desactivar(c){ var a=activas[c.id]; if(a&&a.ov) mapa.removeLayer(a.ov); delete activas[c.id]; estado(c,''); }
+    function repintar(){ CAPAS.forEach(function(c){ if(activas[c.id]) pintar(c); }); }
+
+    function esc(t){return String(t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+    function consultar(ev){
+      var ids=Object.keys(activas); if(!ids.length) return;
+      var b=mapa.getBounds(), z=mapa.getSize();
+      var ext=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',');
+      var pop=L.popup({maxWidth:300}).setLatLng(ev.latlng).setContent('<div class="ce-pop">Consultando…</div>').openOn(mapa);
+      Promise.all(ids.map(function(id){
+        var c=CAPAS.filter(function(x){return x.id===id;})[0];
+        var u=c.u+'/identify?geometry='+ev.latlng.lng.toFixed(6)+','+ev.latlng.lat.toFixed(6)+'&geometryType=esriGeometryPoint&sr=4326&layers='+(c.l?'visible:'+c.l:'visible')+
+          '&tolerance=5&mapExtent='+ext+'&imageDisplay='+z.x+','+z.y+',96&returnGeometry=false&f=json';
+        return fetch(u).then(function(r){return r.json();}).then(function(d){return {c:c,r:(d&&d.results)||[]};}).catch(function(){return {c:c,r:null};});
+      })).then(function(res){
+        var h='';
+        res.forEach(function(x){
+          if(x.r===null){ h+='<h4>'+esc(x.c.n)+'</h4><p>El servicio no respondió.</p>'; return; }
+          x.r.slice(0,2).forEach(function(f){
+            var at=f.attributes||{}, filas='';
+            Object.keys(at).forEach(function(k){ var v=at[k]; if(OCULTOS.test(k)||v===null||v===''||v==='Null'||/^(Polygon|Point|Polyline)$/.test(v)) return; if(filas.split('<dt>').length>8) return; filas+='<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>'; });
+            h+='<h4>'+esc(x.c.n)+'</h4><dl>'+filas+'</dl>';
+          });
+        });
+        pop.setContent('<div class="ce-pop">'+(h||'Sin información de las capas activas en este punto.')+'</div>');
+      });
+    }
+
+    function escasez(){
+      var el=document.getElementById('ceEscasez'); if(!el) return;
+      var u='https://rest-sit.mop.gob.cl/arcgis/rest/services/DGA/Decretos_Escasez_Hidrica/MapServer/0/query?where=1%3D1&geometry=-70.862,-34.407&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=NUM_DECRETO,ANO_DECRETO,FECHA_DECRETO,FT_DECRETO,FT_CADUCIDAD,TERRITORIO,NOM_TERRITORIO,VIGENTE&returnGeometry=false&f=json'; /* sin orderByFields: este servicio responde 400 con él */
+      fetch(u).then(function(r){return r.json();}).then(function(d){
+        if(!d||d.error||!d.features) throw new Error('consulta');
+        var f=d.features.map(function(x){return x.attributes;}).sort(function(x,y){return (y.FECHA_DECRETO||0)-(x.FECHA_DECRETO||0);});
+        if(!f.length){ el.textContent='Escasez hídrica (DGA): no hay decretos registrados para Rengo.'; return; }
+        var vig=f.filter(function(a){return String(a.VIGENTE).toUpperCase()==='SI'||String(a.VIGENTE).toUpperCase()==='SÍ';});
+        var ult=f[0];
+        el.innerHTML='<strong>Escasez hídrica (DGA, consulta en vivo):</strong> '+(vig.length?
+          'Rengo está dentro de '+vig.length+' decreto'+(vig.length>1?'s':'')+' vigente'+(vig.length>1?'s':'')+' (n.º '+vig.map(function(a){return a.NUM_DECRETO+'/'+a.ANO_DECRETO;}).join(', ')+').':
+          'sin decreto vigente. Registro histórico: '+f.length+' decretos que abarcaron Rengo; el último, n.º '+ult.NUM_DECRETO+'/'+ult.ANO_DECRETO+' ('+esc(ult.TERRITORIO)+' '+esc(ult.NOM_TERRITORIO)+'), rigió del '+ult.FT_DECRETO+' al '+ult.FT_CADUCIDAD+'.');
+      }).catch(function(){ el.textContent='Escasez hídrica (DGA): el servicio no respondió; intenta más tarde.'; });
+    }
+
+    var intentos=0;
+    function iniciar(){
+      lista();
+      if(typeof mapInstance==='undefined'||!mapInstance||!mapInstance.getBounds){ if(++intentos<600) setTimeout(iniciar,500); return; }
+      if(mapa) return; mapa=mapInstance;
+      /* la retícula de «Explora tu territorio» mueve el mapa a su columna: el panel va justo debajo del mapa, antes de la nota metodológica */
+      (function ubicar(n){ var pn=document.getElementById('capasEstado'), mc=document.getElementById('mapContainer');
+        if(!pn||!mc) return;
+        if(mc.parentElement&&mc.parentElement.classList.contains('et-col-mapa')){ if(pn.previousElementSibling!==mc) mc.parentElement.insertBefore(pn,mc.nextSibling); }
+        else if(n<40) setTimeout(function(){ubicar(n+1);},250);
+      })(0);
+      mapa.on('moveend',repintar); mapa.on('click',consultar);
+      escasez();
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+  })();
+  </script>
   <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuentes:</strong> INE, Censo Nacional de Poblaci&oacute;n y Vivienda 2024 &bull; Instituto Geogr&aacute;fico Militar (IGM) &bull; Municipalidad de Rengo, Catastro de Unidades Vecinales &bull; SECPLA Rengo, Cartograf&iacute;a Comunal 2025</div>
 </section>
 

@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.12
+// PLADECO Rengo 2025-2035 · Service Worker v70.13
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.13: v45.405 - [capas-estado] «Explora tu territorio» suma 8 capas oficiales consultadas en vivo: Plan Regulador Comunal de Rengo, límite urbano y áreas de riesgo (MINVU), Agua Potable Rural, estaciones hidrométricas y red vial (MOP), suelos agrológicos e incendios forestales 2024-2025 (MINAGRI/CIREN/CONAF); al tocar el mapa se leen los atributos del punto, y un aviso informa en vivo los decretos de escasez hídrica de la DGA para Rengo
 // v70.12: v45.404 - [rutas-claro] «El portal en 60 segundos» pasa de franja azul noche a fondo blanco con tarjetas claras, como el resto de la portada
 // v70.11: v45.403 - [pdf-web] Las 24 presentaciones livianas pasan a la carpeta PDF-web: la exclusión de Presentaciones en _config.yml también dejaba fuera Presentaciones-web, y los nombres con tilde quedan en la forma Unicode que usan los enlaces
 // v70.10: v45.402 - [seguimiento-indicadores] [historia-clara] [movil] [rendimiento] [pdf-web] [fecha-portada] Indicadores institucionales I-1 a I-10 leen la planilla de SECPLAC; tarjetas de Historia en claro; botones de 44 px y rótulos de 13 px en celular; la auditoría de lectura deja de repetirse sin fin y las respuestas del asistente se cargan al abrirlo; las 24 presentaciones en versión web (188 MB en vez de 1,57 GB) que se abren en el navegador; la portada muestra la fecha real de publicación
 // v70.09: v45.401 - [auditoria-lectura] Auditoría de contraste y lectura, pasos 1 a 6: ningún texto bajo el mínimo de contraste (sin opacidad sobre texto), tarjetas ODS con nombre legible y ODS 14 marcado «Sin acciones del plan», texto mínimo de 13 px y párrafos de 16 px en computador, rótulos sin mayúsculas forzadas, cabecera más corta y detalle plegable en las vistas de más de 4.000 palabras. No cambia textos ni cifras.
-// v70.08: v45.400 - [contraste] [distribucion] Texto legible en los 6 bloques oscuros que habían quedado con texto oscuro (Participa, Espacios públicos, citas, Contexto, Historia) y en 15 textos de color (nube de sueños, cronograma, filtros, botones); todo el portal en la columna de 1120 px de la portada y texto de tarjetas a 38em para no dejar media caja vacía
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.12';
-const RELEASE='v45.404'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.13';
+const RELEASE='v45.405'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -165,7 +165,8 @@ self.addEventListener('fetch',function(e){
      stale-while-revalidate y la network falla, devuelve undefined y
      rompe la respuesta. Dejarlas pasar directo a network. */
   var EXTERNAL_API_HOSTS=['api.open-meteo.com','air-quality-api.open-meteo.com','script.google.com','script.googleusercontent.com',
-    /* v45.366 · [fuentes-publicas] datos abiertos del Estado, siempre frescos */ 'datos.gob.cl','esri.ciren.cl','geoide.minvu.cl'];
+    /* v45.366 · [fuentes-publicas] datos abiertos del Estado, siempre frescos */ 'datos.gob.cl','esri.ciren.cl','geoide.minvu.cl',
+    /* v45.405 · [capas-estado] servicios de mapas del MOP, consultados en vivo */ 'rest-sit.mop.gob.cl'];
   /* v45.394 · [seguimiento] planilla de SECPLAC (Google Sheets publicado o seguimiento/*.csv): siempre fresca */
   if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/PDF-web/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
     return;
