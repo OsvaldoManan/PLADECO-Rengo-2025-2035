@@ -7530,7 +7530,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     S(hero.querySelector('.hero-brand'),'margin-bottom','4px');
     S(hero.querySelector('h1'),'margin-bottom','10px');
     var sub=hero.querySelector('.sub');
-    S(sub,'max-width','680px');S(sub,'margin','8px auto 16px');
+    S(sub,'max-width','680px');S(sub,'margin','8px 0 16px'); /* v45.398 · [portada-puertas] · alineado a la izquierda, como el título */
     var st=hero.querySelector('.hero-stats');
     S(st,'margin-top','14px');S(st,'gap','16px');
     if(st){Array.prototype.forEach.call(st.children,function(c){S(c,'flex','1 1 150px');});}
@@ -7736,10 +7736,11 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
         <p class="sub">Conoce las prioridades de Rengo, explora tu territorio y consulta c&oacute;mo se proyecta el desarrollo de la comuna. Este portal re&uacute;ne el diagn&oacute;stico, los seis ejes estrat&eacute;gicos y las acciones del plan, con sus fuentes abiertas a consulta.</p>
         <p class="hero-estado" id="heroEstado" hidden></p>
         <div class="hero-cta"><!-- v45.356 · [sistema-visual] · §2.32 · niveles comunes (sólido / contorno sobre oscuro); mismos destinos -->
-          <a class="hcta btn btn--solido btn--sobre-oscuro" href="#matriz">Conocer el plan
-            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-target"></use></svg></a>
-          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#mapa">Explorar mi territorio</a>
-          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#cronograma-gantt">Consultar avances</a>
+          <!-- v45.398 · [portada-puertas] · Propuesta E6: los tres botones pasan a ser puertas con una línea que dice qué hay
+               detrás. Mismos destinos y mismos nombres; las líneas describen la vista de destino tal como es hoy. -->
+          <a class="hcta btn btn--solido btn--sobre-oscuro" href="#matriz"><span class="hcta-tit">Conocer el plan</span><span class="hcta-desc">Los ejes del plan, sus objetivos y sus acciones.</span></a>
+          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#mapa"><span class="hcta-tit">Explorar mi territorio</span><span class="hcta-desc">Tu barrio o localidad en el mapa, con sus datos.</span></a>
+          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#cronograma-gantt"><span class="hcta-tit">Consultar avances</span><span class="hcta-desc">Cronograma del proceso de elaboración del plan.</span></a>
         </div>
         <button class="hero-search" type="button" onclick="if(typeof openCmdPalette==='function')openCmdPalette()" aria-label="Buscar en el portal">
           <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg>
@@ -41058,17 +41059,20 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
     var host=canvas.closest('figure,.viz-card,.sv-chart-card,.sv-chart-box,.chart-card,.chart-box,.mbht-card,.prosp-card')||canvas.parentElement;
     var wrap=document.createElement('div'); wrap.className='chart-data-wrap';
     var btn=document.createElement('button'); btn.type='button'; btn.className='chart-data-btn'; btn.setAttribute('aria-expanded','false');
-    btn.innerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> <span class="cdb-txt">Ver datos</span>';
+    btn.innerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> <span class="cdb-txt">Ver los datos en una tabla</span>';
     var panel=document.createElement('div'); panel.className='chart-data-panel'; panel.hidden=true;
     panel.innerHTML=tableHTML(m,title);
     var csvBtn=document.createElement('button'); csvBtn.type='button'; csvBtn.className='chart-csv-btn'; csvBtn.textContent='Descargar CSV';
     panel.appendChild(csvBtn);
-    btn.addEventListener('click',function(){ var show=panel.hidden; panel.hidden=!show; btn.setAttribute('aria-expanded',''+show); btn.querySelector('.cdb-txt').textContent=show?'Ocultar datos':'Ver datos'; });
+    btn.addEventListener('click',function(){ var show=panel.hidden; panel.hidden=!show; btn.setAttribute('aria-expanded',''+show); btn.querySelector('.cdb-txt').textContent=show?'Ocultar la tabla':'Ver los datos en una tabla'; });
     csvBtn.addEventListener('click',function(){ try{ var blob=new Blob(['﻿'+csv(m)],{type:'text/csv;charset=utf-8'});
       var url=URL.createObjectURL(blob); var a=document.createElement('a'); a.href=url; a.download=(title.slice(0,45).replace(/[^\w\sáéíóúñ-]+/gi,'').trim().replace(/\s+/g,'_')||'datos')+'.csv';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url);},1500); }catch(e){} });
     wrap.appendChild(btn); wrap.appendChild(panel);
-    if(host&&host.parentElement) host.parentElement.insertBefore(wrap, host.nextSibling); else (canvas.parentElement||document.body).appendChild(wrap);
+    /* v45.398 · [graficos-sin-color] · Propuesta E4: el botón va siempre al pie de la tarjeta del gráfico (dentro de ella).
+       Antes se insertaba como hermano de la tarjeta y, en las rejillas .viz-row, ocupaba una celda y desplazaba los gráficos. */
+    if(host&&host!==canvas.parentElement&&host.matches&&host.matches('figure,.viz-card,.sv-chart-card,.sv-chart-box,.chart-card,.chart-box,.mbht-card,.prosp-card')) host.appendChild(wrap);
+    else { var cont=canvas.parentElement; if(cont&&cont.parentNode) cont.parentNode.insertBefore(wrap, cont.nextSibling); else document.body.appendChild(wrap); }
   }
   function run(){ try{ document.querySelectorAll('canvas').forEach(enhance); }catch(e){} }
   window.addEventListener('load',function(){setTimeout(run,2000);});
@@ -44287,6 +44291,9 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
   }
   var seq=0;
   function montar(){
+    /* v45.398 · [graficos-sin-color] · Propuesta E4: retirado. Repetía el botón «Ver datos» de v45.246 (.chart-data-wrap,
+       que además ofrece CSV) en cada gráfico; queda un solo botón por gráfico. */
+    return;
     try{
       [].forEach.call(document.querySelectorAll('canvas'),function(cv){
         if(cv.__gdt) return;
@@ -48202,6 +48209,169 @@ body.pv-on,html:has(> body.pv-on){background:var(--c-fondo)!important}
 /* el verde #15803D sobre el tinte de la insignia queda bajo 4,5:1: ahí va el verde oscuro */
 html body:not(.dark) .sec-header .badge--primary{color:#14532D!important}
 </style>
+<!-- ═══ v45.398 · [menu-columnas] [graficos-sin-color] [portada-puertas] · PROPUESTA E, ETAPAS E3, E4 Y E6 ═══
+     E3 · Menú de capítulos en columnas: en escritorio, los menús con más de un capítulo (Diagnóstico, Planificación,
+          Cierre) se abren anchos, un capítulo por columna, con un buscador dentro (Diagnóstico y Planificación) y la
+          sección actual marcada «Estás aquí» (usa el aria-current que ya pone el motor de vistas). Nombres sin cambios.
+     E4 · Gráficos que se entienden sin color: un gráfico de barras de una sola serie que pinta cada barra de un color
+          distinto (7 o más barras, casi todas de color diferente, como «Volumen de respuestas por dirección», 23 colores)
+          pasa a un solo color: todas las barras miden lo mismo. Los gráficos cuyos colores significan algo (semáforo,
+          ejes, Rengo frente a otros, colores oficiales de los ODS) no cumplen la condición y no cambian. Además queda un solo botón «Ver los datos en
+          una tabla» por gráfico, al pie de su tarjeta (ver v45.246 y v45.3xx más arriba). No cambian cifras ni rótulos.
+     E6 · Portada: la foto aérea de Rengo pasa a ser el fondo de la portada, con un velo oscuro de al menos 55 % detrás
+          del texto (regla de Propuesta D para el logo blanco sobre foto). Los tres botones pasan a ser tres puertas con
+          una línea que dice qué hay detrás. Título, texto, estado y destinos sin cambios. -->
+<style id="propuesta-e346">
+/* ── E3 · menú en columnas ── */
+@media(min-width:900px){
+  .tn-drop.tn-drop-macro.tn-drop-cols{display:none;width:min(calc(var(--cols,3) * 258px + 16px),calc(100vw - 32px));padding:10px 8px 8px}
+  .tn-tab.open .tn-drop.tn-drop-macro.tn-drop-cols{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));column-gap:6px;align-content:start}
+  .tn-drop-cols>.tn-drop-buscar,.tn-drop-cols>.tn-drop-vacio{grid-column:1/-1}
+  .tn-drop-cols .tn-drop-group{border-bottom:0;padding:4px 2px 2px;border-left:1px solid var(--border,#E2E8F0);padding-left:6px}
+  .tn-drop-cols .tn-drop-group:first-of-type{border-left:0;padding-left:2px}
+  .tn-drop-cols .tn-drop-group-head{text-transform:none;letter-spacing:0;font-size:13.5px;color:#0F172A;padding:4px 8px 8px}
+  .tn-drop-cols .tn-drop-group-head .tn-drop-group-num{background:color-mix(in srgb,var(--mc) 14%,transparent)}
+}
+.tn-drop-buscar{display:flex;align-items:center;gap:8px;margin:0 4px 8px;padding:0 12px;min-height:44px;border:1.5px solid var(--border,#CBD5E1);border-radius:10px;background:#fff}
+.tn-drop-buscar:focus-within{border-color:#1F3864}
+.tn-drop-buscar .ico{width:17px;height:17px;color:#475569;flex:none}
+.tn-drop-buscar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#0F172A;padding:10px 0}
+.tn-drop-buscar input::placeholder{color:#64748B}
+.tn-drop-vacio{margin:4px 12px 10px;font-size:13.5px;color:#475569}
+.tn-drop a[aria-current="page"]{background:#EEF2F8;color:#1F3864;box-shadow:inset 3px 0 0 #1F3864}
+.tn-drop a[aria-current="page"]::after{content:"Estás aquí";margin-left:auto;flex:none;font-size:11.5px;font-weight:600;color:#1F3864;background:#fff;border:1px solid #C7D2E3;border-radius:999px;padding:1px 8px}
+.tn-drop a.tn-oculto,.tn-drop-group.tn-oculto{display:none!important}
+
+/* ── E4 · un solo botón de datos, al pie de la tarjeta ── */
+.viz-card>.chart-data-wrap,figure>.chart-data-wrap,.chart-card>.chart-data-wrap,.chart-box>.chart-data-wrap,.sv-chart-card>.chart-data-wrap,.sv-chart-box>.chart-data-wrap,.mbht-card>.chart-data-wrap,.prosp-card>.chart-data-wrap{margin:12px 0 0}
+
+/* ── E6 · portada: la comuna primero, tres puertas ── */
+html body:not(#mv) #hero .hero-content{position:relative;overflow:hidden;isolation:isolate;background:#0F172A!important;padding:0!important;border-radius:16px}
+html body:not(#mv) #hero .hero-grid{display:block!important;position:relative;z-index:1;padding:44px 48px 46px}
+html body:not(#mv) #hero .hero-col-img{position:absolute!important;inset:0;z-index:-1;margin:0!important;padding:0!important;width:auto!important;height:auto!important;display:block!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html body:not(#mv) #hero .hero-col-img picture,html body:not(#mv) #hero .hero-col-img img{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:50% 58%;border-radius:0!important;box-shadow:none!important;aspect-ratio:auto!important}
+/* velo: nunca menos de 55 % de opacidad detrás del texto; más denso a la izquierda y abajo, donde están el texto y las puertas */
+html body:not(#mv) #hero .hero-col-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,23,42,.88) 0%,rgba(15,23,42,.74) 48%,rgba(15,23,42,.56) 100%),linear-gradient(0deg,rgba(15,23,42,.55) 0%,rgba(15,23,42,0) 45%)}
+html body:not(#mv) #hero .hero-col-img figcaption{position:absolute;right:14px;bottom:10px;z-index:1;margin:0!important;font-size:12px!important;color:rgba(255,255,255,.86)!important;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+html body:not(#mv) #hero .hero-col-txt{max-width:none!important;width:auto!important}
+html body:not(#mv) #hero .hero-col-txt>:not(.hero-cta){max-width:660px}
+html body:not(#mv) #hero .hero-title{font-size:clamp(34px,4.4vw,56px)!important;line-height:1.08!important}
+html body:not(#mv) #hero .hero-cta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0 22px!important;width:100%;max-width:none!important}
+html body:not(#mv) #hero .hero-cta .hcta{display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:6px;min-height:104px;padding:18px 20px!important;white-space:normal!important;text-align:left;border-radius:12px!important;background:rgba(15,23,42,.62)!important;border:1.5px solid rgba(255,255,255,.42)!important;color:#fff!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .15s,border-color .15s}
+html body:not(#mv) #hero .hero-cta .hcta.btn--solido{background:#15803D!important;border-color:#15803D!important}
+html body:not(#mv) #hero .hero-cta .hcta:hover{background:rgba(15,23,42,.82)!important;border-color:#fff!important}
+html body:not(#mv) #hero .hero-cta .hcta.btn--solido:hover{background:#166534!important;border-color:#166534!important}
+html body:not(#mv) #hero .hcta-tit{font-family:Poppins,system-ui,sans-serif;font-size:18px;font-weight:600;line-height:1.25}
+html body:not(#mv) #hero .hcta-desc{font-size:14.5px;font-weight:400;line-height:1.4;color:rgba(255,255,255,.9)}
+@media(max-width:860px){
+  html body:not(#mv) #hero .hero-grid{padding:30px 22px 44px}
+  html body:not(#mv) #hero .hero-cta{grid-template-columns:1fr;gap:10px}
+  html body:not(#mv) #hero .hero-cta .hcta{min-height:0;padding:14px 16px!important}
+  html body:not(#mv) #hero .hero-col-img::after{background:rgba(15,23,42,.74)}
+}
+@media print{html body:not(#mv) #hero .hero-col-img{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  /* ── E3 · menú en columnas con buscador ── */
+  function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function prepararMenu(){
+    var drops=document.querySelectorAll('#tnTabs .tn-drop-macro');
+    if(!drops.length)return false;
+    [].forEach.call(drops,function(drop){
+      if(drop.__e3)return; drop.__e3=true;
+      var grupos=drop.querySelectorAll('.tn-drop-group'), enlaces=drop.querySelectorAll('a');
+      if(grupos.length<2)return;
+      drop.classList.add('tn-drop-cols'); drop.style.setProperty('--cols',grupos.length);
+      var tab=drop.closest('.tn-tab'), btn=tab&&tab.querySelector('.tn-tab-btn');
+      var nombre=btn?btn.textContent.replace(/^\s*\d+\s*/,'').replace(/[▾\s]+$/,'').trim():'este menú';
+      /* clics dentro del menú (buscador, encabezados) no lo cierran; los enlaces sí */
+      drop.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('a')))e.stopPropagation();});
+      if(enlaces.length<8)return;
+      var caja=document.createElement('div'); caja.className='tn-drop-buscar';
+      caja.innerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg>'+
+        '<input type="search" autocomplete="off" spellcheck="false">';
+      var inp=caja.querySelector('input'); inp.placeholder='Buscar en '+nombre; inp.setAttribute('aria-label','Buscar una sección en '+nombre);
+      var vacio=document.createElement('p'); vacio.className='tn-drop-vacio'; vacio.hidden=true; vacio.setAttribute('role','status');
+      drop.insertBefore(vacio,drop.firstChild); drop.insertBefore(caja,drop.firstChild);
+      function filtrar(){
+        var q=norm(inp.value).trim(), hay=0;
+        [].forEach.call(grupos,function(g){
+          var vis=0;
+          [].forEach.call(g.querySelectorAll('a'),function(a){var ok=!q||norm(a.textContent).indexOf(q)>=0;a.classList.toggle('tn-oculto',!ok);if(ok)vis++;});
+          g.classList.toggle('tn-oculto',!vis); hay+=vis;
+        });
+        vacio.hidden=!!hay; vacio.textContent=hay?'':'Ninguna sección de '+nombre+' tiene «'+inp.value.trim()+'» en su nombre.';
+      }
+      inp.addEventListener('input',filtrar);
+      inp.addEventListener('keydown',function(e){
+        if(e.key==='ArrowDown'||e.key==='Enter'){var a=[].filter.call(drop.querySelectorAll('a'),function(x){return !x.classList.contains('tn-oculto');})[0];if(a){e.preventDefault();if(e.key==='Enter')a.click();else a.focus();}}
+      });
+      if(btn)btn.addEventListener('click',function(){if(inp.value){inp.value='';filtrar();}});
+    });
+    /* que el menú ancho no se salga de la pantalla */
+    [].forEach.call(document.querySelectorAll('#tnTabs .tn-tab'),function(tab){
+      var b=tab.querySelector('.tn-tab-btn'), d=tab.querySelector('.tn-drop-cols'); if(!b||!d||b.__e3pos)return; b.__e3pos=true;
+      b.addEventListener('click',function(){
+        d.style.left='0px'; d.style.right='auto';
+        requestAnimationFrame(function(){
+          if(!tab.classList.contains('open'))return;
+          var r=d.getBoundingClientRect(), m=16, dx=0;
+          if(r.right>innerWidth-m)dx=innerWidth-m-r.right;
+          if(r.left+dx<m)dx=m-r.left;
+          d.style.left=dx+'px';
+        });
+      });
+    });
+    return true;
+  }
+  /* «Estás aquí»: la vista abierta es la sección del menú que hoy se ve en pantalla */
+  function marcarActual(){
+    var links=document.querySelectorAll('#tnTabs .tn-drop a[href^="#"]'), actual=null;
+    for(var i=0;i<links.length;i++){
+      var id=links[i].getAttribute('href').slice(1), el=id&&document.getElementById(id);
+      if(!actual&&el&&el.getClientRects().length&&!el.closest('.pv-hidden'))actual=links[i];
+    }
+    for(var j=0;j<links.length;j++){ if(links[j]===actual)links[j].setAttribute('aria-current','page'); else if(links[j].getAttribute('aria-current')==='page')links[j].removeAttribute('aria-current'); }
+  }
+  window.addEventListener('hashchange',function(){setTimeout(marcarActual,350);});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tnTabs .tn-tab-btn'))marcarActual();},true);
+  /* la barra se reconstruye (motor de vistas, reorganización): se vuelve a preparar cada vez que cambia */
+  function vigilar(){
+    var t=document.getElementById('tnTabs'); if(!t)return false;
+    prepararMenu(); marcarActual();
+    if(window.MutationObserver)new MutationObserver(function(){prepararMenu();marcarActual();}).observe(t,{childList:true});
+    return true;
+  }
+  if(!vigilar())document.addEventListener('DOMContentLoaded',vigilar,{once:true});
+
+  /* ── E4 · barras de una sola serie con un color por barra → un solo color ── */
+  var COLOR_MEDIDA='#1F3864';
+  function unColor(chart){
+    try{
+      var tipo=chart.config.type; if(tipo!=='bar')return;
+      var dss=chart.data&&chart.data.datasets; if(!dss||dss.length!==1)return;
+      var ds=dss[0], bg=ds.backgroundColor, n=(ds.data||[]).length;
+      if(ds.type&&ds.type!=='bar')return;
+      if(!Array.isArray(bg)||n<7||bg.length<n)return;
+      if(!bg.every(function(c){return typeof c==='string';}))return;
+      /* los ODS tienen colores oficiales de Naciones Unidas: ahí el color identifica al objetivo y se conserva */
+      if((chart.data.labels||[]).some(function(l){return /^\s*ODS\b/i.test(String(l));}))return;
+      var distintos={}; bg.slice(0,n).forEach(function(c){distintos[c.replace(/\s+/g,'').toLowerCase()]=1;});
+      if(Object.keys(distintos).length<Math.ceil(n*0.8))return;
+      ds.__e4Orig=bg; ds.backgroundColor=COLOR_MEDIDA;
+      if(Array.isArray(ds.borderColor))ds.borderColor=COLOR_MEDIDA;
+      if(Array.isArray(ds.hoverBackgroundColor))ds.hoverBackgroundColor='#2B4C82';
+      (window.graficosUnColor=window.graficosUnColor||[]).push(chart.canvas&&chart.canvas.id||'(sin id)');
+    }catch(_){}
+  }
+  var plugin={id:'e4UnColor',beforeInit:unColor,beforeUpdate:unColor};
+  if(window.Chart&&Chart.register){try{Chart.register(plugin);}catch(_){}}
+  else window.addEventListener('load',function(){if(window.Chart&&Chart.register){try{Chart.register(plugin);}catch(_){}}});
+})();
+</script>
+
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
      de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
