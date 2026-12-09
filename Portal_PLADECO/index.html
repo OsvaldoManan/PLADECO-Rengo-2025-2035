@@ -23842,8 +23842,9 @@ function renderTagCloud(){
   const maxW=Math.max(...SUENOS.map(s=>s.w));
   el.innerHTML=SUENOS.map(s=>{
     const size=14+Math.round((s.w/maxW)*24);
-    const opacity=0.6+(s.w/maxW)*0.4;
-    return `<span class="tag" style="font-size:${size}px;color:${s.c};opacity:${opacity};background:${s.c}11">${s.t}</span>`;
+    /* v45.400 · [contraste] · sin opacidad variable (bajaba el contraste a 2:1) y el color de cada sueño
+       oscurecido hacia el azul noche para llegar a 4,5:1 sobre su tinte; el tamaño sigue indicando el peso */
+    return `<span class="tag" style="font-size:${size}px;color:color-mix(in srgb,${s.c} 55%,#0F172A);background:${s.c}11">${s.t}</span>`;
   }).join('');
 }
 
@@ -48395,6 +48396,50 @@ html body .pv-portada-head{background:transparent!important;border:0!important;b
 html body .pv-portada-head h2{color:#0F172A!important;font-size:clamp(24px,2.6vw,32px)!important;margin:0!important}
 html body:not(#mv) .pv-portada-head p{color:#475569!important;font-size:16px!important;margin-top:6px!important}
 @media (max-width:900px){html body .pv-portada > .pv-portada-head,html body .pv-portada > .pv-parte{padding-left:20px!important;padding-right:20px!important}html body .pv-portada-head{margin-top:24px!important}html body .pv-portada > .pv-parte{padding-top:32px!important;padding-bottom:36px!important}}
+</style>
+<!-- ═══ v45.400 · [contraste] · TEXTO LEGIBLE SOBRE CADA FONDO DEL PORTAL CLARO ═══
+     Medido texto por texto en las 106 secciones (WCAG AA: 4,5:1, o 3:1 en texto grande). Con el portal siempre claro
+     (v45.395) el color de texto global pasó a azul noche, y los bloques que conservan fondo oscuro heredaron ese texto
+     oscuro: quedaban ilegibles (1:1 a 2:1). Aquí esos bloques vuelven a texto claro, y los textos de color sobre
+     blanco o sobre barras de color se oscurecen hasta pasar el umbral. Textos y cifras sin cambios. -->
+<style id="contraste">
+/* bloques de fondo oscuro: texto claro */
+html body #encuesta .encuesta-cta-content h2,html body #encuesta .encuesta-cta-content h2 span{color:#FFFFFF!important}
+html body #encuesta .encuesta-cta-content p,html body #encuesta .encuesta-cta-content p abbr{color:#E2E8F0!important}
+html body .ict-hero .ict-h-title{color:#FFFFFF!important}
+html body .ict-hero .ict-h-sub{color:#E2E8F0!important}
+html body .contexto-header h2{color:#FFFFFF!important}
+html body .hist-card--highlight .hist-stat span,html body .hist-card--highlight .hist-stat abbr{color:#CBD5E1!important}
+/* citas destacadas: el degradado terminaba en naranja (#F5921D), donde el texto blanco no llega a 3:1;
+   pasa a azul noche con el naranja como filete */
+html body .arg-quote,html body .quote-block{background:linear-gradient(135deg,#0C1F36,#1F3864)!important;border-left:4px solid #F5921D!important}
+html body .arg-quote p,html body .quote-block p{color:#FFFFFF!important}
+/* botones y etiquetas con texto blanco sobre verde o naranja claros */
+html body #mbht-bienestar .mbht-dim-btn.active{background:#15803D!important;border-color:#15803D!important;color:#FFFFFF!important}
+html body #ict-espacios-publicos a[download][style*="223, 129, 25"]{background:#B45309!important;color:#FFFFFF!important}
+html body .fuente-info-badge{background:#15803D!important;color:#FFFFFF!important}
+html body .hz-codename{background:rgba(15,23,42,.38)!important;color:#FFFFFF!important}
+/* barras del cronograma: un velo oscuro bajo el rótulo blanco (de 3,2:1 a más de 5:1), el color de cada proceso se mantiene */
+html body .cg-bar::before{content:"";position:absolute;inset:0;background:rgba(15,23,42,.3);border-radius:inherit;pointer-events:none}
+html body .cg-bar-txt{position:relative;z-index:1}
+/* filtros de la red de gobernanza: texto oscuro; el color de cada tipo queda en el borde */
+html body #sna-gobernanza .gob-chip:not(.active){color:#0F172A!important}
+html body #encuesta .encuesta-cta-btn{background:#15803D!important;color:#FFFFFF!important}
+/* botón «volver arriba» (azul noche): el porcentaje de avance en gris claro */
+html body .btt-pct{color:#E2E8F0!important}
+/* «Imprimir» sobre la franja verde oscura de Bienestar Territorial */
+html body #mbht-bienestar .sec-print-btn{color:#FFFFFF!important;border-color:rgba(255,255,255,.6)!important}
+</style>
+<!-- ═══ v45.400 · [distribucion] · COLUMNA ÚNICA Y TARJETAS SIN MEDIA CAJA VACÍA ═══
+     (1) Las secciones usaban una columna de 1188 px y la portada una de 1120 px: ahora todo el portal comparte la de
+         1120 px, con el mismo borde izquierdo de arriba a abajo.
+     (2) En 45 tipos de tarjeta y panel de ancho completo (unos 1050 px) el texto se cortaba a 34em (470-610 px) y dejaba
+         vacía la mitad derecha de la caja (medido en las 106 secciones). Dentro de esas cajas la medida sube a 38em,
+         que con Instrument Sans son unos 68-75 caracteres por línea, todavía dentro del rango de lectura cómoda; la
+         prosa suelta de las secciones conserva 34em. Textos sin cambios. -->
+<style id="distribucion">
+@media (min-width:1201px){html body #main-content{max-width:1200px!important;padding-left:40px!important;padding-right:40px!important}}
+html body #main-content :is(.gr-block,.anest-block,.hist-card,.sg-ficha,.mbht-rec-card,.strat-card,.gr-section,.compromiso-item,.sg-breve,.sg-lamina,.ficha-puente,.anest-hero,.anest-tabs,.sv-corridor,.arg-quote,.is-analisis,.cuv-nota,.cmp-aviso,.contexto-header,.fuente-info-card,.contexto-section,.gf-ficha,.mbht-intro,.sg-hallazgos,.ini-mapa,.erd-hero,.erd-io,.gr-territory-card,.encuesta-cta,.dpv-wrap,.mvv-objetivo,.hist-lead-quote,.hist-marco,.hist-closing,.hist-biblio,.fp-wrap,.proy-aviso,.sg-foto-anotada,.ict-hero,.sv-chart-card,.ci-sintesis,.ini-wrap,.cp-legal,.cmp-accion,.newsletter-box) :is(p,li){max-width:38em!important}
 </style>
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
