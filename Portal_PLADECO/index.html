@@ -20718,7 +20718,6 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
       <div class="trust-badge"><span class="tb-icon">&#128241;</span><div class="tb-name">PWA</div><div class="tb-score">Avanzada</div><div class="tb-meta">Instalable + offline</div></div>
       <div class="trust-badge"><span class="tb-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-lock"></use></svg></span><div class="tb-name">HTTPS</div><div class="tb-score">A+</div><div class="tb-meta">TLS 1.3 GitHub Pages</div></div>
       <div class="trust-badge"><span class="tb-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-globe"></use></svg></span><div class="tb-name">SEO</div><div class="tb-score">Optimizado</div><div class="tb-meta">Sitemap + JSON-LD</div></div>
-      <div class="trust-badge"><span class="tb-icon">&#127759;</span><div class="tb-name">Tema</div><div class="tb-score">Claro/Oscuro</div><div class="tb-meta">prefers-color-scheme</div></div>
     </div>
     <h3 style="font-size:14px;font-weight:700;margin:20px 0 10px;color:var(--text)">Compromisos t&eacute;cnicos verificables</h3>
     <ul style="font-size:12.5px;color:var(--text);line-height:1.7;padding-left:22px;font-weight:400">
@@ -23511,14 +23510,20 @@ function renderRengoVsNac(){
   const indicators=['Escolaridad (años)','Áreas verdes (m²/hab)','Transparencia (%)','Cobertura preescolar (%)','Deserción media (%)','Alcantarillado (%)'];
   const rengo=[11.1,1.96,97.89,50.9,11.6,77];
   const nacional=[12.1,4.5,81.76,55.0,5.3,92];
-  new Chart(document.getElementById('chartRengoVsNac'),{type:'bar',data:{
-    labels:indicators,
-    datasets:[
-      {label:'Rengo',data:rengo,backgroundColor:'#4361eeaa',borderColor:'#4361ee',borderWidth:1,borderRadius:4},
-      {label:'Nacional',data:nacional,backgroundColor:'#94a3b888',borderColor:'#94a3b8',borderWidth:1,borderRadius:4}
-    ]
-  },options:{responsive:true,maintainAspectRatio:false,animation:{duration:1000},scales:{x:{grid:{display:false},ticks:{font:{size:11},maxRotation:30}},y:{grid:{color:getChartGridColor()}}},plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{mode:'index',backgroundColor:'#0f2940',cornerRadius:8,callbacks:{afterBody:(items)=>{const r=items[0].raw,n=items[1].raw;const diff=r-n;return `Brecha: ${diff>0?'+':''}${diff.toFixed(1)}`;}}}}
-  }});
+  /* v45.395 · [rengo-destacado] Propuesta H, idea 1: las seis cifras tienen unidades distintas,
+     así que en vez de un solo eje de 0 a 100 se dibuja un panel por indicador, cada uno con su
+     escala. Rengo en azul marino, el promedio nacional en gris, valor escrito al final de la barra.
+     Mismos arreglos de datos de siempre; el canvas queda oculto para no perder sus anclas. */
+  const cv=document.getElementById('chartRengoVsNac'); if(!cv||cv.__rdMult) return; cv.__rdMult=true;
+  const f=v=>v.toLocaleString('es-CL',{maximumFractionDigits:2});
+  const fila=(cls,lbl,v,max)=>'<div class="rd-fila '+cls+'"><span class="rd-lbl">'+lbl+'</span><span class="rd-barra"><span style="width:'+(v/max*100).toFixed(1)+'%"></span></span><span class="rd-val">'+f(v)+'</span></div>';
+  let h='<ul class="rd-mult" aria-label="Rengo y promedio nacional, un panel por indicador">';
+  indicators.forEach((t,i)=>{
+    const m=t.match(/^(.*) \((.*)\)$/)||[t,t,''], max=Math.max(rengo[i],nacional[i]);
+    h+='<li class="rd-panel"><span class="rd-tit">'+m[1]+'</span><span class="rd-uni">'+m[2]+'</span>'+fila('rd-rengo','Rengo',rengo[i],max)+fila('rd-comp','Nacional',nacional[i],max)+'</li>';
+  });
+  h+='</ul><p class="rd-nota">Cada panel tiene su propia escala.</p>';
+  cv.insertAdjacentHTML('beforebegin',h); cv.style.display='none';
 }
 function renderTransparencia(){
   new Chart(document.getElementById('chartTransp'),{type:'line',data:{
@@ -24266,9 +24271,9 @@ function renderVulner(){
 // ── BENCHMARKING CHART ──
 function renderBench(){
   new Chart(document.getElementById('chartBench'),{type:'radar',data:{labels:['Transparencia','Escolaridad','Parvularia','Áreas Verdes','Pobreza','Empleo','Conectividad','Inversión'],datasets:[
-    {label:'Rengo',data:[98,92,68,22,72,65,91,85],borderColor:'#4361ee',backgroundColor:'rgba(67,97,238,.12)',borderWidth:2,pointRadius:5,pointBackgroundColor:'#4361ee'},
-    {label:'Promedio Regional',data:[75,88,72,45,68,70,78,60],borderColor:'#f59e0b',backgroundColor:'rgba(245,158,11,.08)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#f59e0b'},
-    {label:'Promedio Nacional',data:[70,100,80,60,75,72,85,65],borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,.05)',borderWidth:1,borderDash:[4,4],pointRadius:3,pointBackgroundColor:'#22c55e'}
+    {label:'Rengo',data:[98,92,68,22,72,65,91,85],borderColor:'#1F3864',backgroundColor:'rgba(31,56,100,.14)',borderWidth:2.5,pointRadius:5,pointBackgroundColor:'#1F3864'},
+    {label:'Promedio Regional',data:[75,88,72,45,68,70,78,60],borderColor:'#94A3B8',backgroundColor:'rgba(148,163,184,.06)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#94A3B8'},
+    {label:'Promedio Nacional',data:[70,100,80,60,75,72,85,65],borderColor:'#64748B',backgroundColor:'rgba(100,116,139,.04)',borderWidth:1.5,borderDash:[4,4],pointRadius:3,pointBackgroundColor:'#64748B'}
   ]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:10},backdropColor:'transparent'},pointLabels:{font:{size:11,weight:'600'}},grid:{color:'rgba(0,0,0,.06)'}}},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10},usePointStyle:true}},tooltip:{backgroundColor:'#0f2940',cornerRadius:8}}}});
 }
 
@@ -26214,6 +26219,11 @@ function setTheme(mode){
   syncThemeSwitcher(wantDark);
 }
 function toggleDark(){
+  // v45.395 · [tema-claro] Sin modo oscuro: cualquier llamada deja el portal en claro.
+  document.body.classList.remove('dark');
+  try{ localStorage.setItem('pladeco-dark','0'); }catch(_){}
+  if(typeof syncThemeSwitcher === 'function') syncThemeSwitcher(false);
+  return;
   // (7) Transición suave temporal: activa transitions durante 400ms
   document.body.classList.add('theme-transitioning');
   setTimeout(function(){ document.body.classList.remove('theme-transitioning'); }, 420);
@@ -28901,9 +28911,12 @@ document.getElementById('chatInput').addEventListener('keydown',e=>{
   try {
     prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   } catch(_) {}
-  // Si no hay preferencia explícita guardada, usa la del sistema
-  var isDark = stored !== null ? (stored === '1') : prefersDark;
-  if(isDark){ document.body.classList.add('dark'); }
+  // v45.395 · [tema-claro] El portal es siempre claro (decisión del usuario, 2026-12-09):
+  // se ignoran la preferencia guardada y la del sistema. Se fija '0' para que los
+  // escuchas (2) y (3) de abajo nunca vuelvan a activar el oscuro.
+  var isDark = false;
+  try{ localStorage.setItem('pladeco-dark','0'); }catch(_){}
+  document.body.classList.remove('dark');
   if(typeof syncThemeSwitcher === 'function') syncThemeSwitcher(isDark);
   var meta = document.querySelector('meta[name="theme-color"]');
   if(meta) meta.content = isDark ? '#0b1624' : '#0c1f36';
@@ -43352,7 +43365,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
       +eqCards(F.equivalencias)
       +'<div class="fin-block-h">Exposición comparada con otras comunas</div>'
       +'<div class="fin-note">'+F.comparada+'</div>'
-      +chartBox('finChartExp','Exposición comparada al FCM (2024)','Participación del FCM en el ingreso por comuna: a mayor %, mayor transmisión de un recorte. Rengo, en rojo.')
+      +chartBox('finChartExp','Exposición comparada al FCM (2024)','Participación del FCM en el ingreso por comuna: a mayor %, mayor transmisión de un recorte. Rengo, en azul marino.')
       +'<div class="fin-block-h">Recomendaciones del informe</div>'
       +rec
       +'<div class="fin-alerta">'+F.nota+'</div>'
@@ -43368,7 +43381,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
       +chartBox('finChartTray','Trayectoria FCM e ingresos propios (2020-2024)','Ambos crecen, pero el FCM lo hace más rápido (+92,5% vs +84,8%): la dependencia aumenta. Millones de pesos.')
       +'<div class="fin-block-h">Comparación con comunas comparables (2024)</div>'
       +tbl
-      +chartBox('finChartComp','Rengo vs. promedio de comunas comparables (2024)','Rengo (rojo) frente al promedio de San Fernando, Machalí, San Vicente y Santa Cruz.')
+      +chartBox('finChartComp','Rengo vs. promedio de comunas comparables (2024)','Rengo (azul marino) frente al promedio de San Fernando, Machalí, San Vicente y Santa Cruz.')
       +'<div class="fin-note">'+B.lectura+'</div>'
       +'<div class="fin-fuente-min">'+B.fuente+'</div>';
   }
@@ -43385,7 +43398,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
       ]},options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},scales:{y:yg,x:xg},plugins:Object.assign({tooltip:{callbacks:{label:function(c){return c.dataset.label+': $'+nf(c.raw)+' M';}}}},leg)}});
     }
     if(F&&F.exposicion){
-      mkChart('finChartExp',{type:'bar',data:{labels:F.exposicion.map(function(x){return x.m;}),datasets:[{label:'Participación del FCM en el ingreso (%)',data:F.exposicion.map(function(x){return x.v;}),backgroundColor:F.exposicion.map(function(x){return x.m==='Rengo'?'#990000':'#1F3864';}),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:{color:gc()},ticks:{callback:function(v){return v+'%';},font:{size:10}}},x:xg},plugins:Object.assign({tooltip:{callbacks:{label:function(c){return c.raw+'% del ingreso';}}}},{legend:{display:false}})}});
+      mkChart('finChartExp',{type:'bar',data:{labels:F.exposicion.map(function(x){return x.m;}),datasets:[{label:'Participación del FCM en el ingreso (%)',data:F.exposicion.map(function(x){return x.v;}),backgroundColor:F.exposicion.map(function(x){return x.m==='Rengo'?'#1F3864':'#94A3B8';}),borderRadius:3}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:{color:gc()},ticks:{callback:function(v){return v+'%';},font:{size:10}}},x:xg},plugins:Object.assign({tooltip:{callbacks:{label:function(c){return c.raw+'% del ingreso';}}}},{legend:{display:false}})}});
     }
     if(B&&B.serie){ var S=B.serie;
       mkChart('finChartTray',{type:'line',data:{labels:S.anos,datasets:[
@@ -43395,7 +43408,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
     }
     if(B&&B.comp){
       mkChart('finChartComp',{type:'bar',data:{labels:B.comp.map(function(x){return x.i;}),datasets:[
-        {label:'Rengo',data:B.comp.map(function(x){return x.r;}),backgroundColor:'#990000',borderRadius:3},
+        {label:'Rengo',data:B.comp.map(function(x){return x.r;}),backgroundColor:'#1F3864',borderRadius:3},
         {label:'Prom. comparables',data:B.comp.map(function(x){return x.c;}),backgroundColor:'#94a3b8',borderRadius:3}
       ]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:{color:gc()},ticks:{callback:function(v){return v+'%';},font:{size:10}}},x:xg},plugins:Object.assign({tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw+'%';}}}},leg)}});
     }
@@ -48137,6 +48150,46 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.395 · [tema-claro] + [rengo-destacado] · PORTAL SIEMPRE CLARO Y RENGO DESTACADO EN LAS COMPARACIONES ═══
+     [rengo-destacado] Propuesta H, idea 1: Rengo en azul marino y la comparación en gris en
+     renderRengoVsNac (panel por indicador), finChartExp, finChartComp y renderBench.
+     Decisión del usuario (2026-12-09): fondo blanco siempre, con la paleta de los tableros de
+     Claude Design. Se ocultan los controles de tema; las reglas body.dark quedan inactivas. -->
+<style id="tema-claro">
+#tnTheme,#tnmTheme,.sidebar-theme-switch,.acc-row:has(#a11yTemaClaro){display:none!important}
+/* Paleta de los tableros de Claude Design (auditoría visual). Solo se reasignan los colores
+   de interfaz de institucional.css §2; los del escudo (--id-*) y los de ejes no se tocan.
+   Contraste sobre blanco: texto 17,9:1 · texto 2 7,6:1 · texto 3 4,8:1 · verde 5,0:1 · azul 11,6:1 */
+:root{
+  --c-fondo:#FFFFFF; --c-superficie:#FFFFFF; --c-gris-azulado:#E2E8F0;
+  --c-texto:#0F172A; --c-texto-2:#475569; --c-texto-3:#64748B; --text-2:#334155;
+  --c-azul-profundo:#1F3864; --c-verde:#15803D;
+}
+html body .pv-portada{background-color:var(--c-fondo)}
+/* la franja «Explora el Plan» era translúcida sobre la foto; sin foto queda gris: azul marino sólido */
+html body .pv-portada-head{background:#1F3864}
+/* v45.395 · [rengo-destacado] Propuesta H, idea 1 · panel por indicador (Rengo vs Nacional) */
+.rd-mult{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.rd-panel{border:1px solid var(--border,#E2E8F0);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--card,#fff)}
+.rd-tit{font-size:13px;font-weight:700;color:var(--text,#0F172A);line-height:1.25}
+.rd-uni{font-size:11.5px;color:var(--text2,#475569);margin-bottom:4px}
+.rd-fila{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;font-size:12px}
+.rd-lbl{color:var(--text2,#475569)}
+.rd-rengo .rd-lbl{color:var(--text,#0F172A);font-weight:700}
+.rd-barra{height:12px;border-radius:3px;overflow:hidden}
+.rd-barra>span{display:block;height:100%;border-radius:3px}
+.rd-rengo .rd-barra>span{background:#1F3864}
+.rd-comp .rd-barra>span{background:#94A3B8}
+.rd-val{font-variant-numeric:tabular-nums;color:var(--text2,#475569);min-width:3.2em;text-align:right}
+.rd-rengo .rd-val{color:#1F3864;font-weight:700}
+.rd-nota{margin:8px 0 0;font-size:12px;color:var(--text2,#475569)}
+/* fondo blanco también en la portada: se retira la foto aérea difuminada de detrás
+   (la foto del bloque de bienvenida se mantiene) */
+.portal-bg,body.pv-on::before{display:none!important}
+body.pv-on,html:has(> body.pv-on){background:var(--c-fondo)!important}
+/* el verde #15803D sobre el tinte de la insignia queda bajo 4,5:1: ahí va el verde oscuro */
+html body:not(.dark) .sec-header .badge--primary{color:#14532D!important}
+</style>
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
      de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
