@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.03
+// PLADECO Rengo 2025-2035 · Service Worker v70.04
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.04: v45.396 - [tipografia-lectura] Cuerpo de texto en Instrument Sans (títulos siguen en Poppins), líneas de unos 66 caracteres, prosa sin viudas y cifras tabulares en tablas; se retira el rótulo de tiempo de lectura de cada sección
 // v70.03: v45.395 - [tema-claro] Portal siempre claro, sin modo oscuro (decisión del usuario): se ignoran la preferencia del sistema y la guardada, se ocultan los botones de tema (barra, menú móvil y panel de accesibilidad) y se retira la insignia «Tema Claro/Oscuro». Colores de interfaz con la paleta de los tableros de Claude Design: fondo blanco, texto #0F172A, secundario #475569, bordes #E2E8F0, azul marino #1F3864, verde #15803D; el escudo y los ejes no cambian. La portada pierde la foto aérea difuminada de fondo. [rengo-destacado] Propuesta H, idea 1: Rengo en azul marino y la comparación en gris en Exposición al FCM, Rengo vs comparables y el radar de benchmarking; «Rengo vs Promedios Nacionales» pasa a un panel por indicador con su propia escala (mismas cifras).
 // v70.02: v45.394 - [seguimiento] El estado de las 225 acciones (POA) y el valor medido de las 16 metas se leen de una planilla de SECPLAC: seguimiento/acciones.csv y seguimiento/metas.csv (o Google Sheets publicado, enlaces en seguimiento/config.json). Las vistas muestran la fecha del último reporte, la fuente y las filas descartadas con su motivo. Planillas vacías: nada cambia, ninguna cifra inventada.
 // v70.02: v45.394 - [visual-vigencia] Propuesta G, idea 2: fila «Datos: …» bajo el título de cada sección. Muestra el campo «corte» que ya existía en MOLDE_SECCIONES (9 secciones: Censo 2024, Abril 2026, 2020–2024, Extracción del 01-06-2026, etc.); 18 secciones de diagnóstico sin corte dicen «Fecha de corte por confirmar» (lista en window.vigenciaSecciones.pendientes para SECPLAC); enlace «Ver fuentes» a las fuentes completas. Secciones del plan, participación y consulta no llevan fila. Sin cambios de textos, cifras ni fuentes.
 // v70.01: v45.393 - [lectura-facil] Botón «Ver el texto completo de esta sección» en cada resumen de Lectura Fácil: desde v45.385 el conmutador no está en la barra y quien dejaba el modo encendido solo veía los resúmenes cortos
-// v70.00: v45.392 - [reorg-fusiones + reorg-menu] Reorganización completa: (1) cuarto lote de vistas con pestañas: Población de Rengo (censo, antes-despues, proyeccion-poblacion), Economía y posición regional (ficha-comunal, comparador), Brechas entre localidades (analisis-estrategico-censo, desigualdad, territorial-adv), Tu barrio o localidad (mapa, territorio, comparador-uv, territorios-prioritarios, calculadora-uv, cuadernillo), Voz vecinal (voz, suenos, sociedad-civil, etnografia), Diagnóstico institucional (diagnostico-institucional, voz-institucional) y El plan en una mirada (resumen, viz). (2) Concejo Municipal suma «Después de aprobar», con la hoja de ruta (de cronograma-gantt) y el protocolo de actualización (de institucional) trasladados sin cambios. (3) Metas y seguimiento enlaza al Plan Operativo Anual y a los compromisos. (4) Menú de 9 capítulos por tipo de información (El PLADECO, Rengo en datos, Tu territorio, Lo que dijo la comunidad, El plan, Cómo se cumple, Concejo Municipal, Participa, Consulta y descargas), en las mismas 4 partes; barra superior, portada, molde y asistente actualizados. 75 → 34 vistas; las 75 direcciones antiguas siguen funcionando. Corrige «1 secciones».
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.03';
-const RELEASE='v45.395'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.04';
+const RELEASE='v45.396'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -81,6 +81,10 @@ const STATIC_ASSETS=[
   './fonts/Poppins-SemiBold-latin.woff',
   './fonts/Poppins-Bold-latin.woff',
   './fonts/Poppins-ExtraBold-latin.woff',
+  './fonts/InstrumentSans-Regular-latin.woff',
+  './fonts/InstrumentSans-Italic-latin.woff',
+  './fonts/InstrumentSans-Bold-latin.woff',
+  './fonts/InstrumentSans-BoldItalic-latin.woff',
   /* v45.359 · Chart.js y Leaflet pasaron a vendor/: se precargan desde el propio sitio, no desde un CDN */
   './vendor/chartjs/chart.umd.min.js',
   './vendor/leaflet/leaflet.css',

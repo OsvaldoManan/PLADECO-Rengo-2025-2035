@@ -44,8 +44,8 @@ html.pv-arranque #hero:not(.pv-completo){visibility:hidden}
 </style>
 <!-- v45.362 · [carga] · Poppins se precarga (los cuatro pesos que usan la barra y el héroe): sin esto el texto se pintaba
      en la fuente de respaldo y, al llegar Poppins, el héroe reflufía (medido: 14 a 27 px de salto en la columna de texto). -->
-<link rel="preload" as="font" type="font/woff" href="fonts/Poppins-Regular-latin.woff" crossorigin>
-<link rel="preload" as="font" type="font/woff" href="fonts/Poppins-Medium-latin.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/InstrumentSans-Regular-latin.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/InstrumentSans-Bold-latin.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/Poppins-SemiBold-latin.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/Poppins-Bold-latin.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/Poppins-ExtraBold-latin.woff" crossorigin>
@@ -329,6 +329,13 @@ window.pladecoICP = window.pladecoICP || (function(){
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/Poppins-SemiBold-latin.woff') format('woff')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/Poppins-Bold-latin.woff') format('woff')}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('fonts/Poppins-ExtraBold-latin.woff') format('woff')}
+/* v45.396 · [tipografia-lectura] · Instrument Sans (SIL OFL, autoalojada) para el cuerpo de texto: más angosta y de
+   dibujo más sereno que Poppins, compone párrafos largos con menos ruido; Poppins queda en los títulos h1-h3.
+   Regular, itálica, negrita y negrita itálica reales: 500 cae en Regular y 600 en Bold sin trazos sintetizados. */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/InstrumentSans-Regular-latin.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400;font-display:swap;src:url('fonts/InstrumentSans-Italic-latin.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/InstrumentSans-Bold-latin.woff') format('woff')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:700;font-display:swap;src:url('fonts/InstrumentSans-BoldItalic-latin.woff') format('woff')}
 :root{
   /* ═══ SISTEMA DE TOKENS CANONICO · consolidado v45.61 ═══
      Unifica lo que antes estaba repartido en 3 bloques :root con valores
@@ -6786,7 +6793,7 @@ img[loading="lazy"].loaded, img[loading="lazy"][src]:not([src=""]) { opacity: 1;
 /* — bloque de estilos n.º 42 del documento — */
 @media (max-width: 768px){button, a, [role="button"], .chip, .gob-chip, .gob-edge-chip, .sem-f-btn, .proc-tl-arrow, .qi-link, .gob-tab, .chatbot-suggestions button, .md-link { min-height: 44px; }}
 @media (max-width: 768px){body { padding-bottom: 62px; }}
-:root { --font-titulo: 'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; --font-cuerpo: 'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; --text-h1: clamp(30px, 3.6vw, 44px); --text-h2: clamp(22px, 2.4vw, 30px); --text-h3: clamp(18px, 1.6vw, 22px); --text-body: 16px; --text-body-lg: 17px; --text-small: 14px; --text-nota: 15px; --lh-tight: 1.15; --lh-snug: 1.3; --lh-body: 1.6; --lh-loose: 1.7; --fw-body: 400; --fw-medium: 400; --fw-semibold: 600; --fw-bold: 700; --fw-extra: 700; --fw-black: 800; --ancho-lectura: 58ch; }
+:root { --font-titulo: 'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; --font-cuerpo: 'Instrument Sans','Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; --text-h1: clamp(30px, 3.6vw, 44px); --text-h2: clamp(22px, 2.4vw, 30px); --text-h3: clamp(18px, 1.6vw, 22px); --text-body: 16px; --text-body-lg: 17px; --text-small: 14px; --text-nota: 15px; --lh-tight: 1.15; --lh-snug: 1.3; --lh-body: 1.6; --lh-loose: 1.7; --fw-body: 400; --fw-medium: 400; --fw-semibold: 600; --fw-bold: 700; --fw-extra: 700; --fw-black: 800; --ancho-lectura: 34em; }
 body { font-size: var(--text-body); line-height: var(--lh-body); -webkit-font-smoothing: antialiased; text-rendering: optimizelegibility; }
 h1 { line-height: var(--lh-tight); }
 .hero h1 { font-size: var(--text-h1); line-height: 1.12; font-weight: var(--fw-bold); letter-spacing: -0.015em; }
@@ -7233,7 +7240,12 @@ html{scroll-padding-top:150px}
 /* v45.336 · §4 · esta regla imponia 720px LITERAL con !important y ganaba a --ancho-lectura,
    por lo que las lineas llegaban a 95-98 caracteres reales. Ahora usa el token, que es lo que
    el propio sistema ya definia para la medida de lectura. */
-section:not(.hero) p{max-width:var(--ancho-lectura,58ch)!important}
+section:not(.hero) p{max-width:var(--ancho-lectura,34em)!important}
+/* v45.396 · [tipografia-lectura] · composición: sin viudas ni líneas finales de una palabra en la prosa, títulos con
+   líneas equilibradas y cifras de igual ancho en tablas para que las columnas de números queden alineadas */
+section:not(.hero) :is(p,li,dd,blockquote,figcaption){text-wrap:pretty}
+#main-content :is(h1,h2,h3,h4){text-wrap:balance}
+#main-content :is(td,th){font-variant-numeric:tabular-nums}
 /* v45.70 · dropdowns a 1 columna (cada capítulo tiene pocas secciones) */
 /* v45.57 · Inicio (hero) en escritorio — más compacto + mejor uso del ancho */
 @media(min-width:1000px){
@@ -33220,8 +33232,8 @@ initReadingProgress();
 initShareButtons();
 initFavButtons();
 /* v45.362 · [carga] · el tiempo de lectura se calcula por vista al abrirla (antes clonaba las 75 secciones al cargar) */
-document.addEventListener('pv:vista',function(e){try{initSectionReadingTime(e.detail&&e.detail.els);}catch(x){}});
-window.addEventListener('load',function(){try{if(!document.body.classList.contains('pv-on'))initSectionReadingTime();}catch(x){}});
+/* v45.396 · [tipografia-lectura] · RETIRADO el rótulo «⏱ N min» de cada sección (pedido del usuario): ya no se llama a
+   initSectionReadingTime; la función queda definida pero sin uso. */
 // MAJOR v35 inits
 initXTabs();
 renderCalendar();
@@ -39862,7 +39874,7 @@ body.dark .pv-nav-ctx,body.dark .pv-nav .pv-d{color:#5cc98a}
 :root{
   /* ── FAMILIAS · Poppins en TODO (títulos y cuerpo idénticos) ── */
   --font-titulo:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  --font-cuerpo:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-cuerpo:'Instrument Sans','Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 
   /* ── ESCALA FLUIDA DE TÍTULOS · clamp(mín móvil, preferido vw, máx desktop) ──
      En px (no rem) para ser inmune a la compresión del font-size raíz del portal
@@ -39899,7 +39911,7 @@ body.dark .pv-nav-ctx,body.dark .pv-nav .pv-d{color:#5cc98a}
      80 (los más cortos están en tarjetas estrechas); los 134 párrafos largos en columnas de 32 em o más, todos
      entre 60 y 80. El bloque <style id="lectura-tamanos-css"> (v45.362 · [lectura], después del héroe) extiende
      esta medida a listas, definiciones y citas. */
-  --ancho-lectura:58ch;
+  --ancho-lectura:34em; /* v45.396 · en em: el «0» de Instrument Sans es ancho y 58ch daba 75-79 caracteres por línea; 34em da unos 66 */
 }
 
 /* ── Render base: nitidez del serif y leading cómodo en ambos modos ── */
