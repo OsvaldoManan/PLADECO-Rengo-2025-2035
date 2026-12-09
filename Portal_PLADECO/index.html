@@ -7524,9 +7524,10 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     if(!hero)return;
     var big=window.innerWidth>=1000;
     function S(el,p,v){if(!el)return;if(big){el.style.setProperty(p,v,'important');}else{el.style.removeProperty(p);}}
-    S(hero,'padding-top','52px');S(hero,'padding-bottom','44px');
+    /* v45.399 · [portada-plena] · la portada va de borde a borde: sin relleno propio; el aire lo da .hero-grid */
+    S(hero,'padding-top','0px');S(hero,'padding-bottom','0px');
     var hc=hero.querySelector('.hero-content');
-    S(hc,'width','100%');S(hc,'max-width','1280px');
+    S(hc,'width','100%');S(hc,'max-width','none');
     S(hero.querySelector('.hero-brand'),'margin-bottom','4px');
     S(hero.querySelector('h1'),'margin-bottom','10px');
     var sub=hero.querySelector('.sub');
@@ -48372,6 +48373,29 @@ html body:not(#mv) #hero .hcta-desc{font-size:14.5px;font-weight:400;line-height
 })();
 </script>
 
+<!-- ═══ v45.399 · [portada-plena] · PORTADA DE BORDE A BORDE SOBRE EL FONDO BLANCO ═══
+     Con el portal siempre claro (v45.395), la portada quedaba como una tarjeta oscura con esquinas redondeadas
+     flotando en un marco blanco, con un margen arriba y a los lados que la hacía ver suelta. Aquí la portada ocupa
+     todo el ancho, justo bajo la barra superior, y su contenido se alinea con la columna de 1200 px del resto. La
+     franja «Explora el Plan» deja de ser un segundo bloque azul de otro ancho y pasa a ser un título sobre blanco.
+     Textos, foto, botones y destinos sin cambios. -->
+<style id="portada-plena">
+html body:not(#mv) #hero.hero{padding:0!important;margin:calc(-1 * var(--pp-main-top,24px)) calc(50% - 50vw) 0!important;max-width:none!important;width:100vw!important;min-height:0!important;border-radius:0!important}
+html body:not(#mv) #hero .hero-content{max-width:none!important;width:100%!important;margin:0!important;border-radius:0!important}
+html body:not(#mv) #hero .hero-grid{position:static!important;max-width:1200px;margin:0 auto!important;padding:76px 40px 64px!important;box-sizing:border-box}
+html body:not(#mv) #hero .hero-col-img figcaption{right:max(14px,calc((100vw - 1200px)/2 + 14px))}
+@media (max-width:900px){html body:not(#mv) #hero .hero-grid{padding:44px 22px 40px!important}}
+/* Debajo de la portada, todo en la misma columna de 1120 px que el texto de la portada: «Explora el Plan» pasa a
+   ser un título sobre blanco (no otra franja azul de otro ancho) y las cuatro partes son franjas de borde a borde,
+   alternando blanco y gris claro, en lugar de recuadros de dos anchos distintos (1084 y 1160 px) */
+html body .pv-portada > .pv-portada-head,html body .pv-portada > .pv-parte{box-sizing:border-box!important;max-width:none!important;width:auto!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:max(40px,calc((100vw - 1120px)/2))!important;padding-right:max(40px,calc((100vw - 1120px)/2))!important;border-radius:0!important}
+html body .pv-portada > .pv-parte{margin-top:0!important;margin-bottom:0!important;padding-top:48px!important;padding-bottom:52px!important}
+html body .pv-portada > .pv-parte > *{max-width:none!important;width:auto!important}
+html body .pv-portada-head{background:transparent!important;border:0!important;box-shadow:none!important;margin-top:40px!important;margin-bottom:0!important;padding-top:16px!important;padding-bottom:8px!important;text-align:left!important}
+html body .pv-portada-head h2{color:#0F172A!important;font-size:clamp(24px,2.6vw,32px)!important;margin:0!important}
+html body:not(#mv) .pv-portada-head p{color:#475569!important;font-size:16px!important;margin-top:6px!important}
+@media (max-width:900px){html body .pv-portada > .pv-portada-head,html body .pv-portada > .pv-parte{padding-left:20px!important;padding-right:20px!important}html body .pv-portada-head{margin-top:24px!important}html body .pv-portada > .pv-parte{padding-top:32px!important;padding-bottom:36px!important}}
+</style>
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
      de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
