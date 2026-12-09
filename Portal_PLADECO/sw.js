@@ -59,6 +59,7 @@ const STATIC_ASSETS=[
   './rengo-limite.geojson',
   './lectura-facil.json',
   './subdere-data.js',
+  './chatbot-qa.js',   /* v45.402 · [rendimiento] · respuestas del asistente, sacadas de index.html (se cargan al abrirlo) */
   './lf-mode.css',
   './lf-mode.js',
   './institucional.css',
