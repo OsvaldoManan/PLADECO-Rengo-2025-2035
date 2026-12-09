@@ -8,6 +8,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v70.13: v45.405 - [capas-estado] «Explora tu territorio» suma 8 capas oficiales consultadas en vivo: Plan Regulador Comunal de Rengo, límite urbano y áreas de riesgo (MINVU), Agua Potable Rural, estaciones hidrométricas y red vial (MOP), suelos agrológicos e incendios forestales 2024-2025 (MINAGRI/CIREN/CONAF); al tocar el mapa se leen los atributos del punto, y un aviso informa en vivo los decretos de escasez hídrica de la DGA para Rengo
 - v70.12: v45.404 - [rutas-claro] «El portal en 60 segundos» pasa de franja azul noche a fondo blanco con tarjetas claras, como el resto de la portada
 - v70.11: v45.403 - [pdf-web] Las 24 presentaciones livianas pasan a la carpeta PDF-web: la exclusión de Presentaciones en _config.yml también dejaba fuera Presentaciones-web, y los nombres con tilde quedan en la forma Unicode que usan los enlaces
 - v70.10: v45.402 - [seguimiento-indicadores] [historia-clara] [movil] [rendimiento] [pdf-web] [fecha-portada] Indicadores institucionales I-1 a I-10 leen la planilla de SECPLAC; tarjetas de Historia en claro; botones de 44 px y rótulos de 13 px en celular; la auditoría de lectura deja de repetirse sin fin y las respuestas del asistente se cargan al abrirlo; las 24 presentaciones en versión web (188 MB en vez de 1,57 GB) que se abren en el navegador; la portada muestra la fecha real de publicación
