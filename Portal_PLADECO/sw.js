@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.04
+// PLADECO Rengo 2025-2035 · Service Worker v70.05
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.05: v45.397 - [publicacion-liviana] La carpeta Presentaciones (24 PDF, cerca de 1 GB) sale de la publicación de GitHub Pages (_config.yml) y sus enlaces apuntan a la copia en GitHub; los 4 PDF guardados con Git LFS, que el sitio entregaba como archivo de texto de 134 bytes, ahora se descargan completos
 // v70.04: v45.396 - [tipografia-lectura] Cuerpo de texto en Instrument Sans (títulos siguen en Poppins), líneas de unos 66 caracteres, prosa sin viudas y cifras tabulares en tablas; se retira el rótulo de tiempo de lectura de cada sección
 // v70.03: v45.395 - [tema-claro] Portal siempre claro, sin modo oscuro (decisión del usuario): se ignoran la preferencia del sistema y la guardada, se ocultan los botones de tema (barra, menú móvil y panel de accesibilidad) y se retira la insignia «Tema Claro/Oscuro». Colores de interfaz con la paleta de los tableros de Claude Design: fondo blanco, texto #0F172A, secundario #475569, bordes #E2E8F0, azul marino #1F3864, verde #15803D; el escudo y los ejes no cambian. La portada pierde la foto aérea difuminada de fondo. [rengo-destacado] Propuesta H, idea 1: Rengo en azul marino y la comparación en gris en Exposición al FCM, Rengo vs comparables y el radar de benchmarking; «Rengo vs Promedios Nacionales» pasa a un panel por indicador con su propia escala (mismas cifras).
 // v70.02: v45.394 - [seguimiento] El estado de las 225 acciones (POA) y el valor medido de las 16 metas se leen de una planilla de SECPLAC: seguimiento/acciones.csv y seguimiento/metas.csv (o Google Sheets publicado, enlaces en seguimiento/config.json). Las vistas muestran la fecha del último reporte, la fuente y las filas descartadas con su motivo. Planillas vacías: nada cambia, ninguna cifra inventada.
 // v70.02: v45.394 - [visual-vigencia] Propuesta G, idea 2: fila «Datos: …» bajo el título de cada sección. Muestra el campo «corte» que ya existía en MOLDE_SECCIONES (9 secciones: Censo 2024, Abril 2026, 2020–2024, Extracción del 01-06-2026, etc.); 18 secciones de diagnóstico sin corte dicen «Fecha de corte por confirmar» (lista en window.vigenciaSecciones.pendientes para SECPLAC); enlace «Ver fuentes» a las fuentes completas. Secciones del plan, participación y consulta no llevan fila. Sin cambios de textos, cifras ni fuentes.
-// v70.01: v45.393 - [lectura-facil] Botón «Ver el texto completo de esta sección» en cada resumen de Lectura Fácil: desde v45.385 el conmutador no está en la barra y quien dejaba el modo encendido solo veía los resúmenes cortos
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.04';
-const RELEASE='v45.396'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.05';
+const RELEASE='v45.397'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
