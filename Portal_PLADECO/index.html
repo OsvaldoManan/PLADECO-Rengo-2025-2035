@@ -18162,9 +18162,9 @@ body.dark .prosp-disclaimer a{color:#8fb6d6}
   <!-- Tablero de Gesti&oacute;n Institucional · 10 KPIs del PLADECO -->
   <div class="viz-card viz-full" style="margin-top:18px;background:rgba(69,123,157,.05);border-left:4px solid #457b9d">
     <h3 style="margin-bottom:6px"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> Tablero de Gesti&oacute;n Institucional &middot; 10 KPIs del PLADECO</h3>
-    <div class="viz-sub" style="margin-bottom:14px">A diferencia del sem&aacute;foro anterior &mdash; que mide las <strong>metas de desarrollo comunal</strong> &mdash;, este es el tablero de <strong>gesti&oacute;n institucional</strong>: mide c&oacute;mo se implementa el Plan. Se reporta <strong>trimestralmente al Concejo Municipal</strong>.</div>
+    <div class="viz-sub" style="margin-bottom:14px">A diferencia del sem&aacute;foro anterior &mdash; que mide las <strong>metas de desarrollo comunal</strong> &mdash;, este es el tablero de <strong>gesti&oacute;n institucional</strong>: mide c&oacute;mo se implementa el Plan. Se reporta <strong>trimestralmente al Concejo Municipal</strong>.<span class="seg-estado" id="kpiSegEstado" hidden></span></div>
     <div class="uv-table-wrap">
-      <table class="uv-table">
+      <table class="uv-table" id="kpiInstTabla">
         <thead>
           <tr><th>C&oacute;digo</th><th>Indicador</th><th>L&iacute;nea base 2026</th><th>Meta 2027</th><th>Meta 2029</th></tr>
         </thead>
@@ -18207,6 +18207,11 @@ body.dark #metas-trayectoria .mtr-prov-banner{background:#3a2e0c;border-color:#8
 body.dark #metas-trayectoria .mtr-prov-banner code{background:rgba(255,255,255,.12)}
 #poa .seg-estado,#metas-trayectoria .seg-estado{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed currentColor}
 #poa .seg-descartes,#metas-trayectoria .seg-descartes{display:block;margin-top:4px;font-weight:600}
+/* v45.402 · [seguimiento-indicadores] aviso y último valor medido de los 10 KPIs institucionales (#semaforo) */
+#semaforo .seg-estado{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed currentColor}
+#semaforo .seg-descartes{display:block;margin-top:4px;font-weight:600}
+#kpiInstTabla .kpi-medido{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--success-txt,#15803d)}
+body.dark #kpiInstTabla .kpi-medido{color:#86efac}
 #metas-trayectoria .mtr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--text2);margin-bottom:14px}
 #metas-trayectoria .mtr-legend span{display:inline-flex;align-items:center;gap:5px}
 #metas-trayectoria .mtr-lg-line{width:18px;height:0;border-top:2px dashed #15803d;opacity:.7}
@@ -41745,7 +41750,8 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     return traer(enLinea).then(function(t){return {t:t,origen:'planilla en línea de SECPLAC'};}).catch(loc);
   }
 
-  var info=window.seguimientoPlanilla={acciones:{filas:0,descartadas:[],corte:null,origen:null},metas:{filas:0,descartadas:[],corte:null,origen:null}};
+  var info=window.seguimientoPlanilla={acciones:{filas:0,descartadas:[],corte:null,origen:null},metas:{filas:0,descartadas:[],corte:null,origen:null},
+    /* v45.402 · [seguimiento-indicadores] */ indicadores:{filas:0,descartadas:[],corte:null,origen:null}};
 
   function aplicarAcciones(filas){
     var ids={}; (window._POL||[]).forEach(function(p){ids[p[0]]=1;});
@@ -41788,6 +41794,53 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     });
   }
 
+  /* v45.402 · [seguimiento-indicadores] 10 KPIs de gestión institucional (I-1 a I-10, tabla #kpiInstTabla en #semaforo).
+     Lee seguimiento/indicadores.csv (o indicadores_url), valida y pinta bajo el nombre de cada indicador el último
+     valor medido (año más reciente; a igual año, la fecha de corte más reciente). Sin dato, la fila queda tal cual. */
+  function idKpi(s){var m=norm(s).toUpperCase().replace(/\s+/g,'').match(/^(?:I-?)?(\d{1,2})$/);return m?'I-'+parseInt(m[1],10):'';}
+  function filasKpi(){
+    var t=document.getElementById('kpiInstTabla'),out={}; if(!t) return out;
+    Array.prototype.forEach.call(t.tBodies[0]?t.tBodies[0].rows:[],function(tr){var id=idKpi(tr.cells[0]&&tr.cells[0].textContent);if(id)out[id]=tr;});
+    return out;
+  }
+  function aplicarIndicadores(filas){
+    var trs=filasKpi();
+    var dest=window.indicadoresInstitucionales={};
+    filas.forEach(function(f){
+      var v=num(f.valor), an=num(f.anio);
+      if(v===null && an===null) return;                  /* fila sin reporte: se ignora */
+      var id=idKpi(f.id_indicador);
+      var malo=!trs[id]?'id_indicador «'+f.id_indicador+'» no existe':
+        (an===null||isNaN(an)||an<2025||an>2035)?'año «'+f.anio+'» fuera de 2025–2035':
+        (v===null||isNaN(v))?'valor «'+f.valor+'» no es un número':'';
+      if(malo){info.indicadores.descartadas.push('fila '+f._fila+': '+malo);return;}
+      var d=fecha(f.fecha_corte);
+      var o=dest[id]=dest[id]||{serie:{}};
+      o.serie[an]=v;
+      var u=o.ultimo;
+      if(!u||an>u.anio||(an===u.anio&&d&&(!u.corte||d>=u.corte))){
+        o.ultimo={anio:an,valor:v,corte:d,unidad:f.unidad||'',responsable:f.responsable||'',fuente:f.fuente||''};
+      }
+      info.indicadores.filas++;
+      if(d&&(!info.indicadores.corte||d>info.indicadores.corte)) info.indicadores.corte=d;
+    });
+  }
+  function pintarIndicadores(){
+    var trs=filasKpi(), dest=window.indicadoresInstitucionales||{}, n=0;
+    Object.keys(trs).forEach(function(id){
+      var td=trs[id].cells[1]; if(!td) return;
+      var prev=td.querySelector('.kpi-medido'); if(prev) prev.parentNode.removeChild(prev);
+      var u=dest[id]&&dest[id].ultimo; if(!u) return;
+      var val=u.valor.toLocaleString('es-CL',{maximumFractionDigits:2})+(u.unidad?(u.unidad==='%'?'':' ')+u.unidad:'');
+      var sp=document.createElement('span'); sp.className='kpi-medido';
+      sp.textContent='Medido '+u.anio+': '+val+(u.corte?' · corte '+fechaTxt(u.corte):'');
+      var t=[]; if(u.responsable) t.push('Responsable: '+u.responsable); if(u.fuente) t.push('Fuente: '+u.fuente);
+      if(t.length) sp.title=t.join(' · ');
+      td.appendChild(sp); n++;
+    });
+    return n;
+  }
+
   function aviso(elId,i,nombre,total,vacio){
     var el=document.getElementById(elId); if(!el) return;
     var h;
@@ -41812,6 +41865,12 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     fetch(BASE+'config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(cfg){
       var pA=leer(norm(cfg.acciones_url),'acciones.csv').then(function(r){info.acciones.origen=r.origen;aplicarAcciones(parseCSV(r.t));}).catch(function(e){console.warn('[seguimiento] acciones.csv',e);});
       var pM=leer(norm(cfg.metas_url),'metas.csv').then(function(r){info.metas.origen=r.origen;aplicarMetas(parseCSV(r.t));}).catch(function(e){console.warn('[seguimiento] metas.csv',e);});
+      /* v45.402 · [seguimiento-indicadores] */
+      var pI=leer(norm(cfg.indicadores_url),'indicadores.csv').then(function(r){info.indicadores.origen=r.origen;aplicarIndicadores(parseCSV(r.t));}).catch(function(e){console.warn('[seguimiento] indicadores.csv',e);});
+      pI.then(function(){
+        var n=0; try{ n=pintarIndicadores(); }catch(e){console.warn('[seguimiento] indicadores',e);}
+        aviso('kpiSegEstado',{filas:n,descartadas:info.indicadores.descartadas,corte:info.indicadores.corte,origen:info.indicadores.origen},'indicadores',Object.keys(filasKpi()).length,'Cada indicador muestra solo su línea base y sus metas hasta que SECPLAC informe el valor medido en la planilla de seguimiento.');
+      });
       Promise.all([pA,pM]).then(function(){
         if(info.acciones.filas||info.metas.filas) redibujar();
         aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'Todas las acciones figuran «no iniciada / 0 %» hasta que SECPLAC informe su estado en la planilla de seguimiento.');
