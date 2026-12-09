@@ -8,6 +8,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v70.15: v45.407 - [datos-nocturnos] Descarga nocturna con GitHub Actions de datos oficiales sin clave del Ministerio de Desarrollo Social y Familia (iniciativas BIP del año con destino Rengo, pobreza comunal SAE por ingresos y multidimensional, hogares del Registro Social de Hogares por tramo y vulnerabilidad socioterritorial IGVUST); el portal los muestra en «Rengo en fuentes públicas» con su fuente y fecha, y si la descarga falla conserva el último dato bueno
 - v70.14: v45.406 - [equipo] Se agrega a Paula Segura, Administrador Municipal (psegura@munirengo.cl), al equipo en Acerca del portal y en la lista del equipo técnico. Con cinco personas, las tarjetas van en dos filas: autoridades arriba y equipo técnico abajo. Sin descripción de funciones hasta que se indique.
 - v70.13: v45.405 - [capas-estado] «Explora tu territorio» suma 8 capas oficiales consultadas en vivo: Plan Regulador Comunal de Rengo, límite urbano y áreas de riesgo (MINVU), Agua Potable Rural, estaciones hidrométricas y red vial (MOP), suelos agrológicos e incendios forestales 2024-2025 (MINAGRI/CIREN/CONAF); al tocar el mapa se leen los atributos del punto, y un aviso informa en vivo los decretos de escasez hídrica de la DGA para Rengo
 - v70.12: v45.404 - [rutas-claro] «El portal en 60 segundos» pasa de franja azul noche a fondo blanco con tarjetas claras, como el resto de la portada
