@@ -48456,6 +48456,64 @@ html body .pv-portada-head h2{color:#0F172A!important;font-size:clamp(24px,2.6vw
 html body:not(#mv) .pv-portada-head p{color:#475569!important;font-size:16px!important;margin-top:6px!important}
 @media (max-width:900px){html body .pv-portada > .pv-portada-head,html body .pv-portada > .pv-parte{padding-left:20px!important;padding-right:20px!important}html body .pv-portada-head{margin-top:24px!important}html body .pv-portada > .pv-parte{padding-top:32px!important;padding-bottom:36px!important}}
 </style>
+<!-- ═══ v45.402 · [historia-clara] [movil] · LÍNEA DE TIEMPO DE #historia EN CLARO Y AJUSTES DE MAQUETACIÓN EN CELULAR ═══
+     [historia-clara] Con el portal siempre claro, las tarjetas de la línea de tiempo de #historia seguían en azul
+     noche (#142036) con texto claro: un bloque oscuro de 5 tarjetas en medio de una página blanca, y los íconos de
+     los marcadores quedaban invisibles (ícono oscuro sobre círculo oscuro). Pasan a tarjetas claras: fondo blanco,
+     borde #E2E8F0 y filete izquierdo con el color de cada período. Como varios colores de período no llegan a 4,5:1
+     sobre blanco (ámbar #b88a0b 3,1:1; verde #2d9a4d 3,6:1; azul #6087c7 3,6:1), cada período tiene además una
+     «tinta» más oscura del mismo tono para textos y etiquetas (entre 6,3:1 y 10,3:1 sobre blanco, fórmula WCAG).
+     Van como hexadecimales y no con color-mix(): el corrector de legibilidad lee color-mix() como casi negro.
+     [movil] Correcciones de maquetación detectadas a 375 px (ver informe de la rama). Textos y cifras sin cambios. -->
+<style id="visual-402">
+/* ── [historia-clara] tinta y tinte de cada período ── */
+html body #historia .hist-item[data-era="originarios"]{--era-ink:#3B5F9E;--era-tint:#EEF3FA}
+html body #historia .hist-item[data-era="colonial"]{--era-ink:#9A3412;--era-tint:#FBEFEA}
+html body #historia .hist-item[data-era="ferroviario"]{--era-ink:#374151;--era-tint:#F1F5F9}
+html body #historia .hist-item[data-era="agricola"]{--era-ink:#7A5A07;--era-tint:#FBF5E6}
+html body #historia .hist-item[data-era="actual"]{--era-ink:#166534;--era-tint:#ECF7EF}
+/* tarjeta */
+html body #historia .hist-item .hist-card{background:#FFFFFF!important;background-image:none!important;border:1px solid #E2E8F0!important;border-left:4px solid var(--era-color,#1F3864)!important;color:#0F172A!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.05)!important}
+html body #historia .hist-item .hist-card.hist-card--highlight{background:#F8FAFC!important;border-left-width:5px!important}
+html body #historia .hist-item .hist-card .hist-card-title{color:#0F172A!important}
+html body #historia .hist-item .hist-card p.hist-card-text{color:#475569!important}
+html body #historia .hist-item .hist-card .hist-card-text strong{color:#0F172A!important}
+html body #historia .hist-item .hist-card .hist-card-text em{color:var(--era-ink,#1F3864)!important}
+html body #historia .hist-item .hist-card .hist-card-text a{color:#1F3864!important}
+/* rótulo del período y etiquetas */
+html body #historia .hist-item .hist-card .hist-era-tag{background:var(--era-tint,#F1F5F9)!important;color:var(--era-ink,#1F3864)!important;border:1px solid #E2E8F0!important}
+html body #historia .hist-item .hist-card :is(.hist-card-tags,.hist-card-stats){border-top:1px dashed #E2E8F0!important}
+html body #historia .hist-item .hist-card .hist-tag{background:#F1F5F9!important;color:#334155!important;border:1px solid #E2E8F0!important}
+/* cifras del hito actual */
+html body #historia .hist-item .hist-card .hist-stat{background:#FFFFFF!important;border:1px solid #E2E8F0!important}
+html body #historia .hist-item .hist-card .hist-stat strong{color:#166534!important}
+html body #historia .hist-item .hist-card .hist-stat :is(span,abbr){color:#475569!important}
+/* marcadores de la línea: círculo blanco con el ícono en la tinta del período */
+html body #historia .hist-item .hist-marker-icon{background:#FFFFFF!important;color:var(--era-ink,#1F3864)!important;box-shadow:0 2px 8px rgba(15,23,42,.10),0 0 0 4px var(--era-tint,#F1F5F9)!important}
+html body #historia .hist-item .hist-marker-year{color:var(--era-ink,#1F3864)!important}
+
+/* ── [movil] revisión a 375 px en las 106 secciones ──
+   Sin desbordes horizontales de página ni tablas sin scroll propio (lo que sale del ancho son capas internas de
+   los mapas, recortadas por el propio mapa). Lo corregido: objetivos táctiles bajo 44 px en controles sueltos
+   (botón «Guardar» de cada sección, selectores y buscadores de las barras de filtro, «Ver leyenda» de los mapas,
+   años de seguridad vial, preguntas desplegables del Concejo, botones del cierre, correos del equipo) y rótulos de
+   8,5 a 11,5 px en textos de lectura (pasan a 13 px). No se tocan las grillas densas que dependen de su tamaño
+   (carta Gantt, pirámide, Matriz, tabla del POA, celdas de coherencia, barras ODS): ahí el texto chico es
+   parte del dibujo y agrandarlo lo rompe; esas tablas ya tienen scroll horizontal propio. */
+@media (max-width:768px){
+  html body .sec-header>.fav-toggle{min-width:44px!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;top:0!important}
+  html body .sec-header:has(>.fav-toggle)>h2{padding-right:52px!important}
+  html body :is(#etSel,.comp-select,.cuadernillo-select,#uvSearchInput,.bip-sel,.bip-buscar,.is-sel,.is-buscar,#cgrFy,#cgrFd,#cgrFe,#fodaSearch,#glosarioSearch,.poa-sel,.poa-search,.ci-buscar,#nlNombre,#nlEmail){min-height:44px!important}
+  html body :is(.mapa-leyenda-boton,.sv-ybtn,.portal-cta-btn,#testPausa){min-height:44px!important}
+  html body #faq-concejo details>summary{min-height:44px!important;display:flex!important;align-items:center!important}
+  html body .team-card>a[href^="mailto:"]{display:inline-flex!important;align-items:center!important;min-height:44px!important;font-size:13px!important;padding-top:4px!important}
+}
+@media (max-width:640px){
+  html body #main-content :is(.cap-nav-dir,.cap-nav-num,.sr-h,.sr-d,.sr-label,.sr-link,.qb-source,.fc-evidence,.dm-tag,.idx-tag,.rsa-pend,.cgr-kpi .l,.cgr-filters label,.ineq-desc,.cs-lbl,.ur-lbl,.ds-lbl,.tp-tb-label,.tp-prov,.tp-lg-nota,.encuesta-cta-badge,.encuesta-qr-label,.survey-opt-text small,.ds-cat,.ds-fmt,#datos-abiertos dt,.mtr-eje,.mtr-val .y,.mtr-meta-info span,.mtr-prov-tag,.mtr-links a,.nota-borrador,.sankey-sub,.sankey-legend span,.bip-est,.bip-eje-tag,.bip-count,.voz-nna-edad,.voz-nna-eje,.voz-tag,.voz-hito,.sa-sub,.sa-badge,.cl-from,.cl-to,.ict-zona-meta,.sv-tag,.sc-agrupa,.sc-fam-t,.cuadernillo-info span,.poa-fgroup-lbl,.ur-stat .ur-lbl){font-size:13px!important;line-height:1.35!important}
+  html body #historia .hist-item .hist-marker-year{font-size:13px!important;line-height:1.2!important}
+  html body #comparador > p{font-size:13px!important}
+}
+</style>
 <!-- ═══ v45.400 · [contraste] · TEXTO LEGIBLE SOBRE CADA FONDO DEL PORTAL CLARO ═══
      Medido texto por texto en las 106 secciones (WCAG AA: 4,5:1, o 3:1 en texto grande). Con el portal siempre claro
      (v45.395) el color de texto global pasó a azul noche, y los bloques que conservan fondo oscuro heredaron ese texto
