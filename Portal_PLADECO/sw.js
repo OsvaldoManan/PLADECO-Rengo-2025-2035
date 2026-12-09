@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.10
+// PLADECO Rengo 2025-2035 · Service Worker v70.11
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.11: v45.403 - [pdf-web] Las 24 presentaciones livianas pasan a la carpeta PDF-web: la exclusión de Presentaciones en _config.yml también dejaba fuera Presentaciones-web, y los nombres con tilde quedan en la forma Unicode que usan los enlaces
 // v70.10: v45.402 - [seguimiento-indicadores] [historia-clara] [movil] [rendimiento] [pdf-web] [fecha-portada] Indicadores institucionales I-1 a I-10 leen la planilla de SECPLAC; tarjetas de Historia en claro; botones de 44 px y rótulos de 13 px en celular; la auditoría de lectura deja de repetirse sin fin y las respuestas del asistente se cargan al abrirlo; las 24 presentaciones en versión web (188 MB en vez de 1,57 GB) que se abren en el navegador; la portada muestra la fecha real de publicación
 // v70.09: v45.401 - [auditoria-lectura] Auditoría de contraste y lectura, pasos 1 a 6: ningún texto bajo el mínimo de contraste (sin opacidad sobre texto), tarjetas ODS con nombre legible y ODS 14 marcado «Sin acciones del plan», texto mínimo de 13 px y párrafos de 16 px en computador, rótulos sin mayúsculas forzadas, cabecera más corta y detalle plegable en las vistas de más de 4.000 palabras. No cambia textos ni cifras.
 // v70.08: v45.400 - [contraste] [distribucion] Texto legible en los 6 bloques oscuros que habían quedado con texto oscuro (Participa, Espacios públicos, citas, Contexto, Historia) y en 15 textos de color (nube de sueños, cronograma, filtros, botones); todo el portal en la columna de 1120 px de la portada y texto de tarjetas a 38em para no dejar media caja vacía
 // v70.07: v45.399 - [portada-plena] Portada de borde a borde bajo la barra superior (sin tarjeta flotando en el fondo blanco), «Explora el Plan» como título sobre blanco y las cuatro partes en franjas de ancho completo alineadas a una sola columna
-// v70.06: v45.398 - [menu-columnas] [graficos-sin-color] [portada-puertas] Propuesta E, etapas E3, E4 y E6. E3: en escritorio los menús Diagnóstico, Planificación y Cierre se abren anchos, un capítulo por columna, con buscador dentro (Diagnóstico y Planificación) y la sección abierta marcada «Estás aquí». E4: las barras de una sola serie que pintaban cada barra de un color distinto (Volumen de respuestas por dirección, Acciones a cargo por departamento) pasan a un solo color azul marino; los ODS conservan sus colores oficiales y el semáforo, los ejes y Rengo frente a otros no cambian. Un solo botón «Ver los datos en una tabla» (con CSV) por gráfico, al pie de su tarjeta: se retira el segundo botón «Ver datos» que se repetía y que desordenaba las rejillas (p. ej. Migración internacional en Población). E6: la foto aérea de Rengo pasa a ser el fondo de la portada con un velo oscuro de al menos 55 %, y los tres botones pasan a ser tres puertas con una línea que describe su destino. Sin cambios de cifras, fuentes ni destinos.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.10';
-const RELEASE='v45.402'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.11';
+const RELEASE='v45.403'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -167,7 +167,7 @@ self.addEventListener('fetch',function(e){
   var EXTERNAL_API_HOSTS=['api.open-meteo.com','air-quality-api.open-meteo.com','script.google.com','script.googleusercontent.com',
     /* v45.366 · [fuentes-publicas] datos abiertos del Estado, siempre frescos */ 'datos.gob.cl','esri.ciren.cl','geoide.minvu.cl'];
   /* v45.394 · [seguimiento] planilla de SECPLAC (Google Sheets publicado o seguimiento/*.csv): siempre fresca */
-  if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/Presentaciones-web/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
+  if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/PDF-web/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
     return;
   }
   if(EXTERNAL_API_HOSTS.indexOf(url.hostname)>=0){
