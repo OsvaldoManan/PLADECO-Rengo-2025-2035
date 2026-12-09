@@ -47987,6 +47987,76 @@ window.CAPAS_DETALLE = window.CAPAS_DETALLE || {
     resolucion:'Pendiente. Requiere que SECPLAC entregue la lista oficial (número, nombre largo, nombre corto y color) para unificar los textos.'});
 })();
 </script>
+<!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
+     Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
+     de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
+     en breve». Esta capa la sube a una fila de etiquetas bajo el título, siempre en el mismo lugar:
+     · «Datos: <corte>»: el texto del campo «corte» tal cual (solo se quita un «Datos » inicial repetido).
+     · «Fecha de corte por confirmar»: secciones de diagnóstico (lista editable window.VIGENCIA_DATOS) que no
+       tienen «corte». Nunca se completa con una fecha supuesta. La lista queda en
+       window.vigenciaSecciones.pendientes para SECPLAC. Las secciones del plan, la participación y la
+       consulta (glosario, preguntas, galería…) no llevan fila: no presentan datos con fecha de corte.
+     · «Ver fuentes»: enlace a las fuentes completas de la sección (o a «Esta sección en breve»).
+     · «Próxima revisión: …»: solo si SECPLAC llena el campo «revision» de la sección (hoy ninguna lo tiene).
+     No cambia textos, cifras ni fuentes. -->
+<style id="visual-vigencia">
+.vg-fila{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px;padding:0;list-style:none}
+.vg-fila li{display:contents}
+.vg-chip{display:inline-flex;align-items:center;gap:7px;min-height:32px;box-sizing:border-box;border:1px solid var(--border,#e2e8f0);background:var(--card,#fff);color:var(--text2,#475569);border-radius:999px;padding:4px 13px;font-size:12.5px;font-weight:500;line-height:1.3;text-decoration:none}
+.vg-chip .ico{width:15px;height:15px;flex-shrink:0}
+.vg-chip--fecha{border-color:rgba(21,128,61,.4);background:rgba(21,128,61,.08);color:var(--text,#0f172a);font-weight:600}
+.vg-chip--fecha .ico{color:#15803d}
+body.dark .vg-chip--fecha{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.1)}
+body.dark .vg-chip--fecha .ico{color:#4ade80}
+.vg-chip--pend{border-style:dashed}
+a.vg-chip{color:var(--text,#0f172a);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a.vg-chip:hover{background:var(--card2,rgba(148,163,184,.14))}
+@media print{.vg-fila a.vg-chip{display:none}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var I=function(n){return '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+n+'"></use></svg>';};
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML;}
+  /* secciones de diagnóstico: las que presentan datos medidos (antiguos capítulos II y III del molde) */
+  window.VIGENCIA_DATOS=window.VIGENCIA_DATOS||['ficha-comunal','censo','comparador','diagnostico-institucional','situacion-financiera',
+    'cuenta-publica','etnografia','ict-espacios-publicos','seguridad-vial','seguridad-publica','movilidad-vial','mbht-bienestar',
+    'analisis-estrategico-censo','proyeccion-poblacion','datos-vivo','graficos','mapa','territorios-prioritarios','territorio',
+    'comparador-uv','desigualdad','territorial-adv','nna','sociedad-civil','voz','inversion-subdere','inversion-bip-sni','antes-despues'];
+  var pendientes=[], conFecha=[];
+  window.vigenciaSecciones={pendientes:pendientes,conFecha:conFecha,aplicar:aplicar};
+  function fila(sec,conf){
+    var items=[];
+    if(conf.corte){
+      items.push('<li><span class="vg-chip vg-chip--fecha">'+I('calendar')+'Datos: '+esc(String(conf.corte).replace(/^Datos\s+/i,''))+'</span></li>');
+      conFecha.push(sec.id);
+    }else if(window.VIGENCIA_DATOS.indexOf(sec.id)>=0){
+      items.push('<li><span class="vg-chip vg-chip--pend">'+I('clock')+'Fecha de corte por confirmar</span></li>');
+      pendientes.push(sec.id);
+    }
+    if(conf.revision) items.push('<li><span class="vg-chip">'+I('clock')+'Próxima revisión: '+esc(conf.revision)+'</span></li>');
+    var fte=sec.querySelectorAll('.sec-fuente'); fte=fte.length?fte[fte.length-1]:null;
+    if(fte&&!fte.id) fte.id=sec.id+'-fuentes';          /* mismo id que usa el molde */
+    var dest=fte?fte.id:(conf.fuentes?'sg-breve-'+sec.id:null);
+    if(dest&&items.length) items.push('<li><a class="vg-chip" href="#'+esc(dest)+'">'+I('doc')+'Ver fuentes</a></li>');
+    return items.length?'<ul class="vg-fila" aria-label="Vigencia de los datos de esta sección">'+items.join('')+'</ul>':'';
+  }
+  function aplicar(){
+    var M=window.MOLDE_SECCIONES; if(!M||!M.secciones) return 0;
+    var n=0;
+    Object.keys(M.secciones).forEach(function(id){
+      var sec=document.getElementById(id); if(!sec) return;
+      var h=sec.querySelector(':scope > .sec-header > h2'); if(!h) return;
+      if(h.parentNode.querySelector(':scope > .vg-fila')) return;   /* idempotente */
+      var html=fila(sec,M.secciones[id]); if(!html) return;
+      h.insertAdjacentHTML('afterend',html); n++;
+    });
+    return n;
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar,{once:true});else aplicar();
+})();
+</script>
+
 <!-- ═══ v45.388 · [visual-pestanas] · UNA SOLA FORMA DE PESTAÑAS (Propuesta E2) ═══
      El portal tenía 10 diseños de pestañas (x-tab, sc-tab, ethno, ict, anest, ana, me, erd, gob, prosp). Esta capa les da
      un mismo aspecto y comportamiento SIN tocar su lógica: cada familia sigue cambiando de panel con su propio clic.
