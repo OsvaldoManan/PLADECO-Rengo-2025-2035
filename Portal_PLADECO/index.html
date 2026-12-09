@@ -14177,6 +14177,137 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
         <p class="fp-fuente">Fuente: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (servicio abierto, no institucional; la Direcci&oacute;n Meteorol&oacute;gica de Chile exige registro)</p>
       </article>
     </div>
+
+    <!-- ═══ v45.407 · [datos-nocturnos] · DATOS OFICIALES DESCARGADOS CADA NOCHE ═══
+         Un flujo de GitHub Actions (.github/workflows/datos-externos.yml) corre Portal_PLADECO/datos-externos/descargar.py
+         cada noche y deja rengo.json en la rama «datos-externos». El portal lo lee de raw.githubusercontent.com y, si no
+         responde, usa la copia local datos-externos/rengo.json. Valores copiados tal cual de cada fuente; las sumas y
+         porcentajes que calcula el portal se rotulan como tales. -->
+    <div class="dn-wrap" id="datosNocturnos" aria-labelledby="dnH">
+      <h3 id="dnH">Actualizado cada noche desde el Ministerio de Desarrollo Social y Familia</h3>
+      <p class="dn-intro">Estas cifras se descargan automáticamente todas las noches desde el Banco Integrado de Datos del Ministerio. No reemplazan las cifras del diagnóstico del PLADECO: muestran el último dato publicado por cada fuente.</p>
+      <p class="fp-estado" id="dnEstado" role="status" aria-live="polite">Cargando los datos de la última descarga&hellip;</p>
+      <article class="fp-panel fp-panel--ancho" aria-labelledby="dnBipH">
+        <h4 id="dnBipH">Iniciativas de inversión postuladas con destino Rengo</h4>
+        <div class="fp-body" id="dnBip"><p class="fp-cargando">Cargando&hellip;</p></div>
+        <p class="fp-fuente" id="dnBipF"></p>
+      </article>
+      <div class="fp-grid">
+        <article class="fp-panel" aria-labelledby="dnPobH">
+          <h4 id="dnPobH">Pobreza en Rengo</h4>
+          <div class="fp-body" id="dnPob"><p class="fp-cargando">Cargando&hellip;</p></div>
+          <p class="fp-fuente" id="dnPobF"></p>
+        </article>
+        <article class="fp-panel" aria-labelledby="dnRshH">
+          <h4 id="dnRshH">Hogares en el Registro Social de Hogares</h4>
+          <div class="fp-body" id="dnRsh"><p class="fp-cargando">Cargando&hellip;</p></div>
+          <p class="fp-fuente" id="dnRshF"></p>
+        </article>
+        <article class="fp-panel" aria-labelledby="dnSivH">
+          <h4 id="dnSivH">Vulnerabilidad socioterritorial</h4>
+          <div class="fp-body" id="dnSiv"><p class="fp-cargando">Cargando&hellip;</p></div>
+          <p class="fp-fuente" id="dnSivF"></p>
+        </article>
+      </div>
+    </div>
+    <style id="datos-nocturnos-css">
+    #datosNocturnos{margin-top:32px;padding-top:24px;border-top:1px dashed var(--border)}
+    #datosNocturnos h3{font-size:20px;line-height:1.3;margin:0 0 6px;color:var(--text)}
+    #datosNocturnos .dn-intro{font-size:15px;color:var(--text2);margin:0 0 4px;line-height:1.55}
+    #datosNocturnos .dn-tabla{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+    #datosNocturnos .dn-tabla th,#datosNocturnos .dn-tabla td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+    #datosNocturnos .dn-tabla th{color:var(--text2);font-weight:600}
+    #datosNocturnos .dn-tabla td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #datosNocturnos .dn-scroll{overflow-x:auto}
+    #datosNocturnos .dn-cifras{display:flex;flex-wrap:wrap;gap:18px 32px;margin:4px 0 6px}
+    #datosNocturnos .dn-cifras > div{min-width:140px}
+    #datosNocturnos .dn-et{font-size:13px;color:var(--text2);margin:2px 0 0}
+    #datosNocturnos .dn-barra{display:grid;grid-template-columns:78px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:4px 0}
+    #datosNocturnos .dn-barra span:first-child{color:var(--text2)}
+    #datosNocturnos .dn-barra i{display:block;height:10px;border-radius:5px;background:#1F3864}
+    #datosNocturnos .dn-barra b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+    #datosNocturnos details{margin-top:10px}
+    #datosNocturnos summary{cursor:pointer;font-weight:600;color:var(--primary-light,#1F3864);min-height:44px;display:flex;align-items:center}
+    </style>
+    <script id="datos-nocturnos">
+    (function(){
+      'use strict';
+      var REMOTO='https://raw.githubusercontent.com/OsvaldoManan/PLADECO-Rengo-2025-2035/datos-externos/rengo.json';
+      var LOCAL='datos-externos/rengo.json';
+      var nf=new Intl.NumberFormat('es-CL'), pf=function(v){return (v*100).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';};
+      function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+      function fecha(iso){ if(!iso) return ''; var d=new Date(iso.length<=10?iso+'T12:00:00':iso); return isNaN(d)?iso:d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}); }
+      function esN(v){return typeof v==='number'&&isFinite(v);}
+      function fuente(id,f,extra){ var el=document.getElementById(id); if(!el||!f) return;
+        el.innerHTML='Fuente: <a href="'+esc(f.url_conjunto)+'" target="_blank" rel="noopener">'+esc(f.conjunto)+'</a>'+(f.actualizado_en_fuente?' · publicado el '+fecha(f.actualizado_en_fuente):'')+(extra||''); }
+      function fallo(id,d){ var el=document.getElementById(id); if(el) el.innerHTML='<p class="fp-error">Esta fuente no se pudo descargar en la última actualización'+(d&&d.ultimo_error?'':'')+'.</p>'; }
+      function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="dn-et">Se muestra el último dato descargado con éxito: la descarga de anoche falló.</p>':''; }
+
+      function pintarBip(d){
+        if(!d||!d.iniciativas){ fallo('dnBip',d); return; }
+        var it=d.iniciativas, costo=0, sol=0;
+        it.forEach(function(x){ if(esN(x.costo_total_mm)) costo+=x.costo_total_mm; if(esN(x.solicitado_anio_mm)) sol+=x.solicitado_anio_mm; });
+        var mm=function(v){return '$'+nf.format(Math.round(v/1000))+' millones';};
+        var filas=function(lista){return lista.map(function(x){return '<tr><td>'+esc(x.nombre)+'<div class="dn-et">'+esc(x.institucion_responsable)+' · '+esc(x.etapa)+' · '+esc(x.fuente_financiamiento)+'</div></td><td class="n">'+(esN(x.costo_total_mm)?mm(x.costo_total_mm*1000/1000):'—')+'</td></tr>';}).join('');};
+        var cab='<thead><tr><th scope="col">Iniciativa</th><th scope="col" class="n">Costo total de la etapa</th></tr></thead>';
+        document.getElementById('dnBip').innerHTML=aviso(d)+
+          '<div class="dn-cifras"><div><p class="fp-cifra">'+nf.format(it.length)+'</p><p class="dn-et">iniciativas postuladas al año '+d.anio+'</p></div>'+
+          '<div><p class="fp-cifra">'+mm(costo)+'</p><p class="dn-et">suma del costo total de sus etapas (calculada por el portal)</p></div>'+
+          '<div><p class="fp-cifra">'+mm(sol)+'</p><p class="dn-et">suma de lo solicitado para '+d.anio+' (calculada por el portal)</p></div></div>'+
+          '<div class="dn-scroll"><table class="dn-tabla"><caption class="dn-et" style="text-align:left">Las 8 de mayor costo</caption>'+cab+'<tbody>'+filas(it.slice(0,8))+'</tbody></table></div>'+
+          (it.length>8?'<details><summary>Ver las '+it.length+' iniciativas</summary><div class="dn-scroll"><table class="dn-tabla">'+cab+'<tbody>'+filas(it)+'</tbody></table></div></details>':'');
+        fuente('dnBipF',d.fuente,'. Montos en miles de pesos en la fuente. '+esc(d.nota||''));
+      }
+      function pintarPob(d){
+        if(!d||!d.indicadores){ fallo('dnPob',d); return; }
+        var h='', I=d.indicadores, any=null;
+        [['ingresos','por ingresos'],['multidimensional','multidimensional']].forEach(function(k){ var x=I[k[0]]; if(!x||!esN(x.porcentaje)) return; any=x;
+          h+='<div><p class="fp-cifra">'+pf(x.porcentaje)+'</p><p class="dn-et">pobreza '+k[1]+', '+x.anio+(esN(x.limite_inferior)&&esN(x.limite_superior)?' (entre '+pf(x.limite_inferior)+' y '+pf(x.limite_superior)+')':'')+'</p></div>'; });
+        document.getElementById('dnPob').innerHTML=aviso(d)+'<div class="dn-cifras">'+h+'</div><p class="dn-et">Estimación para áreas pequeñas (SAE) a partir de la Casen'+(any&&any.tipo_estimacion?': '+esc(any.tipo_estimacion):'')+'.</p>';
+        var el=document.getElementById('dnPobF'); if(el) el.innerHTML='Fuente: <a href="'+esc(d.url_conjunto)+'" target="_blank" rel="noopener">'+esc(d.conjunto)+'</a>, Ministerio de Desarrollo Social y Familia';
+      }
+      function pintarRsh(d){
+        if(!d||!d.por_tramo){ fallo('dnRsh',d); return; }
+        var T=d.por_tramo, max=0; Object.keys(T).forEach(function(t){ if(esN(T[t].total)) max=Math.max(max,T[t].total); });
+        var t40=T['0% - 40%']&&T['0% - 40%'].total;
+        var barras=Object.keys(T).map(function(t){ var v=T[t].total; return '<div class="dn-barra"><span>'+esc(t.replace(/ /g,''))+'</span><i style="width:'+(esN(v)&&max?Math.max(2,v/max*100):0)+'%"></i><b>'+(esN(v)?nf.format(v):esc(v))+'</b></div>'; }).join('');
+        var per=String(d.periodo||''); var perTxt=per.length===6?new Date(+per.slice(0,4),+per.slice(4)-1,1).toLocaleDateString('es-CL',{month:'long',year:'numeric'}):per;
+        document.getElementById('dnRsh').innerHTML=aviso(d)+
+          '<div class="dn-cifras"><div><p class="fp-cifra">'+(esN(d.total_hogares)?nf.format(d.total_hogares):'—')+'</p><p class="dn-et">hogares registrados, '+esc(perTxt)+'</p></div>'+
+          (esN(t40)&&esN(d.total_hogares)?'<div><p class="fp-cifra">'+pf(t40/d.total_hogares)+'</p><p class="dn-et">en el tramo 0-40 % (calculado por el portal)</p></div>':'')+'</div>'+
+          '<p class="dn-et">Hogares por tramo de Calificación Socioeconómica:</p>'+barras;
+        fuente('dnRshF',d.fuente);
+      }
+      function pintarSiv(d){
+        if(!d||d.ranking_nacional==null){ fallo('dnSiv',d); return; }
+        document.getElementById('dnSiv').innerHTML=aviso(d)+
+          '<div class="dn-cifras"><div><p class="fp-cifra">'+esc(d.ranking_nacional)+'</p><p class="dn-et">lugar de Rengo en el ranking nacional del índice</p></div>'+
+          '<div><p class="fp-cifra">'+esc(d.cuartil_nacional)+'<small>/ 4</small></p><p class="dn-et">cuartil nacional (regional: '+esc(d.cuartil_regional)+')</p></div></div>'+
+          '<p class="dn-et">Comuna clasificada como «'+esc(d.clasificacion)+'». '+esc(d.nota||'')+'</p>';
+        fuente('dnSivF',d.fuente);
+      }
+      function pintar(j,origen){
+        var F=j.fuentes||{};
+        pintarBip(F.bip); pintarPob(F.pobreza); pintarRsh(F.rsh); pintarSiv(F.sivust);
+        var ok=Object.keys(F).filter(function(k){return F[k]&&F[k].estado==='ok';}).length;
+        document.getElementById('dnEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de '+Object.keys(F).length+' fuentes al día.';
+      }
+      var hecho=false;
+      function cargar(){
+        if(hecho) return; hecho=true;
+        fetch(REMOTO,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){pintar(j,'remoto');})
+          .catch(function(){ return fetch(LOCAL,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){pintar(j,'local');}); })
+          .catch(function(){ document.getElementById('dnEstado').textContent='No se pudieron cargar los datos descargados. Intenta más tarde.'; ['dnBip','dnPob','dnRsh','dnSiv'].forEach(function(id){fallo(id);}); });
+      }
+      function vigilar(){
+        var el=document.getElementById('datosNocturnos'); if(!el) return;
+        if(!('IntersectionObserver' in window)){ cargar(); return; }
+        var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting;})){ io.disconnect(); cargar(); } },{rootMargin:'400px'});
+        io.observe(el);
+      }
+      if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',vigilar); else vigilar();
+    })();
+    </script>
   </div>
 <style>
 /* v45.366 · [fuentes-publicas] */

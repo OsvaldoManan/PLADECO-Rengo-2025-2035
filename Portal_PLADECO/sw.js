@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.14
+// PLADECO Rengo 2025-2035 · Service Worker v70.15
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.15: v45.407 - [datos-nocturnos] Descarga nocturna con GitHub Actions de datos oficiales sin clave del Ministerio de Desarrollo Social y Familia (iniciativas BIP del año con destino Rengo, pobreza comunal SAE por ingresos y multidimensional, hogares del Registro Social de Hogares por tramo y vulnerabilidad socioterritorial IGVUST); el portal los muestra en «Rengo en fuentes públicas» con su fuente y fecha, y si la descarga falla conserva el último dato bueno
 // v70.14: v45.406 - [equipo] Se agrega a Paula Segura, Administrador Municipal (psegura@munirengo.cl), al equipo en Acerca del portal y en la lista del equipo técnico. Con cinco personas, las tarjetas van en dos filas: autoridades arriba y equipo técnico abajo. Sin descripción de funciones hasta que se indique.
 // v70.13: v45.405 - [capas-estado] «Explora tu territorio» suma 8 capas oficiales consultadas en vivo: Plan Regulador Comunal de Rengo, límite urbano y áreas de riesgo (MINVU), Agua Potable Rural, estaciones hidrométricas y red vial (MOP), suelos agrológicos e incendios forestales 2024-2025 (MINAGRI/CIREN/CONAF); al tocar el mapa se leen los atributos del punto, y un aviso informa en vivo los decretos de escasez hídrica de la DGA para Rengo
 // v70.12: v45.404 - [rutas-claro] «El portal en 60 segundos» pasa de franja azul noche a fondo blanco con tarjetas claras, como el resto de la portada
 // v70.11: v45.403 - [pdf-web] Las 24 presentaciones livianas pasan a la carpeta PDF-web: la exclusión de Presentaciones en _config.yml también dejaba fuera Presentaciones-web, y los nombres con tilde quedan en la forma Unicode que usan los enlaces
-// v70.10: v45.402 - [seguimiento-indicadores] [historia-clara] [movil] [rendimiento] [pdf-web] [fecha-portada] Indicadores institucionales I-1 a I-10 leen la planilla de SECPLAC; tarjetas de Historia en claro; botones de 44 px y rótulos de 13 px en celular; la auditoría de lectura deja de repetirse sin fin y las respuestas del asistente se cargan al abrirlo; las 24 presentaciones en versión web (188 MB en vez de 1,57 GB) que se abren en el navegador; la portada muestra la fecha real de publicación
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.14';
-const RELEASE='v45.406'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.15';
+const RELEASE='v45.407'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -166,9 +166,10 @@ self.addEventListener('fetch',function(e){
      rompe la respuesta. Dejarlas pasar directo a network. */
   var EXTERNAL_API_HOSTS=['api.open-meteo.com','air-quality-api.open-meteo.com','script.google.com','script.googleusercontent.com',
     /* v45.366 · [fuentes-publicas] datos abiertos del Estado, siempre frescos */ 'datos.gob.cl','esri.ciren.cl','geoide.minvu.cl',
-    /* v45.405 · [capas-estado] servicios de mapas del MOP, consultados en vivo */ 'rest-sit.mop.gob.cl'];
+    /* v45.405 · [capas-estado] servicios de mapas del MOP, consultados en vivo */ 'rest-sit.mop.gob.cl',
+    /* v45.406 · [datos-nocturnos] rengo.json de la rama datos-externos */ 'raw.githubusercontent.com'];
   /* v45.394 · [seguimiento] planilla de SECPLAC (Google Sheets publicado o seguimiento/*.csv): siempre fresca */
-  if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/PDF-web/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
+  if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/PDF-web/')>=0||url.pathname.indexOf('/datos-externos/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
     return;
   }
   if(EXTERNAL_API_HOSTS.indexOf(url.hostname)>=0){
