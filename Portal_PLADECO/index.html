@@ -48441,6 +48441,163 @@ html body #mbht-bienestar .sec-print-btn{color:#FFFFFF!important;border-color:rg
 @media (min-width:1201px){html body #main-content{max-width:1200px!important;padding-left:40px!important;padding-right:40px!important}}
 html body #main-content :is(.gr-block,.anest-block,.hist-card,.sg-ficha,.mbht-rec-card,.strat-card,.gr-section,.compromiso-item,.sg-breve,.sg-lamina,.ficha-puente,.anest-hero,.anest-tabs,.sv-corridor,.arg-quote,.is-analisis,.cuv-nota,.cmp-aviso,.contexto-header,.fuente-info-card,.contexto-section,.gf-ficha,.mbht-intro,.sg-hallazgos,.ini-mapa,.erd-hero,.erd-io,.gr-territory-card,.encuesta-cta,.dpv-wrap,.mvv-objetivo,.hist-lead-quote,.hist-marco,.hist-closing,.hist-biblio,.fp-wrap,.proy-aviso,.sg-foto-anotada,.ict-hero,.sv-chart-card,.ci-sintesis,.ini-wrap,.cp-legal,.cmp-accion,.newsletter-box) :is(p,li){max-width:38em!important}
 </style>
+<!-- ═══ v45.401 · [auditoria-lectura] · AUDITORÍA DE CONTRASTE, CONTENIDO Y LECTURA, PASOS 1 A 6 ═══
+     Tablero «Auditoría · Contraste, contenido y lectura» (Claude Design, 2026-12-09). Ningún paso cambia textos ni cifras.
+     1 · Contraste: ningún texto queda bajo el mínimo WCAG AA (4,5:1; 3:1 en texto grande). La causa medida era casi
+         siempre un gris con opacidad. Una pasada sobre la vista abierta quita la opacidad propia del texto y, si aún
+         no alcanza, usa #475569 sobre fondo claro o blanco/#0F172A sobre fondo de color. No toca controles
+         desactivados (.disabled, .pv-off, [disabled]), textos decorativos (opacidad bajo 0,2) ni texto sobre foto o
+         degradado. Espera a que terminen las animaciones de entrada para no medir a medio camino.
+     2 · ODS: los colores oficiales se conservan; el nombre va en una banda blanca con texto oscuro y el ODS sin acciones
+         deja de estar apagado: borde punteado y la frase «Sin acciones del plan».
+     3 · Tamaño: ningún texto de 12 caracteres o más bajo 13 px (los rótulos cortos, mínimo 12 px). En computador, los
+         párrafos de 140 caracteres o más pasan a 16 px, como ya están en celular (17 px).
+     4 · Mayúsculas: los rótulos que el CSS escribía en mayúsculas pasan a minúscula normal (el texto no cambia).
+     5 · Cabecera más corta: «Imprimir» y «Guardar» dejan de ocupar una línea propia (van a la derecha del título) y,
+         dentro de una vista con pestañas, se oculta el antetítulo de cada pestaña, que repetía lo que dice la pestaña.
+     6 · Vistas de más de 4.000 palabras (Anexos, Recursos, Concejo, Voz vecinal, Bienestar territorial, Por qué este
+         plan): cada sección muestra su primera parte y pliega el resto tras «Mostrar el detalle completo». No se borra
+         nada; un enlace o una búsqueda que apunte a algo plegado lo despliega; al imprimir sale completo. La Matriz no
+         se pliega: ya está repartida en cuatro pestañas. -->
+<style id="auditoria-lectura">
+/* 2 · ODS */
+#ods-sec .ods-tile{padding-bottom:0!important}
+#ods-sec .ods-tile .nm{display:block;opacity:1!important;margin:8px -10px 0;padding:6px 10px 7px;background:#fff;color:#0F172A;font-size:12px;line-height:1.25;border-top:1px solid rgba(15,23,42,.12)}
+#ods-sec .ods-tile.off{filter:none!important;opacity:1!important;background:#fff!important;border:1.5px dashed #94A3B8!important;color:#0F172A}
+#ods-sec .ods-tile.off .num{color:#0F172A}
+#ods-sec .ods-tile.off .nm{border-top-color:#E2E8F0}
+#ods-sec .ods-tile.off .nm::after{content:"Sin acciones del plan";display:block;margin-top:2px;font-weight:500;color:#475569}
+/* 5 · cabecera: botones a la derecha del título */
+.sec-header{position:relative}
+.sec-header>.sec-print-btn,.sec-header>.fav-toggle{position:absolute;top:4px;margin:0!important}
+.sec-header>.sec-print-btn{right:0}
+.sec-header>.fav-toggle{right:98px}
+.sec-header:has(>.sec-print-btn)>h2{padding-right:150px}
+main .fx-panel section .sec-header>.badge:first-child{display:none!important}
+@media(max-width:768px){
+  /* en celular «Imprimir» ya va oculto: solo queda «Guardar», arriba a la derecha */
+  .sec-header>.fav-toggle{right:0}
+  .sec-header:has(>.sec-print-btn)>h2{padding-right:0}
+  .sec-header:has(>.fav-toggle)>h2{padding-right:44px}
+}
+/* 6 · detalle plegado */
+@media screen{.al-oculto{display:none!important}}
+.al-pliegue{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:18px 0;padding:10px 16px;border:1.5px solid #CBD5E1;border-radius:10px;background:#F8FAFC;color:#1F3864;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.al-pliegue:hover{background:#EEF2F8;border-color:#1F3864}
+.al-pliegue .ico{width:18px;height:18px;transition:transform .15s}
+.al-pliegue[aria-expanded="true"] .ico{transform:rotate(180deg)}
+@media print{.al-pliegue{display:none!important}}
+</style>
+<script>
+(function(){
+  'use strict';
+  var ESCRITORIO=function(){return window.innerWidth>=769;};
+  function parse(c){var m=c&&c.match(/rgba?\(([^)]+)\)/);if(!m){m=c&&c.match(/color\(srgb ([^)]+)\)/);if(!m)return null;var q=m[1].split(/[ \/]+/).filter(Boolean).map(Number);return {r:q[0]*255,g:q[1]*255,b:q[2]*255,a:q.length>3?q[3]:1};}var p=m[1].split(/[ ,\/]+/).filter(Boolean).map(Number);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
+  function over(t,b){var a=t.a+b.a*(1-t.a);if(!a)return {r:255,g:255,b:255,a:1};return {r:(t.r*t.a+b.r*b.a*(1-t.a))/a,g:(t.g*t.a+b.g*b.a*(1-t.a))/a,b:(t.b*t.a+b.b*b.a*(1-t.a))/a,a:a};}
+  function lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b);}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+  var EXENTO='svg,canvas,script,style,noscript,.sr-only,.visually-hidden,[aria-hidden="true"],.disabled,.pv-off,[disabled],[aria-disabled="true"],.leaflet-container,#hero,kbd,sup,sub,.al-pliegue';
+  /* fondo efectivo; null si hay foto o degradado, o si alguna capa con opacidad se está animando */
+  function fondo(el){
+    var e=el,capas=[],op=1,propia=null;
+    while(e&&e.nodeType===1){
+      var cs=getComputedStyle(e),o=parseFloat(cs.opacity);
+      if(o<1){ if(e.getAnimations&&e.getAnimations().length)return null; if(!propia)propia=e; op*=o; }
+      if(cs.backgroundImage&&cs.backgroundImage!=='none')return null;
+      var c=parse(cs.backgroundColor); if(c&&c.a>0){capas.push(c);if(c.a>=1)break;}
+      e=e.parentElement;
+    }
+    var bg={r:255,g:255,b:255,a:1}; for(var i=capas.length-1;i>=0;i--)bg=over(capas[i],bg);
+    return {bg:bg,op:op,capaOpaca:propia};
+  }
+  function textoPropio(el){var t='';for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3)t+=n.nodeValue;}return t.replace(/\s+/g,' ').trim();}
+  function visible(el){var r=el.getBoundingClientRect();return r.width>1&&r.height>1;}
+  function pasar(){
+    var raiz=document.querySelector('main'); if(!raiz)return;
+    var w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT), n, vistos=new Set(), pend=false;
+    while((n=w.nextNode())){var el=n.parentElement; if(!el||vistos.has(el)||n.nodeValue.trim().length<2)continue; vistos.add(el);}
+    vistos.forEach(function(el){
+      if(el.closest(EXENTO)||!visible(el))return;
+      var cs=getComputedStyle(el); if(cs.visibility==='hidden'||cs.display==='none')return;
+      var txt=textoPropio(el); if(txt.length<2)return;
+      var fs=parseFloat(cs.fontSize);
+      /* 4 · mayúsculas */
+      if(cs.textTransform==='uppercase'&&!el.__alMay){el.__alMay=1;el.style.setProperty('text-transform','none','important');el.style.setProperty('letter-spacing','normal','important');}
+      /* 3 · tamaño mínimo */
+      var min=txt.length>=12?13:12;
+      if(fs<min-0.01){el.style.setProperty('font-size',min+'px','important');fs=min;}
+      if(ESCRITORIO()&&/^(P|LI|DD)$/.test(el.tagName)&&txt.length>=140&&fs<16&&!el.closest('table,.dpv-wrap')){el.style.setProperty('font-size','16px','important');fs=16;}
+      /* 1 · contraste */
+      if(el.__alCon)return;
+      var f=fondo(el); if(!f){pend=true;return;} if(f.op<0.2)return;
+      var fg=parse(cs.color); if(!fg)return;
+      var fw=parseInt(cs.fontWeight,10)||400, grande=fs>=24||(fs>=18.66&&fw>=700), umbral=grande?3:4.5;
+      var ef=over({r:fg.r,g:fg.g,b:fg.b,a:fg.a*f.op},f.bg);
+      if(ratio(ef,f.bg)>=umbral){return;}
+      /* la opacidad se quita solo si es del propio texto o de su contenedor inmediato; una capa más arriba
+         suele marcar un estado (filtro, elemento no seleccionado) y ahí no se interviene */
+      if(f.capaOpaca&&f.capaOpaca!==el&&f.capaOpaca!==el.parentElement)return;
+      el.__alCon=1;
+      if(f.capaOpaca)f.capaOpaca.style.setProperty('opacity','1','important');
+      ef={r:fg.r,g:fg.g,b:fg.b,a:fg.a};
+      if(ratio(over(ef,f.bg),f.bg)>=umbral)return;
+      var claro=lum(f.bg)>0.4, opciones=claro?['#475569','#0F172A']:['#FFFFFF','#0F172A'];
+      for(var i=0;i<opciones.length;i++){var h=opciones[i],c={r:parseInt(h.substr(1,2),16),g:parseInt(h.substr(3,2),16),b:parseInt(h.substr(5,2),16),a:1};
+        if(ratio(c,f.bg)>=umbral||i===opciones.length-1){el.style.setProperty('color',h,'important');(window.contrasteCorregido=window.contrasteCorregido||[]).push(txt.slice(0,40));break;}}
+    });
+    if(pend)programar(900);
+  }
+  /* 6 · plegar el detalle en las vistas largas */
+  var LARGAS={'anexos':1,'recursos':1,'concejo':1,'voces':1,'mbht-bienestar':1,'por-que-este-plan':1};
+  var FIJOS=/(^|\s)(sg-ruta|sec-header|sg-breve|fx-tabs|pt-ctrl|sg-cierre|sec-fuente|nota-seccion|al-pliegue|me-tab-bar|me-tab-panel|fx-panel)(\s|$)/;
+  function hojas(vista){
+    var host=document.getElementById(vista); if(!host||!visible(host))return [];
+    var panels=[].filter.call(host.querySelectorAll('.fx-panel > section[id]'),visible);
+    return panels.length?panels:[host];
+  }
+  function plegar(sec){
+    if(sec.__alPleg)return; var H=window.innerHeight||900;
+    if(sec.offsetHeight<H*2.5)return;
+    var acum=0, ocultar=[], kids=[].slice.call(sec.children), corte=-1;
+    for(var i=0;i<kids.length;i++){
+      var k=kids[i]; if(k.tagName==='SCRIPT'||k.tagName==='STYLE'||!k.offsetHeight)continue;
+      if(FIJOS.test(' '+k.className+' ')||k.matches('[role=tablist],[role=tabpanel]')){ if(corte>=0&&!/sg-cierre|sec-fuente|nota-seccion/.test(k.className))ocultar.push(k); continue; }
+      if(corte<0){acum+=k.offsetHeight; if(acum>H*1.4)corte=i; continue;}
+      ocultar.push(k);
+    }
+    if(ocultar.length<1)return;
+    sec.__alPleg=true;
+    ocultar.forEach(function(k){k.classList.add('al-oculto');});
+    var b=document.createElement('button'); b.type='button'; b.className='al-pliegue'; b.setAttribute('aria-expanded','false');
+    b.innerHTML='<span>Mostrar el detalle completo de esta sección</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-d"></use></svg>';
+    ocultar[0].parentNode.insertBefore(b,ocultar[0]);
+    b.addEventListener('click',function(){
+      var abrir=b.getAttribute('aria-expanded')!=='true';
+      ocultar.forEach(function(k){k.classList.toggle('al-oculto',!abrir);});
+      b.setAttribute('aria-expanded',abrir?'true':'false');
+      b.firstChild.textContent=abrir?'Ocultar el detalle':'Mostrar el detalle completo de esta sección';
+      if(abrir){setTimeout(function(){window.dispatchEvent(new Event('resize'));programar(300);},60);}
+    });
+    sec.__alAbrir=function(){if(b.getAttribute('aria-expanded')!=='true')b.click();};
+  }
+  function vistaActual(){return (location.hash||'').replace(/^#/,'').split('/')[0];}
+  function plegarVista(){
+    var v=vistaActual(); if(!LARGAS[v])return;
+    hojas(v).forEach(plegar);
+    /* un enlace o búsqueda que apunta a algo plegado lo despliega */
+    var partes=(location.hash||'').replace(/^#/,'').split('/'), id=partes[partes.length-1], t=id&&document.getElementById(id);
+    var oc=t&&t.closest&&t.closest('.al-oculto'); if(oc){var s=oc.parentNode; while(s&&!s.__alAbrir)s=s.parentNode; if(s)s.__alAbrir();}
+  }
+  var timer=null;
+  function programar(ms){clearTimeout(timer);timer=setTimeout(function(){try{plegarVista();}catch(e){} try{pasar();}catch(e){}},ms||700);}
+  window.addEventListener('load',function(){programar(1500);});
+  window.addEventListener('hashchange',function(){programar(900);});
+  document.addEventListener('click',function(){programar(800);},true);
+  var sc=null; window.addEventListener('scroll',function(){clearTimeout(sc);sc=setTimeout(function(){try{pasar();}catch(e){}},500);},{passive:true});
+  window.auditoriaLectura={pasar:pasar,plegarVista:plegarVista};
+})();
+</script>
+
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
      de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
