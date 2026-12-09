@@ -18191,6 +18191,8 @@ body.dark .prosp-disclaimer a{color:#8fb6d6}
 body.dark #metas-trayectoria .mtr-prov-banner{background:#3a2e0c;border-color:#854d0e;color:#fde9b8}
 #metas-trayectoria .mtr-prov-banner code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:5px;font-size:12px}
 body.dark #metas-trayectoria .mtr-prov-banner code{background:rgba(255,255,255,.12)}
+#poa .seg-estado,#metas-trayectoria .seg-estado{display:block;margin-top:8px;padding-top:8px;border-top:1px dashed currentColor}
+#poa .seg-descartes,#metas-trayectoria .seg-descartes{display:block;margin-top:4px;font-weight:600}
 #metas-trayectoria .mtr-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--text2);margin-bottom:14px}
 #metas-trayectoria .mtr-legend span{display:inline-flex;align-items:center;gap:5px}
 #metas-trayectoria .mtr-lg-line{width:18px;height:0;border-top:2px dashed #15803d;opacity:.7}
@@ -18226,7 +18228,7 @@ body.dark #metas-trayectoria .mtr-prov-tag{background:#422006;color:#fcd9a5}
     <h2 id="mtrH"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-trend"></use></svg> Comparador temporal de metas</h2>
     <p>Extiende el <a href="#semaforo">Sem&aacute;foro</a>: cada una de las <strong>16 metas</strong><!-- v45.356 · [cifras] fix §1.3 · decía «cada uno de los 16 KPIs»: son las 16 metas del Semáforo --> con su trayectoria <strong>l&iacute;nea base 2024 &rarr; valor real por a&ntilde;o &rarr; meta 2028 &rarr; meta 2035</strong>, adem&aacute;s del color de estado. As&iacute; se ve no solo d&oacute;nde queremos llegar, sino c&oacute;mo avanzamos a&ntilde;o a a&ntilde;o.</p>
   </div>
-  <div class="mtr-prov-banner" role="note"><strong>Valor real anual: provisional.</strong> La l&iacute;nea base 2024 y las metas 2028/2035 provienen del Sem&aacute;foro (no se duplican). La serie de <em>valores reales por a&ntilde;o</em> a&uacute;n no se levanta: es editable por SECPLAC en <code>metasSemaforo</code> y cada a&ntilde;o sin dato queda provisional hasta el primer reporte de seguimiento.</div>
+  <div class="mtr-prov-banner" role="note"><strong>Valor real anual.</strong> La l&iacute;nea base 2024 y las metas 2028/2035 provienen del Sem&aacute;foro (no se duplican). El <em>valor medido de cada a&ntilde;o</em> lo informa SECPLAC en la planilla de seguimiento; un a&ntilde;o sin dato queda provisional.<span class="seg-estado" id="mtrSegEstado" hidden></span></div>
   <div class="mtr-legend">
     <span><span class="mtr-lg-line"></span> Trayectoria planificada (base &rarr; metas)</span>
     <span><span class="mtr-lg-real"></span> Valor real medido</span>
@@ -18307,7 +18309,7 @@ body.dark #poa .poa-est.e2{background:#052e16;color:#bbf7d0}
     <h2 id="poaH"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> Plan Operativo Anual (POA)</h2>
     <p>Las <strong>225 acciones</strong> de la Matriz convertidas en instrumento de gesti&oacute;n: responsable, plazo, financiamiento, estado y avance, en una vista filtrable. Complementa la <a href="#matriz">Matriz Estrat&eacute;gica</a> y el <a href="#semaforo">Sem&aacute;foro de metas</a> &mdash; no los modifica.</p>
   </div>
-  <div class="poa-prov-banner" role="note"><strong>Seguimiento provisional.</strong> El <em>responsable, plazo, financiamiento y ODS</em> provienen del propio plan (Matriz, 225 acciones). El <strong>estado de ejecuci&oacute;n</strong> y el <strong>% de avance</strong> a&uacute;n no se levantan: parten en &laquo;no iniciada / 0&nbsp;%&raquo; y son editables por SECPLAC en el objeto <code>POA_ESTADO</code>.</div>
+  <div class="poa-prov-banner" role="note"><strong>Seguimiento.</strong> El <em>responsable, plazo, financiamiento y ODS</em> provienen del propio plan (Matriz, 225 acciones). El <strong>estado de ejecuci&oacute;n</strong> y el <strong>% de avance</strong> los informa SECPLAC en la planilla de seguimiento; una acci&oacute;n sin reporte figura &laquo;no iniciada / 0&nbsp;%&raquo;.<span class="seg-estado" id="poaSegEstado" hidden></span></div>
   <div class="poa-kpis" id="poaKpis"></div>
   <div class="poa-filters" id="poaFilters"></div>
   <div class="poa-count" id="poaCount"></div>
@@ -41426,6 +41428,8 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     var q=document.getElementById('poaQ');if(q)q.addEventListener('input',function(){F.q=q.value.toLowerCase().trim();renderRows();});
   }
   window.__poaReset=function(){F={eje:0,estado:'',fin:'',plazo:'',resp:'',q:''};renderFilters();renderRows();};
+  /* v45.394 · [seguimiento] la planilla de SECPLAC completa POA_ESTADO después de la carga */
+  window.__poaRecargar=function(){DATA=buildPOA();window.accionesPOA=DATA;renderKpis();renderFilters();renderRows();};
 
   renderKpis();renderFilters();renderRows();
 })();
@@ -41638,7 +41642,153 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     box.innerHTML=h;
     box.querySelectorAll('.mtr-chip').forEach(function(b){b.addEventListener('click',function(){curEje=+b.getAttribute('data-e');renderFilters();render();});});
   }
+  /* v45.394 · [seguimiento] la planilla de SECPLAC completa metasSemaforo después de la carga */
+  window.__mtrRecargar=function(){render();};
   renderFilters();render();
+})();
+</script>
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     v45.394 · [seguimiento] · El seguimiento se lee de una planilla.
+     SECPLAC actualiza seguimiento/acciones.csv (estado y avance de las 225 acciones) y
+     seguimiento/metas.csv (valor real por año de las 16 metas), o publica esas hojas en
+     Google Sheets y pega los enlaces en seguimiento/config.json. Al cargar, el portal
+     completa POA_ESTADO y metasSemaforo con esas filas y vuelve a dibujar el POA, el
+     comparador de metas y los compromisos. Sin planilla o sin filas, nada cambia: cada
+     acción sigue «no iniciada / 0 %» y cada meta «provisional». No se inventa ningún valor:
+     una fila con un dato que no se entiende se descarta y se informa en la vista.
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<script id="seguimiento-planilla">
+(function(){
+  'use strict';
+  var BASE='seguimiento/';
+  function norm(s){return String(s==null?'':s).trim();}
+  function clave(s){return norm(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'_');}
+  function esc(s){var d=document.createElement('div');d.textContent=(s==null?'':s);return d.innerHTML;}
+
+  /* CSV con ; (Excel en Chile) o , (Google Sheets), comillas y saltos dentro de comillas */
+  function parseCSV(txt){
+    txt=String(txt||'').replace(/^﻿/,'');
+    var l0=txt.split(/\r?\n/)[0]||'';
+    var sep=(l0.split(';').length>=l0.split(',').length)?';':',';
+    var filas=[],fila=[],campo='',q=false;
+    for(var i=0;i<txt.length;i++){
+      var c=txt[i];
+      if(q){ if(c==='"'){ if(txt[i+1]==='"'){campo+='"';i++;} else q=false; } else campo+=c; }
+      else if(c==='"') q=true;
+      else if(c===sep){ fila.push(campo); campo=''; }
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&txt[i+1]==='\n')i++; fila.push(campo); filas.push(fila); fila=[]; campo=''; }
+      else campo+=c;
+    }
+    if(campo!==''||fila.length){fila.push(campo);filas.push(fila);}
+    if(!filas.length) return [];
+    var cab=filas[0].map(clave);
+    var out=[];
+    for(var k=1;k<filas.length;k++){
+      var r=filas[k]; if(!r.some(function(x){return norm(x)!=='';})) continue;
+      var o={_fila:k+1}; cab.forEach(function(h,j){o[h]=norm(r[j]);}); out.push(o);
+    }
+    return out;
+  }
+  /* número chileno: 1.234,5 · 47,5 · 47.5 · 25% */
+  function num(s){
+    s=norm(s).replace(/%$/,'').trim(); if(s==='') return null;
+    if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,'').replace(',','.');
+    else s=s.replace(',','.');
+    var n=Number(s); return isFinite(n)?n:NaN;
+  }
+  function fecha(s){
+    s=norm(s); var m;
+    if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1],+m[2]-1,+m[3]);
+    if((m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))) return new Date(+m[3],+m[2]-1,+m[1]);
+    return null;
+  }
+  function fechaTxt(d){function z(n){return (n<10?'0':'')+n;} return z(d.getDate())+'-'+z(d.getMonth()+1)+'-'+d.getFullYear();}
+  var ESTADO={'no iniciada':'no iniciada','no_iniciada':'no iniciada','sin iniciar':'no iniciada','sin_iniciar':'no iniciada',
+    'en curso':'en curso','en_curso':'en curso','en ejecucion':'en curso','en_ejecucion':'en curso',
+    'cerrada':'cerrada','terminada':'cerrada','finalizada':'cerrada','ejecutada':'cerrada'};
+
+  function traer(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();});}
+  function leer(enLinea,local){
+    var loc=function(){return traer(BASE+local).then(function(t){return {t:t,origen:'archivo del portal'};});};
+    if(!enLinea) return loc();
+    return traer(enLinea).then(function(t){return {t:t,origen:'planilla en línea de SECPLAC'};}).catch(loc);
+  }
+
+  var info=window.seguimientoPlanilla={acciones:{filas:0,descartadas:[],corte:null,origen:null},metas:{filas:0,descartadas:[],corte:null,origen:null}};
+
+  function aplicarAcciones(filas){
+    var ids={}; (window._POL||[]).forEach(function(p){ids[p[0]]=1;});
+    var dest=window.POA_ESTADO=window.POA_ESTADO||{};
+    filas.forEach(function(f){
+      var est=clave(f.estado).replace(/_/g,' '), av=num(f.avance), an=num(f.anio);
+      if(!est && av===null) return;                       /* fila sin reporte: se ignora */
+      var id=parseInt(f.id_accion,10);
+      var malo=!ids[id]?'id_accion «'+f.id_accion+'» no existe':
+        (est && !ESTADO[est])?'estado «'+f.estado+'» no reconocido':
+        (av!==null && (isNaN(av)||av<0||av>100))?'avance «'+f.avance+'» fuera de 0 a 100':
+        (an!==null && (isNaN(an)||an<2025||an>2035))?'año «'+f.anio+'» fuera de 2025–2035':'';
+      if(malo){info.acciones.descartadas.push('fila '+f._fila+': '+malo);return;}
+      var o={estado:est?ESTADO[est]:(av===100?'cerrada':av>0?'en curso':'no iniciada')};
+      if(av!==null) o.avance=av; else o.avance=(o.estado==='cerrada'?100:0);
+      if(an!==null) o.anio=an;
+      if(f.nota) o.nota=f.nota;
+      dest[id]=o; info.acciones.filas++;
+      var d=fecha(f.fecha_corte); if(d&&(!info.acciones.corte||d>info.acciones.corte)) info.acciones.corte=d;
+    });
+  }
+  function aplicarMetas(filas){
+    var ids={}; (typeof METAS_SEG!=='undefined'?METAS_SEG:[]).forEach(function(m){ids[m.id]=1;});
+    var dest=window.metasSemaforo=(window.metasSemaforo&&!window.metasSemaforo.nodeType)?window.metasSemaforo:{};
+    filas.forEach(function(f){
+      var v=num(f.valor), an=num(f.anio);
+      if(v===null && an===null) return;
+      var id=parseInt(f.id_meta,10);
+      var malo=!ids[id]?'id_meta «'+f.id_meta+'» no existe':
+        (an===null||isNaN(an)||an<2025||an>2035)?'año «'+f.anio+'» fuera de 2025–2035':
+        (v===null||isNaN(v))?'valor «'+f.valor+'» no es un número':'';
+      if(malo){info.metas.descartadas.push('fila '+f._fila+': '+malo);return;}
+      var o=dest[id]=dest[id]||{}; o.serieReal=o.serieReal||{};
+      o.serieReal[an]=v;
+      if(f.responsable) o.responsable=f.responsable;
+      if(f.periodicidad) o.periodicidad=f.periodicidad;
+      if(f.fuente) o.fuente=f.fuente;
+      info.metas.filas++;
+      var d=fecha(f.fecha_corte); if(d&&(!info.metas.corte||d>info.metas.corte)) info.metas.corte=d;
+    });
+  }
+
+  function aviso(elId,i,nombre,total,vacio){
+    var el=document.getElementById(elId); if(!el) return;
+    var h;
+    if(i.filas>0){
+      h='<strong>Último reporte'+(i.corte?' al '+fechaTxt(i.corte):'')+':</strong> '+i.filas+' '+nombre+' con dato de SECPLAC'+(total?' (de '+total+')':'')+'. Fuente: '+esc(i.origen)+'.';
+    }else{
+      h='<strong>Aún no hay reportes de seguimiento.</strong> '+vacio;
+    }
+    if(i.descartadas.length){
+      h+=' <span class="seg-descartes">'+i.descartadas.length+' fila(s) de la planilla no se pudieron leer y no se muestran ('+esc(i.descartadas.slice(0,3).join('; '))+(i.descartadas.length>3?'; …':'')+').</span>';
+    }
+    el.innerHTML=h; el.hidden=false;
+  }
+
+  function redibujar(){
+    try{ if(window.__poaRecargar) window.__poaRecargar(); }catch(e){console.warn('[seguimiento] POA',e);}
+    try{ if(window.__mtrRecargar) window.__mtrRecargar(); }catch(e){console.warn('[seguimiento] metas',e);}
+    try{ if(typeof renderCompromisos==='function') renderCompromisos(); }catch(e){console.warn('[seguimiento] compromisos',e);}
+  }
+
+  function iniciar(){
+    fetch(BASE+'config.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(cfg){
+      var pA=leer(norm(cfg.acciones_url),'acciones.csv').then(function(r){info.acciones.origen=r.origen;aplicarAcciones(parseCSV(r.t));}).catch(function(e){console.warn('[seguimiento] acciones.csv',e);});
+      var pM=leer(norm(cfg.metas_url),'metas.csv').then(function(r){info.metas.origen=r.origen;aplicarMetas(parseCSV(r.t));}).catch(function(e){console.warn('[seguimiento] metas.csv',e);});
+      Promise.all([pA,pM]).then(function(){
+        if(info.acciones.filas||info.metas.filas) redibujar();
+        aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'Todas las acciones figuran «no iniciada / 0 %» hasta que SECPLAC informe su estado en la planilla de seguimiento.');
+        aviso('mtrSegEstado',info.metas,'valores anuales',0,'Cada meta muestra solo su línea base y sus metas hasta que SECPLAC informe el valor medido de cada año.');
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
 </script>
 
