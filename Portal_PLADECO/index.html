@@ -21902,6 +21902,23 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
       <p style="font-size:13px;color:var(--text2);margin:0;line-height:1.6">Trazabilidad institucional auditable de TODOS los cambios al portal. Cumple Ley 20.285 de Transparencia Activa (Art. 7 letra f) y mantiene la trazabilidad antes y despu&eacute;s de la aprobaci&oacute;n del plan por el Concejo Municipal (estado formal: <span data-estado-instrumento="minuscula">sin constancia de aprobaci&oacute;n registrada</span>).<!-- v45.356 · decía «post-aprobación del Concejo», como si la aprobación ya hubiera ocurrido --></p>
     </div>
 
+    <!-- v45.408 · [registro-versiones] · Registro completo: lee CHANGELOG.md (todas las versiones desde v45.1, con la
+         fecha del primer commit que registró cada una) y lo muestra por mes, con buscador. No reescribe ningún texto del
+         CHANGELOG: solo quita la etiqueta técnica entre corchetes del inicio (sigue sirviendo para buscar). La tabla
+         anotada de mayo de 2026 (sección, tipo, responsable) se conserva completa, plegada debajo. -->
+    <div id="rpv" class="rpv" aria-live="polite">
+      <p class="rpv-resumen" id="rpvResumen">Cargando el registro completo de versiones&hellip;</p>
+      <div class="rpv-controles">
+        <label class="rpv-buscar"><span>Buscar en el registro</span>
+          <input type="search" id="rpvBuscar" placeholder="Ej.: equipo, mapa, v45.300, Censo" autocomplete="off" disabled></label>
+        <span class="rpv-cuenta" id="rpvCuenta"></span>
+      </div>
+      <div id="rpvLista" class="rpv-lista"></div>
+      <p class="rpv-nota">Fuente: <a href="CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md del portal</a>. La fecha de cada versi&oacute;n es la del primer registro de esa versi&oacute;n en el repositorio p&uacute;blico de GitHub.</p>
+    </div>
+
+    <details class="rpv-anotada">
+      <summary>Selecci&oacute;n anotada de mayo de 2026, con secci&oacute;n, tipo y responsable</summary>
     <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin-bottom:14px">
       <table style="width:100%;border-collapse:collapse;font-size:12px;background:var(--card)">
         <thead>
@@ -21934,9 +21951,10 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
         </tbody>
       </table>
     </div>
+    </details>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px">
-      <div style="background:rgba(67,97,238,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:#4361ee">10+</span> <span style="color:var(--text2);font-size:11.5px">deploys ya registrados</span></div>
+      <div style="background:rgba(67,97,238,.06);padding:10px 14px;border-radius:7px"><span id="rpvTotal" style="font-size:18px;font-weight:800;color:#4361ee">10+</span> <span id="rpvTotalTxt" style="color:var(--text2);font-size:11.5px">deploys ya registrados</span></div>
       <div style="background:rgba(45,154,77,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--success-txt,#15803d)">8</span> <span style="color:var(--text2);font-size:11.5px">tipos de cambio</span></div>
       <div style="background:rgba(96, 135, 199,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--c-navy,#1F3864)">100%</span> <span style="color:var(--text2);font-size:11.5px">con fuente trazable</span></div>
       <div style="background:rgba(245,158,11,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--warning-txt,#92400e)">Git</span> <span style="color:var(--text2);font-size:11.5px">log p&uacute;blico GitHub</span></div>
@@ -48666,6 +48684,139 @@ html body section#intro-rutas .qi-ruta-card[data-tone="naranja"] .qi-ruta-time{c
 html body section#intro-rutas .qi-ruta-card[data-tone="verde"] .qi-ruta-time{color:#166534!important}
 html body section#intro-rutas .qi-ruta-card[data-tone="violeta"] .qi-ruta-time,html body section#intro-rutas .qi-ruta-card[data-tone="lf"] .qi-ruta-time{color:#1F3864!important}
 </style>
+<!-- ═══ v45.408 · [registro-versiones] Registro Público de Versiones completo (#bitacora) ═══ -->
+<style id="registro-versiones">
+.rpv{margin:0 0 18px;padding:18px 20px;background:#fff;border:1px solid #E2E8F0;border-radius:12px}
+.rpv-resumen{margin:0 0 14px;font-size:15px;line-height:1.55;color:#0F172A;max-width:68ch}
+.rpv-resumen strong{color:#1F3864}
+.rpv-controles{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin-bottom:14px}
+.rpv-buscar{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#475569;flex:1 1 280px;max-width:460px}
+.rpv-buscar input{font:inherit;font-weight:400;font-size:15px;color:#0F172A;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;min-height:44px}
+.rpv-buscar input:focus-visible{outline:3px solid #1F3864;outline-offset:1px}
+.rpv-cuenta{font-size:13px;color:#475569;padding-bottom:12px}
+.rpv-mes{border-top:1px solid #E2E8F0}
+.rpv-mes:last-child{border-bottom:1px solid #E2E8F0}
+.rpv-mes>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;font-size:16px;font-weight:700;color:#0F172A;min-height:44px}
+.rpv-mes>summary::-webkit-details-marker{display:none}
+.rpv-mes>summary::after{content:"+";font-weight:400;font-size:20px;color:#475569;width:20px;text-align:center}
+.rpv-mes[open]>summary::after{content:"\2212"}
+.rpv-mes>summary:focus-visible{outline:3px solid #1F3864;outline-offset:2px;border-radius:4px}
+.rpv-mes>summary b{font-weight:700;flex:1 1 auto}
+.rpv-mes>summary small{font-size:13px;font-weight:400;color:#475569;white-space:nowrap}
+.rpv-mes ol{list-style:none;margin:0 0 10px;padding:0}
+.rpv-mes li{display:grid;grid-template-columns:96px 78px minmax(0,1fr);gap:4px 14px;padding:9px 4px;border-top:1px dashed #E2E8F0;font-size:14px;line-height:1.55;color:#0F172A}
+.rpv-mes li:first-child{border-top:0}
+.rpv-f{color:#475569;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rpv-v{font-weight:700;color:#1F3864;font-variant-numeric:tabular-nums}
+.rpv-t{max-width:72ch;overflow-wrap:anywhere}
+.rpv-mas{font:inherit;font-size:13px;font-weight:600;color:#1F3864;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.rpv-nota{margin:12px 0 0;font-size:13px;color:#475569;line-height:1.55}
+.rpv-nota a{color:#1F3864;font-weight:600}
+.rpv-anotada{margin:0 0 14px}
+.rpv-anotada>summary{cursor:pointer;font-size:14px;font-weight:600;color:#1F3864;padding:10px 0;min-height:44px}
+@media (max-width:640px){
+  #bitacora{padding:14px 12px!important}
+  .rpv{padding:12px}
+  .rpv-mes>summary{font-size:15px}
+  .rpv-mes li{grid-template-columns:auto 1fr;gap:2px 10px}
+  .rpv-t{grid-column:1/-1}
+}
+@media print{.rpv-mes{display:block}.rpv-mes>ol{display:block!important}.rpv-controles{display:none}}
+</style>
+<script>
+/* v45.408 · [registro-versiones] · Lee CHANGELOG.md solo cuando #bitacora se acerca a la pantalla (o al abrir
+   #bitacora) y pinta todas las versiones agrupadas por mes. Formato de línea: «- vSW: vREL (AAAA-MM-DD) - texto»;
+   una línea sin fecha se muestra «Sin fecha registrada» (no se deduce). Expone window.registroVersiones. */
+(function(){
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var LARGO=320, cargado=false;
+  function fechaLarga(d){var p=d.split('-');return (+p[2])+' de '+MESES[+p[1]-1]+' de '+p[0];}
+  function fechaCorta(d){var p=d.split('-');return (+p[2])+' '+MESES[+p[1]-1].slice(0,3)+' '+p[0];}
+  function parsear(txt){
+    var out=[],re=/^- (v\d+\.\d+): (v\d+\.\d+)(?: \((\d{4}-\d{2}-\d{2})\))? - (.*)$/;
+    txt.split('\n').forEach(function(l){
+      var m=re.exec(l.trim()); if(!m) return;
+      var tags=[],t=m[4];
+      t=t.replace(/^(\s*\[[^\]]+\])+\s*/,function(x){tags=x.match(/\[[^\]]+\]/g)||[];return '';});
+      out.push({sw:m[1],rel:m[2],fecha:m[3]||null,texto:t||m[4],tags:tags.join(' ')});
+    });
+    return out;
+  }
+  function li(e){
+    var el=document.createElement('li');
+    el.dataset.q=(e.rel+' '+e.tags+' '+e.texto+' '+(e.fecha||'')).toLowerCase();
+    var f=document.createElement('span');f.className='rpv-f';
+    if(e.fecha){var tm=document.createElement('time');tm.dateTime=e.fecha;tm.textContent=fechaCorta(e.fecha);f.appendChild(tm);}else f.textContent='Sin fecha registrada';
+    var v=document.createElement('span');v.className='rpv-v';v.textContent=e.rel;
+    var t=document.createElement('span');t.className='rpv-t';
+    if(e.texto.length>LARGO){
+      var corto=e.texto.slice(0,LARGO).replace(/\s+\S*$/,'')+'…';
+      t.textContent=corto+' ';
+      var b=document.createElement('button');b.type='button';b.className='rpv-mas';b.textContent='Leer completo';
+      b.addEventListener('click',function(){t.textContent=e.texto;});
+      t.appendChild(b);
+    } else t.textContent=e.texto;
+    el.appendChild(f);el.appendChild(v);el.appendChild(t);return el;
+  }
+  function pintar(lista){
+    var cont=document.getElementById('rpvLista'); if(!cont) return;
+    var grupos={},orden=[];
+    lista.forEach(function(e){var k=e.fecha?e.fecha.slice(0,7):'sin-fecha';if(!grupos[k]){grupos[k]=[];orden.push(k);}grupos[k].push(e);});
+    var frag=document.createDocumentFragment();
+    orden.forEach(function(k,i){
+      var d=document.createElement('details');d.className='rpv-mes';if(i===0)d.open=true;
+      var s=document.createElement('summary');
+      var n=grupos[k].length;
+      var mb=document.createElement('b');s.appendChild(mb);mb.textContent=k==='sin-fecha'?'Sin fecha registrada':(MESES[+k.slice(5)-1].replace(/^./,function(c){return c.toUpperCase();})+' de '+k.slice(0,4));
+      var sm=document.createElement('small');sm.textContent=n+(n===1?' versión':' versiones');s.appendChild(sm);
+      var ol=document.createElement('ol');grupos[k].forEach(function(e){ol.appendChild(li(e));});
+      d.appendChild(s);d.appendChild(ol);frag.appendChild(d);
+    });
+    cont.textContent='';cont.appendChild(frag);
+    var fechas=lista.filter(function(e){return e.fecha;}).map(function(e){return e.fecha;}).sort();
+    var rel=lista.map(function(e){return e.rel;}).filter(function(r,i,a){return a.indexOf(r)===i;});
+    var res=document.getElementById('rpvResumen');
+    if(res){res.textContent='';
+      res.appendChild(document.createTextNode('El portal lleva '));
+      var st=document.createElement('strong');st.textContent=rel.length+' versiones publicadas';res.appendChild(st);
+      res.appendChild(document.createTextNode(fechas.length?(', desde el '+fechaLarga(fechas[0])+' hasta el '+fechaLarga(fechas[fechas.length-1])+'. Cada una dice qué cambió. La más reciente está arriba.'):'.'));
+    }
+    var tot=document.getElementById('rpvTotal'),tt=document.getElementById('rpvTotalTxt');
+    if(tot){tot.textContent=String(rel.length);} if(tt){tt.textContent='versiones registradas';}
+    var q=document.getElementById('rpvBuscar'),cu=document.getElementById('rpvCuenta'),tmo;
+    if(q){q.disabled=false;q.addEventListener('input',function(){clearTimeout(tmo);tmo=setTimeout(function(){filtrar(q.value,cu);},150);});}
+    window.registroVersiones={total:rel.length,entradas:lista.length,desde:fechas[0],hasta:fechas[fechas.length-1],sinFecha:lista.length-fechas.length};
+  }
+  function filtrar(v,cu){
+    var w=v.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
+    document.querySelectorAll('#rpvLista .rpv-mes').forEach(function(d,i){
+      var vis=0;
+      d.querySelectorAll('li').forEach(function(l){var ok=w.every(function(x){return l.dataset.q.indexOf(x)>-1;});l.hidden=!ok;if(ok)vis++;});
+      d.hidden=vis===0; d.open=w.length?vis>0:i===0; n+=vis;
+    });
+    if(cu) cu.textContent=w.length?(n===0?'Ninguna versión coincide. Prueba con otra palabra.':(n===1?'1 versión coincide':n+' versiones coinciden')):'';
+  }
+  function cargar(){
+    if(cargado) return; cargado=true;
+    fetch('CHANGELOG.md',{cache:'no-cache'}).then(function(r){if(!r.ok) throw new Error(r.status);return r.text();})
+      .then(function(t){var l=parsear(t);if(!l.length) throw new Error('vacio');pintar(l);})
+      .catch(function(){cargado=false;var r=document.getElementById('rpvResumen');
+        if(r){r.textContent='';r.appendChild(document.createTextNode('No se pudo cargar el registro completo. Ábrelo directamente en '));
+          var a=document.createElement('a');a.href='CHANGELOG.md';a.target='_blank';a.rel='noopener';a.textContent='CHANGELOG.md';r.appendChild(a);r.appendChild(document.createTextNode('.'));}});
+  }
+  function iniciar(){
+    var b=document.getElementById('bitacora'); if(!b) return;
+    if(location.hash==='#bitacora') cargar();
+    window.addEventListener('hashchange',function(){if(location.hash==='#bitacora') cargar();});
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();cargar();}},{rootMargin:'900px 0px'});
+      io.observe(b);
+    } else cargar();
+    window.addEventListener('beforeprint',cargar);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+</script>
 <!-- ═══ v45.394 · [visual-vigencia] · «DATOS: …» BAJO EL TÍTULO DE CADA SECCIÓN (Propuesta G, idea 2) ═══
      Las guías de paneles públicos piden que la fecha de los datos se vea primero. El portal ya guarda la fecha
      de corte de 9 secciones en MOLDE_SECCIONES (campo «corte»), pero solo la mostraba al pie de «Esta sección
