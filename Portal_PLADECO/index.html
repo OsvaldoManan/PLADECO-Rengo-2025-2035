@@ -9793,6 +9793,138 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       Rengo es una comuna que crece m&aacute;s r&aacute;pido por su econom&iacute;a que por su mercado laboral formal. Tiene 4.439 empresas activas y una inversi&oacute;n proyectada de US$ 208 millones hasta 2029 &mdash; un tejido productivo que la coloca segunda en la regi&oacute;n &mdash; pero solo el 38% de quienes trabajan lo hacen con contrato formal, el 4,8% gana el salario m&iacute;nimo y la mediana de ingresos asalariados ($754.760) queda bajo el promedio regional. La paradoja central: el dinamismo no se traduce en empleo decente. El PLADECO debe usar esta ficha como gatillo para una pol&iacute;tica de formalizaci&oacute;n PyME, capacitaci&oacute;n tributaria y vinculaci&oacute;n con la inversi&oacute;n privada antes de que las brechas se sedimenten.
     </div>
   </div>
+  <!-- ═══ v45.420 · [datos-economia] · ÚLTIMO DATO DEL SII Y DEL REGISTRO DE EMPRESAS ═══
+       Lee las claves «sii_empresas» y «res_constituciones» de rengo.json (descarga nocturna, ver #datosNocturnos y
+       Portal_PLADECO/datos-externos/descargar.py). Las cifras de la ficha son las del diagnóstico y NO se reemplazan:
+       si el SII publica otro valor, se muestra al lado como «pendiente de revisión por SECPLAC». -->
+  <div class="eco-noc" id="ecoNocturno" aria-labelledby="ecoNocH">
+    <h3 id="ecoNocH">Último dato publicado por el SII y el Registro de Empresas</h3>
+    <p class="eco-intro">Estas cifras se descargan cada noche de las fuentes oficiales. Las de arriba son las del diagnóstico del PLADECO y no cambian solas: cuando la fuente publica un valor distinto, aquí aparece marcado como pendiente de revisión por SECPLAC.</p>
+    <p class="fp-estado" id="ecoEstado" role="status" aria-live="polite">Cargando los datos de la última descarga&hellip;</p>
+    <div class="fp-grid">
+      <article class="fp-panel" aria-labelledby="ecoSiiH">
+        <h4 id="ecoSiiH">Empresas y trabajadores según el SII</h4>
+        <div class="fp-body" id="ecoSii"><p class="fp-cargando">Cargando&hellip;</p></div>
+        <p class="fp-fuente" id="ecoSiiF"></p>
+      </article>
+      <article class="fp-panel" aria-labelledby="ecoResH">
+        <h4 id="ecoResH">Sociedades nuevas con domicilio en Rengo</h4>
+        <div class="fp-body" id="ecoRes"><p class="fp-cargando">Cargando&hellip;</p></div>
+        <p class="fp-fuente" id="ecoResF"></p>
+      </article>
+    </div>
+  </div>
+  <style id="datos-economia-css">
+  #ecoNocturno{margin:32px 0 8px;padding-top:24px;border-top:1px dashed var(--border)}
+  #ecoNocturno h3{font-size:20px;line-height:1.3;margin:0 0 6px;color:var(--text);text-align:left}
+  #ecoNocturno .eco-intro{font-size:15px;color:var(--text2);margin:0 0 4px;line-height:1.55;max-width:760px}
+  #ecoNocturno .eco-cifras{display:flex;flex-wrap:wrap;gap:14px 28px;margin:4px 0 10px}
+  #ecoNocturno .eco-cifras>div{min-width:120px}
+  #ecoNocturno .eco-et{font-size:13px;color:var(--text2);margin:2px 0 0;line-height:1.45}
+  #ecoNocturno .eco-scroll{overflow-x:auto}
+  #ecoNocturno .eco-tabla{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  #ecoNocturno .eco-tabla caption{caption-side:top!important;white-space:normal!important;text-align:left;font-size:13px;color:var(--text2);padding-bottom:4px}
+  #ecoNocturno .fp-estado{font-size:14px;line-height:1.5;color:var(--text3);margin:6px 0 14px}
+  #ecoNocturno .eco-tabla td .eco-ok,#ecoNocturno .eco-tabla td .eco-rev{margin-top:4px;white-space:nowrap}
+  #ecoNocturno .eco-tabla th,#ecoNocturno .eco-tabla td{padding:6px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  #ecoNocturno .eco-tabla th{color:var(--text2);font-weight:600;font-size:13px}
+  #ecoNocturno .eco-tabla .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  /* filas: el encabezado azul del portal queda solo en thead; la etiqueta de cada fila va en texto normal */
+  #ecoNocturno .eco-tabla tbody th{background:transparent!important;color:var(--text)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:14px!important}
+  #ecoNocturno .eco-rev{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:4px;background:#FEF3C7;color:#78350F}
+  #ecoNocturno .eco-ok{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:4px;background:#DCFCE7;color:#14532D}
+  #ecoNocturno .eco-barra{display:grid;grid-template-columns:44px 1fr 52px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+  #ecoNocturno .eco-barra span{color:var(--text2);font-variant-numeric:tabular-nums}
+  #ecoNocturno .eco-barra i{display:block;height:10px;border-radius:5px;background:#1F3864}
+  #ecoNocturno .eco-barra i.parcial{background:repeating-linear-gradient(135deg,#1F3864 0 4px,#8EA4C8 4px 8px)}
+  #ecoNocturno .eco-barra b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+  #ecoNocturno details{margin-top:8px}
+  #ecoNocturno summary{cursor:pointer;font-weight:600;color:var(--primary-light,#1F3864);min-height:44px;display:flex;align-items:center}
+  #ecoNocturno .eco-tabla th,#ecoNocturno .eco-tabla td{padding:8px 8px!important;white-space:normal!important}
+  #ecoNocturno .eco-tabla .n{white-space:nowrap!important}
+  /* el portal convierte las tablas en bloques desplazables en celular; estas son angostas y se mantienen como tabla */
+  html body #ecoNocturno table.eco-tabla{display:table!important;width:100%!important}
+  html body #ecoNocturno table.eco-tabla>thead{display:table-header-group!important}
+  html body #ecoNocturno table.eco-tabla>tbody{display:table-row-group!important}
+  html body #ecoNocturno table.eco-tabla tbody th{border-bottom:1px solid var(--border)!important}
+  #ecoNocturno .eco-tabla.eco-comp{table-layout:fixed}
+  #ecoNocturno .eco-comp th:nth-child(1){width:40%}#ecoNocturno .eco-comp th:nth-child(2){width:24%}#ecoNocturno .eco-comp th:nth-child(3){width:36%}
+  @media (max-width:640px){#ecoNocturno h3{font-size:18px}#ecoNocturno .eco-tabla{font-size:13px}#ecoNocturno .eco-tabla th,#ecoNocturno .eco-tabla td{padding:7px 5px!important}}
+  </style>
+  <script id="datos-economia">
+  (function(){
+    'use strict';
+    var REMOTO='https://raw.githubusercontent.com/OsvaldoManan/PLADECO-Rengo-2025-2035/datos-externos/rengo.json';
+    var LOCAL='datos-externos/rengo.json';
+    /* Cifras publicadas en esta ficha (diagnóstico, rótulo «SII 2024»). Solo se comparan; nunca se sobrescriben. */
+    var PUBLICADO={empresas:4439, trabajadores_dependientes:26625, trabajadores_honorarios:4696};
+    var ROTULO={empresas:'Empresas', trabajadores_dependientes:'Trabajadores dependientes', trabajadores_honorarios:'Trabajadores a honorarios'};
+    var nf=new Intl.NumberFormat('es-CL');
+    function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+    function esN(v){return typeof v==='number'&&isFinite(v);}
+    function n(v){return esN(v)?nf.format(v):(v==='protegido'?'reservado':'—');}
+    function fecha(iso){ if(!iso) return ''; var d=new Date(iso.length<=10?iso+'T12:00:00':iso); return isNaN(d)?iso:d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}); }
+    function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="eco-et">Se muestra el último dato descargado con éxito: la descarga de anoche falló.</p>':''; }
+    function fallo(id){ var el=document.getElementById(id); if(el) el.innerHTML='<p class="fp-error">Esta fuente todavía no tiene datos descargados o falló en la última actualización.</p>'; }
+    function fuente(id,f,extra){ var el=document.getElementById(id); if(!el||!f) return;
+      el.innerHTML='Fuente: <a href="'+esc(f.url_conjunto)+'" target="_blank" rel="noopener">'+esc(f.conjunto)+'</a>'+(f.actualizado_en_fuente?' · actualizado en la fuente el '+fecha(f.actualizado_en_fuente):'')+(extra||''); }
+
+    function pintarSii(d){
+      if(!d||!d.serie||!d.serie.length){ fallo('ecoSii'); return; }
+      var u=d.serie[d.serie.length-1], a=u.anio_comercial, pend=0;
+      var filas=Object.keys(PUBLICADO).map(function(k){
+        var igual=u[k]===PUBLICADO[k]; if(!igual) pend++;
+        return '<tr><th scope="row">'+ROTULO[k]+'</th><td class="n">'+nf.format(PUBLICADO[k])+'</td><td class="n">'+n(u[k])+'<br>'+(igual?'<span class="eco-ok">Coincide</span>':'<span class="eco-rev">Por revisar</span>')+'</td></tr>'; }).join('');
+      var R=d.ranking_regional||{};
+      var rank=esN(R.lugar)?'<p class="eco-et" style="margin-top:10px">En '+a+', Rengo ocupa el lugar <b>'+R.lugar+'</b> de '+R.comunas+' comunas de la región por número de empresas (orden calculado por el portal con la misma planilla del SII).</p>'+
+        (R.primeras&&R.primeras.length?'<details><summary>Ver las comunas con más empresas</summary><div class="eco-scroll"><table class="eco-tabla"><thead><tr><th scope="col">Comuna</th><th scope="col" class="n">Empresas '+a+'</th></tr></thead><tbody>'+
+          R.primeras.map(function(x){return '<tr'+(String(x.comuna).toLowerCase()==='rengo'?' style="font-weight:700"':'')+'><td>'+esc(x.comuna)+'</td><td class="n">'+n(x.empresas)+'</td></tr>';}).join('')+'</tbody></table></div></details>':''):'';
+      var serie='<details><summary>Ver la serie por año comercial</summary><div class="eco-scroll"><table class="eco-tabla"><thead><tr><th scope="col">Año</th><th scope="col" class="n">Empresas</th><th scope="col" class="n">Dependientes</th><th scope="col" class="n">Honorarios</th></tr></thead><tbody>'+
+        d.serie.slice().reverse().map(function(x){return '<tr><td>'+x.anio_comercial+'</td><td class="n">'+n(x.empresas)+'</td><td class="n">'+n(x.trabajadores_dependientes)+'</td><td class="n">'+n(x.trabajadores_honorarios)+'</td></tr>';}).join('')+'</tbody></table></div></details>';
+      document.getElementById('ecoSii').innerHTML=aviso(d)+
+        '<div class="eco-cifras"><div><p class="fp-cifra">'+n(u.empresas)+'</p><p class="eco-et">empresas, año comercial '+a+' (suma calculada por el portal)</p></div>'+
+        '<div><p class="fp-cifra">'+n(u.trabajadores_dependientes)+'</p><p class="eco-et">trabajadores dependientes informados (suma calculada por el portal)</p></div></div>'+
+        '<div class="eco-scroll"><table class="eco-tabla eco-comp"><caption>Comparación con esta ficha (rótulo «SII 2024»)'+(pend?' · '+pend+' cifra'+(pend>1?'s':'')+' por revisar':'')+'</caption><thead><tr><th scope="col">Dato</th><th scope="col" class="n">Ficha</th><th scope="col" class="n">SII '+a+'</th></tr></thead><tbody>'+filas+'</tbody></table></div>'+
+        (pend?'<p class="eco-et">La ficha no se modifica hasta que SECPLAC confirme qué año y qué cifra corresponde usar.</p>':'')+rank+serie;
+      fuente('ecoSiiF',d.fuente,'. '+esc(d.nota||''));
+    }
+    function pintarRes(d){
+      if(!d||!d.por_anio||!d.por_anio.length){ fallo('ecoRes'); return; }
+      var P=d.por_anio.filter(function(x){return esN(x.constituciones);}); if(!P.length){ fallo('ecoRes'); return; }
+      var u=P[P.length-1], prev=P.length>1?P[P.length-2]:null, max=0;
+      P.forEach(function(x){max=Math.max(max,x.constituciones);});
+      var tipos=u.por_tipo?Object.keys(u.por_tipo).slice(0,3).map(function(t){return esc(t)+': '+nf.format(u.por_tipo[t]);}).join(' · '):'';
+      document.getElementById('ecoRes').innerHTML=aviso(d)+
+        '<div class="eco-cifras"><div><p class="fp-cifra">'+nf.format(u.constituciones)+'</p><p class="eco-et">sociedades constituidas en '+u.anio+(u.corte?' (al '+esc(u.corte)+')':'')+'</p></div>'+
+        (prev?'<div><p class="fp-cifra">'+nf.format(prev.constituciones)+'</p><p class="eco-et">en todo '+prev.anio+'</p></div>':'')+'</div>'+
+        (tipos?'<p class="eco-et">Por tipo, '+u.anio+': '+tipos+'.</p>':'')+
+        '<p class="eco-et" style="margin-top:10px">Sociedades constituidas por año'+(u.corte?' (la barra rayada es el año en curso)':'')+':</p>'+
+        P.map(function(x){ return '<div class="eco-barra"><span>'+x.anio+'</span><i class="'+(x.corte?'parcial':'')+'" style="width:'+(max?Math.max(2,x.constituciones/max*100):0)+'%"></i><b>'+nf.format(x.constituciones)+'</b></div>'; }).join('');
+      fuente('ecoResF',d.fuente,'. '+esc(d.nota||''));
+    }
+    function pintar(j,origen){
+      var F=j.fuentes||{};
+      pintarSii(F.sii_empresas); pintarRes(F.res_constituciones);
+      var k=['sii_empresas','res_constituciones'], ok=k.filter(function(x){return F[x]&&F[x].estado==='ok';}).length;
+      document.getElementById('ecoEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de 2 fuentes al día.';
+    }
+    var hecho=false;
+    function cargar(){
+      if(hecho) return; hecho=true;
+      var conDatos=function(j){ var F=j&&j.fuentes||{}; if(!F.sii_empresas&&!F.res_constituciones) throw 0; return j; };
+      fetch(REMOTO,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(conDatos).then(function(j){pintar(j,'remoto');})
+        .catch(function(){ return fetch(LOCAL,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(conDatos).then(function(j){pintar(j,'local');}); })
+        .catch(function(){ document.getElementById('ecoEstado').textContent='Todavía no hay datos descargados para estas fuentes. Se cargarán después de la próxima descarga nocturna.'; fallo('ecoSii'); fallo('ecoRes'); });
+    }
+    function vigilar(){
+      var el=document.getElementById('ecoNocturno'); if(!el) return;
+      if(!('IntersectionObserver' in window)){ cargar(); return; }
+      var io=new IntersectionObserver(function(e){ if(e.some(function(x){return x.isIntersecting;})){ io.disconnect(); cargar(); } },{rootMargin:'400px'});
+      io.observe(el);
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',vigilar); else vigilar();
+  })();
+  </script>
   <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuentes:</strong> INE Censo 2024 &bull; Encuesta Nacional de Empleo ENE 2024 &bull; MIDESO Ingresos 2024 &bull; SII Registro Empresas 2024 &bull; Bolsa Nacional de Empleo BNE 2025 &bull; Corporaci&#243;n de Bienes de Capital CBC 2025 &bull; Subsecretar&#237;a del Trabajo &middot; Observatorio Laboral Comunal &bull; Ficha basada en Estudio Realidad Comunal</div>
 </section>
 
@@ -14564,8 +14696,9 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
       function pintar(j,origen){
         var F=j.fuentes||{};
         pintarBip(F.bip); pintarPob(F.pobreza); pintarRsh(F.rsh); pintarSiv(F.sivust);
-        var ok=Object.keys(F).filter(function(k){return F[k]&&F[k].estado==='ok';}).length;
-        document.getElementById('dnEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de '+Object.keys(F).length+' fuentes al día.';
+        var K=['bip','pobreza','rsh','sivust']; /* v45.420: rengo.json trae también fuentes de #ficha-comunal; aquí se cuentan solo las cuatro de este bloque */
+        var ok=K.filter(function(k){return F[k]&&F[k].estado==='ok';}).length;
+        document.getElementById('dnEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de '+K.length+' fuentes al día.';
       }
       var hecho=false;
       function cargar(){
@@ -48213,6 +48346,12 @@ window.DIAGRAMAS_CASO = (window.DIAGRAMAS_CASO && !window.DIAGRAMAS_CASO.nodeTyp
  nota:'Error de filtro, no de dato. Duda para SECPLAC: si las comisiones del 14 al 27 de mayo son las de la actividad 7.2 de la Gantt. Detectado en la revisión de reorganización (grupo F).',
  resolucion:'Pendiente.'}
 
+,
+/* v45.420 · [datos-economia] */
+{id:'eco-sii-empresas-cifra-vigente', tema:'Empresas y trabajadores de Rengo según el SII', estado:'por validar',
+ valores:['Ficha #ficha-comunal (rótulo «SII 2024»): 4.439 empresas, 26.625 trabajadores dependientes, 4.696 a honorarios','Planilla SII PUB_GEN_COMU.xlsb (revisada el 10-12-2026), año comercial 2023: 4.531 · 26.721 · 4.705','Misma planilla, año comercial 2024: 4.701 · 30.213 · 5.445','Misma planilla, año comercial 2025: 5.003 · 30.633 · 5.313','Lugar regional por número de empresas en esa planilla: 5° en 2023 y 2024, 4° en 2025 (ni 1° ni 2°)'],
+ nota:'Ninguna fila de la planilla vigente coincide con las tres cifras de la ficha; puede venir de una versión anterior (el SII rectifica estas cifras) o del Estudio Realidad Comunal. El bloque «Último dato publicado» de #ficha-comunal muestra la comparación con cada descarga nocturna. Relacionada con «reorg-empresas-lugar-regional».',
+ resolucion:'Pendiente. SECPLAC debe indicar qué año y qué fuente usar; la ficha no se cambia sola.'}
 ].forEach(function(d){if(!ya[d.id])D.push(d)});})();
 </script>
 
