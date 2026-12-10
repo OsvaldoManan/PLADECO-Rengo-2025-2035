@@ -12999,6 +12999,61 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
   </div>
   <p style="font-size:11.5px;color:var(--text-secondary);margin:0 0 22px;font-style:italic">Lectura: Verde = mejor desempe&ntilde;o relativo &middot; Rojo = peor desempe&ntilde;o relativo &middot; Filas con fondo verde claro son distritos pares (alternancia visual).</p>
 
+  <!-- v45.417 · [mbht-manzanas] · MAPA DE BIENESTAR POR MANZANA (mismo formato que el mapa de Brechas → Análisis multidimensional).
+       DATOS: mbht-manzanas.json = las cuatro planillas MBHT/*.xlsx (665 unidades: BHT, 4 dimensiones, 18 indicadores; reproducen
+       el BHT medio 0,627 y los promedios de los 11 distritos de MBHT/mbht_distrito_summary.json) unidas a la cartografía
+       oficial del Censo 2017 del INE: manzanas urbanas por MANZENT (capa «Microdatos Censo 2017: Manzana» del portal de
+       geodatos abiertos del INE) y unidades rurales por distrito + localidad + entidad (ine-censo-2017/entidades_rengo_2017).
+       637 unidades en 613 polígonos (un polígono puede reunir varias unidades: se pinta su media); las 28 sin polígono tienen
+       0 habitantes y cuentan en los promedios de la comuna y de su distrito. Promedios de un lugar = media simple de sus
+       unidades, como la tabla por distrito. Nombres de los indicadores según MBHT/notas-metodologicas.pdf.
+       FOCOS: Getis-Ord Gi* con las 8 unidades más cercanas (incluida la propia), umbrales 1,96 y 2,576; cálculo exploratorio
+       del portal, rotulado así (la metodología define sus propias «Zonas BHT» por autocorrelación espacial, que no vienen en
+       las planillas). Diseño: lienzo «Mapa de vulnerabilidad por manzana», tablero 4. -->
+  <div class="mit mbm" id="mbht-manzanas" aria-labelledby="mbm-tit">
+    <div class="mit-cab">
+      <h4 class="mit-tit" id="mbm-tit">¿Dónde hay más y menos bienestar en Rengo?</h4>
+      <p class="mit-sub">Elige un lugar y una variable; toca una manzana para ver su ficha. 637 unidades de la MBHT sobre la cartografía oficial del Censo 2017.</p>
+    </div>
+    <div class="mit-ctl">
+      <div class="mit-fila">
+        <span class="mit-rot" id="mbm-rot-lugar">Lugar</span>
+        <div class="mit-buscar">
+          <label class="mit-sr" for="mbm-lugar">Buscar un distrito, localidad o entidad rural</label>
+          <input id="mbm-lugar" class="mit-input" type="search" list="mbm-lugares" autocomplete="off" placeholder="Busca un distrito, localidad o entidad…">
+          <datalist id="mbm-lugares"></datalist>
+        </div>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mbm-rot-lugar">
+          <button type="button" class="mit-chip" data-mbm-zona="comuna" aria-pressed="true">Toda la comuna</button>
+          <button type="button" class="mit-chip" data-mbm-zona="Rengo">Ciudad de Rengo</button>
+          <button type="button" class="mit-chip" data-mbm-zona="Rosario">Rosario</button>
+          <button type="button" class="mit-chip" data-mbm-zona="Esmeralda">Esmeralda</button>
+          <button type="button" class="mit-chip" data-mbm-zona="rural">Sector rural</button>
+        </div>
+      </div>
+      <div class="mit-fila">
+        <span class="mit-rot" id="mbm-rot-dim">Dimensión</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mbm-rot-dim" id="mbm-dims"></div>
+      </div>
+      <div class="mit-fila" id="mbm-fila-var">
+        <span class="mit-rot" id="mbm-rot-var">Variable</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mbm-rot-var" id="mbm-vars"></div>
+      </div>
+      <label class="mit-focos"><input type="checkbox" id="mbm-focos"> <span>Ver focos: dónde se agrupa el menor bienestar</span></label>
+    </div>
+    <div class="mit-cuerpo">
+      <div class="mit-mapa-col">
+        <div id="mbm-mapa" class="mit-mapa" role="region" aria-label="Mapa de bienestar humano territorial por manzana"><p class="mit-cargando">Cargando el mapa…</p></div>
+        <div class="mit-leyenda" id="mbm-leyenda" aria-live="polite"></div>
+      </div>
+      <aside class="mit-ficha" id="mbm-ficha" aria-live="polite">
+        <p class="mit-ficha-vacia">Busca un lugar o toca una manzana del mapa para ver su ficha.</p>
+      </aside>
+    </div>
+    <div class="mit-lectura" id="mbm-lectura"></div>
+    <p class="mit-nota">Fuente: Matriz de Bienestar Humano Territorial (UAI · SUBDERE), 665 unidades de Rengo, sobre la cartografía oficial del Censo 2017 del INE (manzanas urbanas y entidades rurales). Se dibujan 637 unidades: las 28 restantes no tienen habitantes ni polígono en esa cartografía, y cuentan en los promedios de la comuna y de su distrito. Población del Censo 2017. Los promedios de un lugar son la media de sus unidades, como la tabla por distrito; cuando un polígono reúne varias unidades se pinta su media. «Ver focos» es un cálculo exploratorio del portal (Getis-Ord Gi*, cada unidad con sus 8 vecinas más cercanas, 95% y 99% de confianza) sobre esos mismos valores; no son las «Zonas BHT» de la metodología.</p>
+  </div>
+
   <!-- ═══ MAPA INTERACTIVO LEAFLET ═══ -->
   <h3 style="font-size:15px;font-weight:700;color:var(--text);margin:24px 0 8px;letter-spacing:-.005em">Mapa Interactivo &middot; BHT por Distrito Censal</h3>
   <p style="font-size:13px;color:var(--text2);line-height:1.6;margin:0 0 14px;max-width:78ch">Cada c&iacute;rculo representa un distrito censal. <strong>Tama&ntilde;o</strong> = poblaci&oacute;n del distrito. <strong>Color</strong> = nivel BHT (m&aacute;s oscuro = menor bienestar; los cortes est&aacute;n en la leyenda del mapa).<!-- v45.362 · [mapas] · solo cambia este paréntesis, que describía los colores del semáforo retirado («verde alto, ámbar medio, rojo bajo»): con la rampa de un tono esa descripción dejaba de ser cierta --> Cambia la dimensi&oacute;n con los botones para ver el ranking espec&iacute;fico.</p>
@@ -52364,6 +52419,229 @@ html body #main-content .mit-nota{margin:0;font-size:12.5px;line-height:1.55;col
   document.addEventListener('pv:vista',function(){ if(mapa) setTimeout(function(){mapa.invalidateSize();},120); });
 })();
 </script>
+<style id="mbht-manzanas-css">
+/* v45.417 · [mbht-manzanas] · usa las clases .mit-* del mapa de Brechas; aquí solo lo propio de la MBHT (más es mejor) */
+.mbm .mit-f-bar i{background:#228366}
+.mbm .mit-f-dim.alto .mit-f-bar i{background:#02402f}
+.mbm .mit-f-dim.alto .mit-f-val{color:#02402f;font-weight:600}
+.mbm .mit-focos input{accent-color:#02402f}
+.mbm [hidden]{display:none!important}
+.mbm .mbm-codigos{margin:0;padding-left:18px;font-size:13px;line-height:1.5;color:#26384f}
+</style>
+<script id="mbht-manzanas-js">
+/* v45.417 · [mbht-manzanas] · lógica del mapa de bienestar por manzana (ver comentario del bloque HTML #mbht-manzanas).
+   - Variables: BHT global, las 4 dimensiones y sus 18 indicadores (nombres de MBHT/notas-metodologicas.pdf).
+   - Más es mejor en todas, salvo la amplitud térmica (IATA, °C), donde el orden se invierte.
+   - Clases: 5 grupos de igual número de polígonos, de mejor a peor; empates en el mismo grupo; leyenda con el rango real.
+     Rampa verde de la sección (más oscuro = menos bienestar), como el mapa por distrito.
+   - Un polígono con varias unidades se pinta con su media; los promedios de un lugar son la media de sus UNIDADES
+     (incluidas las 28 sin polígono en la comuna y en su distrito), como la tabla por distrito publicada.
+   - Focos: Getis-Ord Gi* sobre la variable elegida, orientado a menor bienestar, con las 8 vecinas (nb) del archivo. */
+(function(){
+  var raiz=document.getElementById('mbht-manzanas'); if(!raiz) return;
+  var DIM=[['bht','BHT global'],['acc','Accesibilidad'],['amb','Ambiental'],['soc','Socioeconómica'],['seg','Seguridad']];
+  /* k, nombre, formato (i índice 0-1, m m²/hab, s por 1.000 hab, n número, p %, c °C, a años), inv (más es peor) */
+  var VAR={
+    bht:[['bht','BHT global','i']],
+    acc:[['acc','Índice de accesibilidad','i'],['iav','Áreas verdes','m'],['idep','Equipamiento deportivo','m'],['icul','Equipamiento cultural','m'],['isal','Equipamiento de salud','m'],['iser','Servicios públicos','s'],['ise','Matrículas por niño en edad escolar','n']],
+    amb:[['amb','Índice ambiental','i'],['icv','Cobertura vegetal','p'],['iata','Amplitud térmica anual','c',1]],
+    soc:[['soc','Índice socioeconómico','i'],['ivi','Calidad de la vivienda','i'],['isv','Suficiencia de la vivienda (sin hacinamiento)','i'],['iej','Escolaridad de la jefatura de hogar','a'],['irh','Resiliencia de los hogares','i'],['iem','Empleo','i'],['ipj','Jóvenes que estudian o trabajan','i']],
+    seg:[['seg','Índice de seguridad','i'],['igpe','Seguridad ante delitos graves contra personas','i'],['igpr','Seguridad ante delitos graves contra la propiedad','i'],['ilpe','Seguridad ante delitos leves contra personas','i'],['ilpr','Seguridad ante delitos leves contra la propiedad','i']]
+  };
+  var INFO={}; Object.keys(VAR).forEach(function(d){VAR[d].forEach(function(v){INFO[v[0]]={k:v[0],n:v[1],f:v[2],inv:!!v[3],dim:d};});});
+  var DIMS=['acc','amb','soc','seg'], COMP=[]; DIMS.forEach(function(d){VAR[d].slice(1).forEach(function(v){COMP.push(v[0]);});});
+  var QC=['#d8efe4','#79c5a8','#228366','#046149','#02402f'], SD='#c3c9d1';
+  var FC={'2':'#a3221a','1':'#e0806f','0':'#e4e8ee','-1':'#8fb3d9','-2':'#2f6aa8'};
+  var st={dim:'bht',v:'bht',focos:false,sel:null,lugar:null}, D=null, U=null, mapa=null, capa=null, contorno=null, cache={}, LUG={}, DN={};
+  var nf=function(v,d){return (+v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});};
+  function fmt(k,v){if(v==null)return 'sin dato';var f=INFO[k].f;return f==='m'?nf(v,2)+' m²/hab.':f==='s'?nf(v,2)+' por 1.000 hab.':f==='p'?nf(v,0)+'%':f==='c'?nf(v,1)+' °C':f==='a'?nf(v,1)+' años':f==='n'?nf(v,2):nf(v,3);}
+  var $=function(s){return raiz.querySelector(s);};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function mala(k,v){return INFO[k].inv?v:-v;}   /* más alto = peor situación */
+  function media(us,k){var s=0,n=0;us.forEach(function(u){if(u[k]!=null){s+=u[k];n++;}});return n?s/n:null;}
+  function unidades(i){return D.features[i].properties.un.map(function(j){return U[j];});}
+  function fval(i,k){var p=D.features[i].properties;if(!p._v)p._v={};if(!(k in p._v))p._v[k]=media(unidades(i),k);return p._v[k];}
+  function datos(k){
+    if(cache[k]) return cache[k];
+    var n=D.features.length, w=[], ok=[];
+    for(var i=0;i<n;i++){var v=fval(i,k);w.push(v==null?null:mala(k,v));if(v!=null)ok.push(i);}
+    ok.sort(function(a,b){return w[a]-w[b];});
+    var cl=new Array(n).fill(-1), m0=ok.length, r=0;
+    while(r<m0){var s=r;while(r<m0&&w[ok[r]]===w[ok[s]])r++;var c=Math.min(4,Math.floor(5*s/m0));for(var t=s;t<r;t++)cl[ok[t]]=c;}
+    var ws=ok.map(function(i){return w[i];}), m=ws.reduce(function(a,b){return a+b;},0)/m0, sd=Math.sqrt(ws.reduce(function(a,b){return a+b*b;},0)/m0-m*m)||1e-9;
+    var gi=D.features.map(function(f,i){if(w[i]==null)return 0;var nb=[i].concat(f.properties.nb||[]),W=nb.length,sw=0;nb.forEach(function(j){sw+=(w[j]==null?m:w[j]);});
+      var z=(sw-m*W)/(sd*Math.sqrt((n*W-W*W)/(n-1)));return z>=2.576?2:z>=1.96?1:z<=-2.576?-2:z<=-1.96?-1:0;});
+    var su=U.filter(function(u){return u[k]!=null;}).map(function(u){return mala(k,u[k]);}).sort(function(a,b){return a-b;});
+    return cache[k]={cl:cl,gi:gi,su:su};
+  }
+  /* porcentaje de unidades de la comuna con PEOR situación que v (p90 = mejor que el 90%) */
+  function percentil(k,v){var a=datos(k).su,x=mala(k,v),lo=0,hi=a.length;while(lo<hi){var md=(lo+hi)>>1;if(a[md]<=x)lo=md+1;else hi=md;}return Math.round(100*(a.length-lo)/a.length);}
+  function color(f){var i=f.properties._i,d=datos(st.v);if(st.focos)return FC[String(d.gi[i])];return d.cl[i]<0?SD:QC[d.cl[i]];}
+  function estilo(f){
+    var p=f.properties, sel=st.sel===p._i, ent=p.t==='entidad', fo=st.focos&&!datos(st.v).gi[p._i], fuera=!enLugar(p._i);
+    return {fillColor:color(f),fillOpacity:fuera?.15:fo?.4:(ent?.62:.88),color:sel?'#13294a':'#ffffff',weight:sel?2.5:(ent?.8:.4),opacity:1};
+  }
+  /* ── controles ── */
+  function chip(txt,attr,on,extra){var b=el('button','mit-chip'+(extra?' '+extra:''),txt);b.type='button';b.setAttribute(attr[0],attr[1]);b.setAttribute('aria-pressed',String(!!on));return b;}
+  function pintarControles(){
+    var dd=$('#mbm-dims'); if(!dd.childNodes.length) DIM.forEach(function(d){dd.appendChild(chip(d[1],['data-mbm-dim',d[0]],d[0]===st.dim));});
+    [].forEach.call(dd.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mbm-dim')===st.dim));});
+    var vv=$('#mbm-vars'); vv.textContent='';
+    VAR[st.dim].forEach(function(v,i){vv.appendChild(chip(v[1]+(v[3]?' ↓':''),['data-mbm-var',v[0]],v[0]===st.v,i?'mit-var':''));});
+    $('#mbm-fila-var').hidden=(st.dim==='bht');
+    [].forEach.call(raiz.querySelectorAll('.mit-desliza'),function(c){var b=c.querySelector('[aria-pressed="true"]');if(b&&c.scrollWidth>c.clientWidth)c.scrollLeft+=b.getBoundingClientRect().left-c.getBoundingClientRect().left-12;});
+  }
+  function leyenda(){
+    var L0=$('#mbm-leyenda'); L0.textContent='';
+    var inf=INFO[st.v];
+    L0.appendChild(el('b',null,(st.focos?'Focos de '+inf.n.charAt(0).toLowerCase()+inf.n.slice(1):inf.n)+':'));
+    function caja(c,t){var s=el('span'),i=el('i');i.style.background=c;s.appendChild(i);s.appendChild(document.createTextNode(t));L0.appendChild(s);}
+    if(st.focos){[['Foco de menor bienestar (99%)','2'],['Foco de menor bienestar (95%)','1'],['Sin patrón','0'],['Foco de mayor bienestar (95%)','-1'],['Foco de mayor bienestar (99%)','-2']].forEach(function(it){caja(FC[it[1]],it[0]);});}
+    else{
+      var d=datos(st.v),rng=[[],[],[],[],[]],sd=0;
+      D.features.forEach(function(f,i){var c=d.cl[i];if(c<0)sd++;else rng[c].push(fval(i,st.v));});
+      rng.forEach(function(a,c){if(!a.length)return;var lo=Math.min.apply(null,a),hi=Math.max.apply(null,a);
+        var a1=fmt(st.v,inf.inv?lo:hi),a2=fmt(st.v,inf.inv?hi:lo);caja(QC[c],(c===0?'mejor · ':c===4?'peor · ':'')+(a1===a2?a1:a1+' a '+a2));});
+      if(sd) caja(SD,'sin dato ('+sd+')');
+      if(inf.inv) L0.appendChild(el('span',null,'(en esta variable, más es peor)'));
+    }
+  }
+  function enLugar(i){if(!st.lugar)return true;var L1=LUG[st.lugar];if(!L1.set){L1.set={};L1.ids.forEach(function(j){L1.set[j]=1;});}return !!L1.set[i];}
+  function unidadesLugar(){if(!st.lugar)return U;var L1=LUG[st.lugar];if(L1.us)return L1.us;var s=[];L1.ids.forEach(function(i){s=s.concat(unidades(i));});return s;}
+  function lectura(){
+    var F=D.features, d=datos(st.v), inf=INFO[st.v], ids=F.map(function(f,i){return i;}).filter(enLugar);
+    var q5=ids.filter(function(i){return d.cl[i]===4;}), pob=q5.reduce(function(a,i){return a+F[i].properties.pob;},0);
+    var tot=ids.reduce(function(a,i){return a+F[i].properties.pob;},0);
+    var hot=ids.filter(function(i){return d.gi[i]>0;}), cnt={};
+    hot.forEach(function(i){var l=F[i].properties.loc;cnt[l]=(cnt[l]||0)+1;});
+    var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,4);
+    var donde=st.lugar?' de '+LUG[st.lugar].n:'';
+    var C=$('#mbm-lectura'); C.textContent='';
+    function caja(n,t){var x=el('div');x.appendChild(el('b',null,n));x.appendChild(el('p',null,t));C.appendChild(x);}
+    caja(nf(pob,0)+' personas',(tot?nf(100*pob/tot,0)+'% de la población'+donde+' ':'')+'vive en el grupo de menor bienestar (el más oscuro) en «'+inf.n+'».');
+    caja(q5.length+' de '+ids.length,'polígonos'+donde+' están en ese grupo'+(st.lugar?'.':'; '+q5.filter(function(i){return !F[i].properties.u;}).length+' son entidades rurales.'));
+    caja(hot.length+' polígonos',hot.length?'forman focos de menor bienestar'+(top.length&&!st.lugar?': '+top.join(', ')+'.':'.'):'no forman focos significativos de menor bienestar'+donde+'.');
+  }
+  function barra(nombre,v,extra,bajo,on){
+    var r=el('div','mit-f-dim'+(bajo?' alto':'')+(on?' on':'')); r.appendChild(el('span',null,nombre));
+    var b=el('span','mit-f-bar'),i=el('i');i.style.width=Math.max(2,Math.round((v||0)*100))+'%';b.appendChild(i);r.appendChild(b);
+    var vv=el('span','mit-f-val');vv.appendChild(el('b',null,v==null?'—':nf(v,2)));if(extra)vv.appendChild(document.createTextNode(' · '+extra));r.appendChild(vv);return r;
+  }
+  function comparar(k,v,c){if(v==null||c==null)return '';if(Math.abs(v-c)<=Math.max(.02*Math.abs(c),1e-9))return 'similar a la comuna';return mala(k,v)>mala(k,c)?(INFO[k].inv?'mayor que la comuna':'menor que la comuna'):(INFO[k].inv?'menor que la comuna':'mayor que la comuna');}
+  function fichaLugar(A){
+    var L1=LUG[st.lugar], us=unidadesLugar(), pob=us.reduce(function(a,u){return a+u.pob;},0);
+    var cab=el('div');cab.appendChild(el('span','mit-f-tipo',L1.tipo+' · '+us.length+(us.length===1?' unidad':' unidades')));cab.appendChild(el('strong','mit-f-tit',L1.n+' · '+nf(pob,0)+' personas'));A.appendChild(cab);
+    var inf=INFO[st.v], v=media(us,st.v), c=media(U,st.v), e=el('div','mit-f-elegida');
+    e.appendChild(el('span',null,inf.n+' (media de sus unidades)'));e.appendChild(el('b',null,fmt(st.v,v)));
+    e.appendChild(el('span','mit-f-cmp','Comuna: '+fmt(st.v,c)+(v!=null?' · '+comparar(st.v,v,c):'')));A.appendChild(e);
+    var dims=el('div','mit-f-dims'); dims.appendChild(el('strong','mit-f-sub','Las cuatro dimensiones'));
+    DIMS.forEach(function(k){var x=media(us,k);dims.appendChild(barra(DIM.filter(function(d){return d[0]===k;})[0][1],x,'com. '+nf(media(U,k),2),false,INFO[st.v].dim===k));});
+    A.appendChild(dims);
+    if(st.v!=='bht') A.appendChild(el('p','mit-f-nota','BHT del lugar: '+nf(media(us,'bht'),3)+' (comuna: '+nf(media(U,'bht'),3)+').'));
+    if(L1.sin) A.appendChild(el('p','mit-f-nota','Incluye '+L1.sin+(L1.sin===1?' unidad':' unidades')+' sin habitantes que no tienen polígono en la cartografía 2017.'));
+    A.appendChild(el('p','mit-f-nota','Toca una manzana para ver su detalle.'));
+  }
+  var ORDEN=null;
+  function puesto(u){if(!ORDEN){ORDEN=U.slice().sort(function(a,b){return a.bht-b.bht;});}return ORDEN.indexOf(u)+1;}
+  function ficha(){
+    var A=$('#mbm-ficha'); A.textContent='';
+    if(st.sel==null){ if(st.lugar){fichaLugar(A);return;} A.appendChild(el('p','mit-ficha-vacia','Busca un lugar o toca una manzana del mapa para ver su ficha: población, BHT, las cuatro dimensiones y lo que más la aleja del resto de la comuna.')); return; }
+    var p=D.features[st.sel].properties, us=unidades(st.sel), varias=us.length>1;
+    if(st.lugar){var vol=el('button','mit-chip','← Volver a '+LUG[st.lugar].n);vol.type='button';vol.setAttribute('data-mbm-volver','1');A.appendChild(vol);}
+    var cab=el('div'); cab.appendChild(el('span','mit-f-tipo',(p.t==='manzana'?'Manzana urbana · '+p.loc:'Entidad rural · '+(p.cat||'')+' · '+p.loc+(p.ent&&p.ent!==p.loc?' · '+p.ent:''))+' · distrito '+(DN[p.d]||p.d)+(varias?'':' · '+us[0].id)));
+    cab.appendChild(el('strong','mit-f-tit',nf(p.pob,0)+' personas (Censo 2017)')); A.appendChild(cab);
+    if(st.v!=='bht'){var inf=INFO[st.v],v=fval(st.sel,st.v),e=el('div','mit-f-elegida');e.appendChild(el('span',null,inf.n));e.appendChild(el('b',null,fmt(st.v,v)));
+      if(v!=null) e.appendChild(el('span','mit-f-cmp','Mejor situación que el '+percentil(st.v,v)+'% de las unidades de la comuna · comuna: '+fmt(st.v,media(U,st.v))+'.'));A.appendChild(e);}
+    var bh=fval(st.sel,'bht'), box=el('div','mit-f-icp'), b=el('b',null,nf(bh,3)); box.appendChild(b);
+    box.appendChild(el('span',null,'BHT'+(varias?' (media de '+us.length+' unidades)':' · puesto '+puesto(us[0])+' de 665 (1 = menor bienestar)')+' · comuna: '+nf(media(U,'bht'),3)));
+    A.appendChild(box);
+    var dims=el('div','mit-f-dims');
+    DIMS.forEach(function(k){var x=fval(st.sel,k),pc=x==null?null:percentil(k,x);dims.appendChild(barra(DIM.filter(function(d){return d[0]===k;})[0][1],x,pc==null?'':'p'+pc,pc!=null&&pc<=10,INFO[st.v].dim===k));});
+    A.appendChild(dims);
+    var ds=COMP.map(function(k){var x=fval(st.sel,k);return x==null?null:{k:k,v:x,pc:percentil(k,x)};}).filter(function(x){return x&&x.pc<=20;}).sort(function(a,b){return a.pc-b.pc;}).slice(0,3);
+    var ps=el('div','mit-f-pesa'); ps.appendChild(el('strong',null,'Lo que más la aleja del resto de la comuna'));
+    if(ds.length){var ul=el('ul');ds.forEach(function(x){ul.appendChild(el('li',null,INFO[x.k].n+': '+fmt(x.k,x.v)+' (comuna: '+fmt(x.k,media(U,x.k))+')'));});ps.appendChild(ul);}
+    else ps.appendChild(el('p','mit-f-nota','Ningún indicador queda entre el 20% más bajo de la comuna.'));
+    A.appendChild(ps);
+    if(varias){var w=el('div','mit-f-pesa');w.appendChild(el('strong',null,'Este polígono reúne '+us.length+' unidades de la MBHT'));var ul2=el('ul','mbm-codigos');us.forEach(function(u){ul2.appendChild(el('li',null,u.id+' · BHT '+nf(u.bht,3)+' · '+nf(u.pob,0)+' personas'));});w.appendChild(ul2);A.appendChild(w);}
+    if(p.pob<20) A.appendChild(el('p','mit-f-cautela',p.pob?'Pocos habitantes ('+p.pob+'): un solo hogar mueve mucho los indicadores socioeconómicos. Lee estos valores con cautela.':'Sin habitantes en el Censo 2017: los indicadores socioeconómicos no describen a hogares. Lee estos valores con cautela.'));
+    var g=datos(st.v).gi[st.sel]; if(g>0) A.appendChild(el('p','mit-f-nota','Forma parte de un foco de menor bienestar en «'+INFO[st.v].n+'» ('+(g===2?'99':'95')+'% de confianza).'));
+    A.appendChild(el('p','mit-f-nota','«p22» = mejor situación que el 22% de las unidades de la comuna en esa dimensión; en oscuro, hasta p10.'));
+  }
+  function repintar(){ pintarControles(); if(capa) capa.setStyle(estilo); leyenda(); lectura(); ficha(); }
+  /* ── lugares ── */
+  function armarLugares(){
+    var F=D.features, ix=F.map(function(f,i){return i;}), add=function(key,n,tipo,i){(LUG[key]=LUG[key]||{n:n,tipo:tipo,ids:[]}).ids.push(i);};
+    F.forEach(function(f,i){var p=f.properties;
+      add('D:'+p.d,'Distrito '+(DN[p.d]||p.d),'Distrito censal D'+p.d,i);
+      if(!p.u){ if(!p.sinLoc) add('L:'+p.loc,p.loc,'Localidad rural',i); if(p.ent&&p.ent!==p.loc) add('E:'+p.ent+'|'+p.loc,p.ent,(p.cat||'Entidad')+' en '+p.loc,i); }
+    });
+    Object.keys(LUG).forEach(function(k){if(k[0]!=='D')return;var d=k.slice(2),L1=LUG[k];L1.us=U.filter(function(u){return u.id.substr(4,2)===d;});L1.sin=L1.us.filter(function(u){return u.f<0;}).length;});
+    [['Rengo','Ciudad de Rengo'],['Rosario','Rosario'],['Esmeralda','Esmeralda']].forEach(function(z){LUG['Z:'+z[0]]={n:z[1],tipo:'Área urbana',ids:ix.filter(function(i){return F[i].properties.loc===z[0]&&F[i].properties.u;})};});
+    LUG['Z:rural']={n:'el sector rural',tipo:'Sector rural',ids:ix.filter(function(i){return !F[i].properties.u;})};
+    var dl=$('#mbm-lugares');
+    Object.keys(LUG).filter(function(k){return k!=='Z:rural';}).sort(function(a,b){return (a[0]==='D')-(b[0]==='D')||LUG[a].n.localeCompare(LUG[b].n,'es');}).forEach(function(k){
+      var L1=LUG[k],o=el('option');o.value=L1.n+' — '+L1.tipo;L1.etiqueta=o.value;dl.appendChild(o);});
+  }
+  function irA(key){
+    st.lugar=key; st.sel=null;
+    if(contorno){mapa.removeLayer(contorno);contorno=null;}
+    var b;
+    if(!key){ b=L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:D.limite}}).getBounds(); }
+    else{ var fs={type:'FeatureCollection',features:LUG[key].ids.map(function(i){return D.features[i];})};
+      contorno=L.geoJSON(fs,{interactive:false,style:{fill:false,color:'#13294a',weight:2.2,dashArray:'5 4',opacity:.95}}).addTo(mapa); b=contorno.getBounds(); }
+    if(b&&b.isValid()) mapa.fitBounds(b,{padding:[18,18],maxZoom:17});
+    [].forEach.call(raiz.querySelectorAll('[data-mbm-zona]'),function(x){var z=x.getAttribute('data-mbm-zona');x.setAttribute('aria-pressed',String(z==='comuna'?!key:key==='Z:'+z));});
+    repintar();
+  }
+  function iniciar(){
+    if(mapa||!D||typeof L==='undefined') return;
+    var c=$('#mbm-mapa'); c.textContent='';
+    mapa=L.map(c,{preferCanvas:true,zoomControl:true,scrollWheelZoom:false,attributionControl:true}); mapa.__plMovido=true;
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Cartografía Censo 2017 INE',maxZoom:18}).addTo(mapa);
+    L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:D.limite}},{interactive:false,style:{color:'#13294a',weight:1.5,fill:false,opacity:.6}}).addTo(mapa);
+    capa=L.geoJSON(D,{renderer:L.canvas({padding:.4,tolerance:3}),style:estilo,onEachFeature:function(f,l){
+      l.on('click',function(){st.sel=f.properties._i;capa.setStyle(estilo);ficha();
+        if(window.matchMedia('(max-width:980px)').matches){var fi=$('#mbm-ficha');setTimeout(function(){fi.scrollIntoView({behavior:'smooth',block:'nearest'});},60);}});
+      l.bindTooltip(function(){var p=f.properties;return '<span class="mit-tip">'+p.loc+(p.ent&&p.ent!==p.loc?' · '+p.ent:'')+'<br>'+INFO[st.v].n+': <b>'+fmt(st.v,fval(p._i,st.v))+'</b> · '+nf(p.pob,0)+' personas</span>';},{sticky:true,direction:'top',opacity:.95});
+    }}).addTo(mapa);
+    irA(null);
+    if(window.ResizeObserver){ new ResizeObserver(function(){ if(mapa) mapa.invalidateSize(); }).observe(c); }
+  }
+  function cargar(){
+    if(D||cargar.ya) return; cargar.ya=true;
+    fetch('mbht-manzanas.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+      D=j; U=j.unidades; DN=j.distritos||{}; D.features.forEach(function(f,i){var p=f.properties;p._i=i;
+        /* el INE rotula «Indeterminada» el área rural que no asignó a una localidad o entidad: se nombra por su distrito */
+        if(p.ent==='Indeterminada')p.ent=null; if(p.cat==='Indeterminada')p.cat='área sin entidad asignada por el INE';
+        if(p.loc==='Indeterminada'){p.loc='Rural sin localidad asignada ('+(DN[p.d]||p.d)+')';p.sinLoc=1;}}); armarLugares(); pintarControles();
+      if(typeof L!=='undefined') iniciar(); else document.addEventListener('leaflet:listo',iniciar,{once:true});
+      setTimeout(iniciar,1500);
+    }).catch(function(){ cargar.ya=false; var c=$('#mbm-mapa'); c.textContent=''; c.appendChild(el('p','mit-cargando','No se pudo cargar el mapa. Revisa tu conexión y vuelve a abrir esta sección.')); });
+  }
+  raiz.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t||!D) return;
+    if(t.hasAttribute('data-mbm-dim')){st.dim=t.getAttribute('data-mbm-dim');st.v=VAR[st.dim][0][0];repintar();return;}
+    if(t.hasAttribute('data-mbm-var')){st.v=t.getAttribute('data-mbm-var');repintar();return;}
+    if(t.hasAttribute('data-mbm-volver')){st.sel=null;capa.setStyle(estilo);ficha();return;}
+    if(t.hasAttribute('data-mbm-zona')&&mapa){var z=t.getAttribute('data-mbm-zona');$('#mbm-lugar').value='';irA(z==='comuna'?null:'Z:'+z);}
+  });
+  $('#mbm-focos').addEventListener('change',function(){st.focos=this.checked;if(D)repintar();});
+  function buscar(){var v=$('#mbm-lugar').value.trim(); if(!v||!mapa) return;
+    var k=Object.keys(LUG).filter(function(k){return LUG[k].etiqueta===v;})[0]
+      ||Object.keys(LUG).filter(function(k){return LUG[k].n.toLowerCase()===v.toLowerCase();}).sort(function(a,b){return 'ZDLE'.indexOf(a[0])-'ZDLE'.indexOf(b[0]);})[0];
+    if(k) irA(k);}
+  $('#mbm-lugar').addEventListener('change',buscar);
+  $('#mbm-lugar').addEventListener('input',function(){var v=this.value;if(Object.keys(LUG).some(function(k){return LUG[k].etiqueta===v;}))buscar();});
+  $('#mbm-lugar').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();buscar();}});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cargar();io.disconnect();}});},{rootMargin:'600px 0px'});
+    io.observe(raiz);
+  } else cargar();
+  document.addEventListener('pv:vista',function(){ if(mapa) setTimeout(function(){mapa.invalidateSize();},120); });
+})();
+</script>
+
 <!-- ═══ v45.416 · [composicion-texto] · Propuesta J de Claude Design, pasos 1 a 5.
      1 · títulos con líneas parejas y párrafos sin palabra sola al final (text-wrap; los navegadores sin soporte lo ignoran).
      2 · sobretítulos: de mayúsculas espaciadas a minúscula como está escrita, seminegrita, 14 px en PC y 13 px en celular.
