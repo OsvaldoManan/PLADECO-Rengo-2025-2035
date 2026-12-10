@@ -7331,6 +7331,8 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
    Va antes del héroe para que la portada se pinte ya ordenada. El resto de los puntos está en #mejoras-412, al final. */
 /* el cajón de secciones cerrado se veía unos segundos al cargar en el celular, asomado bajo la barra inferior */
 @media(max-width:768px){.mobile-drawer:not(.mdr-open){visibility:hidden}}
+/* v45.413 · lo mismo con el panel del asistente cerrado: su cabecera «Contigo Rengo» asomaba sobre la barra inferior al cargar */
+.chatbot-panel:not(.open){visibility:hidden}
 /* 1 · aviso de la SUBDERE como franja; «Ver el detalle» abre el texto y las cifras de siempre */
 .hero .hero-reco:not(.abierto){grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:10px 16px;margin-top:14px;margin-bottom:14px}
 .hero .hero-reco:not(.abierto) .hero-reco-logo img{height:34px}
@@ -31649,6 +31651,34 @@ function cmdTextoHtml(r){
     '<span class="cmd-sec-text"><span class="cmd-sec-name">'+cmdEsc(r.title)+'</span>'+(r.snippet?'<span class="cmd-snip">'+cmdSnip(r.snippet)+'</span>':'')+'</span>'+
     (cap?'<span class="cmd-sec-cat">'+cmdEsc(cap)+'</span>':'')+'</div>';
 }
+/* v45.413 · [mejoras-visuales-2] · punto 8 · los resultados del texto se agrupan por capítulo, en el orden del menú, con el
+   color de su parte (el de «Explora el Plan»); dentro de cada capítulo conservan el orden por coincidencias. Lo que no
+   pertenece a un capítulo (la portada) va al final con el rótulo «Otras secciones». Sin motor de vistas: lista plana. */
+function cmdCapObjDe(id){
+  try{
+    if(!(window.PV&&PV.units)) return null;
+    const el=document.getElementById(id);
+    for(var i=0;i<PV.units.length;i++){
+      var u=PV.units[i];
+      if(u.id===id||(el&&u.els&&u.els.some(function(x){ return x!==el&&x.contains&&x.contains(el); }))) return u.chapter||null;
+    }
+  }catch(e){}
+  return null;
+}
+function cmdTextoPorCapitulo(items){
+  if(!items.length) return '';
+  if(!(window.PV&&PV.chapters)) return items.map(cmdTextoHtml).join('');
+  const orden=PV.chapters.map(function(c){ return c.id; }), grupos={}, otros=[];
+  items.forEach(function(r){ const c=cmdCapObjDe(r.id); if(c&&orden.indexOf(c.id)>=0){ (grupos[c.id]=grupos[c.id]||{c:c,l:[]}).l.push(r); } else otros.push(r); });
+  let h='';
+  orden.forEach(function(id){
+    const g=grupos[id]; if(!g) return;
+    const col=(window.__capColor?window.__capColor(id):'#1e3a8a');
+    h+='<div class="cmd-cap-rot" role="presentation" style="--cap-c:'+col+'">Capítulo '+cmdEsc(g.c.roman||'')+' · '+cmdEsc(g.c.name||'')+'</div>'+g.l.map(cmdTextoHtml).join('');
+  });
+  if(otros.length) h+='<div class="cmd-cap-rot" role="presentation" style="--cap-c:#475569">Otras secciones</div>'+otros.map(cmdTextoHtml).join('');
+  return h;
+}
 function cmdAccion(id){
   const a=CMD_ACCIONES.filter(function(x){ return x.id===id; })[0];
   closeCmdPalette();
@@ -31732,7 +31762,7 @@ function renderCmd(){
     html+=grupo('Secciones',list.map(cmdItemHtml).join('')+texto.porTitulo.map(cmdTextoHtml).join(''));
     html+=grupo('Capítulos',caps.map(cmdCapituloHtml).join(''));
     html+=grupo('Acciones',acciones.map(cmdAccionHtml).join(''));
-    html+=grupo('En el texto de las secciones',texto.items.map(cmdTextoHtml).join(''));
+    html+=grupo('En el texto de las secciones',cmdTextoPorCapitulo(texto.items));   /* v45.413 · [mejoras-visuales-2] · punto 8 */
   }
   res.innerHTML=html;
   const items=res.querySelectorAll('.cmd-item');
@@ -33264,6 +33294,9 @@ function buildPortalSearchIndex(){
     var clone=sec.cloneNode(true);
     // Quitar elementos no útiles para búsqueda
     clone.querySelectorAll('script,style,canvas,svg,.share-btn,.fav-toggle').forEach(function(el){el.remove();});
+    /* v45.413 · [mejoras-visuales-2] · punto 8 · textContent pegaba las celdas y los bloques («Saneamiento básico25%Sin
+       agua…»): se agrega un espacio al final de cada celda y bloque antes de leer el texto */
+    clone.querySelectorAll('td,th,li,p,div,dt,dd,h1,h2,h3,h4,h5,h6,caption,figcaption,label,button,br,tr').forEach(function(el){ el.appendChild(document.createTextNode(' ')); });
     var text=(clone.textContent||'').replace(/\s+/g,' ').trim();
     // Categoría según divisor previo
     var prev=sec.previousElementSibling;var cat='';var node=sec;
@@ -51769,6 +51802,228 @@ html body #main-content#main-content nav.pv-portada .pv-card-desc{font-size:13px
   }
   if(document.readyState!=='loading')ordenar(); else document.addEventListener('DOMContentLoaded',ordenar,{once:true});
   window.addEventListener('load',function(){ordenar();setTimeout(ordenar,1500);},{once:true});
+})();
+</script>
+
+<!-- ═══ v45.413 · [mejoras-visuales-2] · Propuesta Claude Design «Nuevas ideas visuales del portal PLADECO», nueve puntos ═══
+     1 · «Esta sección en breve»: cifras en una fila de celdas; si todas tienen la misma fuente, se dice una vez (en el pie).
+     2 · tarjetas de gráfico (.viz-card y .sv-chart-card): mismo borde, radio, relleno, título y bajada.
+     3 · el botón «Capítulo siguiente» que ya cierra cada capítulo suma su descripción, su número de secciones y su color.
+     4 · en el celular, las tablas que ya se leen como tarjetas y tienen 6 columnas o más ponen sus valores en tres columnas.
+     5 · en el celular, «Explora tu territorio» muestra el mapa justo después del selector.
+     6 · un mismo sello para «por validar», «sin constancia», «pendiente de medición», «resuelto»… (texto sin cambios).
+     7 · «Matriz estratégica»: antes de la tabla, los seis ejes con sus acciones y su parte del plan, leídos de la tabla.
+     8 · (en el buscador) resultados del texto agrupados por capítulo y extractos con espacios entre celdas.
+     9 · pie de página en columnas; autoridades, proceso participativo y cita quedan plegados en el mismo pie.
+     Cifras, textos, fuentes y estados sin cambios. -->
+<style id="mejoras-413">
+/* 1 · en breve */
+html body #main-content .sg-breve .sg-breve-tema{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important}
+html body #main-content .sg-breve .sg-breve-cifras{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important;gap:1px!important;background:#D5DDE6;border:1px solid #D5DDE6;border-radius:10px;overflow:hidden;margin-top:14px!important}
+html body #main-content .sg-breve .sg-breve-cifras li:not([hidden]){background:#F4F6F9;padding:16px 18px!important;gap:6px!important}
+html body #main-content .sg-breve .sg-breve-cifras li[hidden]{display:none!important}
+html body #main-content .sg-breve .sg-breve-num{font-size:clamp(28px,1.2vw + 18px,36px)!important}
+html body #main-content .sg-breve .sg-breve-txt{font-size:14.5px!important;max-width:none!important}
+html body #main-content .sg-breve.sg-breve--fte-unica .sg-breve-fte{display:none!important}
+/* 2 · tarjetas de gráfico */
+html body #main-content :is(.viz-card,.sv-chart-card){border:1px solid #D5DDE6!important;border-radius:10px!important;padding:20px 22px!important;box-shadow:none!important;background:#fff!important}
+html body #main-content :is(.viz-card,.sv-chart-card) > h3:first-child{font-size:18px!important;line-height:1.3!important;margin:0 0 6px!important}
+html body #main-content :is(.viz-card > .viz-sub,.sv-chart-card > .sv-chart-sub){font-size:14px!important;line-height:1.5!important;color:#3d4f66!important;margin:0 0 14px!important;max-width:72ch}
+html body #main-content :is(.viz-card,.sv-chart-card) > .dato-meta{margin-top:14px!important;padding-top:10px!important;border-top:1px solid #E3E8EE!important;font-size:13px!important;color:#3d4f66!important}
+@media(max-width:600px){html body #main-content :is(.viz-card,.sv-chart-card){padding:16px!important}}
+/* 3 · «Capítulo siguiente» con descripción y color de la parte */
+html body #main-content .cap-nav a.cap-nav-mas{border-top:4px solid var(--cap-c,#1e3a8a)!important}
+html body #main-content .cap-nav a.cap-nav-mas .cap-nav-num{color:var(--cap-c,#1e3a8a)!important;text-transform:none!important;letter-spacing:0!important;font-weight:600!important}
+html body #main-content .cap-nav .cap-nav-desc{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;font-weight:400;color:#3d4f66;text-align:inherit}
+/* 4 · tablas compactas en el celular */
+@media(max-width:560px){
+  html body #main-content table.tabla-compacta tr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;padding:6px 13px 10px!important}
+  html body #main-content table.tabla-compacta td:first-child{grid-column:1/-1;margin-bottom:2px!important}
+  html body #main-content table.tabla-compacta td:not(:first-child){border:0!important}
+  html body #main-content table.tabla-compacta td:not(:first-child){display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;padding:4px 0!important;gap:1px;font-variant-numeric:tabular-nums}
+  html body #main-content table.tabla-compacta td:not(:first-child)::before{font-size:11.5px!important;letter-spacing:0!important;text-transform:none!important}
+}
+/* 5 · el mapa primero en el celular */
+@media(max-width:600px){
+  html body #mapa{display:flex!important;flex-direction:column}
+  html body #mapa > *{order:20}
+  html body #mapa > .sec-header{display:contents!important}
+  html body #mapa > .sec-header > .badge{order:0}
+  html body #mapa > .sec-header > h2{order:1}
+  html body #mapa > .et-pick{order:2}
+  html body #mapa > .et-reticula{order:3}
+  html body #mapa > .et-lista{order:4}
+  html body #mapa > .sec-header > .vg-fila{order:5;margin-top:8px}
+  html body #mapa > .sec-header > p{order:6}
+  html body #mapa > .sec-header > button{order:7;align-self:flex-start}
+  html body #mapa .et-col-mapa{display:flex!important;flex-direction:column}
+  html body #mapa .et-col-mapa > .map-wrap{order:1}
+  html body #mapa .et-col-mapa > .map-controls{order:2;margin-top:8px}
+  html body #mapa .et-col-mapa > .terr-escala{order:3}
+  html body #mapa .et-col-mapa > *:not(.map-wrap):not(.map-controls):not(.terr-escala){order:4}
+}
+/* 6 · un mismo sello */
+html body #main-content .sello{display:inline-flex!important;align-items:center!important;gap:5px!important;border-radius:6px!important;font-size:12.5px!important;font-weight:600!important;line-height:1.3!important;padding:2px 8px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap;box-shadow:none!important;vertical-align:middle;width:auto!important;max-width:100%}
+html body #main-content .sello > svg{display:none!important}
+/* en las tarjetas del semáforo el sello va entre dos cifras: más chico y en dos líneas si hace falta */
+html body #main-content .sello.v-lbl{font-size:11.5px!important;padding:2px 6px!important;white-space:normal!important;text-align:left;gap:4px!important}
+html body #main-content .sello::before{content:"";width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:var(--sello-ico) center/contain no-repeat;mask:var(--sello-ico) center/contain no-repeat}
+html body #main-content .sello.sello--validar{background:#FEF3C7!important;color:#7C2D12!important;border:1px solid #F0C64A!important;--sello-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
+html body #main-content .sello.sello--dato{background:#EEF2F7!important;color:#334155!important;border:1px solid #C6CFDB!important;--sello-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7.5v.5'/%3E%3C/svg%3E")}
+html body #main-content .sello.sello--ok{background:#DCFCE7!important;color:#14532D!important;border:1px solid #86C99A!important;--sello-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6'%3E%3Cpath d='m5 12 4 4 10-10'/%3E%3C/svg%3E")}
+/* 7 · los seis ejes de un vistazo */
+.ejes-vistazo{margin:0 0 20px;padding:20px 22px;background:#fff;border:1px solid #D5DDE6;border-radius:10px}
+.ejes-vistazo-tit{margin:0 0 14px!important;font-size:18px!important;font-weight:700;color:#0F172A!important}
+.ejes-vistazo ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ejes-vistazo li{margin:0!important;padding:0!important;list-style:none!important}
+.ejes-vistazo li::before{content:none!important}
+html body #main-content .ejes-vistazo a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #D5DDE6;border-radius:10px;text-decoration:none!important;color:#0F172A!important;background:#fff}
+html body #main-content .ejes-vistazo a:hover{border-color:#15803D}
+html body #main-content .ejes-vistazo a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.ev-num{font-size:12.5px;font-weight:600;color:#475569}
+.ev-nom{font-size:15px;font-weight:700;line-height:1.35;flex:1}
+.ev-cifra{display:flex;align-items:baseline;gap:8px;font-size:13.5px;color:#334155}
+.ev-cifra b{font-size:28px;font-weight:800;line-height:1;color:#0F172A}
+.ev-cifra .ev-pct::before{content:"· "}
+.ev-barra{display:block;height:8px;background:#E3E8EE;border-radius:4px;overflow:hidden}
+.ev-barra > span{display:block;height:100%;background:#14532D}
+.ejes-vistazo-pie{margin:12px 0 0!important;font-size:13px!important;color:#475569!important}
+@media(max-width:900px){.ejes-vistazo ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ejes-vistazo{padding:14px}.ejes-vistazo ul{grid-template-columns:1fr;gap:8px}html body #main-content .ejes-vistazo a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'num cif' 'nom cif' 'bar bar';column-gap:12px;row-gap:4px;padding:10px 12px}.ev-num{grid-area:num;font-size:11.5px}.ev-nom{grid-area:nom;font-size:13.5px;line-height:1.3}.ev-cifra{grid-area:cif;flex-direction:column;align-items:flex-end;justify-content:center;gap:0;font-size:12px;text-align:right;white-space:nowrap}.ev-cifra b{font-size:24px}.ev-cifra .ev-pct::before{content:none}.ev-barra{grid-area:bar;margin-top:4px}.ejes-vistazo-tit{font-size:16px!important}}
+/* 8 · búsqueda: rótulo de capítulo dentro de los resultados del texto */
+#cmdResults .cmd-cap-rot{margin:10px 0 2px;padding:4px 12px;border-left:3px solid var(--cap-c,#1e3a8a);font-size:12.5px;font-weight:600;color:var(--cap-c,#1e3a8a)}
+#cmdResults .cmd-cap-rot ~ .cmd-item.cmd-texto .cmd-sec-cat{display:none}
+/* 9 · pie de página compacto */
+html body footer.footer .footer-col-atajos{display:none!important}
+@media(min-width:900px){
+  html body footer.footer .footer-inner{display:grid!important;grid-template-columns:1.4fr 1fr 1fr!important;gap:28px 48px!important;align-items:start}
+  html body footer.footer .footer-inner > .footer-mas{grid-column:1/-1}
+}
+html body footer.footer .footer-mas{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px}
+html body footer.footer .footer-mas > details{border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.03)}
+html body footer.footer .footer-mas > details > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:600;font-size:14px;color:#fff;list-style:none}
+html body footer.footer .footer-mas > details > summary::-webkit-details-marker{display:none}
+html body footer.footer .footer-mas > details > summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .15s}
+html body footer.footer .footer-mas > details[open] > summary::after{transform:rotate(-135deg)}
+html body footer.footer .footer-mas > details > summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+html body footer.footer .footer-mas > details > .footer-mas-cuerpo{padding:4px 14px 16px}
+html body footer.footer .footer-mas .footer-mas-cuerpo > .footer-col{grid-column:auto!important;margin:0!important;padding:0!important;border:0!important}
+html body footer.footer .footer-mas .footer-mas-cuerpo h5{display:none!important}
+html body footer.footer .footer-atajo-linea{font-size:12.5px}
+</style>
+<script id="mejoras-413-js">
+(function(){
+  'use strict';
+  var COL=['#1e3a8a','#9a3412','#14532d','#1c304f'];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').replace(/\s+/g,' ').trim();}
+  /* color de la parte de cada capítulo, leído de «Explora el Plan» (data-parte de cada bloque y sus fichas) */
+  function colorCap(id){
+    var a=document.querySelector('nav.pv-portada .pv-parte a.pv-card[href="#'+id+'"]');
+    var p=a&&a.closest('.pv-parte'); var k=p?+p.getAttribute('data-parte'):-1;
+    return COL[k]||COL[0];
+  }
+  window.__capColor=colorCap;
+
+  /* 1 · en breve: una sola fuente cuando todas las cifras visibles comparten la misma */
+  function breves(){
+    [].forEach.call(document.querySelectorAll('.sg-breve'),function(b){
+      var f=[].map.call(b.querySelectorAll('.sg-breve-cifras li:not([hidden]) .sg-breve-fte'),function(e){return norm(e.textContent);});
+      var vis=b.querySelectorAll('.sg-breve-cifras li:not([hidden])').length;
+      var unica=f.length>0&&f.length===vis&&f.every(function(x){return x===f[0];})&&!!b.querySelector('.sg-breve-pie');
+      b.classList.toggle('sg-breve--fte-unica',unica);
+    });
+  }
+
+  /* 3 · el botón «Capítulo siguiente» que ya cierra cada capítulo (.cap-nav, v40) suma la descripción del capítulo y
+     su número de secciones, y toma el color de su parte. El rótulo «CAPITULO II» pasa a «Capítulo II». */
+  function cierres(){
+    var P=window.PV; if(!(P&&P.chapters))return;
+    [].forEach.call(document.querySelectorAll('.cap-nav a.cap-nav-btn.next[href^="#capitulo-"]'),function(a){
+      if(a.querySelector('.cap-nav-desc'))return;
+      var id=a.getAttribute('href').slice(1), c=null;
+      for(var i=0;i<P.chapters.length;i++){if(P.chapters[i].id===id)c=P.chapters[i];}
+      if(!c)return;
+      var n=(c.units||[]).length, num=a.querySelector('.cap-nav-num');
+      if(num)num.textContent='Capítulo '+c.roman+' · '+n+(n===1?' sección':' secciones');
+      if(c.desc){var d=document.createElement('span');d.className='cap-nav-desc';d.textContent=c.desc;a.appendChild(d);}
+      a.style.setProperty('--cap-c',colorCap(id)); a.classList.add('cap-nav-mas');
+    });
+  }
+
+  /* 4 · tablas que ya se leen como tarjetas en el celular y tienen 6 columnas o más */
+  function tablas(){
+    [].forEach.call(document.querySelectorAll('table.mv-tabla,table.prosp-tabla'),function(t){
+      var r=t.tBodies[0]&&t.tBodies[0].rows[0]; if(r&&r.cells.length>=6)t.classList.add('tabla-compacta');
+    });
+  }
+
+  /* 6 · un mismo sello: solo elementos cuyo texto completo es uno de estos estados (no se cambia ninguna palabra) */
+  var ESTADOS=[
+    [/^(por validar( secplac)?|pendientes? de validaci[oó]n|por completar|por declarar|por actualizar)$/i,'sello--validar'],
+    [/^(sin constancia de aprobaci[oó]n registrada|fecha de corte por confirmar|pendiente de medici[oó]n)$/i,'sello--dato'],
+    [/^(resuelto|documentado)$/i,'sello--ok']
+  ];
+  function sellos(){
+    var main=document.getElementById('main-content'); if(!main)return;
+    var n=0;
+    [].forEach.call(main.querySelectorAll('span,b,strong,small,em'),function(e){
+      if(e.classList.contains('sello')||e.closest('#hero,.cmd-palette,.sg-breve-num'))return;
+      for(var i=0;i<e.children.length;i++){var k=e.children[i];if(k.tagName!=='svg'&&k.tagName!=='SVG'&&k.getAttribute('aria-hidden')!=='true')return;}
+      var t=norm(e.textContent); if(!t||t.length>48)return;
+      for(var j=0;j<ESTADOS.length;j++){ if(ESTADOS[j][0].test(t)){ e.classList.add('sello',ESTADOS[j][1]); n++; break; } }
+    });
+    window.__sellos=(window.__sellos||0)+n;
+  }
+
+  /* 7 · los seis ejes de un vistazo, leídos de la tabla de la matriz */
+  function ejes(){
+    var wrap=document.querySelector('#matriz .me-tab-panel .me-table-wrap'); if(!wrap||wrap.parentNode.querySelector('.ejes-vistazo'))return;
+    var t=wrap.querySelector('table'); if(!t||!t.tBodies[0])return;
+    var filas=[];
+    [].forEach.call(t.tBodies[0].rows,function(r){
+      var num=norm(r.cells[0]&&r.cells[0].textContent); if(!/^[1-6]$/.test(num))return;
+      var nom=norm(r.cells[1]&&r.cells[1].innerText||r.cells[1].textContent).replace(/^Eje\s*\d+\s*/i,'');
+      var acc=null,pct=null;
+      [].forEach.call(r.cells,function(c){var x=norm(c.textContent);var m=/^(\d+)\s*acciones$/i.exec(x);if(m)acc=+m[1];var q=/^(\d+(?:,\d+)?)%$/.exec(x);if(q&&pct==null)pct=q[1];});
+      if(acc!=null)filas.push({n:+num,nom:nom,acc:acc,pct:pct});
+    });
+    if(filas.length!==6)return;
+    var tot=filas.reduce(function(a,f){return a+f.acc;},0);
+    var d=document.createElement('div'); d.className='ejes-vistazo';
+    d.innerHTML='<p class="ejes-vistazo-tit">'+tot+' acciones en '+filas.length+' ejes estratégicos</p><ul>'+filas.map(function(f){
+      return '<li><a href="#matriz/eje'+f.n+'"><span class="ev-num">Eje '+f.n+'</span><span class="ev-nom">'+esc(f.nom)+'</span>'+
+        '<span class="ev-cifra"><b>'+f.acc+'</b><span>acciones</span>'+(f.pct?'<span class="ev-pct">'+esc(f.pct)+'% del plan</span>':'')+'</span>'+
+        '<span class="ev-barra" aria-hidden="true"><span style="width:'+(100*f.acc/tot).toFixed(1)+'%"></span></span></a></li>';
+    }).join('')+'</ul><p class="ejes-vistazo-pie">Cada eje abre sus acciones en «225 Políticas Públicas». La tabla completa sigue abajo.</p>';
+    wrap.parentNode.insertBefore(d,wrap);
+  }
+
+  /* 9 · pie de página: columnas y lo largo plegado en el mismo pie (nada se borra) */
+  function pie(){
+    var f=document.querySelector('footer.footer'), inner=f&&f.querySelector('.footer-inner'); if(!inner||inner.querySelector('.footer-mas'))return;
+    var cols=[].slice.call(inner.querySelectorAll(':scope > .footer-col'));
+    function porTitulo(re){for(var i=0;i<cols.length;i++){var h=cols[i].querySelector('h5');if(h&&re.test(h.textContent))return cols[i];}return null;}
+    var aut=porTitulo(/autoridades/i), at=porTitulo(/atajos/i), sobre=inner.querySelector(':scope > .footer-about'), cita=porTitulo(/citar/i);
+    if(at)at.classList.add('footer-col-atajos');
+    var mas=document.createElement('div'); mas.className='footer-mas';
+    [[aut,'Autoridades y contacto del portal'],[sobre,'Cómo se construyó este portal'],[cita,'Cómo citar este portal']].forEach(function(p){
+      if(!p[0])return;
+      var det=document.createElement('details'), sum=document.createElement('summary'), cu=document.createElement('div');
+      sum.textContent=p[1]; cu.className='footer-mas-cuerpo'; det.appendChild(sum); det.appendChild(cu);
+      p[0].parentNode.removeChild(p[0]); p[0].style.removeProperty('grid-column'); cu.appendChild(p[0]); mas.appendChild(det);
+    });
+    inner.appendChild(mas);
+    var bot=f.querySelector('.footer-bottom');
+    if(bot&&at&&!bot.querySelector('.footer-atajo-linea')){var s=document.createElement('span');s.className='footer-atajo-linea';s.innerHTML='Atajos de teclado: <kbd>Ctrl+K</kbd> → «Atajos de teclado»';bot.appendChild(s);}
+  }
+
+  function correr(){
+    [breves,cierres,tablas,sellos,ejes,pie].forEach(function(fn){try{fn();}catch(e){}});
+  }
+  if(document.readyState!=='loading')correr(); else document.addEventListener('DOMContentLoaded',correr,{once:true});
+  window.addEventListener('load',function(){correr();setTimeout(correr,1500);setTimeout(breves,4000);},{once:true});
+  document.addEventListener('pv:vista',function(){setTimeout(function(){try{breves();sellos();}catch(e){}},400);});
 })();
 </script>
 
