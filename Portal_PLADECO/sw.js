@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.16
+// PLADECO Rengo 2025-2035 · Service Worker v70.17
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.17: v45.409 - [tejer-comunes] Nueva sección «Redes de actores: quién nombra a quién» en el Capítulo IV, con el documento de trabajo «Tejer comunes» (redes de actores e intereses del PLADECO y del PLADETUR): figuras 1, 2, 3 y C2 interactivas dibujadas con los datos originales del análisis, imágenes originales del documento, tablas 7, 8 y 4, cita sugerida, bibliografía de 66 referencias y descarga del PDF; el documento se agrega también a Documentos y datos abiertos
 // v70.16: v45.408 - [registro-versiones] El Registro Público de Versiones del Portal (Documentos y datos abiertos, #bitacora) muestra ahora todas las versiones publicadas, no solo 16 de mayo de 2026: lee este CHANGELOG, agrupa por mes (la más reciente arriba), tiene buscador y abre el texto completo de cada entrada; cada línea del CHANGELOG lleva su fecha (la del primer commit que la registró). La tabla anotada de mayo (sección, tipo, responsable) se conserva plegada y el contador «10+ deploys» pasa a contar las versiones reales
 // v70.15: v45.407 - [datos-nocturnos] Descarga nocturna con GitHub Actions de datos oficiales sin clave del Ministerio de Desarrollo Social y Familia (iniciativas BIP del año con destino Rengo, pobreza comunal SAE por ingresos y multidimensional, hogares del Registro Social de Hogares por tramo y vulnerabilidad socioterritorial IGVUST); el portal los muestra en «Rengo en fuentes públicas» con su fuente y fecha, y si la descarga falla conserva el último dato bueno
 // v70.14: v45.406 - [equipo] Se agrega a Paula Segura, Administrador Municipal (psegura@munirengo.cl), al equipo en Acerca del portal y en la lista del equipo técnico. Con cinco personas, las tarjetas van en dos filas: autoridades arriba y equipo técnico abajo. Sin descripción de funciones hasta que se indique.
 // v70.13: v45.405 - [capas-estado] «Explora tu territorio» suma 8 capas oficiales consultadas en vivo: Plan Regulador Comunal de Rengo, límite urbano y áreas de riesgo (MINVU), Agua Potable Rural, estaciones hidrométricas y red vial (MOP), suelos agrológicos e incendios forestales 2024-2025 (MINAGRI/CIREN/CONAF); al tocar el mapa se leen los atributos del punto, y un aviso informa en vivo los decretos de escasez hídrica de la DGA para Rengo
-// v70.12: v45.404 - [rutas-claro] «El portal en 60 segundos» pasa de franja azul noche a fondo blanco con tarjetas claras, como el resto de la portada
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.16';
-const RELEASE='v45.408'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.17';
+const RELEASE='v45.409'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
