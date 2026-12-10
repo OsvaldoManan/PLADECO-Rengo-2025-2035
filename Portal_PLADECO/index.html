@@ -23336,6 +23336,7 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
   <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11ySub" aria-label="Subrayar los enlaces"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-link"></use></svg><span class="acc-txt"><b>Subrayar los enlaces</b><small>Los enlaces se reconocen sin depender del color</small></span><span class="acc-pista" aria-hidden="true"></span></button>
   <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yMov" aria-label="Detener animaciones"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clock"></use></svg><span class="acc-txt"><b>Detener animaciones</b><small>Sin movimiento al abrir, desplazar o cargar gráficos</small></span><span class="acc-pista" aria-hidden="true"></span></button>
   <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yTra" aria-label="Gráficos con tramas"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chart"></use></svg><span class="acc-txt"><b>Gráficos con tramas</b><small>Rayas y puntos además del color, para distinguir partes</small></span><span class="acc-pista" aria-hidden="true"></span></button>
+  <button type="button" class="acc-sw" role="switch" aria-checked="false" id="a11yIzq" aria-label="Texto alineado a la izquierda"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-note"></use></svg><span class="acc-txt"><b>Texto alineado a la izquierda</b><small>Sin justificar: espacios iguales entre palabras y sin palabras partidas</small></span><span class="acc-pista" aria-hidden="true"></span></button>
   <button type="button" class="acc-reset" onclick="a11yReset()">Volver a la configuración inicial</button>
 </div>
 
@@ -49868,7 +49869,7 @@ body.dark :focus-visible,.top-nav :focus-visible,.mobile-bottom-nav :focus-visib
 (function(){
   'use strict';
   var B=document.body, K='pladeco-a11y-';
-  var OPC={a11yEsp:'espaciado',a11ySub:'subrayar',a11yMov:'sin-mov',a11yTra:'tramas'};
+  var OPC={a11yEsp:'espaciado',a11ySub:'subrayar',a11yMov:'sin-mov',a11yTra:'tramas',a11yIzq:'izquierda'};  /* v45.419 · a11yIzq */
   function $(id){return document.getElementById(id);}
   function guardado(k){try{return localStorage.getItem(K+k);}catch(_){return null;}}
   function guardar(k,v){try{localStorage.setItem(K+k,v?'1':'0');}catch(_){}}
@@ -51107,36 +51108,71 @@ body.dark .mapa-ampliar button{background:#1a2332;color:#E8EDF1;border-color:#47
      (antes, con v45.360: 12,6 a 1440 px y 53,4 a 360 px). Capturas de #mbht-bienestar, #diagnostico-institucional y
      #historia a 1024 y 1440 px revisadas: sin ríos a la vista.
      ═══════════════════════════════════════════════════════════════════════════ -->
+<!-- v45.419 · [justificado-amplio] · pedido del encargado del PLADECO (10-12-2026): «todo el texto debe estar
+     justificado en cada parte del portal». Se amplía la JUSTIFICACIÓN SELECTIVA de v45.362 en vez de volver a la
+     regla general de v45.360 (que abría huecos de hasta 53 espacios en teléfonos):
+     · rige en todos los anchos, también celular y tableta (antes, solo desde 64 em);
+     · además de <p> justifica elementos de lista (li), definiciones (dd), citas (blockquote) y los bloques de
+       descripción en <div> sin bloques adentro (clases con desc, txt, text, lead, note, nota, insight o resumen);
+     · umbrales: 120 caracteres y 2 líneas (antes 280 y 3) en columnas de 17 em o más (antes 32 em);
+     · en teléfonos manda el control de ríos: con 30 a 35 caracteres por línea, si el navegador no parte palabras
+       en sílabas quedan huecos de hasta 12 espacios (medido a 375 px en #historia), y ese bloque queda a la izquierda;
+       donde el teléfono sí parte palabras (Safari en iPhone, Chrome en Android) se justifica;
+     · se mantienen la partición silábica en español, la última línea a la izquierda y el control de ríos: si
+       entre dos palabras queda un hueco de más de 3 espacios, ese bloque vuelve a la izquierda;
+     · las bajadas de sección (.sec-header) ahora sí se justifican;
+     · siguen a la izquierda títulos, botones, etiquetas, tablas, cifras, fuentes, bibliografía,
+       la entrada de cada sección, los mapas por manzana (.mit: fichas de 340 px), el héroe, Lectura Fácil y lo que tenga «left» o «center» puesto a propósito;
+     · corrección: la exclusión de piezas gráficas ([class*=" sg-"]) alcanzaba a .sg-con-molde, que marca secciones
+       completas (p. ej. #faq-concejo), y dejaba sin justificar todo su texto;
+     · nuevo interruptor en Accesibilidad: «Texto alineado a la izquierda» (body.a11y-izquierda), para quien lee
+       mejor sin justificar (dislexia, baja visión, lectura con zoom). -->
 <style id="justificado-selectivo-css">
-@media (min-width:64em){
-  #main-content p.txt-justificado{
-    text-align:justify;
-    text-justify:inter-word;
-    -webkit-hyphens:auto; hyphens:auto;
-    hyphenate-limit-chars:6 3 3;
-    text-align-last:start;
-  }
-  /* Lectura Fácil nunca se justifica, aunque la clase quede puesta un instante antes de reevaluar */
-  body[data-lf="true"] #main-content p.txt-justificado{ text-align:start; -webkit-hyphens:manual; hyphens:manual; }
+#main-content p.txt-justificado, #main-content [data-justificado]{
+  text-align:justify;
+  text-justify:inter-word;
+  -webkit-hyphens:auto; hyphens:auto;
+  hyphenate-limit-chars:6 3 3;
+  text-align-last:start;
 }
+/* la entrada de cada sección (v45.416) queda a la izquierda dentro de una bajada justificada */
+#main-content .cx-entrada{text-align:start; -webkit-hyphens:manual; hyphens:manual;}
+/* Lectura Fácil y la opción de Accesibilidad nunca se justifican, aunque la marca quede puesta un instante */
+body[data-lf="true"] #main-content p.txt-justificado, body[data-lf="true"] #main-content [data-justificado],
+body.a11y-izquierda #main-content p.txt-justificado, body.a11y-izquierda #main-content [data-justificado]{
+  text-align:start!important; -webkit-hyphens:manual!important; hyphens:manual!important; }
 </style>
 <script>
 (function(){
   'use strict';
   var CLASE = 'txt-justificado';
   var MQ = window.matchMedia ? window.matchMedia('(min-width:64em)') : null;
-  var MIN_EM = 32, MIN_CAR = 280, MIN_LIN = 3;
-  var EXCLUIR = 'button, label, select, table, caption, nav, header, footer, li, dd, dt, figcaption, ' +
+  var MIN_EM = 17, MIN_CAR = 120, MIN_LIN = 2;   /* v45.419 · antes 32 em, 280 caracteres y 3 líneas; 17 em admite la columna de un teléfono */
+  var EXCLUIR = 'button, label, select, table, caption, nav, header, footer, dt, figcaption, ' +   /* v45.419 · li y dd ya no se excluyen */
                 '[role="navigation"], [role="tablist"], [role="menu"], [role="dialog"], ' +
-                '.hero, .sec-header, .lf-panel, .badge, .kicker, .sec-fuente, .map-meta, .nota-seccion, ' +
+                '.hero, .cx-entrada, .mit, .lf-panel, .badge, .kicker, .sec-fuente, .map-meta, .nota-seccion, ' +   /* v45.419 · la bajada de sección se justifica; su entrada no */
                 '[class*="biblio"], [class*="refs"], [class*="fuente"], [class*="source"], [class*="pie"], ' +
-                '[class*="-foot"], [class*="cred"], [class^="sg-"], [class*=" sg-"], .leaflet-container, ' +
+                '[class*="-foot"], [class*="cred"], [class^="sg-"]:not(.sg-con-molde), [class*=" sg-"]:not(.sg-con-molde), .leaflet-container, ' +   /* v45.419 · sg-con-molde marca secciones enteras, no piezas gráficas: dejaba fuera todo su texto */
                 'svg, canvas, code, pre, .no-justify, [contenteditable="true"]';
   var URL_RE = /(https?:\/\/|www\.)\S/i;
 
+  /* v45.419 · rige en todos los anchos; Lectura Fácil sigue fuera */
   function activo(){
-    return !!(MQ && MQ.matches) && document.body && document.body.getAttribute('data-lf') !== 'true';
+    return !!document.body && document.body.getAttribute('data-lf') !== 'true';
   }
+  /* <p> lleva la clase (las reglas de tamaño ya cuentan con ella); el resto lleva un atributo, para no romper
+     las reglas «li sin clase» (li:not([class])) que fijan su tamaño */
+  function tiene(el){ return el.tagName === 'P' ? el.classList.contains(CLASE) : el.hasAttribute('data-justificado'); }
+  function marcar(el){ if(el.tagName === 'P'){ el.classList.add(CLASE); } else { el.setAttribute('data-justificado', ''); } }
+  var BLOQUE_RE = /^(block|flex|grid|table|list-item|flow-root)$/;
+  function hoja(el){                       /* sin bloques adentro: no se justifica un contenedor de otros bloques */
+    for(var c = el.firstElementChild; c; c = c.nextElementSibling){
+      if(BLOQUE_RE.test(getComputedStyle(c).display)){ return false; }
+    }
+    return true;
+  }
+  var SEL = 'p, li, dd, blockquote, div[class*="desc"], div[class*="txt"], div[class*="text"], div[class*="lead"], ' +
+            'div[class*="note"], div[class*="nota"], div[class*="insight"], div[class*="resumen"]';
   function raices(els){
     var main = document.getElementById('main-content');
     if(!main){ return []; }
@@ -51148,7 +51184,8 @@ body.dark .mapa-ampliar button{background:#1a2332;color:#E8EDF1;border-color:#47
     if(p.closest(EXCLUIR)){ return false; }
     var cs = getComputedStyle(p);
     if(cs.textAlign !== 'start' && cs.textAlign !== 'justify'){ return false; }
-    if(cs.display !== 'block' || cs.whiteSpace !== 'normal'){ return false; }
+    if((cs.display !== 'block' && cs.display !== 'list-item') || cs.whiteSpace !== 'normal'){ return false; }
+    if(p.tagName !== 'P' && !hoja(p)){ return false; }
     var t = (p.textContent || '').replace(/\s+/g, ' ').trim();
     if(t.length < MIN_CAR || URL_RE.test(t)){ return false; }
     var fs = parseFloat(cs.fontSize) || 16;
@@ -51158,7 +51195,7 @@ body.dark .mapa-ampliar button{background:#1a2332;color:#E8EDF1;border-color:#47
     var alto = p.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
     /* el que ya está justificado conserva la clase con 2 líneas: la partición silábica puede ahorrarle una y no
        debe alternar entre justificado y no justificado en cada evaluación */
-    return alto / lh >= (p.classList.contains(CLASE) ? MIN_LIN - 1 : MIN_LIN - 0.2);
+    return alto / lh >= (tiene(p) ? MIN_LIN - 1 : MIN_LIN - 0.2);
   }
   /* Control de «ríos»: el hueco más ancho entre dos palabras de una misma línea (sin contar la última), medido
      como múltiplo del espacio normal de esa letra. Si pasa de LIMITE_HUECO, el párrafo vuelve a la izquierda.
@@ -51197,31 +51234,32 @@ body.dark .mapa-ampliar button{background:#1a2332;color:#E8EDF1;border-color:#47
   /* quita la clase y, si el párrafo no tenía otra, también el atributo class vacío: varias reglas de estilo
      eligen «p sin clase» (p:not([class])) y un class="" las desactivaba (medido en #mbht-bienestar: 18 → 13 px) */
   function sacar(p){
+    p.removeAttribute('data-justificado');
     p.classList.remove(CLASE);
     if(!p.classList.length && p.getAttribute('class') === ''){ p.removeAttribute('class'); }
   }
   function evaluar(els){
     if(!activo()){
-      var marcados = document.querySelectorAll('#main-content .' + CLASE);
+      var marcados = document.querySelectorAll('#main-content .' + CLASE + ', #main-content [data-justificado]');
       for(var k = 0; k < marcados.length; k++){ sacar(marcados[k]); }
       return;
     }
     var lista = [];
     raices(els).forEach(function(r){
-      if(r.tagName === 'P'){ lista.push(r); }
-      [].push.apply(lista, r.querySelectorAll('p'));
+      if(r.matches && r.matches(SEL)){ lista.push(r); }
+      [].push.apply(lista, r.querySelectorAll(SEL));
     });
     var poner = [], quitar = [];
     for(var i = 0; i < lista.length; i++){                         /* 1) lectura */
       var ok = false;
       try{ ok = apto(lista[i]); }catch(e){}
-      if(ok !== lista[i].classList.contains(CLASE)){ (ok ? poner : quitar).push(lista[i]); }
+      if(ok !== tiene(lista[i])){ (ok ? poner : quitar).push(lista[i]); }
     }
-    poner.forEach(function(p){ p.classList.add(CLASE); });          /* 2) escritura */
+    poner.forEach(marcar);          /* 2) escritura */
     quitar.forEach(sacar);
     var rios = [];                                                  /* 3) control de ríos (lectura) */
     for(var r = 0; r < lista.length; r++){
-      if(lista[r].classList.contains(CLASE)){ try{ if(huecoMax(lista[r]) > LIMITE_HUECO){ rios.push(lista[r]); } }catch(e){} }
+      if(tiene(lista[r])){ try{ if(huecoMax(lista[r]) > LIMITE_HUECO){ rios.push(lista[r]); } }catch(e){} }
     }
     rios.forEach(sacar);                                            /* 4) escritura */
   }
