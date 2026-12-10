@@ -13795,29 +13795,33 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
        del portal sobre los valores del estudio, rotulado así en el mapa. Diseño: lienzo «Mapa de vulnerabilidad por manzana». -->
   <div class="mit" id="mapa-manzanas" aria-labelledby="mit-tit">
     <div class="mit-cab">
-      <div>
-        <h4 class="mit-tit" id="mit-tit">¿Dónde se concentra la vulnerabilidad en Rengo?</h4>
-        <p class="mit-sub">Toca una manzana para ver su ficha. 825 unidades censales sobre la cartografía oficial del Censo 2024.</p>
-      </div>
-      <div class="mit-zonas" role="group" aria-label="Encuadre del mapa">
-        <button type="button" class="mit-chip" data-mit-zona="comuna">Comuna</button>
-        <button type="button" class="mit-chip" data-mit-zona="Rengo" aria-pressed="true">Ciudad de Rengo</button>
-        <button type="button" class="mit-chip" data-mit-zona="Rosario">Rosario</button>
-        <label class="mit-sr" for="mit-loc">Ir a una localidad</label>
-        <select id="mit-loc" class="mit-sel"><option value="">Ir a una localidad…</option></select>
-      </div>
+      <h4 class="mit-tit" id="mit-tit">¿Dónde se concentra la vulnerabilidad en Rengo?</h4>
+      <p class="mit-sub">Elige un lugar y una variable; toca una manzana para ver su ficha. 825 unidades censales sobre la cartografía oficial del Censo 2024.</p>
     </div>
-    <div class="mit-barra">
-      <div class="mit-indices" role="group" aria-label="Índice que pinta el mapa">
-        <button type="button" class="mit-chip" data-mit-idx="icp" aria-pressed="true">Índice compuesto (ICP)</button>
-        <button type="button" class="mit-chip" data-mit-idx="ivsh">Habitacional</button>
-        <button type="button" class="mit-chip" data-mit-idx="iddc">Cuidados</button>
-        <button type="button" class="mit-chip" data-mit-idx="ibdt">Brecha digital</button>
-        <button type="button" class="mit-chip" data-mit-idx="ivft">Funcional</button>
-        <button type="button" class="mit-chip" data-mit-idx="icht">Capital humano</button>
-        <button type="button" class="mit-chip" data-mit-idx="ipsb">Servicios básicos</button>
+    <div class="mit-ctl">
+      <div class="mit-fila">
+        <span class="mit-rot" id="mit-rot-lugar">Lugar</span>
+        <div class="mit-buscar">
+          <label class="mit-sr" for="mit-lugar">Buscar una localidad, aldea, caserío o villa</label>
+          <input id="mit-lugar" class="mit-input" type="search" list="mit-lugares" autocomplete="off" placeholder="Busca una localidad, aldea, caserío o villa…">
+          <datalist id="mit-lugares"></datalist>
+        </div>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mit-rot-lugar">
+          <button type="button" class="mit-chip" data-mit-zona="comuna">Toda la comuna</button>
+          <button type="button" class="mit-chip" data-mit-zona="Rengo" aria-pressed="true">Ciudad de Rengo</button>
+          <button type="button" class="mit-chip" data-mit-zona="Rosario">Rosario</button>
+          <button type="button" class="mit-chip" data-mit-zona="rural">Sector rural</button>
+        </div>
       </div>
-      <label class="mit-focos"><input type="checkbox" id="mit-focos"> <span>Ver focos</span></label>
+      <div class="mit-fila">
+        <span class="mit-rot" id="mit-rot-dim">Dimensión</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mit-rot-dim" id="mit-dims"></div>
+      </div>
+      <div class="mit-fila" id="mit-fila-var">
+        <span class="mit-rot" id="mit-rot-var">Variable</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="mit-rot-var" id="mit-vars"></div>
+      </div>
+      <label class="mit-focos"><input type="checkbox" id="mit-focos"> <span>Ver focos: dónde se agrupan los valores altos</span></label>
     </div>
     <div class="mit-cuerpo">
       <div class="mit-mapa-col">
@@ -13825,11 +13829,11 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
         <div class="mit-leyenda" id="mit-leyenda" aria-live="polite"></div>
       </div>
       <aside class="mit-ficha" id="mit-ficha" aria-live="polite">
-        <p class="mit-ficha-vacia">Toca o haz clic en una manzana del mapa para ver su ficha: población, índice compuesto, las seis dimensiones y lo que más la distingue del resto de la comuna.</p>
+        <p class="mit-ficha-vacia">Toca o haz clic en una manzana del mapa para ver su ficha: población, índice compuesto, las seis dimensiones y lo que más pesa en ese lugar.</p>
       </aside>
     </div>
     <div class="mit-lectura" id="mit-lectura"></div>
-    <p class="mit-nota" id="mit-nota">Fuente: estudio de vulnerabilidad multidimensional del PLADECO sobre el Censo 2024 (INE), con la cartografía censal oficial de manzanas y entidades. Se muestran 825 de las 826 unidades del estudio: 453 personas que el INE no asignó a ninguna entidad no tienen ubicación. «Ver focos» es un cálculo exploratorio del portal (Getis-Ord Gi*, cada unidad con sus 8 vecinas más cercanas, 95% y 99% de confianza) sobre esos mismos valores; no forma parte de la metodología publicada.</p>
+    <p class="mit-nota" id="mit-nota">Fuente: estudio de vulnerabilidad multidimensional del PLADECO sobre el Censo 2024 (INE), con la cartografía censal oficial de manzanas y entidades. Se muestran 825 de las 826 unidades del estudio: 453 personas que el INE no asignó a ninguna entidad no tienen ubicación. Los promedios de un lugar se ponderan por población, como en el resumen por localidad del estudio. «Ver focos» es un cálculo exploratorio del portal (Getis-Ord Gi*, cada unidad con sus 8 vecinas más cercanas, 95% y 99% de confianza) sobre esos mismos valores; no forma parte de la metodología publicada.</p>
   </div>
 
   <!-- TABS -->
@@ -52078,16 +52082,27 @@ html body footer.footer .footer-atajo-linea{font-size:12.5px}
 <style id="mapa-manzanas-css">
 /* v45.414 · [mapa-manzanas] · mapa de vulnerabilidad por manzana en «Brechas → Análisis multidimensional» */
 .mit{margin:28px 0 32px;background:#fff;border:1px solid #D5DDE6;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;color:#13294a}
-.mit-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+.mit-cab{display:flex;flex-direction:column;gap:2px}
+.mit-ctl{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:#f3f5f8}
+.mit-fila{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 12px;align-items:center}
+.mit-fila:first-child{grid-template-columns:86px minmax(220px,340px) minmax(0,1fr)}
+.mit-rot{font-size:12.5px;font-weight:600;color:#3d4f66}
+.mit-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
+.mit-input{font:inherit;font-size:14px;width:100%;box-sizing:border-box;min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid #9aa8b8;background:#fff;color:#13294a}
+.mit-input:focus-visible{outline:3px solid #f0c64a;outline-offset:1px}
+html body #main-content .mit-chip.mit-var{border-style:dashed}
+html body #main-content .mit-chip.mit-var[aria-pressed="true"]{border-style:solid}
+.mit-f-elegida{padding:10px 12px;border-radius:10px;border:1px solid #13294a;display:flex;flex-direction:column;gap:2px}
+.mit-f-elegida span{font-size:12.5px;color:#3d4f66}
+.mit-f-elegida b{font-size:20px;font-variant-numeric:tabular-nums}
+.mit-f-cmp{font-size:12.5px;color:#26384f}
+.mit-f-sub{font-size:14px}
 html body #main-content .mit-tit{margin:0;font-size:22px;line-height:1.25;font-weight:700;color:#13294a}
 html body #main-content .mit-sub{margin:4px 0 0;font-size:14px;line-height:1.5;color:#3d4f66;max-width:62ch}
-.mit-zonas,.mit-indices{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.mit-barra{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 html body #main-content .mit-chip{font:inherit;font-size:13px;font-weight:500;line-height:1.2;min-height:36px;padding:7px 13px;border-radius:999px;border:1px solid #c9d2dd;background:#fff;color:#13294a;cursor:pointer;white-space:nowrap}
 html body #main-content .mit-chip:hover{border-color:#13294a}
 html body #main-content .mit-chip[aria-pressed="true"]{background:#13294a;border-color:#13294a;color:#fff;font-weight:600}
-html body #main-content .mit-chip:focus-visible,.mit-sel:focus-visible,.mit-focos input:focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
-.mit-sel{font:inherit;font-size:13px;min-height:36px;padding:6px 10px;border-radius:8px;border:1px solid #c9d2dd;background:#fff;color:#13294a;max-width:220px}
+html body #main-content .mit-chip:focus-visible,.mit-focos input:focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
 .mit-focos{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:36px}
 .mit-focos input{width:18px;height:18px;accent-color:#a3221a;margin:0}
 .mit-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -52130,14 +52145,16 @@ html body #main-content .mit-lectura p{margin:4px 0 0;font-size:13px;line-height
 html body #main-content .mit-nota{margin:0;font-size:12.5px;line-height:1.55;color:#5b6b80;max-width:110ch}
 .mit-tip{font:500 12.5px/1.35 Poppins,system-ui,sans-serif;color:#13294a}
 @media(max-width:980px){.mit-cuerpo{grid-template-columns:1fr}.mit-mapa{height:480px}}
+@media(max-width:820px){.mit-fila,.mit-fila:first-child{grid-template-columns:1fr}.mit-rot{margin-bottom:-2px}}
 @media(max-width:600px){
   .mit{padding:14px;margin:20px 0;gap:12px}
   html body #main-content .mit-tit{font-size:18px}
-  .mit-zonas{gap:6px}.mit-sel{max-width:100%;flex:1 1 100%}
-  html body #main-content .mit-zonas .mit-chip{padding:6px 10px;font-size:12.5px}
-  .mit-cab{gap:10px}
-  .mit-indices{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
-  .mit-indices::-webkit-scrollbar{display:none}
+  .mit-ctl{padding:10px;margin:0 -4px;gap:8px}
+  .mit-desliza{position:relative}
+  html body #main-content .mit-desliza>.mit-chip{flex:0 0 auto}
+  .mit-desliza{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .mit-desliza::-webkit-scrollbar{display:none}
+  html body #main-content .mit-chip{padding:6px 10px;font-size:12.5px;min-height:34px}
   .mit-mapa{height:min(62vh,420px)}
   .mit-lectura{grid-template-columns:1fr;gap:8px}
   .mit-f-dim{grid-template-columns:100px minmax(0,1fr) 74px}
@@ -52145,136 +52162,199 @@ html body #main-content .mit-nota{margin:0;font-size:12.5px;line-height:1.55;col
 </style>
 <script id="mapa-manzanas-js">
 /* v45.414 · [mapa-manzanas] · lógica del mapa de vulnerabilidad por manzana (ver comentario del bloque HTML #mapa-manzanas).
-   Carga brechas-manzanas.json solo cuando el mapa se acerca a la pantalla. Colores de quintil = los del estudio (ANEST_QUINTILES).
-   ICP: quintil del estudio (propiedad q). Otras dimensiones: quintiles de igual número de unidades calculados aquí. */
+   - Cada variable del estudio se puede pintar: los 7 índices y sus 22 componentes (hoja BASE_GIS).
+   - Clases: 5 grupos de igual número de unidades ordenadas de mejor a peor situación; los empates (p. ej. muchos 0 %) quedan
+     en el mismo grupo, y la leyenda muestra el rango real de cada grupo. En el ICP se usa el quintil del propio estudio.
+   - Variables donde más es mejor (escolaridad, alfabetismo, participación laboral, alta calificación): el orden se invierte.
+   - Lugares: localidades y entidades del Censo (aldeas, caseríos, villas…); el resumen pondera por población, como el
+     resumen por localidad del estudio (reproduce los 15 ICP del Top 15 publicado).
+   - Focos: Getis-Ord Gi* sobre la variable elegida, con la lista de 8 vecinas (nb) que trae el archivo. */
 (function(){
   var raiz=document.getElementById('mapa-manzanas'); if(!raiz) return;
-  var IDX={icp:'Índice compuesto (ICP)',ivsh:'Habitacional',iddc:'Cuidados',ibdt:'Brecha digital',ivft:'Funcional',icht:'Capital humano',ipsb:'Servicios básicos'};
+  var DIM=[['icp','Índice compuesto (ICP)'],['ivsh','Habitacional'],['iddc','Cuidados'],['ibdt','Brecha digital'],['ivft','Funcional'],['icht','Capital humano'],['ipsb','Servicios básicos']];
+  /* k, nombre, formato (i=índice 0-1, p=porcentaje, n=número, a=años), inv (más es mejor) */
+  var VAR={
+    icp:[['icp','Índice compuesto','i']],
+    ivsh:[['ivsh','Índice habitacional','i'],['hac','Viviendas hacinadas','p'],['mat','Materialidad precaria','p'],['san','Sin saneamiento básico completo','p'],['def_','Déficit habitacional cuantitativo','p']],
+    iddc:[['iddc','Índice de cuidados','i'],['p60','Personas de 60 años y más','p'],['p05','Niñas y niños de 0 a 5 años','p'],['rdep','Razón de dependencia','n'],['hcui','Hogares con menores o personas de 60+','p']],
+    ibdt:[['ibdt','Índice de brecha digital','i'],['sint','Hogares sin internet','p'],['scomp','Sin computador ni tablet','p'],['scel','Sin teléfono móvil','p']],
+    ivft:[['ivft','Índice funcional','i'],['disc','Personas con discapacidad','p'],['ifd','Intensidad de dificultades','n'],['cfun','Carga funcional','n']],
+    icht:[['icht','Déficit de capital humano','i'],['esc','Escolaridad promedio (18+)','a',1],['alf','Alfabetismo','p',1],['plab','Participación laboral','p',1],['acal','Ocupados de alta calificación','p',1]],
+    ipsb:[['ipsb','Índice de servicios básicos','i'],['sagua','Sin agua de red pública','p'],['salc','Sin alcantarillado formal','p'],['comb','Combustible contaminante','p'],['bas','Eliminación informal de la basura','p']]
+  };
+  var INFO={}; Object.keys(VAR).forEach(function(d){VAR[d].forEach(function(v){INFO[v[0]]={k:v[0],n:v[1],f:v[2],inv:!!v[3],dim:d};});});
   var DIMS=['ivsh','iddc','ibdt','ivft','icht','ipsb'];
-  var QC=['#1a7a4a','#7fb540','#c49b0a','#d47a20','#c0352a'];
-  var QS=['Q1-Bajo','Q2','Q3','Q4','Q5-Alto'];
+  var QC=['#1a7a4a','#7fb540','#c49b0a','#d47a20','#c0352a'], QS=['Q1-Bajo','Q2','Q3','Q4','Q5-Alto'];
   var FC={'2':'#a3221a','1':'#e0806f','0':'#e4e8ee','-1':'#8fb3d9','-2':'#2f6aa8'};
-  /* componentes donde un valor más alto es peor, con su rótulo */
-  var COMP=[['salc','sin alcantarillado formal'],['sagua','sin agua de red pública'],['comb','usa combustible contaminante'],['bas','elimina la basura de forma informal'],
-    ['hac','de viviendas hacinadas'],['mat','con materialidad precaria'],['san','sin saneamiento básico completo'],['def_','de déficit habitacional cuantitativo'],
-    ['sint','sin internet'],['scomp','sin computador ni tablet'],['scel','sin teléfono móvil'],['disc','con discapacidad'],['p60','de personas de 60 años y más'],['p05','de niñas y niños de 0 a 5 años']];
-  var st={idx:'icp',focos:false,sel:null}, D=null, mapa=null, capa=null, ord={}, clase={};
+  var DIST=[['salc','sin alcantarillado formal'],['sagua','sin agua de red pública'],['comb','usa combustible contaminante'],['bas','elimina la basura de forma informal'],['hac','de viviendas hacinadas'],['mat','con materialidad precaria'],['san','sin saneamiento básico completo'],['def_','de déficit habitacional cuantitativo'],['sint','sin internet'],['scomp','sin computador ni tablet'],['scel','sin teléfono móvil'],['disc','con discapacidad'],['p60','de personas de 60 años y más'],['p05','de niñas y niños de 0 a 5 años']];
+  var st={dim:'icp',v:'icp',focos:false,sel:null,lugar:null}, D=null, mapa=null, capa=null, contorno=null, cache={}, LUG={};
   var nf=function(v,d){return (+v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});};
-  var pct=function(v){return Math.round(v*100)+'%';};
+  function fmt(k,v){var f=INFO[k].f;return f==='p'?nf(v*100,0)+'%':f==='a'?nf(v,1)+' años':f==='n'?nf(v,2):nf(v,3);}
   var $=function(s){return raiz.querySelector(s);};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-  function rango(arr,v){var lo=0,hi=arr.length;while(lo<hi){var m=(lo+hi)>>1;if(arr[m]<v)lo=m+1;else hi=m;}return lo;}
-  function percentil(k,v){var a=ord[k];return a?Math.round(100*rango(a,v)/a.length):0;}
-  function preparar(){
-    var F=D.features;
-    DIMS.concat(['icp']).concat(COMP.map(function(c){return c[0];})).forEach(function(k){
-      ord[k]=F.map(function(f){var p=f.properties;return (k in p?p[k]:p.c[k])||0;}).sort(function(a,b){return a-b;});
-    });
-    /* quintiles de igual número de unidades por dimensión (el ICP usa el quintil del estudio) */
-    DIMS.forEach(function(k){
-      var idx=F.map(function(f,i){return i;}).sort(function(a,b){return (F[a].properties[k]||0)-(F[b].properties[k]||0);});
-      clase[k]=[]; idx.forEach(function(i,r){clase[k][i]=Math.min(4,Math.floor(5*r/F.length));});
-    });
-    clase.icp=F.map(function(f){var q=QS.indexOf(f.properties.q);return q<0?2:q;});
-    F.forEach(function(f,i){f.properties._i=i;});
+  function val(p,k){var v=(k in p)?p[k]:p.c[k];return v==null?0:v;}
+  function peor(k,v){return INFO[k]&&INFO[k].inv?-v:v;}
+  function datos(k){
+    if(cache[k]) return cache[k];
+    var F=D.features,n=F.length, w=F.map(function(f){return peor(k,val(f.properties,k));});
+    var idx=F.map(function(f,i){return i;}).sort(function(a,b){return w[a]-w[b];});
+    var cl=new Array(n), r=0;
+    while(r<n){var s=r;while(r<n&&w[idx[r]]===w[idx[s]])r++;var c=Math.min(4,Math.floor(5*s/n));for(var t=s;t<r;t++)cl[idx[t]]=c;}
+    if(k==='icp') F.forEach(function(f,i){var q=QS.indexOf(f.properties.q);cl[i]=q<0?2:q;});
+    var srt=w.slice().sort(function(a,b){return a-b;});
+    var m=w.reduce(function(a,b){return a+b;},0)/n, sd=Math.sqrt(w.reduce(function(a,b){return a+b*b;},0)/n-m*m)||1e-9;
+    var gi=F.map(function(f,i){var nb=[i].concat(f.properties.nb||[]),W=nb.length,sw=0;nb.forEach(function(j){sw+=w[j];});
+      var z=(sw-m*W)/(sd*Math.sqrt((n*W-W*W)/(n-1)));return z>=2.576?2:z>=1.96?1:z<=-2.576?-2:z<=-1.96?-1:0;});
+    return cache[k]={cl:cl,srt:srt,gi:gi,w:w};
   }
-  function color(f){
-    var p=f.properties;
-    if(st.focos) return FC[String(p.gi[st.idx]||0)];
-    return QC[clase[st.idx][p._i]];
-  }
+  function percentil(k,v){var a=datos(k).srt,x=peor(k,v),lo=0,hi=a.length;while(lo<hi){var md=(lo+hi)>>1;if(a[md]<x)lo=md+1;else hi=md;}return Math.round(100*lo/a.length);}
+  function color(f){var i=f.properties._i,d=datos(st.v);return st.focos?FC[String(d.gi[i])]:QC[d.cl[i]];}
   function estilo(f){
-    var sel=st.sel===f.properties._i;
-    var ent=f.properties.t==='entidad';   /* las entidades rurales son polígonos extensos: más transparentes para no tapar el contexto */
-    return {fillColor:color(f),fillOpacity:(st.focos&&!p0(f))?.4:(ent?.6:.9),color:sel?'#13294a':'#ffffff',weight:sel?2.5:(ent?.8:.4),opacity:1};
+    var p=f.properties, sel=st.sel===p._i, ent=p.t==='entidad', fo=st.focos&&!datos(st.v).gi[p._i], fuera=!enLugar(p._i);   /* fuera del lugar elegido: atenuada */
+    return {fillColor:color(f),fillOpacity:fuera?.18:fo?.4:(ent?.6:.9),color:sel?'#13294a':'#ffffff',weight:sel?2.5:(ent?.8:.4),opacity:1};
   }
-  function p0(f){return f.properties.gi[st.idx];}
+  /* ── controles ── */
+  function chip(txt,attr,on,extra){var b=el('button','mit-chip'+(extra?' '+extra:''),txt);b.type='button';b.setAttribute(attr[0],attr[1]);b.setAttribute('aria-pressed',String(!!on));return b;}
+  function pintarControles(){
+    var dd=$('#mit-dims'); if(!dd.childNodes.length) DIM.forEach(function(d){dd.appendChild(chip(d[1],['data-mit-dim',d[0]],d[0]===st.dim));});
+    [].forEach.call(dd.children,function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mit-dim')===st.dim));});
+    var vv=$('#mit-vars'); vv.textContent='';
+    VAR[st.dim].forEach(function(v,i){vv.appendChild(chip(v[1]+(v[3]?' ↓':''),['data-mit-var',v[0]],v[0]===st.v,i?'mit-var':''));});
+    $('#mit-fila-var').hidden=(st.dim==='icp');
+    [].forEach.call(raiz.querySelectorAll('.mit-desliza'),function(c){var b=c.querySelector('[aria-pressed="true"]');if(b&&c.scrollWidth>c.clientWidth)c.scrollLeft+=b.getBoundingClientRect().left-c.getBoundingClientRect().left-12;});   /* el chip activo, a la vista en el celular */
+  }
   function leyenda(){
     var L0=$('#mit-leyenda'); L0.textContent='';
-    var b=el('b',null,st.focos?'Focos de '+IDX[st.idx]+':':IDX[st.idx]+' (quintiles):'); L0.appendChild(b);
-    var items=st.focos?[['Foco alto (99%)',FC['2']],['Foco alto (95%)',FC['1']],['Sin patrón',FC['0']],['Foco bajo (95%)',FC['-1']],['Foco bajo (99%)',FC['-2']]]
-      :[['Q1 · más baja',QC[0]],['Q2',QC[1]],['Q3',QC[2]],['Q4',QC[3]],['Q5 · más alta',QC[4]]];
-    items.forEach(function(it){var s=el('span');var i=el('i');i.style.background=it[1];s.appendChild(i);s.appendChild(document.createTextNode(it[0]));L0.appendChild(s);});
+    var inf=INFO[st.v];
+    L0.appendChild(el('b',null,(st.focos?'Focos de ':'')+inf.n+(st.focos?':':(st.v==='icp'?' (quintiles del estudio):':':'))));
+    if(st.focos){[['Foco alto (99%)','2'],['Foco alto (95%)','1'],['Sin patrón','0'],['Foco bajo (95%)','-1'],['Foco bajo (99%)','-2']].forEach(function(it){var s=el('span'),i=el('i');i.style.background=FC[it[1]];s.appendChild(i);s.appendChild(document.createTextNode(it[0]));L0.appendChild(s);});}
+    else{
+      var d=datos(st.v),rng=[[],[],[],[],[]];
+      D.features.forEach(function(f,i){rng[d.cl[i]].push(val(f.properties,st.v));});
+      rng.forEach(function(a,c){if(!a.length)return;var lo=Math.min.apply(null,a),hi=Math.max.apply(null,a),s=el('span'),i=el('i');i.style.background=QC[c];s.appendChild(i);
+        var a1=fmt(st.v,inf.inv?hi:lo),a2=fmt(st.v,inf.inv?lo:hi);s.appendChild(document.createTextNode((c===0?'mejor · ':c===4?'peor · ':'')+(a1===a2?a1:a1+' a '+a2)));L0.appendChild(s);});
+      if(inf.inv) L0.appendChild(el('span',null,'(en esta variable, más es mejor)'));
+    }
   }
+  function enLugar(i){if(!st.lugar)return true;var L1=LUG[st.lugar];if(!L1.set){L1.set={};L1.ids.forEach(function(j){L1.set[j]=1;});}return !!L1.set[i];}
   function lectura(){
-    var F=D.features, k=st.idx, q5=F.filter(function(f){return clase[k][f.properties._i]===4;});
-    var pob=q5.reduce(function(a,f){return a+f.properties.pob;},0), rur=q5.filter(function(f){return !f.properties.u;}).length;
-    var hot=F.filter(function(f){return f.properties.gi[k]>0;}), cnt={};
-    hot.forEach(function(f){cnt[f.properties.loc]=(cnt[f.properties.loc]||0)+1;});
+    var F=D.features, d=datos(st.v), inf=INFO[st.v], ids=F.map(function(f,i){return i;}).filter(enLugar);
+    var q5=ids.filter(function(i){return d.cl[i]===4;}), pob=q5.reduce(function(a,i){return a+F[i].properties.pob;},0);
+    var tot=ids.reduce(function(a,i){return a+F[i].properties.pob;},0);
+    var hot=ids.filter(function(i){return d.gi[i]>0;}), cnt={};
+    hot.forEach(function(i){var l=F[i].properties.loc;cnt[l]=(cnt[l]||0)+1;});
     var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,4);
+    var donde=st.lugar?' de '+LUG[st.lugar].n:'';
     var C=$('#mit-lectura'); C.textContent='';
-    function caja(n,t){var d=el('div');d.appendChild(el('b',null,n));d.appendChild(el('p',null,t));C.appendChild(d);}
-    caja(nf(pob,0)+' personas','viven en las '+q5.length+' unidades del quintil más alto de '+IDX[k].replace(' (ICP)','')+'.');
-    caja(rur+' de '+q5.length,'unidades de ese quintil son rurales (aldeas, caseríos, parcelas y otras entidades).');
-    caja(hot.length+' unidades',hot.length?'forman focos de alta vulnerabilidad en esta dimensión'+(top.length?': '+top.join(', ')+'.':'.'):'no forman focos significativos en esta dimensión.');
+    function caja(n,t){var x=el('div');x.appendChild(el('b',null,n));x.appendChild(el('p',null,t));C.appendChild(x);}
+    caja(nf(pob,0)+' personas',(tot?nf(100*pob/tot,0)+'% de la población'+donde+' ':'')+'vive en unidades del grupo de peor situación (rojo) en «'+inf.n+'».');
+    caja(q5.length+' de '+ids.length,'unidades'+donde+' están en ese grupo'+(st.lugar?'.':'; '+q5.filter(function(i){return !F[i].properties.u;}).length+' son rurales.'));
+    caja(hot.length+' unidades',hot.length?'forman focos de valores altos'+(top.length&&!st.lugar?': '+top.join(', ')+'.':'.'):'no forman focos significativos de valores altos'+donde+'.');
   }
-  function ficha(i){
+  function barra(nombre,v,pc,on){
+    var r=el('div','mit-f-dim'+(pc>=90?' alto':'')+(on?' on':'')); r.appendChild(el('span',null,nombre));
+    var b=el('span','mit-f-bar'),i=el('i');i.style.width=Math.max(2,Math.round(v*100))+'%';b.appendChild(i);r.appendChild(b);
+    var vv=el('span','mit-f-val');vv.appendChild(el('b',null,nf(v,2)));if(pc!=null)vv.appendChild(document.createTextNode(' · p'+pc));r.appendChild(vv);return r;
+  }
+  function pond(ids,k){var s=0,w=0;ids.forEach(function(i){var p=D.features[i].properties;s+=val(p,k)*p.pob;w+=p.pob;});return w?s/w:0;}
+  function fichaLugar(A){
+    var L1=LUG[st.lugar], ids=L1.ids, pob=ids.reduce(function(a,i){return a+D.features[i].properties.pob;},0), all=D.features.map(function(f,i){return i;});
+    var cab=el('div');cab.appendChild(el('span','mit-f-tipo',L1.tipo+' · '+ids.length+(ids.length===1?' unidad censal':' unidades censales')));cab.appendChild(el('strong','mit-f-tit',L1.n+' · '+nf(pob,0)+' personas'));A.appendChild(cab);
+    var inf=INFO[st.v], v=pond(ids,st.v), c=pond(all,st.v), e=el('div','mit-f-elegida');
+    e.appendChild(el('span',null,inf.n+' (promedio ponderado por población)'));e.appendChild(el('b',null,fmt(st.v,v)));
+    e.appendChild(el('span','mit-f-cmp','Comuna: '+fmt(st.v,c)+(c?' · '+(Math.abs(v/c-1)<0.05?'similar a la comuna':(peor(st.v,v)>peor(st.v,c)?'peor que la comuna':'mejor que la comuna')):'')));A.appendChild(e);
+    var dims=el('div','mit-f-dims'); dims.appendChild(el('strong','mit-f-sub','Las seis dimensiones'));
+    DIMS.forEach(function(k){dims.appendChild(barra(DIM.filter(function(d){return d[0]===k;})[0][1],pond(ids,k),null,INFO[st.v].dim===k));});
+    A.appendChild(dims);
+    A.appendChild(el('p','mit-f-nota','ICP del lugar: '+nf(pond(ids,'icp'),3)+' (comuna: '+nf(pond(all,'icp'),3)+'). Toca una manzana para ver su detalle.'));
+  }
+  function ficha(){
     var A=$('#mit-ficha'); A.textContent='';
-    if(i==null){A.appendChild(el('p','mit-ficha-vacia','Toca o haz clic en una manzana del mapa para ver su ficha: población, índice compuesto, las seis dimensiones y lo que más la distingue del resto de la comuna.'));return;}
-    var p=D.features[i].properties;
+    if(st.sel==null){ if(st.lugar){fichaLugar(A);return;} A.appendChild(el('p','mit-ficha-vacia','Busca un lugar o toca una manzana del mapa para ver su ficha.')); return; }
+    var p=D.features[st.sel].properties;
+    if(st.lugar){var vol=el('button','mit-chip','← Volver a '+LUG[st.lugar].n);vol.type='button';vol.setAttribute('data-mit-volver','1');A.appendChild(vol);}
     var cab=el('div'); cab.appendChild(el('span','mit-f-tipo',(p.t==='manzana'?(p.u?'Manzana urbana':'Manzana de aldea'):'Entidad rural · '+(p.cat||''))+' · '+p.loc+(p.ent&&p.ent!==p.loc?' · '+p.ent:'')));
     cab.appendChild(el('strong','mit-f-tit',nf(p.pob,0)+' personas · '+nf(p.viv,0)+' viviendas ocupadas')); A.appendChild(cab);
+    if(st.v!=='icp'){var inf=INFO[st.v],v=val(p,st.v),e=el('div','mit-f-elegida');e.appendChild(el('span',null,inf.n));e.appendChild(el('b',null,fmt(st.v,v)));
+      e.appendChild(el('span','mit-f-cmp',(inf.inv?'Peor':'Más alto')+' que el '+percentil(st.v,v)+'% de las unidades de la comuna.'));A.appendChild(e);}
     var qi=QS.indexOf(p.q), box=el('div','mit-f-icp'), b=el('b',null,nf(p.icp,3)); b.style.color=QC[qi<0?2:qi]; box.appendChild(b);
     box.appendChild(el('span',null,'ICP · '+['quintil más bajo','2.º quintil','3.er quintil','4.º quintil','quintil más alto'][qi<0?2:qi]+(p.rk?' · puesto '+p.rk+' de 826 (1 = más vulnerable)':'')));
     A.appendChild(box);
     var dims=el('div','mit-f-dims');
-    DIMS.forEach(function(k){
-      var v=p[k]||0, pc=percentil(k,v), r=el('div','mit-f-dim'+(pc>=90?' alto':'')+(k===st.idx?' on':''));
-      r.appendChild(el('span',null,IDX[k])); var bar=el('span','mit-f-bar'), ii=el('i'); ii.style.width=Math.max(2,Math.round(v*100))+'%'; bar.appendChild(ii); r.appendChild(bar);
-      var vv=el('span','mit-f-val'); vv.appendChild(el('b',null,nf(v,2))); vv.appendChild(document.createTextNode(' · p'+pc)); r.appendChild(vv);
-      r.title=IDX[k]+': '+nf(v,3)+'. Más alto que el '+pc+'% de las unidades de la comuna.'; dims.appendChild(r);
-    });
+    DIMS.forEach(function(k){dims.appendChild(barra(DIM.filter(function(d){return d[0]===k;})[0][1],val(p,k),percentil(k,val(p,k)),INFO[st.v].dim===k));});
     A.appendChild(dims);
-    var pesa=COMP.map(function(c){var v=p.c[c[0]]||0;return {k:c[0],t:c[1],v:v,pc:percentil(c[0],v)};})
-      .filter(function(x){return x.v>0&&x.pc>=60;}).sort(function(a,b){return b.pc-a.pc||b.v-a.v;}).slice(0,3);
+    var ds=DIST.map(function(c){var v=val(p,c[0]);return {t:c[1],v:v,pc:percentil(c[0],v)};}).filter(function(x){return x.v>0&&x.pc>=60;}).sort(function(a,b){return b.pc-a.pc||b.v-a.v;}).slice(0,3);
     var ps=el('div','mit-f-pesa'); ps.appendChild(el('strong',null,'Lo que más la distingue del resto de la comuna'));
-    if(pesa.length){var ul=el('ul');pesa.forEach(function(x){ul.appendChild(el('li',null,pct(x.v)+' '+x.t));});ps.appendChild(ul);}
+    if(ds.length){var ul=el('ul');ds.forEach(function(x){ul.appendChild(el('li',null,nf(x.v*100,0)+'% '+x.t));});ps.appendChild(ul);}
     else ps.appendChild(el('p','mit-f-nota','Ningún componente destaca frente al resto de la comuna.'));
     A.appendChild(ps);
     if(p.pob<20) A.appendChild(el('p','mit-f-cautela','Pocos habitantes ('+p.pob+'): un solo hogar mueve mucho los porcentajes. Lee estos valores con cautela.'));
-    var g=p.gi[st.idx]; if(g>0) A.appendChild(el('p','mit-f-nota','Forma parte de un foco de alta vulnerabilidad en '+IDX[st.idx]+' ('+(g===2?'99':'95')+'% de confianza).'));
-    A.appendChild(el('p','mit-f-nota','«p90» = más alto que el 90% de las unidades de la comuna en esa dimensión; en rojo, desde p90. Valores del estudio (Censo 2024).'));
+    var g=datos(st.v).gi[st.sel]; if(g>0) A.appendChild(el('p','mit-f-nota','Forma parte de un foco de valores altos en «'+INFO[st.v].n+'» ('+(g===2?'99':'95')+'% de confianza).'));
+    A.appendChild(el('p','mit-f-nota','«p90» = peor situación que el 90% de las unidades de la comuna en esa dimensión; en rojo, desde p90. Valores del estudio (Censo 2024).'));
   }
-  function repintar(){ if(capa) capa.setStyle(estilo); leyenda(); lectura(); if(st.sel!=null) ficha(st.sel); }
-  function limites(fn){var b=null;D.features.forEach(function(f){if(fn(f.properties)){var l=L.geoJSON(f).getBounds();b=b?b.extend(l):l;}});return b;}
-  function zona(z){
-    var b= z==='comuna' ? L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:D.limite}}).getBounds()
-      : limites(function(p){return p.loc===z && (z==='Rengo'||z==='Rosario' ? p.t==='manzana' : true);});
-    if(b) mapa.fitBounds(b,{padding:[16,16]});
-    [].forEach.call(raiz.querySelectorAll('[data-mit-zona]'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-mit-zona')===z));});
+  function repintar(){ pintarControles(); if(capa) capa.setStyle(estilo); leyenda(); lectura(); ficha(); }
+  /* ── lugares ── */
+  function armarLugares(){
+    var F=D.features, add=function(key,n,tipo,i){(LUG[key]=LUG[key]||{n:n,tipo:tipo,ids:[]}).ids.push(i);};
+    F.forEach(function(f,i){var p=f.properties;
+      if(p.loc&&p.loc!=='Indeterminada') add('L:'+p.loc,p.loc,p.loc==='Rengo'?'Ciudad':'Localidad',i);
+      if(p.ent&&p.ent!==p.loc&&p.ent!=='Indeterminada') add('E:'+p.ent+'|'+p.loc,p.ent,(p.cat||'Entidad')+' en '+p.loc,i);
+    });
+    LUG['Z:Rengo']={n:'Ciudad de Rengo',tipo:'Área urbana',ids:F.map(function(f,i){return i;}).filter(function(i){return F[i].properties.loc==='Rengo'&&F[i].properties.u;})};
+    LUG['Z:Rosario']={n:'Rosario',tipo:'Área urbana',ids:F.map(function(f,i){return i;}).filter(function(i){return F[i].properties.loc==='Rosario'&&F[i].properties.u;})};
+    LUG['Z:rural']={n:'el sector rural',tipo:'Sector rural',ids:F.map(function(f,i){return i;}).filter(function(i){return !F[i].properties.u;})};
+    var dl=$('#mit-lugares');
+    Object.keys(LUG).filter(function(k){return k[0]!=='Z';}).sort(function(a,b){return LUG[a].n.localeCompare(LUG[b].n,'es');}).forEach(function(k){
+      var L1=LUG[k],o=el('option');o.value=L1.n+' — '+L1.tipo;L1.etiqueta=o.value;dl.appendChild(o);});
+  }
+  function irA(key){
+    st.lugar=key; st.sel=null;
+    if(contorno){mapa.removeLayer(contorno);contorno=null;}
+    var b;
+    if(!key){ b=L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:D.limite}}).getBounds(); }
+    else{ var fs={type:'FeatureCollection',features:LUG[key].ids.map(function(i){return D.features[i];})};
+      contorno=L.geoJSON(fs,{interactive:false,style:{fill:false,color:'#13294a',weight:2.2,dashArray:'5 4',opacity:.95}}).addTo(mapa); b=contorno.getBounds(); }
+    if(b&&b.isValid()) mapa.fitBounds(b,{padding:[18,18],maxZoom:17});
+    [].forEach.call(raiz.querySelectorAll('[data-mit-zona]'),function(x){var z=x.getAttribute('data-mit-zona');x.setAttribute('aria-pressed',String(z==='comuna'?!key:key==='Z:'+z));});
+    repintar();
   }
   function iniciar(){
     if(mapa||!D||typeof L==='undefined') return;
     var c=$('#mit-mapa'); c.textContent='';
-    mapa=L.map(c,{preferCanvas:true,zoomControl:true,scrollWheelZoom:false,attributionControl:true});
-    mapa.__plMovido=true;
+    mapa=L.map(c,{preferCanvas:true,zoomControl:true,scrollWheelZoom:false,attributionControl:true}); mapa.__plMovido=true;
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Cartografía Censo 2024 INE',maxZoom:18}).addTo(mapa);
     L.geoJSON({type:'Feature',geometry:{type:'MultiPolygon',coordinates:D.limite}},{interactive:false,style:{color:'#13294a',weight:1.5,fill:false,opacity:.6}}).addTo(mapa);
     capa=L.geoJSON(D,{renderer:L.canvas({padding:.4,tolerance:3}),style:estilo,onEachFeature:function(f,l){
-      l.on('click',function(){st.sel=f.properties._i;capa.setStyle(estilo);ficha(st.sel);
+      l.on('click',function(){st.sel=f.properties._i;capa.setStyle(estilo);ficha();
         if(window.matchMedia('(max-width:980px)').matches){var fi=$('#mit-ficha');setTimeout(function(){fi.scrollIntoView({behavior:'smooth',block:'nearest'});},60);}});
-      l.bindTooltip(function(){var p=f.properties,v=p[st.idx]||0;return '<span class="mit-tip">'+p.loc+(p.ent&&p.ent!==p.loc?' · '+p.ent:'')+'<br>'+IDX[st.idx]+': <b>'+nf(v,3)+'</b> · '+nf(p.pob,0)+' personas</span>';},{sticky:true,direction:'top',opacity:.95});
+      l.bindTooltip(function(){var p=f.properties;return '<span class="mit-tip">'+p.loc+(p.ent&&p.ent!==p.loc?' · '+p.ent:'')+'<br>'+INFO[st.v].n+': <b>'+fmt(st.v,val(p,st.v))+'</b> · '+nf(p.pob,0)+' personas</span>';},{sticky:true,direction:'top',opacity:.95});
     }}).addTo(mapa);
-    zona('Rengo'); leyenda(); lectura();
+    irA('Z:Rengo');
     if(window.ResizeObserver){ new ResizeObserver(function(){ if(mapa) mapa.invalidateSize(); }).observe(c); }
   }
   function cargar(){
     if(D||cargar.ya) return; cargar.ya=true;
     fetch('brechas-manzanas.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
-      D=j; preparar();
-      var locs={}; D.features.forEach(function(f){if(f.properties.loc&&f.properties.loc!=='Indeterminada')locs[f.properties.loc]=1;});
-      var s=$('#mit-loc'); Object.keys(locs).sort(function(a,b){return a.localeCompare(b,'es');}).forEach(function(n){var o=el('option',null,n);o.value=n;s.appendChild(o);});
+      D=j; D.features.forEach(function(f,i){f.properties._i=i;}); armarLugares(); pintarControles();
       if(typeof L!=='undefined') iniciar(); else document.addEventListener('leaflet:listo',iniciar,{once:true});
       setTimeout(iniciar,1500);
     }).catch(function(){ cargar.ya=false; var c=$('#mit-mapa'); c.textContent=''; c.appendChild(el('p','mit-cargando','No se pudo cargar el mapa. Revisa tu conexión y vuelve a abrir esta sección.')); });
   }
   raiz.addEventListener('click',function(e){
-    var b=e.target.closest('[data-mit-idx]');
-    if(b){st.idx=b.getAttribute('data-mit-idx');[].forEach.call(raiz.querySelectorAll('[data-mit-idx]'),function(x){x.setAttribute('aria-pressed',String(x===b));});if(D)repintar();return;}
-    var z=e.target.closest('[data-mit-zona]'); if(z&&mapa){zona(z.getAttribute('data-mit-zona'));$('#mit-loc').value='';}
+    var t=e.target.closest('button'); if(!t||!D) return;
+    if(t.hasAttribute('data-mit-dim')){st.dim=t.getAttribute('data-mit-dim');st.v=VAR[st.dim][0][0];repintar();return;}
+    if(t.hasAttribute('data-mit-var')){st.v=t.getAttribute('data-mit-var');repintar();return;}
+    if(t.hasAttribute('data-mit-volver')){st.sel=null;capa.setStyle(estilo);ficha();return;}
+    if(t.hasAttribute('data-mit-zona')&&mapa){var z=t.getAttribute('data-mit-zona');$('#mit-lugar').value='';irA(z==='comuna'?null:'Z:'+z);}
   });
   $('#mit-focos').addEventListener('change',function(){st.focos=this.checked;if(D)repintar();});
-  $('#mit-loc').addEventListener('change',function(){if(this.value&&mapa){zona(this.value);}});
+  function buscar(){var v=$('#mit-lugar').value.trim(); if(!v||!mapa) return;
+    var k=Object.keys(LUG).filter(function(k){return LUG[k].etiqueta===v;})[0]
+      ||Object.keys(LUG).filter(function(k){return k[0]!=='Z'&&LUG[k].n.toLowerCase()===v.toLowerCase();}).sort(function(a,b){return a[0]==='L'?-1:1;})[0];
+    if(k) irA(k);}
+  $('#mit-lugar').addEventListener('change',buscar);
+  $('#mit-lugar').addEventListener('input',function(){var v=this.value;if(Object.keys(LUG).some(function(k){return LUG[k].etiqueta===v;}))buscar();});
+  $('#mit-lugar').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();buscar();}});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){cargar();io.disconnect();}});},{rootMargin:'600px 0px'});
     io.observe(raiz);
