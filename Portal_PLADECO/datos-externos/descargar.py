@@ -12,9 +12,20 @@ Familia, catálogo CKAN bid-ckan.ministeriodesarrollosocial.gob.cl):
   - rsh       Hogares en el Registro Social de Hogares por tramo de calificación socioeconómica, último mes.
   - sivust    Índice de vulnerabilidad socioterritorial (IGVUST), último mes publicado.
 
+v45.420 · [datos-economia] · dos fuentes más, para la ficha económica de la comuna (#ficha-comunal):
+  - sii_empresas        Estadísticas de empresas por comuna del SII (planilla PUB_GEN_COMU.xlsb): empresas,
+                        trabajadores dependientes y a honorarios de Rengo por año comercial, y el orden de las
+                        comunas de la región por número de empresas. El SII publica una fila por género asociado al
+                        RUT; el total comunal es la suma de esas filas (la hace el script y así se rotula).
+  - res_constituciones  Registro de Empresas y Sociedades (datos.gob.cl): sociedades constituidas por año con
+                        comuna tributaria Rengo. Se cuentan las filas de cada CSV anual completo; la API de consulta
+                        del portal (datastore_search) no tiene todos los años cargados y daba cifras parciales.
+                        Un año ya contado se reutiliza mientras su archivo no cambie en la fuente.
+
 Reglas: el script no calcula ni corrige cifras; copia los valores de cada fuente para Rengo y anota de qué
 recurso y fecha salen. Si una fuente falla, conserva el último dato bueno (--previo) y marca el error, para que
-el portal nunca quede vacío por una caída ajena. Requiere openpyxl solo para las fuentes en Excel.
+el portal nunca quede vacío por una caída ajena. Requiere openpyxl para las fuentes en Excel y pyxlsb para la
+planilla binaria del SII.
 """
 import argparse, csv, io, json, re, sys, time, urllib.parse, urllib.request, datetime
 
@@ -201,7 +212,145 @@ def sivust():
     raise RuntimeError('no se encontró una base IGVUST de los últimos cuatro meses')
 
 
-FUENTES = {'bip': bip, 'pobreza': pobreza, 'rsh': rsh, 'sivust': sivust}
+# ── v45.420 · SII: empresas por comuna ───────────────────────────────────────────────────────────────
+SII_PAGINA = 'https://www.sii.cl/sobre_el_sii/estadisticas_de_empresas.html'
+SII_URL = 'https://www.sii.cl/sobre_el_sii/empresas/PUB_GEN_COMU.xlsb'
+SII_CAMPOS = {
+    'empresas': 'Número de empresas',
+    'trabajadores_dependientes': 'Número de trabajadores dependientes informados',
+    'trabajadores_honorarios': 'Número de trabajadores a honorarios informados',
+    'ventas_uf': 'Ventas anuales en UF',
+}
+PREVIO = {}  # lo llena main(): último JSON bueno, para no volver a contar años que no cambiaron
+
+
+def modificado(url):
+    """Fecha Last-Modified de un archivo (AAAA-MM-DD), o '' si el servidor no la informa."""
+    try:
+        req = urllib.request.Request(url, headers=UA, method='HEAD')
+        with urllib.request.urlopen(req, timeout=60) as r:
+            lm = r.headers.get('Last-Modified')
+        return datetime.datetime.strptime(lm, '%a, %d %b %Y %H:%M:%S GMT').date().isoformat() if lm else ''
+    except Exception:  # noqa: BLE001
+        return ''
+
+
+def sii_empresas():
+    import os, tempfile
+    from pyxlsb import open_workbook  # solo para esta fuente
+    contenido = get(SII_URL, timeout=600)
+    with tempfile.NamedTemporaryFile(suffix='.xlsb', delete=False) as t:
+        t.write(contenido)
+        ruta = t.name
+    try:
+        with open_workbook(ruta) as wb:
+            filas = [[c.v for c in r] for r in wb.get_sheet('Datos').rows()]
+    finally:
+        os.unlink(ruta)
+    i_enc = next((i for i, f in enumerate(filas) if f and isinstance(f[0], str) and f[0].strip() == 'Año Comercial'), None)
+    if i_enc is None:
+        raise RuntimeError('la planilla del SII cambió de formato: no se encontró el encabezado «Año Comercial»')
+    enc = [str(c).strip() if c is not None else '' for c in filas[i_enc]]
+    col = {c: i for i, c in enumerate(enc)}
+    faltan = [v for v in list(SII_CAMPOS.values()) + ['Comuna del domicilio o casa matriz', 'Región del domicilio o casa matriz'] if v not in col]
+    if faltan:
+        raise RuntimeError(f'la planilla del SII no trae las columnas {faltan}')
+    c_com, c_reg = col['Comuna del domicilio o casa matriz'], col['Región del domicilio o casa matriz']
+    tot = {}  # (año, comuna) -> {campo: suma | 'protegido'}
+    for f in filas[i_enc + 1:]:
+        if not f or not isinstance(f[0], (int, float)):
+            continue
+        if not str(f[c_reg] or '').startswith('Región del Libertador'):
+            continue
+        k = (int(f[0]), str(f[c_com]).strip())
+        a = tot.setdefault(k, {c: 0 for c in SII_CAMPOS})
+        for campo, nombre in SII_CAMPOS.items():
+            v = f[col[nombre]]
+            if a[campo] == 'protegido':
+                continue
+            if isinstance(v, (int, float)):
+                a[campo] += v
+            else:  # «*»: el SII protege cifras de pocas empresas; el total queda sin calcular
+                a[campo] = 'protegido'
+    serie = []
+    for (anio, comuna), a in sorted(tot.items()):
+        if comuna.lower() != 'rengo':
+            continue
+        serie.append({'anio_comercial': anio, **{c: (int(v) if c != 'ventas_uf' and isinstance(v, float) else (round(v) if isinstance(v, float) else v)) for c, v in a.items()}})
+    if not serie:
+        raise RuntimeError('Rengo no aparece en la planilla del SII')
+    ultimo = serie[-1]['anio_comercial']
+    region = sorted(((a['empresas'], c) for (y, c), a in tot.items() if y == ultimo and isinstance(a['empresas'], (int, float)) and c != 'Sin Información'), reverse=True)
+    lugar = next((i + 1 for i, (_, c) in enumerate(region) if c.lower() == 'rengo'), None)
+    return {
+        'fuente': {'conjunto': 'Estadísticas de empresas por comuna (SII)', 'url_conjunto': SII_PAGINA,
+                   'recurso': 'PUB_GEN_COMU.xlsb', 'url_recurso': SII_URL, 'actualizado_en_fuente': modificado(SII_URL)},
+        'serie': serie,
+        'ranking_regional': {'anio_comercial': ultimo, 'lugar': lugar, 'comunas': len(region),
+                             'primeras': [{'comuna': c, 'empresas': int(v)} for v, c in region[:6]]},
+        'nota': 'Totales de Rengo sumando las filas por género asociado al RUT (cálculo del script). El orden regional también lo hace el script con la misma planilla. Año comercial: el año de la actividad informada, no el año tributario. El SII advierte que estas cifras cambian con rectificaciones y fiscalización.',
+    }
+
+
+# ── v45.420 · Registro de Empresas y Sociedades (datos.gob.cl) ──────────────────────────────────────
+DATOS = 'https://datos.gob.cl'
+RES_PKG = 'registro-de-empresas-y-sociedades'
+
+
+def res_constituciones():
+    d = json.loads(get(f'{DATOS}/api/3/action/package_show?id={RES_PKG}'), strict=False)
+    if not d.get('success'):
+        raise RuntimeError('datos.gob.cl: package_show sin éxito')
+    pkg = d['result']
+    antes = {x.get('anio'): x for x in (PREVIO.get('res_constituciones') or {}).get('por_anio', [])}
+    por_anio, errores = [], []
+    for r in pkg['resources']:
+        m = re.search(r'(20\d\d)', r.get('name', ''))
+        if not m or (r.get('format') or '').lower() != 'csv':
+            continue
+        anio = int(m.group(1))
+        mod = (r.get('last_modified') or r.get('created') or '')[:10]
+        corte = re.search(r'corte al (.+)$', r.get('name', ''))
+        p = antes.get(anio)
+        if p and p.get('actualizado_en_fuente') == mod and isinstance(p.get('constituciones'), int):
+            por_anio.append(p)
+            continue
+        try:
+            raw = get(r['url'], timeout=900)
+            if r.get('size') and len(raw) < int(r['size']):
+                raise RuntimeError(f'descarga incompleta ({len(raw)} de {r["size"]} bytes)')
+            txt = raw.decode('utf-8-sig', errors='replace')
+            n, tipos = 0, {}
+            for row in csv.DictReader(io.StringIO(txt, newline=''), delimiter=';'):
+                if (row.get('Comuna Tributaria') or '').strip().upper() != 'RENGO':
+                    continue
+                if 'CONSTITU' not in (row.get('Tipo de actuacion') or '').upper():
+                    continue
+                n += 1
+                t = (row.get('Codigo de sociedad') or 'Sin dato').strip()
+                tipos[t] = tipos.get(t, 0) + 1
+            por_anio.append({'anio': anio, 'constituciones': n, 'por_tipo': dict(sorted(tipos.items(), key=lambda x: -x[1])),
+                             'corte': corte.group(1).strip() if corte else None, 'recurso': r.get('name'),
+                             'url_recurso': r.get('url'), 'actualizado_en_fuente': mod})
+        except Exception as e:  # noqa: BLE001 — un año que falla no borra los demás
+            errores.append(f'{anio}: {e}')
+            if p:
+                por_anio.append(p)
+    if not por_anio:
+        raise RuntimeError('; '.join(errores) or 'sin recursos CSV')
+    por_anio.sort(key=lambda x: x['anio'])
+    out = {'fuente': {'conjunto': pkg.get('title'), 'url_conjunto': f'{DATOS}/dataset/{RES_PKG}',
+                      'recurso': por_anio[-1].get('recurso'), 'url_recurso': por_anio[-1].get('url_recurso'),
+                      'actualizado_en_fuente': max(x.get('actualizado_en_fuente') or '' for x in por_anio)},
+           'por_anio': por_anio,
+           'nota': 'Sociedades constituidas en el Registro de Empresas y Sociedades (Ley 20.659, «empresa en un día») con comuna tributaria Rengo. No incluye las sociedades constituidas por escritura pública fuera del registro.'}
+    if errores:
+        out['errores_parciales'] = errores
+    return out
+
+
+FUENTES = {'bip': bip, 'pobreza': pobreza, 'rsh': rsh, 'sivust': sivust,
+           'sii_empresas': sii_empresas, 'res_constituciones': res_constituciones}
 
 
 def main():
@@ -216,6 +365,7 @@ def main():
             previo = json.load(open(a.previo, encoding='utf-8')).get('fuentes', {})
         except Exception:  # noqa: BLE001
             previo = {}
+    PREVIO.update(previo)
     ahora = datetime.datetime.now(datetime.timezone.utc).astimezone(datetime.timezone(datetime.timedelta(hours=-3)))
     out = {'generado': ahora.isoformat(timespec='minutes'), 'comuna': {'codigo': COMUNA, 'nombre': 'Rengo'}, 'fuentes': {}}
     fallas = 0
