@@ -7326,6 +7326,54 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
   #topnav .tn-tab.tn-macro .tn-tab-btn{padding:0 11px}
 }
 </style>
+<style id="mejoras-412-portada">
+/* v45.412 · [mejoras-visuales] · Propuesta Claude Design «Mejoras visuales del portal PLADECO», puntos 1 y 6 (portada).
+   Va antes del héroe para que la portada se pinte ya ordenada. El resto de los puntos está en #mejoras-412, al final. */
+/* el cajón de secciones cerrado se veía unos segundos al cargar en el celular, asomado bajo la barra inferior */
+@media(max-width:768px){.mobile-drawer:not(.mdr-open){visibility:hidden}}
+/* 1 · aviso de la SUBDERE como franja; «Ver el detalle» abre el texto y las cifras de siempre */
+.hero .hero-reco:not(.abierto){grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 16px;padding:10px 16px;margin-top:14px;margin-bottom:14px}
+.hero .hero-reco:not(.abierto) .hero-reco-logo img{height:34px}
+.hero .hero-reco:not(.abierto) .hero-reco-desc,.hero .hero-reco:not(.abierto) .hero-reco-cifras{display:none}
+.hero .hero-reco:not(.abierto) .hero-reco-tit{margin:0;font-size:15px;line-height:1.4}
+.hero .hero-reco-corto{font-weight:400;color:#334155}
+.hero .hero-reco.abierto .hero-reco-corto{display:none}
+.hero .hero-reco-mas{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border:1.5px solid #CBD5E1;border-radius:10px;background:#fff;color:#1E7B34;font:600 13.5px/1.2 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.hero .hero-reco-mas:hover{border-color:#1E7B34}
+.hero .hero-reco-mas:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.hero .hero-reco-mas .ico{width:16px;height:16px;transition:transform .15s}
+.hero .hero-reco.abierto .hero-reco-mas{grid-column:1/-1;justify-self:end}
+.hero .hero-reco.abierto .hero-reco-mas .ico{transform:rotate(180deg)}
+@media(max-width:640px){
+  .hero .hero-reco:not(.abierto){margin:10px 10px 6px;padding:8px 10px;gap:10px;grid-template-columns:auto minmax(0,1fr) auto}
+  .hero .hero-reco:not(.abierto) .hero-reco-logo img{height:30px}
+  .hero .hero-reco-corto{display:none}
+  .hero .hero-reco:not(.abierto) .hero-reco-tit{font-size:13px;line-height:1.35}
+  .hero .hero-reco:not(.abierto) .hero-reco-mas{width:44px;padding:0}
+  .hero .hero-reco:not(.abierto) .hero-reco-mas-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+/* 6 · el plan en cifras a la derecha del título; las tres puertas y el buscador en una fila */
+.hero-cifras{display:none}
+@media(min-width:861px){
+  html body:not(#mv) #hero.hero .hero-col-txt{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-areas:"logo cif" "tit cif" "sub cif" "est cif" "cta bus";column-gap:56px;align-items:start}
+  html body:not(#mv) #hero.hero .hero-col-txt>picture{grid-area:logo}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-title{grid-area:tit}
+  html body:not(#mv) #hero.hero .hero-col-txt>.sub{grid-area:sub}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-estado{grid-area:est}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-cta{grid-area:cta;margin:28px 0 0!important}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-search{grid-area:bus;align-self:end;width:100%;max-width:none;margin:0!important;min-height:52px}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-cifras{grid-area:cif;align-self:end;display:block;margin:0;color:#fff}
+  html body:not(#mv) #hero.hero .hero-col-txt>.hero-search .hero-search-ph{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.hero-cifras-tit{margin:0 0 12px!important;font-size:14px!important;font-weight:600;color:rgba(255,255,255,.86)!important;text-align:left!important}
+.hero-cifras ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2);border-radius:12px;overflow:hidden}
+.hero-cifras li{margin:0!important;padding:18px 20px!important;background:rgba(15,23,42,.74);display:flex;flex-direction:column;gap:6px;list-style:none!important}
+.hero-cifras li::before{content:none!important}
+.hero-cifras li.hc-grande{grid-column:1/-1}
+.hero-cifras b{font-size:42px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.hero-cifras li.hc-grande b{font-size:52px;color:#c5e37a}
+.hero-cifras span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+</style>
 <header class="topnav" id="topnav">
   <!-- v45.380 · [visual-logos] · Propuesta D (Claude Design): escudo municipal y logo PLADECO juntos, separados por un
        filete. Archivos oficiales sin modificar (versiones blancas: la barra es oscura en ambos temas). -->
@@ -7830,13 +7878,15 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
         <img src="logo-subdere.png" width="1054" height="936" alt="Subsecretaría de Desarrollo Regional y Administrativo, Gobierno de Chile" decoding="async">
       </picture>
       <div class="hero-reco-txt">
-        <p class="hero-reco-tit">Rengo, seleccionada por la SUBDERE en Buenas Pr&aacute;cticas Municipales 2026</p>
-        <p class="hero-reco-desc">Es una de las 33 comunas de Chile, entre 345, seleccionadas en <strong>Buenas Pr&aacute;cticas Municipales para el Fortalecimiento de la Gobernanza Territorial 2026</strong>, y una de las dos de la Regi&oacute;n de O&rsquo;Higgins. La selecci&oacute;n es de la Subsecretar&iacute;a de Desarrollo Regional y Administrativo (SUBDERE).</p>
+        <p class="hero-reco-tit">Rengo, seleccionada por la SUBDERE en Buenas Pr&aacute;cticas Municipales 2026<span class="hero-reco-corto"> &middot; una de 33 comunas entre 345</span></p>
+        <p class="hero-reco-desc" id="heroRecoDet">Es una de las 33 comunas de Chile, entre 345, seleccionadas en <strong>Buenas Pr&aacute;cticas Municipales para el Fortalecimiento de la Gobernanza Territorial 2026</strong>, y una de las dos de la Regi&oacute;n de O&rsquo;Higgins. La selecci&oacute;n es de la Subsecretar&iacute;a de Desarrollo Regional y Administrativo (SUBDERE).</p>
       </div>
       <ul class="hero-reco-cifras">
         <li><b>33 de 345</b><span>comunas del pa&iacute;s</span></li>
         <li><b>1 de 2</b><span>en la Regi&oacute;n de O&rsquo;Higgins</span></li>
       </ul>
+      <!-- v45.412 · [mejoras-visuales] · punto 1: el aviso queda como franja; el detalle (texto y cifras) se abre aquí -->
+      <button type="button" class="hero-reco-mas" aria-expanded="false" aria-controls="heroRecoDet" aria-label="Ver el detalle del reconocimiento de la SUBDERE"><span class="hero-reco-mas-txt">Ver el detalle</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-d"></use></svg></button>
     </aside>
     <div class="hero-grid">
       <div class="hero-col-txt">
@@ -7849,6 +7899,17 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
         <h1 class="hero-title">Plan de Desarrollo Comunal de Rengo <span class="hero-title-yr">2025&ndash;2035</span></h1>
         <p class="sub">Conoce las prioridades de Rengo, explora tu territorio y consulta c&oacute;mo se proyecta el desarrollo de la comuna. Este portal re&uacute;ne el diagn&oacute;stico, los seis ejes estrat&eacute;gicos y las acciones del plan, con sus fuentes abiertas a consulta.</p>
         <p class="hero-estado" id="heroEstado" hidden></p>
+        <!-- v45.412 · [mejoras-visuales] · punto 6: el plan en cifras, en el espacio libre de la derecha (solo escritorio).
+             Cifras que el portal repite sin variación: 225 acciones priorizadas (20 menciones), 6 ejes estratégicos (18) y
+             6 decisiones del plan (9). Los KPI quedan fuera: el portal dice 10 en 26 lugares y 16 en otros 2. -->
+        <aside class="hero-cifras" aria-labelledby="heroCifrasTit">
+          <p class="hero-cifras-tit" id="heroCifrasTit">El plan en cifras</p>
+          <ul>
+            <li class="hc-grande"><b>225</b><span>acciones priorizadas</span></li>
+            <li><b>6</b><span>ejes estrat&eacute;gicos</span></li>
+            <li><b>6</b><span>decisiones del plan</span></li>
+          </ul>
+        </aside>
         <div class="hero-cta"><!-- v45.356 · [sistema-visual] · §2.32 · niveles comunes (sólido / contorno sobre oscuro); mismos destinos -->
           <!-- v45.398 · [portada-puertas] · Propuesta E6: los tres botones pasan a ser puertas con una línea que dice qué hay
                detrás. Mismos destinos y mismos nombres; las líneas describen la vista de destino tal como es hoy. -->
@@ -20684,7 +20745,7 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
   <div class="macro-divider-inner">
     <div class="macro-divider-num">04</div>
     <div class="macro-divider-content">
-      <div class="macro-divider-label">Parte 04 / 04 &middot; Recursos y cont&iacute;nuo</div>
+      <div class="macro-divider-label">Parte 04 / 04 &middot; Recursos y continuidad</div>
       <h2 class="macro-divider-title"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-trophy"></use></svg> Cierre</h2>
       <p class="macro-divider-desc">El PLADECO no termina &mdash; abre. Recursos descargables (70 t&eacute;rminos del glosario, 73 gr&aacute;ficos, 57 cartograf&iacute;as, documentos t&eacute;cnicos), memoria visual del proceso, herramientas para que sigas participando, transparencia institucional y rendici&oacute;n p&uacute;blica en tiempo real.</p>
     </div>
@@ -40972,7 +41033,11 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
       if(pi!==_pAb){
         if(_pAb!==-1) gh+='</div></section>';
         var P=(pi>=0)?_partes[pi]:null;
-        gh+='<section class="pv-parte">'+(P?('<div class="pv-parte-head"><span class="pv-parte-num" aria-hidden="true">'+esc(P.num)+'</span><div class="pv-parte-txt"><span class="pv-parte-label">'+esc(P.label)+'</span><h3 class="pv-parte-name">'+esc(P.title)+'</h3>'+(P.desc?'<p class="pv-parte-desc">'+esc(P.desc)+'</p>':'')+'</div></div>'):'')+'<div class="pv-portada-grid">';
+        /* v45.412 · [mejoras-visuales] · punto 4: rótulo «01 · Apertura» y bajada corta (cifras tomadas de la bajada larga
+           del separador de cada parte); color propio de cada parte, el mismo de la barra superior */
+        var _ETQ=P?((P.num?P.num+' · ':'')+P.label.replace(/^Parte\s*\d+\s*\/\s*\d+\s*·\s*/,'')):'';
+        var _CORTA=['Qué es el PLADECO, qué lo inspira y cómo se conecta con tu vida cotidiana.','Datos territoriales, análisis y la voz de 472 personas, 95 organizaciones y 4.036 NNA.','6 ejes estratégicos, 6 decisiones del plan y 225 acciones priorizadas.','70 términos del glosario, 73 gráficos, 57 cartografías y documentos técnicos.'];
+        gh+='<section class="pv-parte" data-parte="'+pi+'">'+(P?('<div class="pv-parte-head"><span class="pv-parte-num" aria-hidden="true">'+esc(P.num)+'</span><div class="pv-parte-txt"><span class="pv-parte-label">'+esc(_ETQ)+'</span><h3 class="pv-parte-name">'+esc(P.title)+'</h3>'+((_CORTA[pi]||P.desc)?'<p class="pv-parte-desc">'+esc(_CORTA[pi]||P.desc)+'</p>':'')+'</div></div>'):'')+'<div class="pv-portada-grid">';
         _pAb=pi;
       }
       gh+='<a class="pv-card" href="#'+ch.id+'"><span class="pv-card-num">Capítulo '+(ch.roman||(ci+1))+' &middot; '+ch.units.length+(ch.units.length===1?' sección':' secciones')+'</span><span class="pv-card-name">'+esc(ch.name)+'</span>'+(ch.desc?'<span class="pv-card-desc">'+esc(ch.desc)+'</span>':'')+'</a>';
@@ -42588,7 +42653,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     var PRE=cortas.length ? new RegExp('[A-Z]{3}|\\b(?:'+cortas.map(escRe).join('|')+')') : /[A-Z]{3}/;
 
     /* 3) auto-enlazador: 1ª aparición de cada sigla POR SECCIÓN */
-    var SKIP={A:1,ABBR:1,BUTTON:1,CODE:1,SCRIPT:1,STYLE:1,SVG:1,SELECT:1,TEXTAREA:1,INPUT:1,H1:1};
+    var SKIP={A:1,ABBR:1,BUTTON:1,CODE:1,SCRIPT:1,STYLE:1,SVG:1,SELECT:1,TEXTAREA:1,INPUT:1,H1:1,H2:1,H3:1,H4:1,H5:1,H6:1}; /* v45.412 · [mejoras-visuales] · punto 5: los títulos no llevan el subrayado del glosario */
     var SKIP_ID={glosario:1,glosarioGrid:1,poaBody:1,poaFilters:1,trazaLoop:1,mtrGrid:1,semaforoGrid:1,polContent:1,chatMessages:1,chatPanel:1};
     function skip(node){
       for(var el=node.parentNode; el && el!==document.body; el=el.parentNode){
@@ -42656,6 +42721,10 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
         if(secs[s].id==='glosario') continue;
         /* v45.362 · [carga] · con raices (las de una vista recién abierta), solo las secciones de esa vista */
         if(raices && !raices.some(function(r){ return r===secs[s] || (r && r.contains && r.contains(secs[s])); })) continue;
+        /* v45.412 · [mejoras-visuales] · punto 5: una sección dentro de otra (los paneles de las vistas con pestañas) no
+           reinicia la cuenta: la recorre su sección contenedora, así cada sigla se subraya una vez por vista */
+        var _anc=secs[s].parentElement && secs[s].parentElement.closest ? secs[s].parentElement.closest('section') : null;
+        if(_anc && main.contains(_anc) && _anc.id!=='glosario' && (!raices || raices.some(function(r){ return r===_anc || (r && r.contains && r.contains(_anc)); }))) continue;
         var seen={}, tw=document.createTreeWalker(secs[s], NodeFilter.SHOW_TEXT, null), batch=[], n;
         if(presembrar){ var ya=secs[s].querySelectorAll('abbr.sigla-tip[data-sigla]'); for(var y=0;y<ya.length;y++) seen[ya[y].getAttribute('data-sigla')]=1; }
         while((n=tw.nextNode())){ if(n.nodeValue && PRE.test(n.nodeValue) && !skip(n)) batch.push(n); } /* v45.356 · glosario · PRE en vez de /[A-Z]{3}/, para no saltarse las siglas cortas */
@@ -51608,6 +51677,98 @@ body.dark .pl-ine-ctl .pl-ine-fuente{color:#cbd5e1}
   try{ (window.__leafletMaps||[]).forEach(instalar); }catch(e){}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', fichas, {once:true}); else fichas();
   window.addEventListener('load', function(){ setTimeout(fichas, 50); }, {once:true});
+})();
+</script>
+
+<!-- ═══ v45.412 · [mejoras-visuales] · Propuesta Claude Design «Mejoras visuales del portal PLADECO», puntos 2 a 5 ═══
+     2 · capítulos: menos capas antes del contenido (sin la línea «N secciones · Empezar por…», pestañas junto al título
+         de la vista cuando son tres o menos, título interno que repite la pestaña solo para lectores de pantalla, y en el
+         celular esas pestañas a la vista en vez del selector).
+     3 · un solo botón flotante en escritorio: buscar y el asistente ya están en la barra superior (v45.411).
+     4 · «Explora el Plan» como índice de una pantalla: las cuatro partes lado a lado, fichas legibles.
+     5 · (en el enlazador del glosario) sin subrayado en títulos y una vez por vista.
+     Textos, cifras y destinos sin cambios, salvo las bajadas cortas de las partes y «Recursos y continuidad». -->
+<style id="mejoras-412">
+/* 2 · capítulos */
+html body .sg-apertura .sg-ap-meta{display:none!important}
+html body .sg-apertura .sg-ap-texto{padding-bottom:18px}
+/* la línea «Capítulo… · Sección N de M» repite la barra superior y los pasos de la ruta: queda para lectores de pantalla */
+html body .sg-ruta .sg-ruta-ctx{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+html body section.fx-host.fx-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+html body section.fx-host.fx-fila>*{grid-column:1/-1;min-width:0}
+html body section.fx-host.fx-fila>.sec-header{grid-column:1;margin-bottom:0!important}
+html body section.fx-host.fx-fila>.sec-header+.fx-tabs{grid-column:2;justify-self:end;margin:0!important}
+@media(max-width:760px){html body section.fx-host.fx-fila{display:block}}
+.tit-repite-pestana{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:600px){
+  html body .fx-tabs.pt-lista.fx-pocas{display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;margin:0 0 12px!important}
+  html body .fx-tabs.pt-lista.fx-pocas .pt-tab{flex:1 1 auto!important;justify-content:center!important}
+  html body .fx-tabs.pt-lista.fx-pocas+.pt-ctrl{display:none!important}
+}
+/* 3 · un solo botón flotante en escritorio: «Volver arriba», a la derecha y solo al bajar (ya lo hacía: .show) */
+@media(min-width:1301px){
+  html body #searchFab,html body #chatFab,html body #chatFabOcultar{display:none!important}
+  html body #btnTop.back-to-top{left:auto!important;right:calc(24px + env(safe-area-inset-right,0px))!important}
+}
+@media(min-width:769px) and (max-width:1300px){html body #searchFab.search-fab{display:none!important}}
+/* 4 · «Explora el Plan» */
+html body nav.pv-portada .pv-parte[data-parte="0"]{--pc:#1e3a8a}
+html body nav.pv-portada .pv-parte[data-parte="1"]{--pc:#9a3412}
+html body nav.pv-portada .pv-parte[data-parte="2"]{--pc:#14532d}
+html body nav.pv-portada .pv-parte[data-parte="3"]{--pc:#1c304f}
+html body nav.pv-portada .pv-parte-num{display:none!important}
+html body nav.pv-portada.pv-portada .pv-parte-label{color:var(--pc,#15803d)!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body #main-content#main-content nav.pv-portada .pv-parte-desc{font-size:13.5px!important;color:#3d4f66!important;line-height:1.5!important}
+html body #main-content#main-content nav.pv-portada .pv-card{background:#fff!important;border:1px solid #D5DDE6!important;border-radius:8px!important;padding:12px 14px!important;gap:3px!important;box-shadow:none!important;transform:none!important}
+html body #main-content#main-content nav.pv-portada .pv-card:hover{border-color:#2d9a4d!important;box-shadow:0 2px 8px rgba(19,41,74,.1)!important}
+html body #main-content#main-content nav.pv-portada .pv-card:focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
+html body #main-content#main-content nav.pv-portada .pv-card-num{color:#4a5b70!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html body #main-content#main-content nav.pv-portada .pv-card-name{font-size:15px!important;color:#13294a!important}
+html body #main-content#main-content nav.pv-portada .pv-card-desc{font-size:13px!important;color:#3d4f66!important;line-height:1.45!important}
+@media(min-width:1100px){
+  html body nav.pv-portada.pv-portada:not(.pv-hidden){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px;align-items:start;max-width:none!important;width:auto!important;box-sizing:border-box!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding:0 max(40px,calc((100vw - 1200px)/2)) 56px!important;background:#F4F6F9!important}
+  html body nav.pv-portada.pv-portada>.pv-portada-head{grid-column:1/-1;margin:0 0 24px!important;padding:36px 0 0!important;display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+  html body nav.pv-portada.pv-portada>.pv-parte{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  html body nav.pv-portada.pv-portada .pv-parte-head{display:block!important;border-bottom:0!important;border-top:3px solid var(--pc,#1e3a8a)!important;padding:12px 0 0!important;margin:0 0 12px!important}
+  html body nav.pv-portada.pv-portada .pv-parte-name{font-size:20px!important}
+  html body nav.pv-portada.pv-portada .pv-portada-grid{grid-template-columns:1fr!important;gap:10px!important}
+}
+</style>
+<script id="mejoras-412-js">
+(function(){
+  'use strict';
+  /* 1 · «Ver el detalle» del aviso de la SUBDERE */
+  var reco=document.querySelector('#hero .hero-reco'), mas=reco&&reco.querySelector('.hero-reco-mas');
+  if(mas){mas.addEventListener('click',function(){
+    var ab=reco.classList.toggle('abierto');
+    mas.setAttribute('aria-expanded',ab?'true':'false');
+    var t=mas.querySelector('.hero-reco-mas-txt'); if(t)t.textContent=ab?'Ocultar el detalle':'Ver el detalle';
+    mas.setAttribute('aria-label',ab?'Ocultar el detalle del reconocimiento de la SUBDERE':'Ver el detalle del reconocimiento de la SUBDERE');
+  });}
+  /* 2 · pestañas junto al título (tres o menos) y título interno que repite el nombre de la pestaña */
+  function norm(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  function ordenar(){
+    [].forEach.call(document.querySelectorAll('section.fx-host'),function(h){
+      var ft=h.querySelector(':scope > .fx-tabs'); if(!ft)return;
+      var tabs=ft.querySelectorAll('.fx-tab'), pocas=tabs.length>0&&tabs.length<=3;
+      ft.classList.toggle('fx-pocas',pocas);
+      var prev=ft.previousElementSibling;
+      h.classList.toggle('fx-fila',pocas&&!!prev&&prev.classList.contains('sec-header'));
+      [].forEach.call(tabs,function(t){
+        var pan=document.getElementById(t.getAttribute('aria-controls')||''); if(!pan)return;
+        var h2=pan.querySelector(':scope > section > .sec-header > h2'); if(!h2)return;
+        var a=norm(t.textContent), b=norm(h2.textContent);
+        /* solo si el título no agrega nada más que «PLADECO» o palabras de enlace: los años, subtítulos y
+           complementos se siguen viendo */
+        if(a && (b===a || b.indexOf(a+' ')===0)){
+          var resto=b.slice(a.length).split(' ').filter(function(w){return w && !/^(pladeco|de|del|la|el|los|las|sobre)$/.test(w);});
+          if(!resto.length) h2.classList.add('tit-repite-pestana');
+        }
+      });
+    });
+  }
+  if(document.readyState!=='loading')ordenar(); else document.addEventListener('DOMContentLoaded',ordenar,{once:true});
+  window.addEventListener('load',function(){ordenar();setTimeout(ordenar,1500);},{once:true});
 })();
 </script>
 
