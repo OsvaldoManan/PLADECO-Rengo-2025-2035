@@ -8094,7 +8094,9 @@ html body #main-content#main-content p.macro-divider-desc{ max-width:var(--ancho
       <h2 class="cf-titulo" id="nvH">Novedades del portal</h2>
       <p class="nv-bajada">Lo último que se agregó, para qué sirve y cuándo. Cada título lleva a su sección.</p>
       <ul class="nv-lista">
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Catálogo de datos abiertos: de 2 a 11 conjuntos</a><p class="nv-obj">Descargar y citar los datos de cada módulo nuevo, con su fuente y cobertura.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Más temas del Censo 2024</a><p class="nv-obj">Comparar a Rengo con la región y el país en hogares, cuidados, vivienda, trabajo y viajes diarios.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Rengo en las estadísticas del INE</a><p class="nv-obj">Seguir año a año los nacimientos y defunciones, las viviendas autorizadas y los vehículos con permiso.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Catálogo de datos abiertos: de 2 a 13 conjuntos</a><p class="nv-obj">Descargar y citar los datos de cada módulo nuevo, con su fuente y cobertura.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-10">10 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#territorios-prioritarios">¿Dónde invertir primero?</a><p class="nv-obj">Comparar la necesidad de cada manzana (Censo 2024) con la inversión pública por localidad. Propuesta técnica para discusión.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-10">10 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#ficha-comunal">El campo frente a la sequía</a><p class="nv-obj">Ver qué cultivos están más expuestos a la sequía, cómo se riega y qué programas de apoyo existen. Propuesta técnica para discusión.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-10">10 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#territorial-adv">Calor y personas mayores</a><p class="nv-obj">Ubicar dónde viven más personas mayores lejos de un centro de salud, para cuidarlas en las olas de calor. Propuesta técnica para discusión.</p></div></li>
@@ -10311,6 +10313,31 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
   <!-- Educación y Empleo -->
   <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Educaci&oacute;n, Empleo y Diversidad</h3>
   <div class="censo-mini-grid" id="censoEduEmp"></div>
+  <!-- cte-censo-temas · Lo que el Censo 2024 dice además de Rengo (usa las clases .mit-* del mapa de Brechas; lo propio va con prefijo cte-;
+       lógica en #cte-censo-temas-js; datos en censo2024-temas.json: tabulados comunales del INE y cálculo propio sobre microdatos del Censo 2024) -->
+  <div class="mit cte" id="cte-censo-temas" aria-labelledby="cte-tit">
+    <div class="mit-cab">
+      <h4 class="mit-tit" id="cte-tit">Lo que el Censo 2024 dice además de Rengo</h4>
+      <p class="mit-sub">Ocho temas que el Censo 2024 midió y que no están en los gráficos de arriba. Elige un tema y compara Rengo con la Región de O'Higgins y con el país.</p>
+    </div>
+    <div class="mit-ctl">
+      <div class="mit-fila">
+        <span class="mit-rot" id="cte-rot-tema">Tema</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="cte-rot-tema" id="cte-temas"></div>
+      </div>
+      <p class="cte-intro" id="cte-intro"></p>
+    </div>
+    <p class="mit-sr" id="cte-estado" role="status" aria-live="polite"></p>
+    <div class="mit-lectura" id="cte-lectura"></div>
+    <p class="cte-leyenda" id="cte-leyenda" hidden>
+      <span><i class="cte-c-r" aria-hidden="true"></i>Rengo</span>
+      <span><i class="cte-c-g" aria-hidden="true"></i>Región de O'Higgins</span>
+      <span><i class="cte-c-p" aria-hidden="true"></i>País</span>
+      <span class="cte-leyenda-txt">Cada fila compara los tres lugares. Bajo cada gráfico hay una tabla con las mismas cifras.</span>
+    </p>
+    <div class="cte-graficos" id="cte-graficos"><p class="mit-cargando">Cargando los datos del Censo 2024…</p></div>
+    <p class="mit-nota" id="cte-nota">Fuente: INE, Censo de Población y Vivienda 2024: tabulados comunales y microdatos de personas, hogares y viviendas (publicados en 2025, descargados el 12 de diciembre de 2026). Licencia CC BY-SA 4.0. Los totales de Rengo cuadran con los oficiales: 63.620 personas, 22.338 hogares y 25.124 viviendas particulares. Donde dice «cálculo propio sobre microdatos del Censo 2024, INE», la cifra no viene de una tabla publicada por el INE: se calculó sumando los registros anónimos de la comuna. Los porcentajes no cuentan a quienes no respondieron cada pregunta. La región son las 33 comunas de O'Higgins. Para proteger la identidad de las personas no se muestra ninguna cifra de Rengo con menos de 5 casos. El Censo 2024 no preguntó por el tiempo de viaje, el teletrabajo, el trabajo por plataformas ni el lugar de estudio.</p>
+  </div>
   <!-- c24-manzanas · Rengo por manzana: Censo 2024 (usa las clases .mit-* del mapa de Brechas; lógica en #c24-manzanas-js; datos en censo2024-manzanas.json) -->
   <div class="mit c24" id="c24-manzanas" aria-labelledby="c24-tit">
     <div class="mit-cab">
@@ -10440,6 +10467,45 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
     <p class="ded-slep" id="ded-slep">Educación pública: en el Directorio oficial 2026 los 27 establecimientos municipales de Rengo siguen administrados por el municipio (DAEM). Traspaso al SLEP Valle Cachapoal previsto por ley; fecha sujeta a confirmación.</p>
   </div>
 
+    <!-- ine-series · Rengo en las estadísticas del INE: nacimientos y defunciones, viviendas autorizadas y vehículos, con comparación regional y nacional.
+       Datos: ine-series-rengo.json (carga perezosa). Estilos propios en <style id="ine-series-css">; lógica en <script id="ine-series-js">. -->
+  <div class="mit ine" id="ine-series" aria-labelledby="ine-tit">
+    <div class="mit-cab">
+      <h4 class="mit-tit" id="ine-tit">Rengo en las estadísticas del INE</h4>
+      <p class="mit-sub">Además del Censo, el Instituto Nacional de Estadísticas publica cada año cifras por comuna. Aquí están las de Rengo: nacimientos y defunciones, viviendas nuevas autorizadas y vehículos con permiso de circulación.</p>
+    </div>
+
+    <div class="mit-ctl">
+      <div class="mit-fila">
+        <span class="mit-rot" id="ine-rot-tema">Tema</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="ine-rot-tema">
+          <button type="button" class="mit-chip" data-ine-tema="vitales" aria-pressed="true">Nacimientos y defunciones</button>
+          <button type="button" class="mit-chip" data-ine-tema="edificacion" aria-pressed="false">Viviendas autorizadas</button>
+          <button type="button" class="mit-chip" data-ine-tema="vehiculos" aria-pressed="false">Vehículos</button>
+        </div>
+      </div>
+      <div class="mit-fila">
+        <span class="mit-rot" id="ine-rot-ver">Ver</span>
+        <div class="mit-chips mit-desliza" role="group" aria-labelledby="ine-rot-ver">
+          <button type="button" class="mit-chip" data-ine-ver="rengo" aria-pressed="true">Cifras de Rengo</button>
+          <button type="button" class="mit-chip" data-ine-ver="tasa" aria-pressed="false">Comparar con la región y el país</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mit-lectura" id="ine-lectura" aria-live="polite"></div>
+
+    <div class="ine-bloque">
+      <h5 class="ine-h" id="ine-h">Nacimientos y defunciones de residentes de Rengo</h5>
+      <p class="ine-ayuda" id="ine-ayuda">Personas por año.</p>
+      <div class="ine-graf"><canvas id="ine-c" role="img" aria-labelledby="ine-h" aria-describedby="ine-res"></canvas><p class="mit-cargando ine-estado" id="ine-estado">Cargando los datos…</p></div>
+      <p class="mit-sr" id="ine-res"></p>
+      <details class="ine-tabla" id="ine-det"><summary>Ver los datos en una tabla</summary><div id="ine-t"></div></details>
+      <p class="mit-nota" id="ine-fuente">Fuente: Instituto Nacional de Estadísticas (INE), Anuario de estadísticas vitales, 2010-2023.</p>
+    </div>
+
+    <p class="mit-nota">Las encuestas del INE sobre empleo, ingresos y presupuestos familiares entregan resultados por región o país, no por comuna; por eso no aparecen aquí. Las tasas por 1.000 habitantes son cálculo propio sobre datos del INE, con la población estimada por el INE para cada año (Estimaciones y proyecciones de población 2002-2035, base Censo 2017). «Sin dato» significa que no hay una cifra publicada o comparable para ese año.</p>
+  </div>
   <!-- ═══ VULNERABILIDAD TERRITORIAL ═══ -->
   <div class="sec-header" style="margin-top:48px">
     <div class="badge badge--warn">Datos oficiales INE</div>
@@ -18223,6 +18289,387 @@ html body #main-content .dca-rotulo{margin:0;align-self:flex-start;padding:6px 1
     io.observe(raiz);
   } else cargar();
   document.addEventListener('pv:vista',function(){ if(mapa) setTimeout(function(){mapa.invalidateSize();},120); });
+})();
+</script>
+<style id="cte-censo-temas-css">
+/* cte-censo-temas · Lo que el Censo 2024 dice además de Rengo. Usa las clases .mit-* del mapa de Brechas; aquí solo lo propio */
+.cte [hidden]{display:none!important}
+.cte>*{min-width:0}
+.cte .mit-fila,.cte .mit-fila:first-child{grid-template-columns:86px minmax(0,1fr)}
+html body #main-content .cte .cte-intro{margin:0;font-size:13.5px;line-height:1.5;color:#26384f;max-width:100ch}
+html body #main-content .cte .cte-leyenda{margin:0;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:#3d4f66}
+.cte-leyenda span{display:inline-flex;align-items:center;gap:6px}
+.cte-leyenda i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.cte-leyenda .cte-leyenda-txt{color:#5b6b80}
+.cte-c-r{background:#13294a}
+.cte-c-g{background:#6a95c6}
+.cte-c-p{background:#aab6c5}
+.cte-graficos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cte-g{min-width:0;border:1px solid #D5DDE6;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.cte-g>*{min-width:0}
+html body #main-content .cte .cte-g-tit{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#13294a}
+html body #main-content .cte .cte-g-uni{margin:0;font-size:12.5px;line-height:1.45;color:#3d4f66}
+.cte-barras{display:flex;flex-direction:column;gap:9px}
+.cte-cat{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:4px 12px;align-items:center}
+.cte-cat-n{font-size:13px;line-height:1.3;color:#13294a;font-weight:500}
+.cte-cat-n small{display:block;font-size:11.5px;font-weight:400;color:#5b6b80}
+.cte-series{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cte-s{display:grid;grid-template-columns:46px minmax(0,1fr) 54px;gap:6px;align-items:center;font-size:11.5px;line-height:1.2;color:#3d4f66}
+.cte-s b{font-weight:600;color:#13294a;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cte-s.cte-s-r{font-weight:600;color:#13294a}
+.cte-pista{display:block;height:9px;background:#f1f3f6;border-radius:3px;overflow:hidden}
+.cte-pista i{display:block;height:100%;min-width:2px;border-radius:3px}
+.cte-s-r .cte-pista{height:12px}
+.cte-lista .cte-cat{grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+.cte-lista .cte-s{grid-template-columns:minmax(0,1fr) 122px;font-size:12.5px}
+.cte-lista .cte-s b small{font-weight:400;color:#5b6b80;font-size:11.5px}
+.cte-tabla{border:1px solid #D5DDE6;border-radius:10px;padding:6px 12px;background:#fbfcfd}
+.cte-tabla summary{cursor:pointer;font-size:13px;font-weight:600;min-height:32px;display:flex;align-items:center;color:#13294a}
+.cte-tabla summary:focus-visible{outline:3px solid #f0c64a;outline-offset:2px;border-radius:6px}
+.cte-tabla-env{overflow-x:auto;margin:6px 0 8px;max-width:100%}
+.cte-tabla-env:focus-visible{outline:3px solid #f0c64a;outline-offset:2px;border-radius:6px}
+.cte-tabla table{border-collapse:collapse;width:100%;font-size:12.5px}
+.cte-tabla th,.cte-tabla td{padding:5px 8px;border-bottom:1px solid #e4e8ee;text-align:left;vertical-align:top}
+.cte-tabla td:nth-child(n+2),.cte-tabla thead th:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cte-tabla tbody th{font-weight:500}
+html body #main-content .cte .cte-def{margin:0;font-size:12.5px;line-height:1.5;color:#26384f}
+html body #main-content .cte .cte-fuente{margin:0;font-size:12px;line-height:1.45;color:#5b6b80}
+html body #main-content .cte .cte-error{margin:0;grid-column:1/-1;padding:10px 12px;border-radius:8px;background:#FEF3C7;color:#7C2D12;font-size:14px;font-weight:600}
+.cte .mit-lectura b{font-variant-numeric:tabular-nums}
+@media(max-width:980px){.cte-graficos{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.cte .mit-fila,.cte .mit-fila:first-child{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .cte-g{padding:12px}
+  .cte-cat,.cte-lista .cte-cat{grid-template-columns:minmax(0,1fr);gap:3px}
+  .cte-lista .cte-s{grid-template-columns:minmax(0,1fr) 112px}
+}
+</style>
+<script id="cte-censo-temas-js">
+/* cte-censo-temas · Lo que el Censo 2024 dice además de Rengo (ver bloque HTML #cte-censo-temas).
+   - Datos: censo2024-temas.json (INE, Censo 2024: tabulados comunales y cálculo propio sobre microdatos; ver «fuentes» en el JSON).
+     Cada tema trae 3 cifras de lectura y 2 a 4 gráficos. Gráfico «cmp»: r, g, p = Rengo, Región de O'Higgins y país
+     (porcentaje, o promedio de hijos si un = «hijos»); n = casos de Rengo. Gráfico «lista»: n = personas, pc = % de la base.
+   - Carga perezosa: el JSON se pide cuando el módulo se acerca a la pantalla (IntersectionObserver) o al primer foco.
+   - Sin dependencias: las barras son HTML; cada gráfico lleva una tabla con las mismas cifras y un texto alternativo. */
+(function(){
+  'use strict';
+  var raiz=document.getElementById('cte-censo-temas'); if(!raiz) return;
+  var URL_DATOS='censo2024-temas.json', D=null, pedido=false, actual=null;
+  var $=function(s){return raiz.querySelector(s);};
+  var nf=function(v,d){return (+v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function val(g,v){return g.un==='hijos'?nf(v,2):nf(v,1)+'%';}
+  function unidad(g){return g.un==='hijos'?'promedio de hijas e hijos por mujer':'porcentaje';}
+  var SER=[['r','Rengo','cte-c-r','cte-s-r'],['g','Región','cte-c-g',''],['p','País','cte-c-p','']];
+
+  function barra(clase,ancho){
+    var p=el('span','cte-pista'), i=el('i',clase); i.style.width=Math.max(0,Math.min(100,ancho)).toFixed(1)+'%'; p.appendChild(i); return p;
+  }
+  function tabla(g){
+    var det=el('details','cte-tabla'), env=el('div','cte-tabla-env'), t=el('table'), cap=el('caption','mit-sr',g.t+'. '+g.u), th=el('thead'), tr=el('tr'), tb=el('tbody');
+    det.appendChild(el('summary',null,'Ver estas cifras en una tabla'));
+    var cols=g.tipo==='lista'?['Comuna','Personas','Porcentaje '+g.de]:['Categoría','Rengo: '+g.nt,'Rengo','Región de O\'Higgins','País'];
+    cols.forEach(function(c){var h=el('th',null,c);h.scope='col';tr.appendChild(h);});
+    th.appendChild(tr);
+    g.cats.forEach(function(c,i){
+      var f=el('tr'), h=el('th',null,c); h.scope='row'; f.appendChild(h);
+      if(g.tipo==='lista'){f.appendChild(el('td',null,nf(g.n[i],0)));f.appendChild(el('td',null,nf(g.pc[i],1)+'%'));}
+      else{f.appendChild(el('td',null,nf(g.n[i],0)));f.appendChild(el('td',null,val(g,g.r[i])));f.appendChild(el('td',null,val(g,g.g[i])));f.appendChild(el('td',null,val(g,g.p[i])));}
+      tb.appendChild(f);
+    });
+    t.appendChild(cap);t.appendChild(th);t.appendChild(tb);env.appendChild(t);env.tabIndex=0;env.setAttribute('role','region');env.setAttribute('aria-label','Tabla: '+g.t+'. Se puede desplazar hacia los lados.');det.appendChild(env);return det;
+  }
+  function alt(g){
+    if(g.tipo==='lista') return 'Gráfico de barras: '+g.t+'. '+g.cats.map(function(c,i){return c+', '+nf(g.n[i],0)+' personas';}).join('; ')+'.';
+    return 'Gráfico de barras: '+g.t+', '+unidad(g)+' en Rengo, la Región de O\'Higgins y el país. Rengo: '+g.cats.map(function(c,i){return c+', '+val(g,g.r[i]);}).join('; ')+'. La tabla que sigue trae la región y el país.';
+  }
+  function grafico(g){
+    var caja=el('div','cte-g'), tit=el('h5','cte-g-tit',g.t), idt='cte-t-'+g.id;
+    tit.id=idt; caja.setAttribute('role','group'); caja.setAttribute('aria-labelledby',idt);
+    caja.appendChild(tit); caja.appendChild(el('p','cte-g-uni',g.u));
+    var b=el('div','cte-barras'+(g.tipo==='lista'?' cte-lista':'')); b.setAttribute('role','img'); b.setAttribute('aria-label',alt(g));
+    var max=0;
+    if(g.tipo==='lista') g.n.forEach(function(v){if(v>max)max=v;});
+    else ['r','g','p'].forEach(function(k){g[k].forEach(function(v){if(v>max)max=v;});});
+    if(!(max>0)) max=1;
+    g.cats.forEach(function(c,i){
+      var fila=el('div','cte-cat'), nom=el('span','cte-cat-n',c), ser=el('div','cte-series');
+      if(g.tipo==='lista'){
+        var s=el('span','cte-s cte-s-r'), v=el('b',null,nf(g.n[i],0)+' '), pq=el('small',null,'· '+nf(g.pc[i],1)+'%');
+        v.appendChild(pq); s.appendChild(barra('cte-c-r',100*g.n[i]/max)); s.appendChild(v); ser.appendChild(s);
+      }else{
+        nom.appendChild(el('small',null,'Rengo: '+nf(g.n[i],0)+' '+g.nt));
+        SER.forEach(function(d){
+          var s=el('span','cte-s '+d[3]); s.appendChild(el('span',null,d[1])); s.appendChild(barra(d[2],100*g[d[0]][i]/max)); s.appendChild(el('b',null,val(g,g[d[0]][i]))); ser.appendChild(s);
+        });
+      }
+      fila.appendChild(nom); fila.appendChild(ser); b.appendChild(fila);
+    });
+    caja.appendChild(b); caja.appendChild(tabla(g));
+    var def=el('p','cte-def'), fu=el('strong',null,'Qué mide: '); def.appendChild(fu); def.appendChild(document.createTextNode(g.def)); caja.appendChild(def);
+    caja.appendChild(el('p','cte-fuente',g.f));
+    return caja;
+  }
+  function pinta(id){
+    var t=null; D.temas.forEach(function(x){if(x.id===id)t=x;}); if(!t) return; actual=id;
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-cte-tema]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cte-tema')===id?'true':'false');});
+    $('#cte-intro').textContent=t.intro;
+    var lec=$('#cte-lectura'); lec.textContent='';
+    t.cifras.forEach(function(c){var d=el('div');d.appendChild(el('b',null,c.v));d.appendChild(el('p',null,c.t));lec.appendChild(d);});
+    var cont=$('#cte-graficos'); cont.textContent='';
+    t.graficos.forEach(function(g){cont.appendChild(grafico(g));});
+    $('#cte-leyenda').hidden=false;
+    $('#cte-estado').textContent='Tema elegido: '+t.t+'. '+t.cifras.length+' cifras y '+t.graficos.length+' gráficos con su tabla.';
+  }
+  function arma(){
+    var chips=$('#cte-temas'); chips.textContent='';
+    D.temas.forEach(function(t){
+      var b=el('button','mit-chip',t.chip); b.type='button'; b.setAttribute('data-cte-tema',t.id); b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){pinta(t.id);}); chips.appendChild(b);
+    });
+    pinta(D.temas[0].id);
+  }
+  function falla(){
+    var cont=$('#cte-graficos'); cont.textContent='';
+    var p=el('p','cte-error','No se pudieron cargar los datos. Recarga la página.'); p.setAttribute('role','alert'); cont.appendChild(p);
+    pedido=false;
+  }
+  function cargar(){
+    if(pedido||D) return; pedido=true;
+    fetch(URL_DATOS).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
+      if(!j||!j.temas||!j.temas.length) throw new Error('sin temas');
+      D=j; arma();
+    }).catch(falla);
+  }
+  function vigilar(){
+    raiz.addEventListener('focusin',cargar);
+    if(!('IntersectionObserver' in window)){cargar();return;}
+    var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){io.disconnect();cargar();}},{rootMargin:'400px'});
+    io.observe(raiz);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',vigilar); else vigilar();
+})();
+</script>
+<style id="ine-series-css">
+/* ine-series · Rengo en las estadísticas del INE. Usa las clases .mit-* del portal; aquí solo lo propio. */
+.ine [hidden]{display:none!important}
+.ine .mit-fila{grid-template-columns:86px minmax(0,1fr)}
+.ine-bloque{display:flex;flex-direction:column;gap:8px;min-width:0}
+html body #main-content .ine-h{margin:0;font-size:16px;line-height:1.3;font-weight:700;color:#13294a}
+html body #main-content .ine-ayuda{margin:0;font-size:13px;line-height:1.45;color:#3d4f66}
+.ine-graf{position:relative;height:340px;min-width:0}
+.ine-graf canvas{display:block;width:100%!important;height:100%!important}
+.ine-graf .ine-estado{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff}
+.ine-error{color:#7C2D12!important;background:#FEF3C7!important;border-radius:10px}
+.ine-tabla{font-size:13px;color:#26384f;min-width:0}
+.ine-tabla summary{cursor:pointer;font-weight:600;color:#13294a;min-height:36px;display:inline-flex;align-items:center;border-radius:6px;padding:0 4px}
+.ine-tabla summary:focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
+.ine-tabla>div{overflow-x:auto;margin-top:6px;min-width:0}
+.ine-tabla>div:focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
+.ine-tabla table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.ine-tabla caption{text-align:left;font-size:12.5px;color:#5b6b80;padding-bottom:4px}
+.ine-tabla th,.ine-tabla td{padding:5px 8px;border-bottom:1px solid #e4e8ee;text-align:right;white-space:nowrap}
+.ine-tabla th:first-child,.ine-tabla td:first-child{text-align:left}
+.ine-tabla thead th{font-weight:600;color:#3d4f66;background:#f3f5f8;white-space:normal;vertical-align:bottom}
+.ine-tabla td.ine-sd{color:#5b6b80;font-style:italic}
+.ine .mit-lectura small{display:block;font-size:12px;line-height:1.4;color:#5b6b80;margin-top:4px}
+@media(max-width:600px){
+  .ine .mit-fila{grid-template-columns:1fr}
+  .ine-graf{height:300px}
+}
+</style>
+<script id="ine-series-js">
+/* ine-series · Rengo en las estadísticas del INE (ver comentario del bloque HTML #ine-series).
+   - Carga perezosa de ine-series-rengo.json al acercarse el módulo (IntersectionObserver) o al primer clic.
+   - Un gráfico (Chart.js global) que cambia con el tema y la vista; siempre con tabla y resumen de texto.
+   - Ninguna cifra se calcula aquí salvo diferencias simples entre años, rotuladas como cálculo propio. Los huecos se muestran como «sin dato». */
+(function(){
+  'use strict';
+  var raiz=document.getElementById('ine-series'); if(!raiz) return;
+  var D=null, cargando=false, graf=null, st={tema:'vitales',ver:'rengo'};
+  var FUENTE='ine-series-rengo.json';
+  var FF='Poppins, system-ui, sans-serif';
+  var COL={rengo:'#13294a',region:'#b07a12',pais:'#4f7fb8'};
+  var GEO={rengo:'Rengo',region:"Región de O'Higgins",pais:'País'};
+  var SD='sin dato';
+  var $=function(s){return raiz.querySelector(s);};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function nf(v,d){return (v==null)?SD:(+v).toLocaleString('es-CL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+  function ult(a){for(var i=a.length-1;i>=0;i--){if(a[i]!=null)return i;}return -1;}
+  function imax(a){var m=-1;a.forEach(function(v,i){if(v!=null&&(m<0||v>a[m]))m=i;});return m;}
+  function pobl(anio){var i=D.poblacion.anios.indexOf(anio);return i<0?null:D.poblacion.rengo[i];}
+
+  /* ── textos por tema ── */
+  var TEMA={
+    vitales:{
+      h:{rengo:'Nacimientos y defunciones de residentes de Rengo',tasa:'Nacimientos y defunciones por cada 1.000 habitantes'},
+      ayuda:{rengo:'Personas por año, según la comuna donde vivía la madre o la persona fallecida. Cifras definitivas.',
+             tasa:'Línea continua: nacimientos. Línea punteada: defunciones. Cálculo propio sobre datos del INE.'},
+      fuente:'Fuente: Instituto Nacional de Estadísticas (INE), Anuario de estadísticas vitales, cuadro 1.2.2-04, 2010-2023. Cifras definitivas por comuna de residencia; 2023 es el último año publicado por comuna. Las cifras provisionales de 2024 y 2025 solo existen para el país y las regiones. Los matrimonios se muestran hasta 2020: desde 2021 el INE publica personas que se casan, y no es comparable.'
+    },
+    edificacion:{
+      h:{rengo:'Viviendas nuevas autorizadas en Rengo',tasa:'Viviendas nuevas autorizadas por cada 1.000 habitantes'},
+      ayuda:{rengo:'Viviendas en permisos de edificación de obra nueva, por año. Un permiso autoriza a construir: no significa que la vivienda ya esté terminada.',
+             tasa:'Viviendas en permisos de obra nueva. Cálculo propio sobre datos del INE.'},
+      fuente:'Fuente: Instituto Nacional de Estadísticas (INE), Permisos de edificación, bases de datos anuales, 2016 y 2019-2024. La suma por comuna es cálculo propio sobre datos del INE; incluye regularizaciones de obra nueva y los sectores privado y público. 2017 y 2018 figuran sin dato porque esas bases están en un formato que no se pudo leer con seguridad. 2024 es el último año con base anual.'
+    },
+    vehiculos:{
+      h:{rengo:'Vehículos con permiso de circulación en Rengo',tasa:'Vehículos con permiso de circulación por cada 1.000 habitantes'},
+      ayuda:{rengo:'Permisos de circulación otorgados por la Municipalidad de Rengo, por tipo de vehículo. Cuenta dónde se pagó el permiso, no dónde vive el dueño.',
+             tasa:'Permisos otorgados en cada territorio. Cálculo propio sobre datos del INE.'},
+      fuente:'Fuente: Instituto Nacional de Estadísticas (INE), Permisos de vehículos en circulación, cuadros estadísticos anuales, 2008-2025. Automóviles incluye station wagon y todo terreno. Cuenta los permisos pagados en Rengo, no los vehículos de quienes viven en la comuna. El dato 2025 de Rengo es menor que el de 2024 mientras la región y el país suben; el INE no explica la baja, por lo que conviene leerlo con cautela. El total nacional no incluye Isla de Pascua.'
+    }
+  };
+
+  /* ── tabla accesible ── */
+  function tabla(cap,cab,filas){
+    var host=$('#ine-t'),t=el('table'),th=el('thead'),tr=el('tr'),tb=el('tbody');
+    t.appendChild(el('caption',null,cap));
+    cab.forEach(function(h){var x=el('th',null,h);x.scope='col';tr.appendChild(x);});th.appendChild(tr);t.appendChild(th);
+    filas.forEach(function(f){var r=el('tr');f.forEach(function(v,i){var x=el(i?'td':'th',null,v);if(!i)x.scope='row';else if(v===SD)x.className='ine-sd';r.appendChild(x);});tb.appendChild(r);});
+    t.appendChild(tb);host.textContent='';host.appendChild(t);
+    host.tabIndex=0;host.setAttribute('role','region');host.setAttribute('aria-label',cap);
+  }
+
+  /* ── gráfico ── */
+  function opciones(){
+    return {responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12,font:{family:FF,size:12},color:'#26384f'}},
+        tooltip:{titleFont:{family:FF},bodyFont:{family:FF},footerFont:{family:FF}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,color:'#3d4f66',font:{family:FF,size:12}}},
+        y:{beginAtZero:true,grid:{color:'#e4e8ee'},ticks:{color:'#3d4f66',font:{family:FF,size:12},callback:function(v){return nf(v,0);}}}}};
+  }
+  function linea(nombre,datos,color,punteada){
+    return {type:'line',label:nombre,data:datos,borderColor:color,backgroundColor:color,borderWidth:2.5,pointRadius:3,pointHoverRadius:6,tension:0,spanGaps:false,borderDash:punteada?[6,4]:[]};
+  }
+  function barra(nombre,datos,color){return {type:'bar',label:nombre,data:datos,backgroundColor:color,borderColor:'#fff',borderWidth:1,stack:'s'};}
+  function dibujar(tipo,etiquetas,series,o){
+    var cv=$('#ine-c'),p=$('#ine-estado');
+    if(graf){graf.destroy();graf=null;}
+    if(typeof Chart==='undefined'){
+      if(p){p.hidden=false;p.textContent='El gráfico no está disponible en este navegador. Los datos están en la tabla.';}
+      $('#ine-det').open=true;return;
+    }
+    if(p)p.hidden=true;
+    graf=new Chart(cv,{type:tipo,data:{labels:etiquetas,datasets:series},options:o});
+  }
+
+  /* ── vistas ── */
+  function vistaVitales(){
+    var T=D.vitales,A=T.anios,R=T.rengo,o=opciones(),i=ult(R.nacimientos);
+    if(st.ver==='rengo'){
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,0);}};
+      dibujar('line',A.map(String),[linea('Nacimientos',R.nacimientos,COL.rengo),linea('Defunciones',R.defunciones,'#b07a12')],o);
+      tabla('Rengo: nacimientos, defunciones y matrimonios por año. Cifras definitivas por comuna de residencia.',
+        ['Año','Nacimientos','Defunciones','Defunciones de menores de 1 año','Matrimonios','Población estimada'],
+        A.map(function(a,k){return [String(a),nf(R.nacimientos[k]),nf(R.defunciones[k]),nf(R.defunciones_menores_1[k]),nf(R.matrimonios[k]),nf(pobl(a))];}));
+      $('#ine-res').textContent='Gráfico de líneas. En '+A[0]+' hubo '+nf(R.nacimientos[0])+' nacimientos y '+nf(R.defunciones[0])+' defunciones; en '+A[i]+', '+nf(R.nacimientos[i])+' y '+nf(R.defunciones[i])+'. La tabla bajo el gráfico tiene todos los años.';
+    }else{
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,1)+' por 1.000 hab.';}};
+      var ds=[];
+      ['rengo','region','pais'].forEach(function(g){ds.push(linea(GEO[g]+', nacimientos',T[g].tasa_natalidad,COL[g]));});
+      ['rengo','region','pais'].forEach(function(g){ds.push(linea(GEO[g]+', defunciones',T[g].tasa_mortalidad,COL[g],true));});
+      dibujar('line',A.map(String),ds,o);
+      tabla('Nacimientos y defunciones por cada 1.000 habitantes. Cálculo propio sobre datos del INE.',
+        ['Año','Nacimientos, Rengo','Nacimientos, región','Nacimientos, país','Defunciones, Rengo','Defunciones, región','Defunciones, país'],
+        A.map(function(a,k){return [String(a),nf(T.rengo.tasa_natalidad[k],1),nf(T.region.tasa_natalidad[k],1),nf(T.pais.tasa_natalidad[k],1),nf(T.rengo.tasa_mortalidad[k],1),nf(T.region.tasa_mortalidad[k],1),nf(T.pais.tasa_mortalidad[k],1)];}));
+      $('#ine-res').textContent='Gráfico de líneas. En '+A[i]+' Rengo tuvo '+nf(R.tasa_natalidad[i],1)+' nacimientos por 1.000 habitantes (región '+nf(T.region.tasa_natalidad[i],1)+', país '+nf(T.pais.tasa_natalidad[i],1)+') y '+nf(R.tasa_mortalidad[i],1)+' defunciones por 1.000 (región '+nf(T.region.tasa_mortalidad[i],1)+', país '+nf(T.pais.tasa_mortalidad[i],1)+'). La tabla bajo el gráfico tiene todos los años.';
+    }
+    var m=imax(R.defunciones);
+    lectura([
+      [nf(R.nacimientos[i]),'nacimientos de residentes de Rengo en '+A[i]+'.','En '+A[0]+' fueron '+nf(R.nacimientos[0])+'.'],
+      [nf(R.defunciones[i]),'defunciones en '+A[i]+'.','El año más alto fue '+A[m]+', con '+nf(R.defunciones[m])+'.'],
+      [nf(R.tasa_natalidad[i],1),'nacimientos por 1.000 habitantes en '+A[i]+'.','Región: '+nf(T.region.tasa_natalidad[i],1)+'. País: '+nf(T.pais.tasa_natalidad[i],1)+'. Cálculo propio sobre datos del INE.']
+    ]);
+  }
+  function vistaEdificacion(){
+    var T=D.edificacion,A=T.anios,R=T.rengo,o=opciones(),i=ult(R.viviendas);
+    var et=A.map(function(a,k){return R.viviendas[k]==null?[String(a),SD]:String(a);});
+    if(st.ver==='rengo'){
+      o.scales.x.stacked=true;o.scales.y.stacked=true;o.scales.x.ticks.autoSkip=false;
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,0);},
+        footer:function(it){var k=it[0].dataIndex;return R.viviendas[k]==null?'Sin dato':'Total: '+nf(R.viviendas[k])+' viviendas';}};
+      dibujar('bar',et,[barra('Casas',R.casas,COL.rengo),barra('Departamentos',R.departamentos,'#6f9bd1')],o);
+      tabla('Rengo: viviendas nuevas autorizadas y superficie autorizada por año. Cálculo propio sobre datos del INE.',
+        ['Año','Viviendas nuevas','Casas','Departamentos','En zona urbana','En zona rural','Superficie de esas viviendas (m²)','Superficie total autorizada, con ampliaciones y otros usos (m²)'],
+        A.map(function(a,k){return [String(a),nf(R.viviendas[k]),nf(R.casas[k]),nf(R.departamentos[k]),nf(R.urbanas[k]),nf(R.rurales[k]),nf(R.sup_viviendas[k]),nf(R.sup_total[k])];}));
+    }else{
+      o.scales.x.ticks.autoSkip=false;
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,1)+' por 1.000 hab.';}};
+      dibujar('line',et,['rengo','region','pais'].map(function(g){return linea(GEO[g],T[g].tasa_viviendas,COL[g]);}),o);
+      tabla('Viviendas nuevas autorizadas: número y tasa por cada 1.000 habitantes. Cálculo propio sobre datos del INE.',
+        ['Año','Rengo, viviendas','Rengo, por 1.000 hab.','Región, viviendas','Región, por 1.000 hab.','País, viviendas','País, por 1.000 hab.'],
+        A.map(function(a,k){return [String(a),nf(T.rengo.viviendas[k]),nf(T.rengo.tasa_viviendas[k],1),nf(T.region.viviendas[k]),nf(T.region.tasa_viviendas[k],1),nf(T.pais.viviendas[k]),nf(T.pais.tasa_viviendas[k],1)];}));
+    }
+    var m=imax(R.viviendas);
+    $('#ine-res').textContent='Gráfico por año, de '+A[0]+' a '+A[i]+', sin dato para '+T.sin_dato.join(' y ')+'. En '+A[i]+' se autorizaron '+nf(R.viviendas[i])+' viviendas nuevas en Rengo, '+nf(R.tasa_viviendas[i],1)+' por cada 1.000 habitantes (región '+nf(T.region.tasa_viviendas[i],1)+', país '+nf(T.pais.tasa_viviendas[i],1)+'). La tabla bajo el gráfico tiene todos los años.';
+    lectura([
+      [nf(R.viviendas[i]),'viviendas nuevas autorizadas en Rengo en '+A[i]+'.',nf(R.casas[i])+' casas y '+nf(R.departamentos[i])+' departamentos.'],
+      [nf(R.viviendas[m]),'viviendas autorizadas en '+A[m]+', el año más alto de la serie.','Serie: '+A[0]+' y 2019-'+A[i]+'. Las cifras cambian mucho de un año a otro.'],
+      [nf(R.tasa_viviendas[i],1),'viviendas autorizadas por 1.000 habitantes en '+A[i]+'.','Región: '+nf(T.region.tasa_viviendas[i],1)+'. País: '+nf(T.pais.tasa_viviendas[i],1)+'. Cálculo propio sobre datos del INE.']
+    ]);
+  }
+  function vistaVehiculos(){
+    var T=D.vehiculos,A=T.anios,R=T.rengo,o=opciones(),i=ult(R.total),m=imax(R.total);
+    var TIPOS=[['autos','Automóviles','#13294a'],['camionetas','Camionetas','#4f7fb8'],['motos','Motos','#2a9d78'],['otros_part','Furgones y otros particulares','#b9c4d1'],['colectivo','Transporte colectivo','#b07a12'],['carga','Carga','#7a4f9a']];
+    if(st.ver==='rengo'){
+      o.scales.x.stacked=true;o.scales.y.stacked=true;
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,0);},footer:function(it){return 'Total: '+nf(R.total[it[0].dataIndex])+' vehículos';}};
+      dibujar('bar',A.map(String),TIPOS.map(function(t){return barra(t[1],R[t[0]],t[2]);}),o);
+      tabla('Rengo: vehículos con permiso de circulación por tipo y año.',
+        ['Año','Total'].concat(TIPOS.map(function(t){return t[1];}),['Motorizados','No motorizados']),
+        A.map(function(a,k){return [String(a),nf(R.total[k])].concat(TIPOS.map(function(t){return nf(R[t[0]][k]);}),[nf(R.motor[k]),nf(R.nomotor[k])]);}));
+    }else{
+      o.plugins.tooltip.callbacks={label:function(c){return c.dataset.label+': '+nf(c.raw,1)+' por 1.000 hab.';}};
+      dibujar('line',A.map(String),['rengo','region','pais'].map(function(g){return linea(GEO[g],T[g].tasa,COL[g]);}),o);
+      tabla('Vehículos con permiso de circulación: número y tasa por cada 1.000 habitantes. Cálculo propio sobre datos del INE.',
+        ['Año','Rengo, vehículos','Rengo, por 1.000 hab.','Región, vehículos','Región, por 1.000 hab.','País, vehículos','País, por 1.000 hab.'],
+        A.map(function(a,k){return [String(a),nf(T.rengo.total[k]),nf(T.rengo.tasa[k],1),nf(T.region.total[k]),nf(T.region.tasa[k],1),nf(T.pais.total[k]),nf(T.pais.tasa[k],1)];}));
+    }
+    $('#ine-res').textContent='Gráfico por año, de '+A[0]+' a '+A[i]+'. Rengo pasó de '+nf(R.total[0])+' vehículos con permiso en '+A[0]+' a '+nf(R.total[m])+' en '+A[m]+' y '+nf(R.total[i])+' en '+A[i]+'. En '+A[i]+' son '+nf(R.tasa[i],1)+' por cada 1.000 habitantes (región '+nf(T.region.tasa[i],1)+', país '+nf(T.pais.tasa[i],1)+'). La tabla bajo el gráfico tiene todos los años.';
+    var dif=R.total[i]-R.total[i-1];
+    lectura([
+      [nf(R.total[i]),'vehículos con permiso de circulación sacado en Rengo en '+A[i]+'.',nf(R.autos[i])+' son automóviles y '+nf(R.camionetas[i])+' camionetas.'],
+      [(dif>0?'+':'−')+nf(Math.abs(dif)),'respecto de '+A[i-1]+', cuando fueron '+nf(R.total[i-1])+'.','Diferencia: cálculo propio sobre datos del INE. El año más alto fue '+A[m]+'.'],
+      [nf(R.tasa[i],1),'vehículos por 1.000 habitantes en '+A[i]+'.','Región: '+nf(T.region.tasa[i],1)+'. País: '+nf(T.pais.tasa[i],1)+'. Cálculo propio sobre datos del INE.']
+    ]);
+  }
+  function lectura(c){
+    var h=$('#ine-lectura');h.textContent='';
+    c.forEach(function(x){var d=el('div');d.appendChild(el('b',null,x[0]));d.appendChild(el('p',null,x[1]));if(x[2])d.appendChild(el('small',null,x[2]));h.appendChild(d);});
+  }
+
+  function pintar(){
+    if(!D) return;
+    var t=TEMA[st.tema];
+    $('#ine-h').textContent=t.h[st.ver];
+    $('#ine-ayuda').textContent=t.ayuda[st.ver];
+    $('#ine-fuente').textContent=t.fuente;
+    ({vitales:vistaVitales,edificacion:vistaEdificacion,vehiculos:vistaVehiculos})[st.tema]();
+  }
+  function error(){
+    var p=$('#ine-estado');
+    if(p){p.hidden=false;p.textContent='No se pudieron cargar los datos. Recarga la página.';p.classList.add('ine-error');p.setAttribute('role','alert');}
+  }
+  function cargar(){
+    if(D||cargando) return; cargando=true;
+    fetch(FUENTE).then(function(r){if(!r.ok) throw new Error(r.status);return r.json();})
+      .then(function(j){D=j;pintar();})
+      .catch(function(){cargando=false;error();});
+  }
+
+  raiz.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.mit-chip'):null; if(!b||!raiz.contains(b)) return;
+    var k=b.hasAttribute('data-ine-tema')?'tema':(b.hasAttribute('data-ine-ver')?'ver':null); if(!k) return;
+    st[k]=b.getAttribute('data-ine-'+k);
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-ine-'+k+']'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    if(D) pintar(); else cargar();
+  });
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting;})){io.disconnect();cargar();}},{rootMargin:'400px 0px'});
+    io.observe(raiz);
+  }else{cargar();}
 })();
 </script>
 
