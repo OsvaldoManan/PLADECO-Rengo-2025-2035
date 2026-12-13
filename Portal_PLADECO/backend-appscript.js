@@ -24,6 +24,14 @@
 // ══════════════════════════════════════
 var TIMEZONE = 'America/Santiago';
 
+// v45.440 · seguridad · todo texto que llega de internet se recorta y se neutraliza antes de escribirlo en la hoja:
+// un valor que empieza con = + - @ se guardaría como FÓRMULA; se le antepone un apóstrofo.
+var MAX_CUERPO = 4000; // caracteres máximos aceptados por solicitud
+function textoSeguro(v, max) {
+  var t = String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').substring(0, max || 150);
+  return /^[=+\-@]/.test(t) ? "'" + t : t;
+}
+
 // ══════════════════════════════════════
 // HANDLER GET — Leer datos
 // ══════════════════════════════════════
@@ -55,10 +63,18 @@ function doPost(e) {
   lock.waitLock(10000);
 
   try {
+    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > MAX_CUERPO) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'solicitud no válida' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
     var data = JSON.parse(e.postData.contents);
     var result = { ok: true };
 
-    if (data.action === 'vote') {
+    // v45.440 · solo se acepta un eje entero de 0 a 5; cualquier otro valor se descarta sin escribir
+    var eje = (typeof data.eje === 'number' || /^[0-5]$/.test(String(data.eje))) ? Number(data.eje) : NaN;
+    var ejeOk = eje === Math.floor(eje) && eje >= 0 && eje <= 5;
+    if (data.action === 'vote' && !ejeOk) { result.ok = false; result.error = 'eje no válido'; }
+    if (data.action === 'vote' && ejeOk) {
       var sheet = getOrCreateSheet('Votos', ['Timestamp', 'Fecha', 'Hora', 'EjeIndex', 'EjeName']);
       var ejeNames = ['Social y Salud', 'Económico', 'Educación', 'Urbano y M.A.', 'Seguridad', 'Gestión Municipal'];
       var now = new Date();
@@ -66,8 +82,8 @@ function doPost(e) {
         now,
         Utilities.formatDate(now, TIMEZONE, 'dd/MM/yyyy'),
         Utilities.formatDate(now, TIMEZONE, 'HH:mm:ss'),
-        data.eje,
-        ejeNames[data.eje] || 'Desconocido'
+        eje,
+        ejeNames[eje] || 'Desconocido'
       ]);
       result.votes = getVoteCounts();
     }
@@ -79,9 +95,9 @@ function doPost(e) {
         now,
         Utilities.formatDate(now, TIMEZONE, 'dd/MM/yyyy'),
         Utilities.formatDate(now, TIMEZONE, 'HH:mm:ss'),
-        data.page || '/',
-        data.referrer || '',
-        (data.ua || '').substring(0, 150)
+        textoSeguro(data.page || '/', 200),
+        textoSeguro(data.referrer || '', 300),
+        textoSeguro(data.ua || '', 150)
       ]);
       result.visits = getVisitStats();
     }
