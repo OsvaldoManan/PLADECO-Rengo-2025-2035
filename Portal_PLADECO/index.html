@@ -8006,13 +8006,14 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#inversion-subdere">Mapa de proyectos según su estado</a><p class="nv-obj">Ver dónde están los proyectos de la cartera SUBDERE y en qué estado va cada uno. Ubicación aproximada.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Cifras del Censo 2024 corregidas</a><p class="nv-obj">Igualar con el INE las cifras de pueblos originarios, nacionalidades, hacinamiento y discapacidad.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Más temas del Censo 2024</a><p class="nv-obj">Comparar a Rengo con la región y el país en hogares, cuidados, vivienda, trabajo y viajes diarios.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Rengo en las estadísticas del INE</a><p class="nv-obj">Seguir año a año los nacimientos y defunciones, las viviendas autorizadas y los vehículos con permiso.</p></div></li>
     </ul>
     <details class="nv-mas">
-      <summary>Ver las 13 novedades anteriores</summary>
+      <summary>Ver las 14 novedades anteriores</summary>
       <ul class="nv-lista">
+        <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#censo">Rengo en las estadísticas del INE</a><p class="nv-obj">Seguir año a año los nacimientos y defunciones, las viviendas autorizadas y los vehículos con permiso.</p></div></li>
         <li class="nv-item"><time class="nv-fecha" datetime="2026-12-12">12 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Catálogo de datos abiertos: de 2 a 13 conjuntos</a><p class="nv-obj">Descargar y citar los datos de cada módulo nuevo, con su fuente y cobertura.</p></div></li>
         <li class="nv-item"><time class="nv-fecha" datetime="2026-12-10">10 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#territorios-prioritarios">¿Dónde invertir primero?</a><p class="nv-obj">Comparar la necesidad de cada manzana (Censo 2024) con la inversión pública por localidad. Propuesta técnica para discusión.</p></div></li>
         <li class="nv-item"><time class="nv-fecha" datetime="2026-12-10">10 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#ficha-comunal">El campo frente a la sequía</a><p class="nv-obj">Ver qué cultivos están más expuestos a la sequía, cómo se riega y qué programas de apoyo existen. Propuesta técnica para discusión.</p></div></li>
@@ -22312,6 +22313,36 @@ body.dark #inversion-subdere .is-lectura{background:rgba(229,115,115,.07)}
 #inversion-subdere .is-lectura li::before{content:'';position:absolute;left:1px;top:6px;width:8px;height:8px;border-radius:50%;background:#990000}
 body.dark #inversion-subdere .is-lectura li::before{background:#e57373}
 #inversion-subdere .is-lectura strong{color:var(--text)}
+/* ── v45.429 · [mapa-proyectos-estado] · mapa de proyectos SUBDERE según su estado ── */
+.is-geo{margin:28px 0 6px}
+.is-geo-tit{font-size:15px;font-weight:700;margin:0 0 3px;color:var(--text)}
+.is-geo-baj{font-size:12.5px;line-height:1.5;color:var(--text2);margin:0 0 10px;max-width:86ch}
+.is-geo-ley{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.is-geo-chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.is-geo-chip i,.is-geo-sin li i,.is-geo-pop-est i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(15,23,42,.25)}
+.is-geo-chip span{font-weight:500;color:var(--text2)}
+.is-geo-chip[aria-pressed="true"]{border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+.is-geo-chip:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.is-geo-ley-nota{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.is-geo-mix{width:16px;height:16px;border-radius:50%;border:3px solid #334155;background:#fff;display:inline-block}
+.is-geo-mapa{position:relative;z-index:0;height:520px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--card)}
+.is-geo-carga{margin:0;padding:48px 16px;text-align:center;font-size:13px;color:var(--text2)}
+.is-geo-num span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;border:4px solid #334155;color:#0f172a;font-size:12px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.is-geo-pop{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.4;color:#0f172a;padding:2px 0}
+.is-geo-pop+.is-geo-pop{margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0}
+.is-geo-pop b{font-size:13px}
+.is-geo-pop-est{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.is-geo-pop-ubi{color:#475569}
+.is-geo-cuenta{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+.is-geo-sin{margin:8px 0 0}
+.is-geo-sin>summary{cursor:pointer;display:inline-block;font-size:12.5px;font-weight:600;color:var(--text);padding:7px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card)}
+.is-geo-sin>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.is-geo-sin ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:6px 18px}
+.is-geo-sin li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.45;color:var(--text2);margin:0;max-width:none}
+.is-geo-sin li b{color:var(--text);font-weight:600}
+.is-geo-nota{font-size:12px;line-height:1.5;color:var(--text2);margin:10px 0 0;max-width:96ch}
+@media(max-width:700px){.is-geo-mapa{height:420px}}
+@media print{.is-geo-mapa{display:none}}
 /* ── v45.265 · Cambio 3 · placeholder "georreferenciación de proyectos · en construcción" (global, reutilizable en SUBDERE y BIP) ── */
 .proj-geo-soon{display:flex;gap:14px;align-items:center;border:1px dashed var(--border);border-radius:14px;padding:20px 22px;margin:22px 0 4px;background:rgba(180,83,9,.05)}
 body.dark .proj-geo-soon{background:rgba(180,83,9,.10)}
@@ -22467,7 +22498,7 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
     /* layout fijo (KPIs + lectura + embudo + charts + análisis + tabla filtrable) */
     CONT.innerHTML=''+
     '<div class="is-datecard"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-calendar"></use></svg>'+
-      '<div><strong>Datos al 13 de junio de 2026.</strong> Cartera de '+P.length+' iniciativas extraída del Portal Ciudadano de Inversión Local de la SUBDERE (plataforma actualizada al 12-06-2026). Publicada en virtud de la transparencia activa (Ley N° 20.285); descargable en CSV, Excel y PDF. Próximamente se incorporará la georreferenciación de los proyectos.</div></div>'+
+      '<div><strong>Datos al 13 de junio de 2026.</strong> Cartera de '+P.length+' iniciativas extraída del Portal Ciudadano de Inversión Local de la SUBDERE (plataforma actualizada al 12-06-2026). Publicada en virtud de la transparencia activa (Ley N° 20.285); descargable en CSV, Excel y PDF. Incluye un mapa de los proyectos según su estado, con ubicación aproximada.</div></div>'+
     '<div class="sv-kpis" role="group" aria-label="Cifras de inversión SUBDERE">'+
       '<div class="sv-kpi"><div class="sv-kpi-num" style="color:#1F3864">'+P.length+'</div><div class="sv-kpi-lbl">Proyectos registrados</div></div>'+
       '<div class="sv-kpi"><div class="sv-kpi-num" style="color:var(--success-txt,#15803d)">'+fmtM(montoTot)+'</div><div class="sv-kpi-lbl">Monto total de la cartera</div></div>'+
@@ -22479,7 +22510,7 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
       '<ul>'+
         '<li><strong>Capacidad de ejecución comprobada.</strong> '+termina+' de los '+P.length+' proyectos están cerrados ('+pctCerr+'%), por '+fmtM(montoTot)+' gestionados ante la SUBDERE: una trayectoria sostenida de inversión, no un esfuerzo aislado.</li>'+
         '<li><strong>Cartera viva y alineada al Plan.</strong> '+enCiclo+' proyectos siguen en el ciclo de evaluación del SNI, y los '+n25+' iniciados desde 2025 se concentran en el '+ejeTopHtml+': el vínculo directo entre lo que el municipio postula y las prioridades del PLADECO 2025-2035.</li>'+
-        '<li><strong>Transparencia activa.</strong> La cartera completa es pública, filtrable y descargable (CSV · Excel · PDF), conforme a la Ley N° 20.285; la georreferenciación está en preparación.</li>'+
+        '<li><strong>Transparencia activa.</strong> La cartera completa es pública, filtrable y descargable (CSV · Excel · PDF), conforme a la Ley N° 20.285; el mapa muestra, según su estado, los proyectos que nombran un lugar.</li>'+
       '</ul>'+
     '</div>'+
     '<h3 style="font-size:15px;font-weight:700;margin:18px 0 3px">Línea de tiempo del ciclo de evaluación SUBDERE</h3>'+
@@ -22523,11 +22554,21 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
       '<span class="is-count" id="isCount" role="status" aria-live="polite"></span>'+
     '</div>'+
     '<div class="is-wrap"><table class="is-tabla" id="isTabla"><thead><tr><th>Proyecto</th><th>Código BIP</th><th>Programa</th><th>Tipología</th><th>Estado</th><th>Año</th><th>Monto</th><th>Eje PLADECO</th></tr></thead><tbody id="isBody"></tbody></table></div>'+
-    /* Cambio 3 · Suspendido temporalmente — georreferenciación en mejora (reactivar: reemplazar este placeholder por el mapa de proyectos) */
-    '<div class="proj-geo-soon" role="note"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-warning"></use></svg><div><h3>Mapa de proyectos georreferenciados · Próximamente</h3><p>La ubicación geográfica de cada iniciativa se incorporará próximamente en este espacio.</p></div></div>';
+    /* v45.429 · [mapa-proyectos-estado] · el espacio «Próximamente» pasa a ser el mapa de proyectos según su estado.
+       Las ubicaciones NO vienen de la SUBDERE: se obtuvieron del lugar que nombra cada proyecto (subdere-geo.json). */
+    '<div class="is-geo" id="isGeo">'+
+      '<h3 class="is-geo-tit">Mapa de proyectos según su estado</h3>'+
+      '<div class="is-geo-baj">Cada punto es un proyecto y su color indica el estado. El mapa sigue los filtros de la tabla. La ubicación es aproximada: sale del lugar que nombra cada proyecto.</div>'+
+      '<div class="is-geo-ley" id="isGeoLey" role="group" aria-label="Estados de los proyectos en el mapa"></div>'+
+      '<div class="is-geo-mapa" id="isGeoMapa"><p class="is-geo-carga">Cargando el mapa…</p></div>'+
+      '<p class="is-geo-cuenta" id="isGeoCount" role="status" aria-live="polite"></p>'+
+      '<details class="is-geo-sin" id="isGeoSin" hidden><summary></summary><ul></ul></details>'+
+      '<div class="is-geo-nota" id="isGeoNota"></div>'+
+    '</div>';
     buildCharts(P, anios, progs);
     bind(P);
     apply(P);
+    geoInit(P);
   }
 
   function filtered(P){
@@ -22561,6 +22602,101 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
         '<td data-l="Eje PLADECO"><span class="is-eje-tag">'+(p.eje?('E'+p.eje+' · '+esc(EJES[p.eje])):'—')+'</span></td></tr>';
     }).join('');
     var c=document.getElementById('isCount'); if(c) c.textContent=L.length+' de '+P.length+' proyectos';
+    geoPintar(L,P);
+  }
+  /* ═══ v45.429 · [mapa-proyectos-estado] · MAPA DE PROYECTOS SEGÚN SU ESTADO ═══
+     subdere-geo.json trae, por id de proyecto, uno o más puntos {lat,lon,prec,ref,fuente} y la lista sin_ubicacion
+     con su motivo. Un proyecto sin punto NO se dibuja: se lista bajo el mapa. Nada se estima aquí. */
+  var GEO=null, GEO_SIN={}, GEO_META=null, geoEstado=0, geoMapa=null, geoCapa=null, geoSel=null, geoTodo=null;
+  var GEO_PREC={tramo:'tramo de calle',calle:'calle',lugar:'recinto o lugar',villa:'villa o población',localidad:'localidad'};
+  function geoInit(P){
+    geoTodo=P;
+    var cont=document.getElementById('isGeo'); if(!cont) return;
+    function cargar(){
+      if(geoEstado) { if(geoMapa){ try{geoMapa.invalidateSize();}catch(e){} } else if(GEO){ geoPintar(geoSel||P,P); } return; }
+      geoEstado=1;
+      fetch('subdere-geo.json').then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(d){
+        GEO={}; (d.proyectos||[]).forEach(function(x){ GEO[x.id]=(x.puntos||[]).filter(function(q){return isFinite(q.lat)&&isFinite(q.lon);}); });
+        (d.sin_ubicacion||[]).forEach(function(x){ GEO_SIN[x.id]=x.motivo||''; });
+        GEO_META=d; geoEstado=2; geoPintar(geoSel||P,P);
+      }).catch(function(){
+        geoEstado=0; var m=document.getElementById('isGeoMapa');
+        if(m) m.innerHTML='<p class="is-geo-carga">No se pudieron cargar las ubicaciones. Recarga la página.</p>';
+      });
+    }
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})) cargar(); },{rootMargin:'300px'}).observe(cont);
+    } else { cargar(); }
+  }
+  function geoPintar(sel,P){
+    geoSel=sel;
+    if(!GEO||typeof window.L==='undefined') return;
+    var LF=window.L, el=document.getElementById('isGeoMapa'); if(!el) return;
+    if(!geoMapa){
+      if(!el.offsetWidth) return;
+      el.textContent='';
+      geoMapa=LF.map(el,{zoomControl:true,scrollWheelZoom:false}); geoMapa.__plMovido=true;
+      LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).addTo(geoMapa);
+    }
+    if(geoCapa){ geoMapa.removeLayer(geoCapa); }
+    geoCapa=LF.layerGroup();
+    var grupos={}, orden=[], nUb=0, sinU=[];
+    sel.forEach(function(p){
+      var pts=GEO[p.id];
+      if(!pts||!pts.length){ sinU.push(p); return; }
+      nUb++;
+      pts.forEach(function(pt){
+        var k=(+pt.lat).toFixed(5)+','+(+pt.lon).toFixed(5);
+        if(!grupos[k]){ grupos[k]={ll:[+pt.lat,+pt.lon],it:[]}; orden.push(k); }
+        grupos[k].it.push({p:p,pt:pt});
+      });
+    });
+    var lim=[];
+    orden.forEach(function(k){
+      var g=grupos[k], est={}; g.it.forEach(function(x){est[x.p._k]=1;});
+      var uno=Object.keys(est).length===1, col=uno?EST_META[g.it[0].p._k][1]:'#334155', mk;
+      if(g.it.length===1){
+        mk=LF.circleMarker(g.ll,{radius:8,color:'#ffffff',weight:2,fillColor:col,fillOpacity:.95});
+      } else {
+        mk=LF.marker(g.ll,{keyboard:true,title:g.it.length+' proyectos en este lugar',icon:LF.divIcon({className:'is-geo-num',html:'<span style="border-color:'+col+'">'+g.it.length+'</span>',iconSize:[28,28],iconAnchor:[14,14]})});
+      }
+      mk.bindPopup(g.it.map(function(x){ var m=EST_META[x.p._k];
+        return '<div class="is-geo-pop"><b>'+esc(x.p.nombre||'(sin nombre)')+'</b>'+
+          '<span class="is-geo-pop-est"><i style="background:'+m[1]+'"></i>'+esc(m[0])+'</span>'+
+          '<span>'+esc(x.p.programa||'—')+' · '+esc(x.p.anio||'—')+' · '+fmtM(x.p.monto)+'</span>'+
+          '<span class="is-geo-pop-ubi">Ubicación aproximada: '+esc(GEO_PREC[x.pt.prec]||x.pt.prec||'referencia')+(x.pt.ref?' · '+esc(x.pt.ref):'')+'</span></div>';
+      }).join(''),{maxWidth:300,maxHeight:260});
+      mk.addTo(geoCapa); lim.push(g.ll);
+    });
+    geoCapa.addTo(geoMapa);
+    if(lim.length){ geoMapa.fitBounds(lim,{padding:[34,34],maxZoom:16}); } else { geoMapa.setView([-34.41,-70.86],12); }
+    /* leyenda = estados presentes en la cartera, con cuántos proyectos tienen ubicación */
+    var tot={}, ub={};
+    P.forEach(function(p){ tot[p._k]=(tot[p._k]||0)+1; if(GEO[p.id]&&GEO[p.id].length) ub[p._k]=(ub[p._k]||0)+1; });
+    var ley=document.getElementById('isGeoLey');
+    if(ley){
+      ley.innerHTML=PIPE_ORDER.concat(['otro']).filter(function(k){return tot[k];}).map(function(k){ var m=EST_META[k];
+        return '<button type="button" class="is-geo-chip" data-est="'+k+'" aria-pressed="'+(fEstado===k?'true':'false')+'"><i style="background:'+m[1]+'"></i>'+esc(m[0])+' <span>'+(ub[k]||0)+' de '+tot[k]+'</span></button>';
+      }).join('')+'<span class="is-geo-ley-nota"><i class="is-geo-mix"></i>Número: varios proyectos en el mismo lugar</span>';
+      if(!ley.__on){ ley.__on=true; ley.addEventListener('click',function(e){
+        var b=e.target.closest&&e.target.closest('.is-geo-chip'); if(!b) return;
+        var k=b.getAttribute('data-est'), ch=SEC.querySelector('.is-chip[data-est="'+(fEstado===k?'':k)+'"]'); if(ch) ch.click();
+      }); }
+    }
+    var cu=document.getElementById('isGeoCount');
+    if(cu) cu.textContent='En el mapa: '+nUb+' de '+sel.length+(sel.length===1?' proyecto':' proyectos')+' de la selección.'+(sinU.length?' '+sinU.length+(sinU.length===1?' no tiene':' no tienen')+' ubicación.':'');
+    var det=document.getElementById('isGeoSin');
+    if(det){
+      det.hidden=!sinU.length;
+      det.querySelector('summary').textContent='Ver '+(sinU.length===1?'el proyecto':'los '+sinU.length+' proyectos')+' sin ubicación en el mapa';
+      det.querySelector('ul').innerHTML=sinU.map(function(p){ var m=EST_META[p._k];
+        return '<li><i style="background:'+m[1]+'"></i><span><b>'+esc(p.nombre||'(sin nombre)')+'</b> · '+esc(m[0])+(GEO_SIN[p.id]?' · '+esc(GEO_SIN[p.id]):'')+'</span></li>'; }).join('');
+    }
+    var nota=document.getElementById('isGeoNota');
+    if(nota&&!nota.textContent){
+      var nt=0; P.forEach(function(p){ if(GEO[p.id]&&GEO[p.id].length) nt++; });
+      nota.textContent=nt+' de '+P.length+' proyectos nombran un lugar que se pudo ubicar. Las ubicaciones no vienen de la SUBDERE: se obtuvieron del lugar que nombra cada proyecto, buscado en OpenStreetMap (© colaboradores de OpenStreetMap, licencia ODbL). Son una referencia por validar con SECPLAC.';
+    }
   }
   function bind(P){
     function setEstado(k){
