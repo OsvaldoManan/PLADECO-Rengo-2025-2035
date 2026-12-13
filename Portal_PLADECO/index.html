@@ -8016,13 +8016,14 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#poblacion/hoy">Los mapas, ahora con detalle por sector y localidad</a><p class="nv-obj">Comparar sectores y localidades bajo los mapas del Censo 2024, la vulnerabilidad y el calor.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#bienestar/sectores">Bienestar territorial sector por sector</a><p class="nv-obj">Comparar los 11 sectores de Rengo en cada indicador de la matriz y ver el detalle de sus localidades.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#bienestar/fuente">Bienestar territorial: fuente y cómo citar</a><p class="nv-obj">Saber quién hizo la matriz de la UAI, qué mide, de qué año son sus datos y cómo citarla en APA 7.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#clima">Cada diagnóstico en su propia sección</a><p class="nv-obj">Entrar directo al clima, el campo, los colegios, las compras del municipio, las elecciones y el mapa del bienestar por manzana.</p></div></li>
     </ul>
     <details class="nv-mas">
-      <summary>Ver las 21 novedades anteriores</summary>
+      <summary>Ver las 22 novedades anteriores</summary>
       <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#clima">Cada diagnóstico en su propia sección</a><p class="nv-obj">Entrar directo al clima, el campo, los colegios, las compras del municipio, las elecciones y el mapa del bienestar por manzana.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Datos abiertos ordenados por tipo de diagnóstico</a><p class="nv-obj">Encontrar cada conjunto de datos en su diagnóstico (social, territorial, económico, climático o institucional) y en su área.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Datos del clima para descargar</a><p class="nv-obj">Bajar en CSV la temperatura, la lluvia, el sol, los incendios y las emergencias climáticas de Rengo, cada tipo por separado.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#clima/diagnostico">Diagnóstico del clima de Rengo</a><p class="nv-obj">Ver cómo han cambiado el calor, la lluvia y el sol desde 1981, y qué emergencias climáticas ha vivido la comuna.</p></div></li>
@@ -55995,6 +55996,201 @@ html body #main-content .mbs .mbs-aviso{font-size:13px!important;line-height:1.5
   }
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.disconnect();cargar();}});},{rootMargin:'300px'});io.observe(raiz);}
   else cargar();
+})();
+</script>
+<style id="pl-desglose-css">
+/* v45.438 · [desglose-territorial] · bloque de desglose dentro de un mapa; reutiliza las clases .mbs-* de la MBHT */
+.mbs-en{border-top:1px solid #D5DDE6;padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+html body #main-content .mbs-en .mbs-en-tit{font-size:20px!important;line-height:1.25!important;font-weight:700;color:#13294a;margin:0}
+html body #main-content .mbs-en .mbs-en-sub{font-size:14px!important;line-height:1.5!important;color:#3d4f66;margin:0;max-width:78ch}
+.mbs-en .mbs-alto,.mbs-en .mbs-bajo{color:#2f5a86}
+.mbs-en .mbs-f{border-top:0;padding-top:0}
+html body #main-content .mbs .mbs-t{overflow:visible!important}
+html body #main-content .mbs-en .mbs-nota{font-size:12.5px!important;line-height:1.55!important;color:#5b6b80;margin:0;max-width:110ch}
+</style>
+<script id="pl-desglose-js">
+/* v45.438 · [desglose-territorial] · componente común: lleva a cada mapa con datos por manzana el mismo nivel de detalle
+   que la pestaña «Por sector» de la MBHT: comparación de los sectores, ficha del sector elegido y sus lugares de nivel inferior.
+   No calcula nada por sí mismo: cada mapa le entrega sus agregados con la MISMA regla que usa su ficha de lugar
+   (suma de polígonos en el Censo 2024, promedio ponderado por población en el estudio de vulnerabilidad, conteos en calor).
+   Posición = lugar entre los sectores con dato, de mayor a menor valor; no dice si el valor es bueno o malo. */
+window.PLDesglose=function(host,cfg){
+  var st={g:cfg.grupos[0][0],sel:cfg.sel||cfg.items[0].id}, N=cfg.items.length, POS={}, POR={};
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function oculto(x){var s=el('span',null,x);s.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';return s;}
+  cfg.items.forEach(function(it){POR[it.id]=it;});
+  var TODAS=[];cfg.grupos.forEach(function(g){g[2].forEach(function(k){if(TODAS.indexOf(k)<0)TODAS.push(k);});});
+  var CON={};
+  TODAS.forEach(function(k){POS[k]={};var vs=cfg.items.map(function(it){return [it.id,cfg.valor(k,it.agg)];}).filter(function(x){return typeof x[1]==='number'&&isFinite(x[1]);});
+    CON[k]=vs.length;vs.forEach(function(x){var p=1;vs.forEach(function(y){if(y[1]>x[1])p++;});POS[k][x[0]]=p;});});
+  function marca(k,id){var p=POS[k][id],n=CON[k];if(p==null||n<7)return 0;return p<=3?1:p>=n-2?-1:0;}
+  function grupo(){return cfg.grupos.filter(function(g){return g[0]===st.g;})[0];}
+  host.className='mbs mbs-en';host.textContent='';
+  host.appendChild(el('h5','mbs-en-tit',cfg.tit));host.appendChild(el('p','mbs-en-sub',cfg.sub));
+  var ctl=el('div','mit-ctl'),fila=el('div','mit-fila'),rot=el('span','mit-rot',cfg.chipRot||'Tema'),chips=el('div','mit-chips mit-desliza');
+  chips.setAttribute('role','group');chips.setAttribute('aria-label',cfg.chipRot||'Tema');fila.appendChild(rot);fila.appendChild(chips);ctl.appendChild(fila);host.appendChild(ctl);
+  var comp=el('div','mbs-desliza'+(N>14?' mbs-largo':''));comp.tabIndex=0;comp.setAttribute('role','region');comp.setAttribute('aria-label','Comparación de '+cfg.nivel.pl);host.appendChild(comp);
+  var ley=el('p','mbs-ley');var a=el('span','mbs-m mbs-alto','▲');ley.appendChild(a);ley.appendChild(document.createTextNode(' entre los 3 valores más altos · '));
+  var b=el('span','mbs-m mbs-bajo','▼');ley.appendChild(b);ley.appendChild(document.createTextNode(' entre los 3 más bajos. Más alto no siempre es mejor: depende de la variable.'+(cfg.ley?' '+cfg.ley:'')));host.appendChild(ley);
+  var ficha=el('div');ficha.setAttribute('aria-live','polite');host.appendChild(ficha);
+  if(cfg.nota)host.appendChild(el('p','mbs-nota',cfg.nota));
+  function pintarChips(){chips.textContent='';cfg.grupos.forEach(function(g){var c=el('button','mit-chip',g[1]);c.type='button';c.setAttribute('data-pld-g',g[0]);c.setAttribute('aria-pressed',String(st.g===g[0]));chips.appendChild(c);});}
+  function celda(k,agg,id){var d=el('td');d.appendChild(document.createTextNode(cfg.celda(k,agg)));
+    if(id!=null){var m=marca(k,id);if(m){var s=el('span','mbs-m '+(m>0?'mbs-alto':'mbs-bajo'),m>0?'▲':'▼');s.setAttribute('aria-hidden','true');d.appendChild(s);d.appendChild(oculto(m>0?' (entre los 3 más altos)':' (entre los 3 más bajos)'));}}
+    return d;}
+  function cabecera(t,primera,K){var th=el('thead'),tr=el('tr');[primera].concat(cfg.cols0.map(function(c){return c[0];})).forEach(function(n){var h=el('th',null,n);h.scope='col';tr.appendChild(h);});
+    K.forEach(function(k){var h=el('th',null,cfg.info[k].corto||cfg.info[k].n);h.scope='col';h.title=cfg.info[k].n;tr.appendChild(h);});th.appendChild(tr);t.appendChild(th);}
+  function pintarComp(){
+    var G=grupo(),K=G[2],k0=K[0];comp.textContent='';var t=el('table','mbs-t');var cap=el('caption',null,cfg.nivel.Pl+' ordenados por '+cfg.info[k0].n+', de mayor a menor');cap.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)';t.appendChild(cap);
+    cabecera(t,cfg.nivel.Uno,K);var tb=el('tbody');
+    var orden=cfg.items.slice().sort(function(x,y){var a=cfg.valor(k0,x.agg),b=cfg.valor(k0,y.agg);a=typeof a==='number'?a:-Infinity;b=typeof b==='number'?b:-Infinity;return b-a||x.nom.localeCompare(y.nom,'es');});
+    orden.forEach(function(it){var r=el('tr',st.sel===it.id?'mbs-on':null),td=el('td');var bt=el('button','mbs-sec',it.nom);bt.type='button';bt.setAttribute('data-pld-sel',it.id);bt.setAttribute('aria-pressed',String(st.sel===it.id));td.appendChild(bt);r.appendChild(td);
+      cfg.cols0.forEach(function(c){r.appendChild(el('td',null,c[1](it.agg)));});K.forEach(function(k){r.appendChild(celda(k,it.agg,it.id));});tb.appendChild(r);});
+    var rc=el('tr','mbs-com');rc.appendChild(el('td',null,cfg.com.nom));cfg.cols0.forEach(function(c){rc.appendChild(el('td',null,c[1](cfg.com.agg)));});K.forEach(function(k){rc.appendChild(celda(k,cfg.com.agg,null));});tb.appendChild(rc);
+    t.appendChild(tb);comp.appendChild(t);
+  }
+  function pintarFicha(){
+    var it=POR[st.sel];ficha.textContent='';var caja=el('div','mbs-f');
+    caja.appendChild(el('h6','mbs-f-tit',it.nom));
+    var sub=cfg.subFicha?cfg.subFicha(it):null;if(sub)caja.appendChild(el('p','mbs-f-sub',sub));
+    var av=cfg.aviso?cfg.aviso(it):null;if(av)caja.appendChild(el('p','mbs-aviso',av));
+    var kp=el('div','mbs-kpis');cfg.kpis(it).forEach(function(x){var k=el('div','mbs-kpi');k.appendChild(el('div','mbs-kpi-v',x[0]));k.appendChild(el('div','mbs-kpi-r',x[1]));kp.appendChild(k);});caja.appendChild(kp);
+    caja.appendChild(el('div','mbs-h',cfg.fichaTit||'Todas sus variables, frente a la comuna'));
+    var dg=el('div','mbs-dims'),vistas={};
+    cfg.grupos.forEach(function(G){var ks=G[2].filter(function(k){return !vistas[k];});if(!ks.length)return;ks.forEach(function(k){vistas[k]=1;});
+      var card=el('div','mbs-dim');if(cfg.color&&cfg.color[G[0]])card.style.setProperty('--dc',cfg.color[G[0]]);card.appendChild(el('div','mbs-dim-n',G[1]));var ul=el('ul','mbs-inds');
+      ks.forEach(function(k){var li=el('li');li.appendChild(el('span',null,cfg.info[k].n));li.appendChild(el('span','mbs-iv',cfg.texto(k,it.agg)));
+        var txt='Comuna: '+cfg.texto(k,cfg.com.agg);if(POS[k][it.id]!=null)txt+=' · lugar '+POS[k][it.id]+' de '+CON[k]+', de mayor a menor';li.appendChild(el('span','mbs-ic',txt));ul.appendChild(li);});
+      card.appendChild(ul);dg.appendChild(card);});
+    caja.appendChild(dg);
+    if(it.hijos&&it.hijos.length){
+      caja.appendChild(el('div','mbs-h',cfg.hijosTit(it)));var K=grupo()[2];
+      var w=el('div','mbs-desliza'+(it.hijos.length>14?' mbs-largo':''));w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label',cfg.hijosTit(it));
+      var t=el('table','mbs-t');cabecera(t,cfg.hijosNom,K);var tb=el('tbody');
+      it.hijos.forEach(function(h){var r=el('tr');r.appendChild(el('td',null,h.nom));cfg.cols0.forEach(function(c){r.appendChild(el('td',null,c[1](h.agg)));});K.forEach(function(k){r.appendChild(celda(k,h.agg,null));});tb.appendChild(r);});
+      t.appendChild(tb);w.appendChild(t);caja.appendChild(w);
+      caja.appendChild(el('p','mbs-nota','La tabla muestra las variables del tema elegido arriba ('+grupo()[1]+'). Cambia de tema para ver las demás.'));
+    }
+    ficha.appendChild(caja);
+  }
+  host.addEventListener('click',function(e){
+    var g=e.target.closest('[data-pld-g]');if(g){st.g=g.getAttribute('data-pld-g');pintarChips();pintarComp();pintarFicha();var n=host.querySelector('[data-pld-g="'+st.g+'"]');if(n)n.focus();return;}
+    var s=e.target.closest('[data-pld-sel]');if(s){st.sel=s.getAttribute('data-pld-sel');pintarComp();pintarFicha();var m=Array.prototype.filter.call(host.querySelectorAll('[data-pld-sel]'),function(x){return x.getAttribute('data-pld-sel')===st.sel;})[0];if(m)m.focus();}
+  });
+  pintarChips();pintarComp();pintarFicha();
+};
+/* monta el bloque dentro del módulo del mapa (antes de su última nota de fuente) y carga los datos cuando se acerca a la vista */
+window.PLDesglose.montar=function(idRaiz,urls,armar){
+  var raiz=document.getElementById(idRaiz);if(!raiz)return;
+  var host=document.createElement('div');host.id=idRaiz+'-desglose';
+  var notas=Array.prototype.filter.call(raiz.children,function(c){return c.classList&&c.classList.contains('mit-nota');}),ult=notas[notas.length-1];
+  if(ult)raiz.insertBefore(host,ult);else raiz.appendChild(host);
+  var pedido=false;
+  function cargar(){if(pedido)return;pedido=true;
+    Promise.all(urls.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}))
+    .then(function(js){window.PLDesglose(host,armar.apply(null,js));})
+    .catch(function(){pedido=false;host.className='mbs mbs-en';host.textContent='';var p=document.createElement('p');p.className='mit-cargando';p.textContent='No se pudo cargar el desglose por sector. ';var b=document.createElement('button');b.className='mit-chip';b.type='button';b.textContent='Reintentar';b.addEventListener('click',cargar);p.appendChild(b);host.appendChild(p);});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.disconnect();cargar();}});},{rootMargin:'400px'});io.observe(host);}else cargar();
+};
+(function(){
+  var nf=function(v,d){return (+v).toLocaleString('es-CL',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});};
+  var IND='Localidad indeterminada (INE)';
+  function agrupar(lista,clave){var g={},o=[];lista.forEach(function(x){var k=clave(x);if(!(k in g)){g[k]=[];o.push(k);}g[k].push(x);});return o.map(function(k){return [k,g[k]];});}
+
+  /* ── 1 · Censo 2024 por manzana: misma regla que la ficha de lugar de c24-manzanas (suma de polígonos) ── */
+  window.PLDesglose.montar('c24-manzanas',['censo2024-manzanas.json'],function(D){
+    var I={per:0,n013:1,n60:2,mig:3,hog:4,vp:5,esc:6,p18:7,ocu:8,pet:9,hac:10,vpmp:11,int:12,agua:13};
+    var info={per:{n:'Personas',f:'n'},den:{n:'Densidad de población (personas por ha)',corto:'Personas por ha',f:'d'},p013:{n:'Niñas y niños de 0 a 13 años',corto:'0 a 13 años',f:'p'},p60:{n:'Personas de 60 años o más',corto:'60 años o más',f:'p'},pmig:{n:'Inmigrantes internacionales',corto:'Inmigrantes',f:'p'},
+      hog:{n:'Hogares',f:'n'},vp:{n:'Viviendas particulares',corto:'Viviendas',f:'n'},phac:{n:'Viviendas hacinadas',corto:'Hacinamiento',f:'p'},pint:{n:'Hogares con internet',corto:'Con internet',f:'p'},pagua:{n:'Viviendas con agua de red pública',corto:'Agua de red',f:'p'},
+      esc:{n:'Años de escolaridad (18 años o más)',corto:'Escolaridad (años)',f:'a'},pocu:{n:'Personas ocupadas (15 años o más)',corto:'Ocupados',f:'p'}};
+    function calc(k,a){if(!a||!a.v)return null;var v=a.v,pc=function(n,d){return d>0?100*n/d:null;};
+      switch(k){case 'per':return v[I.per];case 'den':return a.ha>0&&a.pp!=null?a.pp/a.ha:null;case 'p013':return pc(v[I.n013],v[I.per]);case 'p60':return pc(v[I.n60],v[I.per]);
+        case 'pmig':return v[I.mig]===-1?'R':pc(v[I.mig],v[I.per]);case 'hog':return v[I.hog];case 'vp':return v[I.vp];case 'esc':return v[I.esc]===-1?'R':(v[I.per]>0?v[I.esc]:null);
+        case 'pocu':return pc(v[I.ocu],v[I.pet]);case 'phac':return pc(v[I.hac],v[I.vpmp]);case 'pint':return pc(v[I.int],v[I.hog]);case 'pagua':return pc(v[I.agua],v[I.vpmp]);}return null;}
+    function sumar(fs){var s=null,ha=0,pp=0,mres=0,ew=0,ep=0;
+      fs.forEach(function(f){var p=f.properties;ha+=p.ha;if(!p.v)return;if(!s)s=p.v.map(function(){return 0;});
+        p.v.forEach(function(x,j){if(j===I.esc)return;if(j===I.mig&&x===-1){mres++;return;}s[j]+=x;});
+        pp+=p.v[I.per];if(p.v[I.esc]!=null&&p.v[I.esc]!==-1&&p.v[I.p18]>0){ew+=p.v[I.esc]*p.v[I.p18];ep+=p.v[I.p18];}});
+      if(s)s[I.esc]=ep?Math.round(10*ew/ep)/10:null;return {v:s,ha:ha,pp:s?pp:null,mres:mres,n:fs.length};}
+    function valor(k,a){var x=calc(k,a);if(k==='pmig'&&a&&a.mres)return null;return typeof x==='number'?x:null;}
+    function texto(k,a){var x=calc(k,a);if(x==='R')return 'dato reservado';if(x==null)return 'sin dato';var f=info[k].f,t=f==='n'?nf(x,0):f==='d'?nf(x,x<10?1:0):f==='a'?nf(x,1)+' años':nf(x,1)+'%';
+      if(k==='pmig'&&a.mres){if(!a.v[I.mig])return 'dato reservado';return 'al menos '+t;}return t;}
+    function celda(k,a){return texto(k,a).replace(' años','');}
+    var F=D.features,Z=D.zonas.comuna,com={v:Z.v,ha:Z.ha,pp:Z.per_pol,mres:Z.mig_res,n:F.length},pol=sumar(F);
+    var items=agrupar(F,function(f){return f.properties.d;}).sort(function(a,b){return a[0]-b[0];}).map(function(g){
+      var hijos=agrupar(g[1],function(f){return f.properties.loc||'Indeterminada';}).map(function(h){return {nom:h[0]==='Indeterminada'?IND:h[0],agg:sumar(h[1])};}).sort(function(a,b){return (b.agg.pp||0)-(a.agg.pp||0)||a.nom.localeCompare(b.nom,'es');});
+      return {id:String(g[0]),nom:'D'+('0'+g[0]).slice(-2)+' · '+(D.distritos[g[0]]||g[0]),agg:sumar(g[1]),hijos:hijos};});
+    return {tit:'El Censo 2024 sector por sector',sub:'Los 11 distritos censales de Rengo comparados en cada variable del mapa. Elige un sector para ver su ficha y sus localidades.',
+      chipRot:'Tema',grupos:[['pob','Población',['per','den','p013','p60','pmig']],['hog','Hogares y viviendas',['hog','vp','phac','pint','pagua']],['edu','Educación y trabajo',['esc','pocu']]],
+      info:info,items:items,com:{nom:'Toda la comuna (cifra del INE)',agg:com},valor:valor,texto:texto,celda:celda,sel:'4',
+      cols0:[['Polígonos',function(a){return nf(a.n,0);}]],nivel:{Uno:'Sector',pl:'los 11 sectores',Pl:'Sectores'},
+      color:{pob:'#2f63a0',hog:'#2f63a0',edu:'#2f63a0'},
+      subFicha:function(it){var p=it.agg.pp||0;return 'Viven '+nf(p,0)+' personas: el '+nf(100*p/pol.pp,1)+'% de las '+nf(pol.pp,0)+' que el Censo 2024 ubica en alguna manzana o entidad de Rengo.';},
+      kpis:function(it){var a=it.agg;return [[texto('per',a),'personas'],[texto('hog',a),'hogares'],[texto('vp',a),'viviendas particulares'],[nf(it.hijos.length,0),it.hijos.length===1?'localidad':'localidades']];},
+      hijosTit:function(){return 'Las localidades de este sector';},hijosNom:'Localidad',
+      nota:'Cálculo propio sobre la base por manzana y entidad del Censo 2024 (INE): cada sector y cada localidad es la suma de sus polígonos. La comuna tiene '+nf(Z.v[I.per],0)+' personas; '+nf(Z.v[I.per]-pol.pp,0)+' no están asignadas a ningún polígono y por eso no aparecen en los sectores. Si el INE reservó el dato de inmigrantes en algún polígono, el porcentaje se muestra como mínimo («al menos») y no entra en el orden.'};
+  });
+
+  /* ── 2 · Vulnerabilidad por manzana: misma regla que su ficha de lugar (promedio ponderado por población) ── */
+  window.PLDesglose.montar('mapa-manzanas',['brechas-manzanas.json'],function(D){
+    var DIM=[['icp','Índice compuesto y dimensiones'],['ivsh','Habitacional'],['iddc','Cuidados'],['ibdt','Brecha digital'],['ivft','Funcional'],['icht','Capital humano'],['ipsb','Servicios básicos']];
+    var VAR={icp:[['icp','Índice compuesto (ICP)','i'],['ivsh','Índice habitacional','i'],['iddc','Índice de cuidados','i'],['ibdt','Índice de brecha digital','i'],['ivft','Índice funcional','i'],['icht','Déficit de capital humano','i'],['ipsb','Índice de servicios básicos','i']],
+      ivsh:[['ivsh'],['hac','Viviendas hacinadas','p'],['mat','Materialidad precaria','p'],['san','Sin saneamiento básico completo','p'],['def_','Déficit habitacional cuantitativo','p']],
+      iddc:[['iddc'],['p60','Personas de 60 años y más','p'],['p05','Niñas y niños de 0 a 5 años','p'],['rdep','Razón de dependencia','n'],['hcui','Hogares con menores o personas de 60+','p']],
+      ibdt:[['ibdt'],['sint','Hogares sin internet','p'],['scomp','Sin computador ni tablet','p'],['scel','Sin teléfono móvil','p']],
+      ivft:[['ivft'],['disc','Personas con discapacidad','p'],['ifd','Intensidad de dificultades','n'],['cfun','Carga funcional','n']],
+      icht:[['icht'],['esc','Escolaridad promedio (18+)','a'],['alf','Alfabetismo','p'],['plab','Participación laboral','p'],['acal','Ocupados de alta calificación','p']],
+      ipsb:[['ipsb'],['sagua','Sin agua de red pública','p'],['salc','Sin alcantarillado formal','p'],['comb','Combustible contaminante','p'],['bas','Eliminación informal de la basura','p']]};
+    var CORTO={icp:'ICP',ivsh:'Habitacional',iddc:'Cuidados',ibdt:'Brecha digital',ivft:'Funcional',icht:'Capital humano',ipsb:'Servicios básicos'};
+    var info={};Object.keys(VAR).forEach(function(d){VAR[d].forEach(function(v){if(v[1])info[v[0]]={n:v[1],f:v[2],corto:CORTO[v[0]]};});});
+    function val(p,k){var v=(k in p)?p[k]:p.c[k];return v==null?0:v;}
+    function agg(fs){var a={n:fs.length,pob:0,fs:fs,_:{}};fs.forEach(function(f){a.pob+=f.properties.pob;});return a;}
+    function valor(k,a){if(!(k in a._)){var s=0,w=0;a.fs.forEach(function(f){var p=f.properties;s+=val(p,k)*p.pob;w+=p.pob;});a._[k]=w?s/w:null;}return a._[k];}
+    function texto(k,a){var v=valor(k,a);if(v==null)return 'sin dato';var f=info[k].f;return f==='p'?nf(v*100,0)+'%':f==='a'?nf(v,1)+' años':f==='n'?nf(v,2):nf(v,3);}
+    var F=D.features;
+    var items=agrupar(F,function(f){return f.properties.loc||'Indeterminada';}).map(function(g){
+      var hijos=agrupar(g[1],function(f){return f.properties.ent||'Indeterminada';}).map(function(h){return {nom:h[0]==='Indeterminada'?'Entidad indeterminada (INE)':h[0],agg:agg(h[1])};}).sort(function(a,b){return b.agg.pob-a.agg.pob||a.nom.localeCompare(b.nom,'es');});
+      return {id:g[0],nom:g[0]==='Indeterminada'?IND:g[0],agg:agg(g[1]),hijos:hijos};}).sort(function(a,b){return b.agg.pob-a.agg.pob;});
+    var com=agg(F);
+    return {tit:'La vulnerabilidad localidad por localidad',sub:'Las '+items.length+' localidades censales de Rengo comparadas en el índice compuesto, sus seis dimensiones y cada componente. Elige una localidad para ver su ficha y sus entidades.',
+      chipRot:'Dimensión',grupos:DIM.map(function(d){return [d[0],d[1],VAR[d[0]].map(function(v){return v[0];})];}),
+      info:info,items:items,com:{nom:'Toda la comuna',agg:com},valor:valor,texto:texto,celda:function(k,a){return texto(k,a).replace(' años','');},sel:items[0].id,
+      cols0:[['Unidades',function(a){return nf(a.n,0);}],['Personas',function(a){return nf(a.pob,0);}]],nivel:{Uno:'Localidad',pl:'las localidades',Pl:'Localidades'},
+      color:{icp:'#c0352a',ivsh:'#c0352a',iddc:'#c0352a',ibdt:'#c0352a',ivft:'#c0352a',icht:'#c0352a',ipsb:'#c0352a'},
+      subFicha:function(it){return 'Su índice compuesto es '+texto('icp',it.agg)+'; el de la comuna es '+texto('icp',com)+'. Un índice más alto indica más vulnerabilidad.';},
+      aviso:function(it){return it.agg.pob<100?'Esta localidad tiene '+nf(it.agg.pob,0)+' personas en el estudio: con tan pocas, sus porcentajes cambian mucho con cada hogar.':null;},
+      kpis:function(it){return [[nf(it.agg.pob,0),'personas'],[nf(it.agg.n,0),it.agg.n===1?'unidad censal':'unidades censales'],[nf(it.hijos.length,0),it.hijos.length===1?'entidad censal':'entidades censales'],[nf(100*it.agg.pob/com.pob,1)+'%','de las personas del estudio']];},
+      hijosTit:function(){return 'Las entidades de esta localidad';},hijosNom:'Entidad',
+      ley:'En este estudio un índice más alto es más vulnerabilidad; en escolaridad, alfabetismo, participación laboral y alta calificación, más es mejor.',
+      nota:'Cálculo propio sobre el estudio de vulnerabilidad multidimensional del PLADECO (Censo 2024, INE). Cada localidad y entidad es el promedio de sus unidades ponderado por población, igual que en la ficha de lugar del mapa. El estudio no trae el distrito censal de cada unidad, por eso aquí el desglose es por localidad y entidad.'};
+  });
+
+  /* ── 3 · Calor y personas mayores: conteos con los umbrales iniciales del mapa ── */
+  window.PLDesglose.montar('dca-calor',['censo2024-manzanas.json','calor-mayores.json'],function(C,D){
+    var UD=D.umbrales.dist_def,UP=D.umbrales.per_def,U=[];
+    C.features.forEach(function(f){var p=f.properties,r=D.pol[p.id];if(!r||!p.v)return;U.push({d:p.d,loc:p.loc||'Indeterminada',per:p.v[0],n60:p.v[2],dist:r[0],h60:r[2]});});
+    var km=nf(UD/1000,1)+' km';
+    var info={n60:{n:'Personas de 60 años o más',corto:'60 años o más',f:'n'},p60:{n:'Porcentaje de personas de 60 años o más',corto:'% de 60 o más',f:'p'},h60:{n:'Hogares formados solo por personas de 60 o más',corto:'Hogares solo de 60+',f:'n'},
+      n60l:{n:'Personas de 60 o más a '+km+' o más de la salud pública',corto:'60+ a '+km+' o más',f:'n'},p60l:{n:'Porcentaje de las personas de 60 o más que vive a '+km+' o más',corto:'% de 60+ lejos',f:'p'},
+      pu:{n:'Zonas a priorizar (manzanas o sectores)',corto:'Zonas a priorizar',f:'n'},pn60:{n:'Personas de 60 o más en zonas a priorizar',corto:'60+ en esas zonas',f:'n'}};
+    function agg(us){var a={n:us.length,per:0,n60:0,h60:0,n60l:0,pu:0,pn60:0};us.forEach(function(u){a.per+=u.per;a.n60+=u.n60;a.h60+=u.h60||0;if(u.dist>=UD)a.n60l+=u.n60;if(u.n60>=UP&&u.dist>=UD){a.pu++;a.pn60+=u.n60;}});
+      a.p60=a.per?100*a.n60/a.per:null;a.p60l=a.n60?100*a.n60l/a.n60:null;return a;}
+    function valor(k,a){return a[k];}
+    function texto(k,a){var v=a[k];if(v==null)return 'sin dato';return info[k].f==='p'?nf(v,1)+'%':nf(v,0);}
+    var items=agrupar(U,function(u){return u.d;}).sort(function(a,b){return a[0]-b[0];}).map(function(g){
+      var hijos=agrupar(g[1],function(u){return u.loc;}).map(function(h){return {nom:h[0]==='Indeterminada'?IND:h[0],agg:agg(h[1])};}).sort(function(a,b){return b.agg.n60-a.agg.n60||a.nom.localeCompare(b.nom,'es');});
+      return {id:String(g[0]),nom:'D'+('0'+g[0]).slice(-2)+' · '+(C.distritos[g[0]]||g[0]),agg:agg(g[1]),hijos:hijos};});
+    var com=agg(U);
+    return {tit:'Personas mayores y lejanía, sector por sector',sub:'Los 11 distritos censales de Rengo: cuántas personas de 60 años o más viven en cada uno, cuántas quedan lejos de la salud pública y dónde están las zonas a priorizar.',
+      chipRot:'Tema',grupos:[['may','Personas mayores',['n60','p60','h60']],['lej','Lejanía de la salud',['n60l','p60l']],['pri','Zonas a priorizar',['pu','pn60']]],
+      info:info,items:items,com:{nom:'Toda la comuna',agg:com},valor:valor,texto:texto,celda:texto,sel:'4',
+      cols0:[['Polígonos',function(a){return nf(a.n,0);}],['Personas',function(a){return nf(a.per,0);}]],nivel:{Uno:'Sector',pl:'los 11 sectores',Pl:'Sectores'},
+      color:{may:'#2f63a0',lej:'#c0352a',pri:'#a3221a'},
+      subFicha:function(it){var a=it.agg;return 'Viven '+nf(a.n60,0)+' personas de 60 años o más; '+nf(a.n60l,0)+' de ellas a '+km+' o más, en línea recta, del establecimiento público de salud más cercano de Rengo.';},
+      kpis:function(it){var a=it.agg;return [[nf(a.n60,0),'personas de 60 años o más'],[texto('p60',a),'de las personas del sector'],[nf(a.n60l,0),'de ellas a '+km+' o más de la salud pública'],[nf(a.pu,0),a.pu===1?'zona a priorizar':'zonas a priorizar']];},
+      hijosTit:function(){return 'Las localidades de este sector';},hijosNom:'Localidad',
+      nota:'Cálculo propio con los umbrales iniciales del mapa: «lejos» es '+km+' o más en línea recta y «muchas» es '+nf(UP,0)+' personas de 60 años o más en la manzana o sector. Si cambias los umbrales en el mapa, esta tabla no cambia. Datos: INE, Censo 2024; MINSAL-DEIS, establecimientos de salud.'};
+  });
 })();
 </script>
 <style id="c24-manzanas-css">
