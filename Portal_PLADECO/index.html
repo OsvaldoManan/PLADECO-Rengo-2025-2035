@@ -7390,6 +7390,15 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
 .hero-cifras b{font-size:42px;font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .hero-cifras li.hc-grande b{font-size:52px;color:#c5e37a}
 .hero-cifras span{font-size:14px;line-height:1.35;color:rgba(255,255,255,.88)}
+/* v45.430 · [cifras-interactivas] · cada cifra es un enlace: la celda completa responde al cursor, al toque y al teclado */
+.hero-cifras li:has(>.hc-link){padding:0!important}
+.hero-cifras .hc-link{display:flex;flex-direction:column;gap:6px;padding:18px 20px;height:100%;color:#fff;text-decoration:none;transition:background-color .15s ease}
+.hero-cifras .hc-link em{font-style:normal;font-size:12.5px;font-weight:600;line-height:1.3;color:#c5e37a;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;margin-top:2px}
+.hero-cifras .hc-link:hover,.hero-cifras .hc-link:focus-visible{background:rgba(255,255,255,.12)}
+.hero-cifras .hc-link:hover em,.hero-cifras .hc-link:focus-visible em{text-decoration-thickness:2px}
+.hero-cifras .hc-link:active{background:rgba(255,255,255,.18)}
+.hero-cifras .hc-link:focus-visible{outline:2px solid #c5e37a;outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.hero-cifras .hc-link{transition:none}}
 </style>
 <header class="topnav" id="topnav">
   <!-- v45.380 · [visual-logos] · Propuesta D (Claude Design): escudo municipal y logo PLADECO juntos, separados por un
@@ -7925,10 +7934,11 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
              6 decisiones del plan (9). Los KPI quedan fuera: el portal dice 10 en 26 lugares y 16 en otros 2. -->
         <aside class="hero-cifras" aria-labelledby="heroCifrasTit">
           <p class="hero-cifras-tit" id="heroCifrasTit">El plan en cifras</p>
+          <!-- v45.430 · [cifras-interactivas] · pedido del usuario (12-12-2026): cada cifra es un enlace a su sección. -->
           <ul>
-            <li class="hc-grande"><b>225</b><span>acciones priorizadas</span></li>
-            <li><b>6</b><span>ejes estrat&eacute;gicos</span></li>
-            <li><b>6</b><span>decisiones del plan</span></li>
+            <li class="hc-grande"><a class="hc-link" href="#poa"><b>225</b><span>acciones priorizadas</span><em>Ver las acciones</em></a></li>
+            <li><a class="hc-link" href="#matriz"><b>6</b><span>ejes estrat&eacute;gicos</span><em>Ver los ejes</em></a></li>
+            <li><a class="hc-link" href="#decisiones"><b>6</b><span>decisiones del plan</span><em>Ver las decisiones</em></a></li>
           </ul>
         </aside>
         <div class="hero-cta"><!-- v45.356 · [sistema-visual] · §2.32 · niveles comunes (sólido / contorno sobre oscuro); mismos destinos -->
