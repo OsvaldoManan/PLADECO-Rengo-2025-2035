@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.46
+// PLADECO Rengo 2025-2035 · Service Worker v70.47
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.47: v45.439 - Siniestros de tránsito sector por sector: bajo el mapa de seguridad vial, cada siniestro con ubicación se asigna al distrito censal que lo contiene (cartografía INE 2017) y se compara por año, severidad y tipo, con la cuenta de los que quedan a menos de 30 m de un límite. Cálculo propio y aproximado, rotulado así.
 // v70.46: v45.438 - Desglose territorial en los mapas: bajo los mapas del Censo 2024, de vulnerabilidad y de calor y personas mayores se agrega la comparación por sector (distrito censal) o localidad, la ficha de cada uno y sus localidades o entidades, con la misma regla de cálculo de cada mapa. Componente común PLDesglose; nada escrito a mano.
 // v70.45: v45.437 - MBHT sector por sector: pestaña «Por sector» en Bienestar territorial con la comparación de los 11 distritos censales en cada dimensión e indicador, ficha de cada sector (posición, indicadores frente a la comuna, localidades y unidades extremas). Todo calculado al abrir desde mbht-manzanas.json; sin cifras escritas a mano.
 // v70.44: v45.436 - [mbht-ficha] Matriz de Bienestar Humano Territorial: pestaña nueva «Fuente y cómo citar» en Bienestar territorial, con quién la hizo (CIT-UAI con SUBDERE), qué mide (18 indicadores en 4 dimensiones), unidad (665 manzanas y entidades, 58.570 habitantes del Censo 2017), año de los datos (Censo 2017 y casos policiales 2017; documento de 2021), lectura del puntaje (0 a 1 normalizado para todo Chile), anonimización de seguridad (Kernel, grilla de 500 m), qué calcula el portal y cinco referencias en APA 7. Todo sale de MBHT/notas-metodologicas.pdf, de las planillas y de las páginas del CIT-UAI leídas el 13-12-2026; las cifras de la sección se contrastaron con las planillas y coinciden. La tabla por distrito muestra el nombre oficial INE de cada distrito; el perfil de D02 decía «Suburbano (Rosario/Esmeralda)» y D02 es Chapetón (Rosario es D08 y Esmeralda D11): queda «Suburbano». Sin cambios de cifras.
 // v70.43: v45.435 - [diagnosticos-por-tema] Cada diagnóstico temático tiene sección propia en la Parte 02. Diez módulos que estaban al final de otras vistas pasan, sin cambios de contenido, a pestañas propias (FUSIONES): vista nueva «Clima de Rengo» en el capítulo II (diagnóstico, lluvia y proyecciones, calor y personas mayores, campo y sequía); «Campo y agricultura» en Economía; «Colegios» y «Nacimientos, viviendas y vehículos» en Población; «Compras públicas» en Diagnóstico institucional; «Participación electoral» en Voz vecinal. La Matriz de Bienestar Humano Territorial pasa a la vista «Bienestar territorial» con dos pestañas: el mapa por manzana quedaba dentro del detalle plegado y ahora tiene pestaña propia. Donde estaba cada módulo queda un enlace. El mapa suma la cita APA 7 del Centro de Inteligencia Territorial UAI (matrizbht.cl, consultado el 13-12-2026); la fecha de extracción de las planillas no está registrada y no se inventa. Con ?vista=completa nada se mueve.
-// v70.42: v45.434 - Datos abiertos: el catálogo se ordena por tipo de diagnóstico (social y demográfico, territorial, económico y productivo, climático y ambiental, institucional y de participación) y, dentro de cada uno, por área. datasets.json: «categorias» pasa a ser la lista de tipos con sus áreas y cada conjunto lleva «category» (tipo) y «area»; el contenido de los 18 conjuntos no cambia. Novedad en portada.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.46';
-const RELEASE='v45.438'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.47';
+const RELEASE='v45.439'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
