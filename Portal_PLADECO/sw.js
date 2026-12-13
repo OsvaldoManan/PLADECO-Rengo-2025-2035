@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.38
+// PLADECO Rengo 2025-2035 · Service Worker v70.39
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.39: v45.431 - Seguridad pública: nuevo bloque «Actualización semanal · plataforma STOP de Carabineros» con los datos de stop.carabineros.cl para la 4.ª Comisaría de Rengo (consulta del 12-12-2026, semana 48/2026): casos, detenciones y detenidos por delito (última semana, últimos 28 días y año a la fecha, 2025 frente a 2026), acumulado semanal 2023–2026, casos por año 2022–2026, serie semanal, comparación con la Prefectura Cachapoal, la zona O'Higgins y el país, umbrales 2021–2026 y mapa comunal con los delitos de los últimos 90 días (hexágonos) y 11 factores de riesgo. Datos en stop-rengo.json; captura cruda, script y notas en datos-externos/stop/. Las cifras son de la unidad policial, no de la comuna, y así se advierte.
 // v70.38: v45.430 - [cifras-interactivas] Pedido del usuario: el bloque «El plan en cifras» de la portada es interactivo. Cada cifra es un enlace a su sección: 225 acciones priorizadas → Plan Operativo Anual (#poa), 6 ejes estratégicos → matriz del plan (#matriz), 6 decisiones del plan → #decisiones. La celda completa responde al cursor, al toque y al teclado, con un rótulo que dice a dónde lleva. Las cifras no cambian.
 // v70.37: v45.429 - [mapa-proyectos-estado] Pedido del usuario: el espacio «Mapa de proyectos georreferenciados · Próximamente» de la cartera SUBDERE pasa a ser un mapa de los proyectos según su estado (mismos colores de la tabla; sigue los filtros de estado, programa, año y búsqueda; los proyectos en un mismo lugar se agrupan con un número). Las ubicaciones no vienen de la SUBDERE: se obtuvieron del lugar que nombra cada proyecto, buscado en OpenStreetMap (ODbL, consulta del 12-12-2026); un punto proviene de la sede vecinal registrada en el portal. Archivo nuevo subdere-geo.json: 71 de 110 proyectos con ubicación (76 puntos: 13 tramo, 8 calle, 19 lugar, 26 villa o población, 10 localidad) y 39 sin ubicación (27 de alcance comunal, 10 con lugar no encontrado, 2 sin lugar identificable), que se listan bajo el mapa. Ubicación aproximada, por validar con SECPLAC. El aviso «Próximamente» de la cartera BIP no cambia: sus registros son ejemplos ilustrativos. Novedades: 17 entradas.
 // v70.36: v45.428 - [novedades-bajo-portada] Pedido del usuario: «Novedades del portal» baja y queda justo después de la pantalla de portada, antes del índice «Explora el Plan». Mantiene el formato compacto (3 a la vista y 13 plegadas) y solo se muestra en la vista de inicio. El logo «Municipalidad Turística» sigue en la barra superior.
 // v70.35: v45.427 - [novedades-arriba] [logo-turistica] Pedido del usuario: «Novedades del portal» pasa a ser el primer bloque de la página, antes de la portada, en formato compacto (las 3 más recientes a la vista y 13 plegadas; solo se muestra en la portada). El índice «Explora el Plan» se sigue insertando después de la portada. Barra superior: se agrega el logo «Municipalidad Turística» entregado por el usuario (logo-municipalidad-turistica.png, 534×204, sin modificar) sobre una placa blanca, junto al escudo municipal y el logo PLADECO; en teléfono los tres logos se reducen para caber.
-// v70.34: v45.426 - [censo-cifras-ine] Cuatro cifras de la sección Censo 2024 corregidas con los valores del INE, aprobado por el usuario: pueblos originarios 3.214 → 3.813 (6,0 %); nacionalidades según microdatos (Venezuela 1.164, Bolivia 775, Haití 388, Colombia 231, Perú 100, otros 392, sobre 3.050 personas con otra nacionalidad); hacinamiento 5,3 % → 5,7 % (tabulado V3: 1.245 de 21.814 viviendas); discapacidad 11,4 % → 12,1 % (7.256 de 60.107 personas de 5 años o más con respuesta). Se recalcularon las variaciones 2017-2024 del comparador y se ajustaron dos respuestas del asistente. No se tocó el total de migrantes (2.796), que sigue por validar. Novedades: 16 entradas.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.38';
-const RELEASE='v45.430'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.39';
+const RELEASE='v45.431'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -57,6 +57,7 @@ const STATIC_ASSETS=[
   './datasets.json',
   './seguridad-vial.json',
   './rengo-limite.geojson',
+  './stop-rengo.json',
   './lectura-facil.json',
   './subdere-data.js',
   './chatbot-qa.js',   /* v45.402 · [rendimiento] · respuestas del asistente, sacadas de index.html (se cargan al abrirlo) */
