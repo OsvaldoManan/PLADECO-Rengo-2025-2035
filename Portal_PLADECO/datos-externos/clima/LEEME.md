@@ -8,6 +8,10 @@ Datos que alimentan el módulo «Diagnóstico del clima de Rengo» (`#territoria
 | `conaf-ficha-06115-2026-12-13.json` | Ficha de Rengo del Visor Comunal de CONAF (`evaluacion-prioritaria.conaf.cl/capas/fichas/06115.json`), tal como llegó. |
 | `construir.py` | Arma `Portal_PLADECO/clima-diagnostico.json`. La cabecera trae la consulta para repetir la descarga. |
 
+## Datos abiertos (v45.433)
+
+`construir.py` también escribe en `Portal_PLADECO/datos-abiertos/clima/` un CSV por tipo de diagnóstico: temperatura, lluvia, sol, clima mensual, días extremos e incendios. `emergencias-climaticas.csv` se mantiene a mano (una fila por norma leída). `datasets.json` los ofrece como cinco conjuntos en la categoría «Clima y ambiente». Si cambian los archivos, hay que actualizar ahí el tamaño de cada uno.
+
 ## Cuidados
 
 - **Pedir siempre `models=era5`.** Sin ese parámetro Open-Meteo mezcla ERA5 con otro modelo desde 2017 y la serie salta (las heladas caen de unas 25 a 1 por año).
