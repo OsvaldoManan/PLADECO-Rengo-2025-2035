@@ -8016,13 +8016,14 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#seguridad-vial">Siniestros de tránsito sector por sector</a><p class="nv-obj">Ver cuántos siniestros hubo en cada sector de Rengo, su gravedad y su evolución por año.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#poblacion/hoy">Los mapas, ahora con detalle por sector y localidad</a><p class="nv-obj">Comparar sectores y localidades bajo los mapas del Censo 2024, la vulnerabilidad y el calor.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#bienestar/sectores">Bienestar territorial sector por sector</a><p class="nv-obj">Comparar los 11 sectores de Rengo en cada indicador de la matriz y ver el detalle de sus localidades.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#bienestar/fuente">Bienestar territorial: fuente y cómo citar</a><p class="nv-obj">Saber quién hizo la matriz de la UAI, qué mide, de qué año son sus datos y cómo citarla en APA 7.</p></div></li>
     </ul>
     <details class="nv-mas">
-      <summary>Ver las 22 novedades anteriores</summary>
+      <summary>Ver las 23 novedades anteriores</summary>
       <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#bienestar/fuente">Bienestar territorial: fuente y cómo citar</a><p class="nv-obj">Saber quién hizo la matriz de la UAI, qué mide, de qué año son sus datos y cómo citarla en APA 7.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#clima">Cada diagnóstico en su propia sección</a><p class="nv-obj">Entrar directo al clima, el campo, los colegios, las compras del municipio, las elecciones y el mapa del bienestar por manzana.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Datos abiertos ordenados por tipo de diagnóstico</a><p class="nv-obj">Encontrar cada conjunto de datos en su diagnóstico (social, territorial, económico, climático o institucional) y en su área.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#datos-abiertos">Datos del clima para descargar</a><p class="nv-obj">Bajar en CSV la temperatura, la lluvia, el sol, los incendios y las emergencias climáticas de Rengo, cada tipo por separado.</p></div></li>
@@ -56000,7 +56001,7 @@ html body #main-content .mbs .mbs-aviso{font-size:13px!important;line-height:1.5
 </script>
 <style id="pl-desglose-css">
 /* v45.438 · [desglose-territorial] · bloque de desglose dentro de un mapa; reutiliza las clases .mbs-* de la MBHT */
-.mbs-en{border-top:1px solid #D5DDE6;padding-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mbs-en{border-top:1px solid #D5DDE6;padding-top:18px;margin-top:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
 html body #main-content .mbs-en .mbs-en-tit{font-size:20px!important;line-height:1.25!important;font-weight:700;color:#13294a;margin:0}
 html body #main-content .mbs-en .mbs-en-sub{font-size:14px!important;line-height:1.5!important;color:#3d4f66;margin:0;max-width:78ch}
 .mbs-en .mbs-alto,.mbs-en .mbs-bajo{color:#2f5a86}
@@ -56023,7 +56024,7 @@ window.PLDesglose=function(host,cfg){
   var CON={};
   TODAS.forEach(function(k){POS[k]={};var vs=cfg.items.map(function(it){return [it.id,cfg.valor(k,it.agg)];}).filter(function(x){return typeof x[1]==='number'&&isFinite(x[1]);});
     CON[k]=vs.length;vs.forEach(function(x){var p=1;vs.forEach(function(y){if(y[1]>x[1])p++;});POS[k][x[0]]=p;});});
-  function marca(k,id){var p=POS[k][id],n=CON[k];if(p==null||n<7)return 0;return p<=3?1:p>=n-2?-1:0;}
+  function marca(k,id){var p=POS[k][id],n=CON[k];if(cfg.sinMarcas||p==null||n<7)return 0;return p<=3?1:p>=n-2?-1:0;}
   function grupo(){return cfg.grupos.filter(function(g){return g[0]===st.g;})[0];}
   host.className='mbs mbs-en';host.textContent='';
   host.appendChild(el('h5','mbs-en-tit',cfg.tit));host.appendChild(el('p','mbs-en-sub',cfg.sub));
@@ -56031,7 +56032,7 @@ window.PLDesglose=function(host,cfg){
   chips.setAttribute('role','group');chips.setAttribute('aria-label',cfg.chipRot||'Tema');fila.appendChild(rot);fila.appendChild(chips);ctl.appendChild(fila);host.appendChild(ctl);
   var comp=el('div','mbs-desliza'+(N>14?' mbs-largo':''));comp.tabIndex=0;comp.setAttribute('role','region');comp.setAttribute('aria-label','Comparación de '+cfg.nivel.pl);host.appendChild(comp);
   var ley=el('p','mbs-ley');var a=el('span','mbs-m mbs-alto','▲');ley.appendChild(a);ley.appendChild(document.createTextNode(' entre los 3 valores más altos · '));
-  var b=el('span','mbs-m mbs-bajo','▼');ley.appendChild(b);ley.appendChild(document.createTextNode(' entre los 3 más bajos. Más alto no siempre es mejor: depende de la variable.'+(cfg.ley?' '+cfg.ley:'')));host.appendChild(ley);
+  var b=el('span','mbs-m mbs-bajo','▼');ley.appendChild(b);ley.appendChild(document.createTextNode(' entre los 3 más bajos. Más alto no siempre es mejor: depende de la variable.'+(cfg.ley?' '+cfg.ley:'')));if(!cfg.sinMarcas)host.appendChild(ley);
   var ficha=el('div');ficha.setAttribute('aria-live','polite');host.appendChild(ficha);
   if(cfg.nota)host.appendChild(el('p','mbs-nota',cfg.nota));
   function pintarChips(){chips.textContent='';cfg.grupos.forEach(function(g){var c=el('button','mit-chip',g[1]);c.type='button';c.setAttribute('data-pld-g',g[0]);c.setAttribute('aria-pressed',String(st.g===g[0]));chips.appendChild(c);});}
@@ -56060,16 +56061,16 @@ window.PLDesglose=function(host,cfg){
     cfg.grupos.forEach(function(G){var ks=G[2].filter(function(k){return !vistas[k];});if(!ks.length)return;ks.forEach(function(k){vistas[k]=1;});
       var card=el('div','mbs-dim');if(cfg.color&&cfg.color[G[0]])card.style.setProperty('--dc',cfg.color[G[0]]);card.appendChild(el('div','mbs-dim-n',G[1]));var ul=el('ul','mbs-inds');
       ks.forEach(function(k){var li=el('li');li.appendChild(el('span',null,cfg.info[k].n));li.appendChild(el('span','mbs-iv',cfg.texto(k,it.agg)));
-        var txt='Comuna: '+cfg.texto(k,cfg.com.agg);if(POS[k][it.id]!=null)txt+=' · lugar '+POS[k][it.id]+' de '+CON[k]+', de mayor a menor';li.appendChild(el('span','mbs-ic',txt));ul.appendChild(li);});
+        var txt=(cfg.comRot||'Comuna')+': '+cfg.texto(k,cfg.com.agg);if(POS[k][it.id]!=null)txt+=' · lugar '+POS[k][it.id]+' de '+CON[k]+', de mayor a menor';li.appendChild(el('span','mbs-ic',txt));ul.appendChild(li);});
       card.appendChild(ul);dg.appendChild(card);});
     caja.appendChild(dg);
     if(it.hijos&&it.hijos.length){
-      caja.appendChild(el('div','mbs-h',cfg.hijosTit(it)));var K=grupo()[2];
+      caja.appendChild(el('div','mbs-h',cfg.hijosTit(it)));var K=cfg.hijosCols||grupo()[2];
       var w=el('div','mbs-desliza'+(it.hijos.length>14?' mbs-largo':''));w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label',cfg.hijosTit(it));
       var t=el('table','mbs-t');cabecera(t,cfg.hijosNom,K);var tb=el('tbody');
       it.hijos.forEach(function(h){var r=el('tr');r.appendChild(el('td',null,h.nom));cfg.cols0.forEach(function(c){r.appendChild(el('td',null,c[1](h.agg)));});K.forEach(function(k){r.appendChild(celda(k,h.agg,null));});tb.appendChild(r);});
       t.appendChild(tb);w.appendChild(t);caja.appendChild(w);
-      caja.appendChild(el('p','mbs-nota','La tabla muestra las variables del tema elegido arriba ('+grupo()[1]+'). Cambia de tema para ver las demás.'));
+      if(!cfg.hijosCols)caja.appendChild(el('p','mbs-nota','La tabla muestra las variables del tema elegido arriba ('+grupo()[1]+'). Cambia de tema para ver las demás.'));
     }
     ficha.appendChild(caja);
   }
@@ -56080,11 +56081,12 @@ window.PLDesglose=function(host,cfg){
   pintarChips();pintarComp();pintarFicha();
 };
 /* monta el bloque dentro del módulo del mapa (antes de su última nota de fuente) y carga los datos cuando se acerca a la vista */
-window.PLDesglose.montar=function(idRaiz,urls,armar){
+window.PLDesglose.montar=function(idRaiz,urls,armar,tras){
   var raiz=document.getElementById(idRaiz);if(!raiz)return;
   var host=document.createElement('div');host.id=idRaiz+'-desglose';
-  var notas=Array.prototype.filter.call(raiz.children,function(c){return c.classList&&c.classList.contains('mit-nota');}),ult=notas[notas.length-1];
-  if(ult)raiz.insertBefore(host,ult);else raiz.appendChild(host);
+  if(tras){raiz.parentNode.insertBefore(host,raiz.nextSibling);raiz=null;}
+  var notas=!raiz?[]:Array.prototype.filter.call(raiz.children,function(c){return c.classList&&c.classList.contains('mit-nota');}),ult=notas[notas.length-1];
+  if(raiz){if(ult)raiz.insertBefore(host,ult);else raiz.appendChild(host);}
   var pedido=false;
   function cargar(){if(pedido)return;pedido=true;
     Promise.all(urls.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}))
@@ -56191,6 +56193,49 @@ window.PLDesglose.montar=function(idRaiz,urls,armar){
       hijosTit:function(){return 'Las localidades de este sector';},hijosNom:'Localidad',
       nota:'Cálculo propio con los umbrales iniciales del mapa: «lejos» es '+km+' o más en línea recta y «muchas» es '+nf(UP,0)+' personas de 60 años o más en la manzana o sector. Si cambias los umbrales en el mapa, esta tabla no cambia. Datos: INE, Censo 2024; MINSAL-DEIS, establecimientos de salud.'};
   });
+  /* ── 4 · v45.439 · Siniestros de tránsito: cada punto se asigna al distrito censal que lo contiene (INE, cartografía 2017).
+     Los límites suelen ir por el eje de una calle: se cuenta aparte cuántos siniestros quedan a menos de 30 m de otro distrito. ── */
+  window.PLDesglose.montar('svLegend',['seguridad-vial.json','ine-censo-2017/distritos_rengo_2017.geojson'],function(S,G){
+    var NOM={1:'Cóbil',2:'Chapetón',3:'Malambo',4:'Césares',5:'Popeta',6:'Chanqueahue',7:'Lo de Lobo',8:'Rosario',9:'Apalta',10:'Rosario Poniente',11:'Esmeralda'};
+    var KX=111320*Math.cos(34.4*Math.PI/180),KY=110540,LIM=30;
+    function polis(g){return g.type==='Polygon'?[g.coordinates]:g.coordinates;}
+    function enAnillo(x,y,r){var d=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])d=!d;}return d;}
+    function dentro(x,y,g){return polis(g).some(function(p){return enAnillo(x,y,p[0])&&!p.slice(1).some(function(h){return enAnillo(x,y,h);});});}
+    function dBorde(x,y,g){var m=Infinity,px=x*KX,py=y*KY;polis(g).forEach(function(p){p.forEach(function(r){for(var i=0,j=r.length-1;i<r.length;j=i++){
+      var ax=r[i][0]*KX,ay=r[i][1]*KY,dx=r[j][0]*KX-ax,dy=r[j][1]*KY-ay,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/L)):0,d=Math.hypot(px-ax-t*dx,py-ay-t*dy);if(d<m)m=d;}});});return m;}
+    var AN=[];S.points.forEach(function(p){if(AN.indexOf(p.y)<0)AN.push(p.y);});AN.sort();
+    var por={},fuera=0;
+    S.points.forEach(function(p){var c=null;G.features.forEach(function(f){if(c==null&&dentro(p.lo,p.la,f.geometry))c=f.properties.COD_DISTRI;});
+      if(c==null){fuera++;return;}
+      var b=false;G.features.forEach(function(f){if(!b&&f.properties.COD_DISTRI!==c&&dBorde(p.lo,p.la,f.geometry)<LIM)b=true;});
+      (por[c]=por[c]||[]).push({p:p,b:b});});
+    var TIPOS=[['Colision','col','Colisiones'],['Choque','cho','Choques'],['Atropello','atr','Atropellos'],['Volcadura','vol','Volcaduras']];
+    var info={n:{n:'Siniestros con ubicación, '+AN[0]+'-'+AN[AN.length-1],corto:'Siniestros',f:'n'},les:{n:'Siniestros con personas lesionadas o fallecidas',corto:'Con lesionados',f:'n'},ples:{n:'Porcentaje de siniestros con personas lesionadas o fallecidas',corto:'% con lesionados',f:'p'},
+      gra:{n:'Siniestros graves o fatales',corto:'Graves o fatales',f:'n'},fat:{n:'Siniestros fatales',corto:'Fatales',f:'n'},
+      lim:{n:'Siniestros a menos de '+LIM+' m del límite con otro sector',corto:'Cerca del límite',f:'n'},plim:{n:'Porcentaje de siniestros a menos de '+LIM+' m del límite con otro sector',corto:'% cerca del límite',f:'p'}};
+    AN.forEach(function(a){info['a'+a]={n:'Siniestros en '+a,corto:String(a),f:'n'};});
+    TIPOS.forEach(function(t){info[t[1]]={n:t[2],f:'n'};});
+    function agg(us){var a={n:us.length,les:0,gra:0,fat:0,lim:0};AN.forEach(function(y){a['a'+y]=0;});TIPOS.forEach(function(t){a[t[1]]=0;});
+      us.forEach(function(u){var p=u.p;if(p.s>=1)a.les++;if(p.s>=3)a.gra++;if(p.s===4)a.fat++;if(u.b)a.lim++;a['a'+p.y]++;TIPOS.forEach(function(t){if(p.t===t[0])a[t[1]]++;});});
+      a.ples=a.n?100*a.les/a.n:null;a.plim=a.n?100*a.lim/a.n:null;return a;}
+    function valor(k,a){return a[k];}
+    function texto(k,a){var v=a[k];if(v==null)return 'sin dato';return info[k].f==='p'?nf(v,1)+'%':nf(v,0);}
+    var todos=[],items=[];
+    for(var c=1;c<=11;c++){var us=por[c]||[];todos=todos.concat(us);
+      items.push({id:String(c),nom:'D'+('0'+c).slice(-2)+' · '+NOM[c],agg:agg(us),us:us,
+        hijos:AN.map(function(y){return {nom:String(y),agg:agg(us.filter(function(u){return u.p.y===y;}))};})});}
+    var com=agg(todos),sinXY=(S.meta.n_registros||S.points.length)-S.points.length;
+    return {tit:'Los siniestros sector por sector',sub:'Cada siniestro con ubicación se asignó al distrito censal donde cae su punto. Elige un sector para ver su ficha y su evolución año por año.',
+      chipRot:'Tema',grupos:[['tot','Siniestros por año',['n'].concat(AN.map(function(y){return 'a'+y;}))],['sev','Severidad',['les','ples','gra','fat']],['tip','Tipo de siniestro',TIPOS.map(function(t){return t[1];})],['lim','Cerca de un límite',['lim','plim']]],
+      info:info,items:items,com:{nom:'Los 11 sectores',agg:com},valor:valor,texto:texto,celda:texto,sel:'4',cols0:[],nivel:{Uno:'Sector',pl:'los 11 sectores',Pl:'Sectores'},
+      color:{tot:'#13294a',sev:'#a3221a',tip:'#2f63a0',lim:'#5b6b80'},
+      subFicha:function(it){var a=it.agg;if(!a.n)return 'No hay siniestros con ubicación en este sector entre '+AN[0]+' y '+AN[AN.length-1]+'.';
+        return 'Tiene '+nf(a.n,0)+(a.n===1?' siniestro':' siniestros')+' con ubicación entre '+AN[0]+' y '+AN[AN.length-1]+': el '+nf(100*a.n/com.n,1)+'% de los '+nf(com.n,0)+' ubicados en algún sector.';},
+      aviso:function(it){var a=it.agg;return a.n&&a.plim>=10?nf(a.lim,0)+' de sus '+nf(a.n,0)+' siniestros ('+nf(a.plim,0)+'%) están a menos de '+LIM+' m del límite con otro sector: con un punto apenas corrido podrían contarse en el sector vecino.':null;},
+      kpis:function(it){var a=it.agg;return [[nf(a.n,0),a.n===1?'siniestro con ubicación':'siniestros con ubicación'],[nf(a.les,0),'con personas lesionadas o fallecidas'],[nf(a.gra,0),'graves o fatales'],[nf(a.lim,0),'a menos de '+LIM+' m de otro sector']];},
+      fichaTit:'Todas sus cifras, frente al total',hijosTit:function(){return 'Sus siniestros año por año';},hijosNom:'Año',comRot:'Los 11 sectores',hijosCols:['n','les','gra','fat','col','cho','atr','vol'],sinMarcas:true,
+      nota:'Cálculo propio: cada punto de CONASET y Carabineros ('+AN[0]+'-'+AN[AN.length-1]+') se asignó al distrito censal que lo contiene, según la cartografía de distritos del Censo 2017 del INE. Es una aproximación: los límites entre sectores suelen ir por una calle y '+nf(com.lim,0)+' de los '+nf(com.n,0)+' siniestros ('+nf(com.plim,0)+'%) quedan a menos de '+LIM+' m de uno. '+(fuera?nf(fuera,0)+(fuera===1?' punto cae':' puntos caen')+' fuera de los 11 sectores y no se cuenta'+(fuera===1?'':'n')+'. ':'')+(sinXY>0?nf(sinXY,0)+' registros no traen coordenadas. ':'')+'La severidad es la consecuencia más grave de cada siniestro.'};
+  },true);
 })();
 </script>
 <style id="c24-manzanas-css">
