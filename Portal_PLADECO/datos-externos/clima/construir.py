@@ -4,7 +4,8 @@
     python3 Portal_PLADECO/datos-externos/clima/construir.py \
         Portal_PLADECO/datos-externos/clima/era5-crudo-2026-12-13.json \
         Portal_PLADECO/clima-rengo.json Portal_PLADECO/clima-diagnostico.json \
-        Portal_PLADECO/datos-externos/clima/conaf-ficha-06115-2026-12-13.json
+        Portal_PLADECO/datos-externos/clima/conaf-ficha-06115-2026-12-13.json \
+        Portal_PLADECO/datos-abiertos/clima
 
 Entrada: serie diaria del reanálisis ERA5 (Copernicus/ECMWF) servida por Open-Meteo para la celda que contiene
 el valle de Rengo. Para repetir la descarga (sin clave):
@@ -155,5 +156,25 @@ if len(sys.argv) > 4:
                         'meses': [[m['mes'], m['n']] for m in sorted(I['por_mes'], key=lambda m: -m['n'])[:3]],
                         'riesgo': {'pct_alto': F['riesgo']['pct_alto_muyalto'], 'ha_alto': F['riesgo']['ha_alto_muyalto'], 'ha_evaluadas': F['riesgo']['ha_evaluadas']},
                         'causa_principal': [I['causas'][0]['causa'], I['causas'][0]['n'], I['causas'][0]['pct']]}
+# archivos CSV para el catálogo de datos abiertos, uno por tipo de diagnóstico (quinto argumento: carpeta de salida)
+if len(sys.argv) > 5:
+    import csv, os
+    os.makedirs(sys.argv[5], exist_ok=True)
+    def guardar(nombre, cab, filas):
+        with open(os.path.join(sys.argv[5], nombre), 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f); w.writerow(cab); w.writerows(filas)
+    guardar('clima-temperatura-anual.csv',
+            ['ano', 'temp_maxima_media_c', 'temp_minima_media_c', 'temp_media_c', 'dias_sobre_30c', 'heladas', 'olas_de_calor', 'maxima_mas_alta_c', 'minima_mas_baja_c'],
+            [[y] + [A[y][c] for c in ('tx', 'tn', 'tm', 'd30', 'hel', 'olas', 'txx', 'tnn')] for y in completos])
+    guardar('clima-lluvia-anual.csv',
+            ['ano', 'lluvia_mm', 'lluvia_pct_del_promedio_1991_2020', 'dias_con_lluvia', 'dias_con_20mm_o_mas', 'dia_mas_lluvioso_mm', 'evapotranspiracion_referencia_mm', 'balance_lluvia_menos_evapotranspiracion_mm'],
+            [[y] + [A[y][c] for c in ('pp', 'pp_pct', 'dll', 'd20', 'pmax', 'et0', 'bal')] for y in completos])
+    guardar('clima-sol-anual.csv', ['ano', 'radiacion_solar_kwh_m2_dia'], [[y, A[y]['rad']] for y in completos])
+    guardar('clima-mensual-1991-2020.csv', ['mes', 'lluvia_mm', 'temp_maxima_c', 'temp_minima_c', 'radiacion_solar_kwh_m2_dia'],
+            [[m['m'], m['pp'], m['tx'], m['tn'], m['rad']] for m in out['mensual']])
+    guardar('clima-dias-extremos.csv', ['tipo', 'puesto', 'fecha', 'valor', 'unidad'],
+            [[t, i + 1, f, v, u] for t, k, u in (('dia_mas_lluvioso', 'lluvia', 'mm'), ('dia_mas_caluroso', 'calor', 'C'), ('noche_mas_fria', 'frio', 'C')) for i, (f, v) in enumerate(out['extremos'][k])])
+    if 'incendios' in out:
+        guardar('incendios-forestales-temporada.csv', ['temporada', 'incendios', 'superficie_afectada_ha'], out['incendios']['serie'])
 json.dump(out, open(DST, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('ok', DST)
