@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.48
+// PLADECO Rengo 2025-2035 · Service Worker v70.49
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.49: v45.441 - Sección nueva «Estrategia Energética Local» en Rengo en datos: mapa 3D autocontenido del relieve y el sol (posición solar NOAA, sombras, aptitud solar fotovoltaica en cinco clases, horas de sol, distancia a la red, techos y plantas solares), con su método, sus límites y sus datos en 06_Mapa_3D; la política de contenido permite marcos del propio portal.
 // v70.48: v45.440 - Seguridad del portal: política de contenido (CSP) que limita de dónde se carga código y a qué servicios se conecta; huella de integridad (SRI) en d3, jsPDF y JSZip; analisis-territorial.html usa el Chart.js 4.4.4 autoalojado en vez de la CDN; rel=noopener en 18 enlaces; escape del contacto en el aviso del formulario de reporte; limpieza de la respuesta del backend; backend-appscript.js valida el eje, limita el tamaño y neutraliza fórmulas (requiere volver a desplegarlo en Google Apps Script).
 // v70.47: v45.439 - Siniestros de tránsito sector por sector: bajo el mapa de seguridad vial, cada siniestro con ubicación se asigna al distrito censal que lo contiene (cartografía INE 2017) y se compara por año, severidad y tipo, con la cuenta de los que quedan a menos de 30 m de un límite. Cálculo propio y aproximado, rotulado así.
 // v70.46: v45.438 - Desglose territorial en los mapas: bajo los mapas del Censo 2024, de vulnerabilidad y de calor y personas mayores se agrega la comparación por sector (distrito censal) o localidad, la ficha de cada uno y sus localidades o entidades, con la misma regla de cálculo de cada mapa. Componente común PLDesglose; nada escrito a mano.
 // v70.45: v45.437 - MBHT sector por sector: pestaña «Por sector» en Bienestar territorial con la comparación de los 11 distritos censales en cada dimensión e indicador, ficha de cada sector (posición, indicadores frente a la comuna, localidades y unidades extremas). Todo calculado al abrir desde mbht-manzanas.json; sin cifras escritas a mano.
-// v70.44: v45.436 - [mbht-ficha] Matriz de Bienestar Humano Territorial: pestaña nueva «Fuente y cómo citar» en Bienestar territorial, con quién la hizo (CIT-UAI con SUBDERE), qué mide (18 indicadores en 4 dimensiones), unidad (665 manzanas y entidades, 58.570 habitantes del Censo 2017), año de los datos (Censo 2017 y casos policiales 2017; documento de 2021), lectura del puntaje (0 a 1 normalizado para todo Chile), anonimización de seguridad (Kernel, grilla de 500 m), qué calcula el portal y cinco referencias en APA 7. Todo sale de MBHT/notas-metodologicas.pdf, de las planillas y de las páginas del CIT-UAI leídas el 13-12-2026; las cifras de la sección se contrastaron con las planillas y coinciden. La tabla por distrito muestra el nombre oficial INE de cada distrito; el perfil de D02 decía «Suburbano (Rosario/Esmeralda)» y D02 es Chapetón (Rosario es D08 y Esmeralda D11): queda «Suburbano». Sin cambios de cifras.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.48';
-const RELEASE='v45.440'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.49';
+const RELEASE='v45.441'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
