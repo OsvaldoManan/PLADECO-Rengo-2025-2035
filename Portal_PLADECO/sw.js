@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.49
+// PLADECO Rengo 2025-2035 · Service Worker v70.50
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.50: v45.442 - Las novedades del portal se actualizan solas: la portada lee novedades.json al abrirse, al volver a la pestaña y cada 15 minutos, sin pasar por la caché, y redibuja la lista y el contador «Ver las N novedades anteriores». La lista escrita en la página queda como respaldo sin conexión.
 // v70.49: v45.441 - Sección nueva «Estrategia Energética Local» en Rengo en datos: mapa 3D autocontenido del relieve y el sol (posición solar NOAA, sombras, aptitud solar fotovoltaica en cinco clases, horas de sol, distancia a la red, techos y plantas solares), con su método, sus límites y sus datos en 06_Mapa_3D; la política de contenido permite marcos del propio portal.
 // v70.48: v45.440 - Seguridad del portal: política de contenido (CSP) que limita de dónde se carga código y a qué servicios se conecta; huella de integridad (SRI) en d3, jsPDF y JSZip; analisis-territorial.html usa el Chart.js 4.4.4 autoalojado en vez de la CDN; rel=noopener en 18 enlaces; escape del contacto en el aviso del formulario de reporte; limpieza de la respuesta del backend; backend-appscript.js valida el eje, limita el tamaño y neutraliza fórmulas (requiere volver a desplegarlo en Google Apps Script).
 // v70.47: v45.439 - Siniestros de tránsito sector por sector: bajo el mapa de seguridad vial, cada siniestro con ubicación se asigna al distrito censal que lo contiene (cartografía INE 2017) y se compara por año, severidad y tipo, con la cuenta de los que quedan a menos de 30 m de un límite. Cálculo propio y aproximado, rotulado así.
 // v70.46: v45.438 - Desglose territorial en los mapas: bajo los mapas del Censo 2024, de vulnerabilidad y de calor y personas mayores se agrega la comparación por sector (distrito censal) o localidad, la ficha de cada uno y sus localidades o entidades, con la misma regla de cálculo de cada mapa. Componente común PLDesglose; nada escrito a mano.
-// v70.45: v45.437 - MBHT sector por sector: pestaña «Por sector» en Bienestar territorial con la comparación de los 11 distritos censales en cada dimensión e indicador, ficha de cada sector (posición, indicadores frente a la comuna, localidades y unidades extremas). Todo calculado al abrir desde mbht-manzanas.json; sin cifras escritas a mano.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.49';
-const RELEASE='v45.441'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.50';
+const RELEASE='v45.442'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -172,6 +172,8 @@ self.addEventListener('fetch',function(e){
     /* v45.405 · [capas-estado] servicios de mapas del MOP, consultados en vivo */ 'rest-sit.mop.gob.cl',
     /* v45.406 · [datos-nocturnos] rengo.json de la rama datos-externos */ 'raw.githubusercontent.com'];
   /* v45.394 · [seguimiento] planilla de SECPLAC (Google Sheets publicado o seguimiento/*.csv): siempre fresca */
+  /* v45.442 · [novedades-solas] · novedades.json va siempre a la red: la portada la pide sin caché para mostrar lo último */
+  if(url.pathname.endsWith('/novedades.json')) return;
   if(url.hostname==='docs.google.com'||/\.googleusercontent\.com$/.test(url.hostname)||url.pathname.indexOf('/seguimiento/')>=0||url.pathname.indexOf('/PDF-web/')>=0||url.pathname.indexOf('/datos-externos/')>=0){ /* v45.402 · los PDF (3-15 MB) no se guardan en la caché del portal */
     return;
   }

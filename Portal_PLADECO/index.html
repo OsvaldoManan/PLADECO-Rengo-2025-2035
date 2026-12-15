@@ -8055,6 +8055,51 @@ window.__sincronizarEstadoHero=function(){
     </details>
   </div>
 </div>
+<script id="novedades-js">
+/* v45.442 · [novedades-solas] · LAS NOVEDADES SE ACTUALIZAN SOLAS. La lista de arriba es una copia escrita al publicar,
+   para quien no tiene JavaScript o está sin conexión. La fuente es novedades.json: se pide al abrir la página, al volver
+   a la pestaña (como mucho cada 5 minutos) y cada 15 minutos, sin pasar por la caché del navegador ni del Service Worker
+   (sw.js la deja ir directo a la red). Así una pestaña abierta antes de publicar muestra lo nuevo sin recargar, y
+   tampoco espera los 10 minutos que GitHub Pages guarda la página. Si el archivo no llega o viene mal, la lista queda
+   como estaba. Se dibuja con textContent: el archivo no puede meter HTML en la portada. */
+(function(){
+  var raiz=document.getElementById('novedades');if(!raiz||!window.fetch)return;
+  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ultima='',pedida=0;
+  function fecha(f){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||'');return m?(+m[3])+' '+MES[+m[2]-1]+' '+m[1]:'';}
+  function item(n){
+    var li=document.createElement('li');li.className='nv-item';
+    var t=document.createElement('time');t.className='nv-fecha';t.dateTime=n.fecha;t.textContent=fecha(n.fecha);
+    var d=document.createElement('div');d.className='nv-cuerpo';
+    var a=document.createElement('a');a.className='nv-tit';a.href=/^#[\w\-\/]+$/.test(n.enlace||'')?n.enlace:'#inicio';a.textContent=n.titulo;
+    var p=document.createElement('p');p.className='nv-obj';p.textContent=n.texto||'';
+    d.appendChild(a);d.appendChild(p);li.appendChild(t);li.appendChild(d);return li;
+  }
+  function dibujar(j){
+    var L=(j&&j.novedades||[]).filter(function(n){return n&&n.titulo&&fecha(n.fecha);});
+    if(!L.length)return;
+    L.sort(function(x,y){return x.fecha<y.fecha?1:x.fecha>y.fecha?-1:0;});  /* orden estable: el mismo día conserva el orden del archivo */
+    var firma=JSON.stringify(L);if(firma===ultima)return;ultima=firma;
+    var v=Math.max(1,Math.min(+j.visibles||3,L.length)),listas=raiz.querySelectorAll('ul.nv-lista'),det=raiz.querySelector('details.nv-mas');
+    if(!listas[0])return;
+    listas[0].replaceChildren.apply(listas[0],L.slice(0,v).map(item));
+    var resto=L.slice(v);
+    if(det&&listas[1]){
+      det.hidden=!resto.length;
+      listas[1].replaceChildren.apply(listas[1],resto.map(item));
+      var s=det.querySelector('summary');if(s)s.textContent=resto.length===1?'Ver la novedad anterior':'Ver las '+resto.length+' novedades anteriores';
+    }
+  }
+  function pedir(forzar){
+    var ahora=Date.now();if(!forzar&&ahora-pedida<300000)return;pedida=ahora;
+    fetch('./novedades.json?t='+ahora,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(dibujar).catch(function(){});
+  }
+  window.novedadesActualizar=function(){pedir(true);};
+  pedir(true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)pedir();});
+  window.addEventListener('focus',function(){pedir();});
+  setInterval(function(){if(!document.hidden)pedir(true);},15*60*1000);
+})();
+</script>
 
 <!-- ═══ v45.362 · [lectura] · TAMAÑOS Y MEDIDA DE LECTURA ═══
      Prosa con clase → --fs-body (17-18 px); descripciones y <p> con tamaño en línea → piso de 14 px; fuentes, créditos
