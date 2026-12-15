@@ -1,0 +1,567 @@
+{
+ "nombre": "Trazabilidad de los datos de la Estrategia Energética Local",
+ "descripcion": "Para cada cifra publicada en la sección: de qué archivo local del portal sale, cómo se calculó y de qué fuente pública viene. Para cada archivo: su huella SHA-256, que permite comprobar que es el mismo que se usó.",
+ "generado": "2026-12-15",
+ "script": "06_Mapa_3D/scripts/05_trazabilidad.py",
+ "como_verificar": "Abre 06_Mapa_3D/mapa_3d_rengo.html#apt=1&techos=1 y ejecuta window.__mapa.diag() en la consola: aptitud y techos deben coincidir con resultado_aptitud.json. La huella de un archivo se comprueba con «shasum -a 256 archivo».",
+ "cifras": [
+  {
+   "id": "apt_alta",
+   "cifra": "Terreno con aptitud solar alta o muy alta",
+   "valor": 252.3,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 1)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Suma de las celdas de clase Muy alta (índice ≥ 0,85) y Alta (0,70 a 0,85). Índice = factor de pendiente y orientación × promedio de horas de sol directo del 21 de junio y del 21 de diciembre sobre la duración del día, con sombra del relieve, en pasos de 15 minutos.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "apt_alta_pct",
+   "cifra": "Porcentaje de la comuna con aptitud alta o muy alta",
+   "valor": 43,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 1)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "252.3 km² sobre 583.8 km² de celdas dentro del límite comunal (máscara de la grilla).",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "apt_red_1km",
+   "cifra": "Terreno apto a 1 km o menos de una línea o subestación",
+   "valor": 92.7,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 2)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json",
+    "06_Mapa_3D/datos/energia_osm.geojson"
+   ],
+   "calculo": "Celdas de aptitud alta o muy alta cuya distancia a la línea (power=line o minor_line) o subestación más cercana de OpenStreetMap es de 1 km o menos.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "apt_cultivo",
+   "cifra": "Terreno apto que hoy es cultivo, huerto o viña",
+   "valor": 87.6,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 3)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json",
+    "06_Mapa_3D/datos/agricola_vinas_huertos.geojson"
+   ],
+   "calculo": "Celdas de aptitud alta o muy alta cuyo centro cae en un polígono landuse=farmland, orchard o vineyard de OpenStreetMap.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "plantas_n",
+   "cifra": "Plantas solares registradas en la comuna",
+   "valor": 10,
+   "unidad": "plantas",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 4)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/energia_osm.geojson",
+    "06_Mapa_3D/datos/limite_comunal_rengo.geojson"
+   ],
+   "calculo": "Elementos power=plant con plant:source=solar cuyo centro cae dentro del límite comunal.",
+   "fuente_original": "© OpenStreetMap contributors, vía Overpass API",
+   "publicada_igual": true
+  },
+  {
+   "id": "plantas_mw",
+   "cifra": "Potencia declarada de las plantas que la informan",
+   "valor": 38.8,
+   "unidad": "MW",
+   "donde_aparece": "index.html#estrategia-energetica (cifra 4)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/energia_osm.geojson"
+   ],
+   "calculo": "Suma de plant:output:electricity de las 8 plantas que lo informan en MW.",
+   "fuente_original": "© OpenStreetMap contributors, vía Overpass API",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_muy_alta",
+   "cifra": "Superficie de aptitud muy alta",
+   "valor": 189.6,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Conteo de celdas de la clase × superficie de la celda.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_muy_alta_pct",
+   "cifra": "Porcentaje de la comuna con aptitud muy alta",
+   "valor": 32.5,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "189.6 km² sobre 583.8 km².",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_alta",
+   "cifra": "Superficie de aptitud alta",
+   "valor": 62.7,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Conteo de celdas de la clase × superficie de la celda.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_alta_pct",
+   "cifra": "Porcentaje de la comuna con aptitud alta",
+   "valor": 10.7,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "62.7 km² sobre 583.8 km².",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_media",
+   "cifra": "Superficie de aptitud media",
+   "valor": 86.3,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Conteo de celdas de la clase × superficie de la celda.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_media_pct",
+   "cifra": "Porcentaje de la comuna con aptitud media",
+   "valor": 14.8,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "86.3 km² sobre 583.8 km².",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_baja",
+   "cifra": "Superficie de aptitud baja",
+   "valor": 107.7,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Conteo de celdas de la clase × superficie de la celda.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_baja_pct",
+   "cifra": "Porcentaje de la comuna con aptitud baja",
+   "valor": 18.4,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "107.7 km² sobre 583.8 km².",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_no_apta",
+   "cifra": "Superficie de aptitud no apta",
+   "valor": 111.2,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "Conteo de celdas de la clase × superficie de la celda.",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "clase_no_apta_pct",
+   "cifra": "Porcentaje de la comuna con aptitud no apta",
+   "valor": 19.0,
+   "unidad": "%",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json"
+   ],
+   "calculo": "111.2 km² sobre 583.8 km².",
+   "fuente_original": "Elevación: Terrain Tiles (AWS Open Data). Límite y usos: OpenStreetMap. Sol: algoritmo NOAA",
+   "publicada_igual": true
+  },
+  {
+   "id": "excluida",
+   "cifra": "Superficie excluida (ciudad, agua, áreas verdes, bosque)",
+   "valor": 26.3,
+   "unidad": "km²",
+   "donde_aparece": "index.html#estrategia-energetica (tabla)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/elevacion_grilla.asc",
+    "06_Mapa_3D/datos/mascara_comuna.npy",
+    "06_Mapa_3D/datos/resultado_aptitud.json",
+    "06_Mapa_3D/datos/zona_urbana_landuse.geojson",
+    "06_Mapa_3D/datos/cuerpos_agua.geojson",
+    "06_Mapa_3D/datos/areas_verdes_vegetacion.geojson",
+    "06_Mapa_3D/datos/areas_protegidas.geojson"
+   ],
+   "calculo": "Zona urbana 17.2, agua 8.6, áreas verdes y protegidas 0.3, bosque 0.2 km².",
+   "fuente_original": "© OpenStreetMap contributors, vía Overpass API",
+   "publicada_igual": true
+  },
+  {
+   "id": "edificios",
+   "cifra": "Edificios registrados en OpenStreetMap dentro de la comuna",
+   "valor": 797,
+   "unidad": "edificios",
+   "donde_aparece": "index.html#estrategia-energetica (límites)",
+   "archivos_locales": [
+    "06_Mapa_3D/datos/edificios_centroides.geojson",
+    "06_Mapa_3D/datos/limite_comunal_rengo.geojson"
+   ],
+   "calculo": "Centroides de building=* dentro del límite comunal.",
+   "fuente_original": "© OpenStreetMap contributors, vía Overpass API",
+   "publicada_igual": true
+  },
+  {
+   "id": "viviendas_censo",
+   "cifra": "Viviendas en el Censo 2024 (para comparar con los edificios)",
+   "valor": 25124,
+   "unidad": "viviendas",
+   "donde_aparece": "index.html#estrategia-energetica (límites)",
+   "archivos_locales": [
+    "index.html (CENSO_2024.viviendas_total)"
+   ],
+   "calculo": "Dato del portal, no del mapa: se cita para mostrar cuán incompleta es la capa de edificios.",
+   "fuente_original": "INE, Censo de Población y Vivienda 2024",
+   "publicada_igual": true
+  }
+ ],
+ "plantas_solares_en_la_comuna": [
+  {
+   "id": "w726956925",
+   "nombre": "Parque Fotovoltaico Tricahue 2",
+   "mw": 9.0
+  },
+  {
+   "id": "w829933528",
+   "nombre": "PMGD Parque Fotovoltaico Rinconada",
+   "mw": 8.0
+  },
+  {
+   "id": "w829933530",
+   "nombre": "Planta Fotovoltaica Tricahue 1",
+   "mw": null
+  },
+  {
+   "id": "w1304831929",
+   "nombre": "PMGD PFV Santa Elizabeth",
+   "mw": 9.0
+  },
+  {
+   "id": "w1304831935",
+   "nombre": "PMGD PFV Pitotoy",
+   "mw": 2.985
+  },
+  {
+   "id": "w1305106631",
+   "nombre": "PMGD PFV Rosario",
+   "mw": 0.8
+  },
+  {
+   "id": "w1305106638",
+   "nombre": "PMGD PFV Pueblo Hundido",
+   "mw": 2.8
+  },
+  {
+   "id": "w1305275280",
+   "nombre": "PMGD PFV Antonia Solar",
+   "mw": 2.98
+  },
+  {
+   "id": "w1305275282",
+   "nombre": "PMGD PFV Lo Miguel",
+   "mw": 3.25
+  },
+  {
+   "id": "w1355821359",
+   "nombre": "(sin nombre)",
+   "mw": null
+  }
+ ],
+ "insumos": [
+  {
+   "archivo": "06_Mapa_3D/datos/agricola_vinas_huertos.geojson",
+   "bytes": 691692,
+   "sha256": "22fb62160c8b9594e9955d2033d03eb0bd9bf1afce09b8b55450477d9344c628",
+   "elementos": 878,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "landuse=vineyard|orchard|farmland dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Cruce de aptitud con uso agrícola.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/arbolado_puntos_filas.geojson",
+   "bytes": 307387,
+   "sha256": "6393ffb4040484fc207c4c3a0eae93e6a5b6fb5b6c4c64caa15c25ab180a4448",
+   "elementos": 2240,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "natural=tree, natural=tree_row dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Solo se dibuja.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/areas_protegidas.geojson",
+   "bytes": 71481,
+   "sha256": "c862d5ec391e89603b6002fc3a3f82e202700c61cd3bb03b51e854467b784565",
+   "elementos": 1,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "boundary=protected_area dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Se excluyen del análisis.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/areas_verdes_vegetacion.geojson",
+   "bytes": 1048198,
+   "sha256": "f574e0eed18dd5fc7aefa6aafd0ae4771361fbd1385112020394155e9a49a6fc",
+   "elementos": 1064,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "leisure=park|garden|playground, landuse=grass|recreation_ground|forest, natural=wood|scrub|grassland dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Bosque y áreas verdes se excluyen; matorral y pastizal se cuentan aparte.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/cuerpos_agua.geojson",
+   "bytes": 565536,
+   "sha256": "7cd6da5e09f2deb8126f4aae7d7c7d4401345a3951c0fb23f0c822433691758a",
+   "elementos": 245,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "natural=water, landuse=reservoir dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Se excluyen del análisis.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/cumbres.geojson",
+   "bytes": 23739,
+   "sha256": "6b71c07f313602f44ba0c3c2690853a430c413ac8cf105efd616be05346e00ae",
+   "elementos": 175,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "natural=peak dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Nombres en el mapa.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/edificios_centroides.geojson",
+   "bytes": 2535148,
+   "sha256": "017d65511eabd35b59dd3efc9754131d0a293cd8a1bc4c5e11a437ebf745136d",
+   "elementos": 22379,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "way/relation building=* dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Centroide y superficie en planta de cada edificio.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/elevacion_grilla.asc",
+   "bytes": 643648,
+   "sha256": "8dfac698492c099836a85e954eed69a9338e86fbe288590862e103566d61625c",
+   "fuente": "Terrain Tiles (AWS Open Data), formato Terrarium, zoom 12 (SRTM y otras fuentes)",
+   "licencia": "Atribución requerida según las fuentes de Terrain Tiles",
+   "fecha_descarga": "2026-12-15",
+   "procesamiento": "scripts/02_procesar.py: 42 teselas decodificadas, media 5×5 y remuestreo bilineal a 380×260 celdas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/elevacion_grilla.npy",
+   "bytes": 395328,
+   "sha256": "4b81fa380c108c257990cca8d4e77e160c388e644fbeb20da887d411416489b7",
+   "fuente": "Terrain Tiles (AWS Open Data), formato Terrarium, zoom 12 (SRTM y otras fuentes)",
+   "licencia": "Atribución requerida según las fuentes de Terrain Tiles",
+   "fecha_descarga": "2026-12-15",
+   "procesamiento": "scripts/02_procesar.py: 42 teselas decodificadas, media 5×5 y remuestreo bilineal a 380×260 celdas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/elevacion_grilla_meta.json",
+   "bytes": 561,
+   "sha256": "335df3b3145d7deb7175a08fb2c4de84fb701c6bfd2af6bff553069bc3682299",
+   "fuente": "Terrain Tiles (AWS Open Data), formato Terrarium, zoom 12 (SRTM y otras fuentes)",
+   "licencia": "Atribución requerida según las fuentes de Terrain Tiles",
+   "fecha_descarga": "2026-12-15",
+   "procesamiento": "scripts/02_procesar.py: 42 teselas decodificadas, media 5×5 y remuestreo bilineal a 380×260 celdas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/energia_osm.geojson",
+   "bytes": 136643,
+   "sha256": "0ecb9f92fb030c50129646727b74f3b87ca7b3d867c3e11c498c015b53c62243",
+   "elementos": 189,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "power=line|minor_line|substation|plant|generator dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Red registrada y plantas.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/hidrografia_lineas.geojson",
+   "bytes": 742470,
+   "sha256": "7410cb9acee7b970ce9a483a3be931b6e706a78a42a26094a2ed5f679b7e1cf8",
+   "elementos": 580,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "way waterway=river|stream|canal|ditch dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Ríos, esteros y canales.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/limite_comunal_rengo.geojson",
+   "bytes": 104739,
+   "sha256": "67b25e9e4ce7e282f047b21a7d91c55f1f1c50f08a675f87aae3c33a3bdb6237",
+   "elementos": 1,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "relation boundary=administrative admin_level=8 name=Rengo dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Contorno de la comuna (multipolígono).",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/localidades.geojson",
+   "bytes": 34747,
+   "sha256": "791d8f92f47e0a68a8e1408a9f11639b6d97c9f86974702bab1021c7039c7b32",
+   "elementos": 219,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "place=town|village|hamlet|locality dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Nombres en el mapa.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/mascara_comuna.npy",
+   "bytes": 98928,
+   "sha256": "10f5ac05b1cee66e9a3917e79b7500c24ce7f9c2104e63d98d5d162a4ef1de0f",
+   "fuente": "Terrain Tiles (AWS Open Data), formato Terrarium, zoom 12 (SRTM y otras fuentes)",
+   "licencia": "Atribución requerida según las fuentes de Terrain Tiles",
+   "fecha_descarga": "2026-12-15",
+   "procesamiento": "scripts/02_procesar.py: celdas cuyo centro cae dentro del límite comunal."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/vias_ferrocarril.geojson",
+   "bytes": 563869,
+   "sha256": "055350913aad536d6d30018451c6ec1d38cabaf8fe0660e59c525a43510f38c3",
+   "elementos": 1283,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "highway=motorway…tertiary, railway=rail dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Solo se dibuja.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/datos/zona_urbana_landuse.geojson",
+   "bytes": 357981,
+   "sha256": "eb7d41bfc6f870f1a6b185d0bd8a2724e03febb1e7665100b7e227b4482e2973",
+   "elementos": 598,
+   "fuente": "© OpenStreetMap contributors, vía Overpass API",
+   "licencia": "ODbL 1.0",
+   "fecha_descarga": "2026-12-15",
+   "consulta_overpass": "landuse=residential|commercial|industrial|retail dentro de la caja 34,64-34,25 S, 71,00-70,43 O",
+   "uso": "Se excluye del análisis de suelo; ahí se miran techos.",
+   "procesamiento": "scripts/02_procesar.py: Overpass JSON a GeoJSON, solo geometría y etiquetas usadas."
+  },
+  {
+   "archivo": "06_Mapa_3D/mapa_3d_rengo.html",
+   "bytes": 1556452,
+   "sha256": "18133bccae230a8fc3c2d8adf3fb4bff88a0de1573a91146a5fc6e93063da4c9",
+   "fuente": "Elaboración propia con three.js r147 (MIT), embebido",
+   "procesamiento": "scripts/03_armar_html.py: incrusta los datos anteriores en un solo archivo."
+  }
+ ],
+ "cruces_con_el_portal": [
+  {
+   "tema": "Superficie de la comuna",
+   "mapa": "583,8 km² en las celdas de la grilla; 584,1 km² el polígono (02_procesar.py)",
+   "portal": "683,7 km² en la ficha del Censo 2024 (CENSO_2024 en index.html); 585,8 km² el contorno de rengo-limite.geojson (con el mismo cálculo aproximado, el polígono del mapa da 584,8 km²)",
+   "lectura": "Los dos contornos de OpenStreetMap coinciden en 99,2 % de su superficie. La cifra del Censo es 99,9 km² mayor: con ella, el 43 % de terreno apto bajaría a 37 %. En el portal conviven además 592 km² (Matriz) y 583 km² (MBHT); no se cambió ninguna cifra."
+  },
+  {
+   "tema": "Radiación solar",
+   "mapa": "No usa radiación: cuenta horas de sol directo con sombra del relieve, sin nubes.",
+   "portal": "5,45 kWh/m² al día, promedio 1991-2020 (clima-diagnostico.json: reanálisis ERA5 servido por Open-Meteo, celda de unos 25 km); mínimo 2,11 en junio y máximo 8,79 en diciembre. El texto de políticas del portal dice 5,3 kWh/m²/día en 7 lugares, sin fuente indicada.",
+   "lectura": "Son medidas complementarias: la del clima da la energía media que llega a la comuna; el mapa, dónde el relieve deja pasar el sol. La aptitud no descuenta la nubosidad."
+  },
+  {
+   "tema": "Edificios y viviendas",
+   "mapa": "797 edificios en OpenStreetMap",
+   "portal": "25.124 viviendas en el Censo 2024",
+   "lectura": "La capa de techos cubre una fracción pequeña de las construcciones: sirve de muestra, no de inventario."
+  }
+ ]
+}
