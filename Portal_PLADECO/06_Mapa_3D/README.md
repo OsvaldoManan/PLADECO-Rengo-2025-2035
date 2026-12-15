@@ -72,6 +72,18 @@ Los pesos y cortes son un criterio propio de este trabajo, no una norma. El mapa
 
 Explorador Solar (Ministerio de Energía), catastro de vegetación de CONAF, capacidad de uso de suelos de CIREN, IDE Chile y coordenadas de PMGD de la CNE. Estas últimas se pueden cargar en el mapa como CSV con columnas de nombre, potencia, este, norte y huso (UTM, WGS84 o SIRGAS).
 
+## Trazabilidad
+
+`datos/trazabilidad.json` y `datos/trazabilidad_cifras.csv` registran, para cada cifra que publica la sección «Estrategia Energética Local» del portal, el archivo local del que sale, cómo se calculó, su fuente pública y si coincide con lo publicado. También guardan la huella SHA-256 de cada archivo de `datos/` y del mapa, y los cruces con otros datos del portal: la superficie de la comuna (584 km² en OpenStreetMap frente a 683,7 km² en la ficha del Censo 2024), la radiación solar del diagnóstico del clima y las viviendas del Censo.
+
+`datos/resultado_aptitud.json` es la salida de `window.__mapa.diag()` con el mapa abierto en `#apt=1&techos=1`. Para regenerar la trazabilidad:
+
+```
+python3 -I scripts/05_trazabilidad.py datos/resultado_aptitud.json
+```
+
+Para comprobar un archivo: `shasum -a 256 datos/energia_osm.geojson` debe dar la huella registrada.
+
 ## Archivos
 
 - `datos/`: un GeoJSON por capa, `elevacion_grilla.npy`, `.asc` y `_meta.json`, y `mascara_comuna.npy`.
