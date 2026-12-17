@@ -8105,6 +8105,14 @@ window.__sincronizarEstadoHero=function(){
 <!-- ═══ v45.444 · [por-que-portal] · POR QUÉ EXISTE ESTE PORTAL: pedido del usuario (16-12-2026). Cuatro ideas en la
      portada, después de las novedades y antes de «Explora el Plan»: el motivo, la función, el objetivo y el uso en la
      planificación. El texto sigue lo dictado por el usuario, en frases cortas. ═══ -->
+<style id="en-evaluacion-css">
+/* v45.445 · [en-evaluacion] · aviso de las secciones en evaluación (ver el script del mismo nombre) */
+html body #main-content .ev-aviso{display:block;margin:0 0 20px;padding:12px 16px;border:1px solid #f0c98a;border-left:5px solid #c77700;border-radius:8px;background:#fff8ec;max-width:none}
+html body #main-content .ev-aviso p{margin:0;text-align:left!important;max-width:none}
+html body #main-content .ev-aviso .ev-t{font-size:16px!important;line-height:1.35!important;font-weight:700;color:#7a4600}
+html body #main-content .ev-aviso .ev-p{margin-top:4px;font-size:15px!important;line-height:1.5!important;color:#4a3a22}
+@media print{html body #main-content .ev-aviso{border-color:#999;background:none}}
+</style>
 <style id="por-que-portal-css">
 .pq{padding:26px 0 30px}
 .pq .cf-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 48px;align-items:start}
@@ -44211,6 +44219,26 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     if(hr){if(!hr.id)hr.id='hoja-ruta';trasladar(hr,'La ruta de aprobación e implementación está ahora en <a href="#concejo/despues">Concejo Municipal · Después de aprobar</a>.');}
     if(pr){trasladar(pr,'El protocolo de actualización del PLADECO está ahora en <a href="#concejo/despues">Concejo Municipal · Después de aprobar</a>.');}
     main.insertBefore(sec,va);
+  })();
+  /* v45.445 · [en-evaluacion] · pedido del usuario (16-12-2026): las partes del plan que aún no tienen responsables,
+     plazos o mediciones publicadas (pasos tras la aprobación, metas, responsables y recursos, horizontes, POA y
+     compromisos) llevan un aviso «En evaluación · próximas publicaciones», con su revisión cada 3 meses. El aviso no
+     cambia ninguna cifra ni estado: se agrega bajo el encabezado de cada sección. Para quitarlo de una sección, sacar
+     su id de la lista. */
+  (function(){
+    var IDS=['despues-aprobar','semaforo','metas-trayectoria','gestion','visualizaciones-avanzadas','poa','compromisos'];
+    /* se coloca al terminar la carga: otras secciones agregan bloques bajo su encabezado (p. ej. la lámina del semáforo) y
+       el aviso debe quedar primero */
+    function poner(){IDS.forEach(function(id){
+      var sec=document.getElementById(id);if(!sec)return;var viejo=sec.querySelector('.ev-aviso');if(viejo)viejo.remove();
+      var cab=sec.querySelector(':scope > .sec-header');
+      var d=document.createElement('div');d.className='ev-aviso';d.setAttribute('role','note');
+      var t=document.createElement('p');t.className='ev-t';t.textContent='En evaluación · próximas publicaciones';
+      var p=document.createElement('p');p.className='ev-p';p.textContent='Esta parte del plan se revisa cada 3 meses. Los responsables, plazos y avances que aún no figuran se publicarán en las próximas actualizaciones.';
+      d.appendChild(t);d.appendChild(p);
+      if(cab)cab.parentNode.insertBefore(d,cab.nextSibling);else sec.insertBefore(d,sec.firstChild);
+    });}
+    if(document.readyState==='complete')setTimeout(poner,0);else window.addEventListener('load',function(){setTimeout(poner,0);},{once:true});
   })();
   /* v45.435 · [diagnosticos-por-tema] · pedido del encargado del PLADECO (13-12-2026): cada diagnóstico temático con su
      propia sección dentro de la Parte 02. Diez módulos que vivían al final de otras vistas se trasladan, sin cambios, a
