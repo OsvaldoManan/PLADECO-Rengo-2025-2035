@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.56
+// PLADECO Rengo 2025-2035 · Service Worker v70.57
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.57: v45.449 - Reconocimiento de la SUBDERE en la portada: el detalle suma la foto de la entrega del diploma, la iniciativa reconocida («Portal Interactivo Plan de Desarrollo Comunal 2025-2035», categoría Modernización e Innovación Municipal) y su fuente de prensa (El Rancagüino, 18-12-2026). Las cifras del banner no cambian; la diferencia con la prensa (34 comunas en el país y tres en la región) queda en el registro de discrepancias.
 // v70.56: v45.448 - «Red de actores» pasa del capítulo VI (Cómo se cumple) al Diagnóstico, capítulo IV, con el nombre «Cómo funcionan las instituciones» y el mismo enlace #red-actores. Pestaña nueva «Cómo funcionan»: los cuatro grupos de instituciones con su papel y un selector que muestra, para cada uno de los 41 actores, con quién coordina, a quién informa y qué vínculos formales tiene, leído de los mismos datos del mapa de la red. Las pestañas Red de gobernanza y Co-responsabilidad municipal quedan sin cambios. Gestión del plan enlaza a la vista. Novedades actualizada.
 // v70.55: v45.447 - Auditoría visual e interactiva (39 vistas en 1440 y 375 px): los paneles grises que quedaban corridos a la izquierda pasan a fondo blanco y alineados; el menú completo se ve desde 1241 px (antes 1301); el aviso de instalación aparece solo en celular o tableta, una vez por visita, y se retira solo; el botón «Ver los datos en una tabla» queda dentro de su tarjeta y los gráficos vuelven a ir lado a lado; ruta de pasos, pestañas y botón «Guardar» alineados en celular; encabezado de Economía a la izquierda; recorrido guiado rehecho con cinco pasos que señalan elementos reales; tarjetas del Índice de Calidad Territorial usables con teclado; avisos breves duran 5 s y rótulos mínimos de 11 px en la barra del celular. Sin cambios en cifras ni fuentes.
 // v70.54: v45.446 - Año del Plan Regulador Comunal corregido: dos menciones decían «PRC de 2011»; ahora dicen 2008, según el decreto alcaldicio N° 617 (MD) del 21 de agosto de 2008, citado en el Diario Oficial del 15-01-2020 (con modificaciones hasta la N° 6, Diario Oficial del 04-04-2023). Sin cambios: la cita textual «instrumento regulador del 2011» y la frase «16 años sin actualización».
 // v70.53: v45.445 - Aviso «En evaluación · próximas publicaciones» bajo el encabezado de las secciones que aún no tienen responsables, plazos o mediciones publicadas: Después de aprobar el plan, Semáforo de metas, Comparador año a año, ¿Cómo se hará realidad el plan?, Horizontes de implementación, Plan Operativo Anual y Compromisos públicos. Indica que esas partes se revisan cada 3 meses. No cambia cifras ni estados.
-// v70.52: v45.444 - Portada: bloque nuevo «Por qué existe este portal», después de las novedades y antes de «Explora el Plan», con el motivo (información técnica e institucional dispersa y de acceso desigual), la función (ordenar información cuantitativa y cualitativa para la ciudadanía y las políticas públicas), el objetivo (disminuir la asimetría de información) y la planificación basada en el análisis territorial, sin decisiones discrecionales.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.56';
-const RELEASE='v45.448'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.57';
+const RELEASE='v45.449'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
