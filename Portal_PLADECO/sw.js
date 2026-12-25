@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.54
+// PLADECO Rengo 2025-2035 · Service Worker v70.55
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.55: v45.447 - Auditoría visual e interactiva (39 vistas en 1440 y 375 px): los paneles grises que quedaban corridos a la izquierda pasan a fondo blanco y alineados; el menú completo se ve desde 1241 px (antes 1301); el aviso de instalación aparece solo en celular o tableta, una vez por visita, y se retira solo; el botón «Ver los datos en una tabla» queda dentro de su tarjeta y los gráficos vuelven a ir lado a lado; ruta de pasos, pestañas y botón «Guardar» alineados en celular; encabezado de Economía a la izquierda; recorrido guiado rehecho con cinco pasos que señalan elementos reales; tarjetas del Índice de Calidad Territorial usables con teclado; avisos breves duran 5 s y rótulos mínimos de 11 px en la barra del celular. Sin cambios en cifras ni fuentes.
 // v70.54: v45.446 - Año del Plan Regulador Comunal corregido: dos menciones decían «PRC de 2011»; ahora dicen 2008, según el decreto alcaldicio N° 617 (MD) del 21 de agosto de 2008, citado en el Diario Oficial del 15-01-2020 (con modificaciones hasta la N° 6, Diario Oficial del 04-04-2023). Sin cambios: la cita textual «instrumento regulador del 2011» y la frase «16 años sin actualización».
 // v70.53: v45.445 - Aviso «En evaluación · próximas publicaciones» bajo el encabezado de las secciones que aún no tienen responsables, plazos o mediciones publicadas: Después de aprobar el plan, Semáforo de metas, Comparador año a año, ¿Cómo se hará realidad el plan?, Horizontes de implementación, Plan Operativo Anual y Compromisos públicos. Indica que esas partes se revisan cada 3 meses. No cambia cifras ni estados.
 // v70.52: v45.444 - Portada: bloque nuevo «Por qué existe este portal», después de las novedades y antes de «Explora el Plan», con el motivo (información técnica e institucional dispersa y de acceso desigual), la función (ordenar información cuantitativa y cualitativa para la ciudadanía y las políticas públicas), el objetivo (disminuir la asimetría de información) y la planificación basada en el análisis territorial, sin decisiones discrecionales.
 // v70.51: v45.443 - Trazabilidad de los datos de la Estrategia Energética Local: cada cifra de la sección se sigue hasta su archivo local, su cálculo y su fuente, con la huella SHA-256 de cada archivo y los cruces con otros datos del portal (superficie comunal, radiación del clima, viviendas del Censo). Se descarga en CSV y JSON y entra al catálogo de datos abiertos, en el área nueva «Energía solar».
-// v70.50: v45.442 - Las novedades del portal se actualizan solas: la portada lee novedades.json al abrirse, al volver a la pestaña y cada 15 minutos, sin pasar por la caché, y redibuja la lista y el contador «Ver las N novedades anteriores». La lista escrita en la página queda como respaldo sin conexión.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.54';
-const RELEASE='v45.446'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.55';
+const RELEASE='v45.447'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';

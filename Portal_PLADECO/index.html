@@ -4817,7 +4817,9 @@ section:not(:first-of-type){
   border-top:1px solid transparent;
 }
 /* Background alterno para mejor agrupación visual */
-section:nth-of-type(even){
+/* v45.447 · [auditoria-visual] · solo en la página larga sin vistas: con una sección por vista el gris caía al azar y,
+   con los márgenes negativos, dejaba el panel 29 px a la izquierda (9 px en celular) */
+:where(body:not(.pv-on)) section:nth-of-type(even){
   background:var(--bg-soft);
   margin-left:calc(-1 * clamp(16px,4vw,40px));
   margin-right:calc(-1 * clamp(16px,4vw,40px));
@@ -5021,7 +5023,7 @@ button,.btn,.portal-cta-btn{font-size:12.5px !important}
     padding-top:22px !important;
     padding-bottom:22px !important;
   }
-  section:nth-of-type(even){
+  :where(body:not(.pv-on)) section:nth-of-type(even){
     margin-left:-14px !important;
     margin-right:-14px !important;
     padding-left:14px !important;
@@ -5319,7 +5321,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{
 .hero h1 span{color:transparent} /* gradient-clip preservado */
 
 /* Zebra sections: limitar negative-margins para no rebasar el contenedor */
-section:nth-of-type(2n){
+:where(body:not(.pv-on)) section:nth-of-type(2n){
   /* max-margin = padding lateral del main-content, evita overflow horizontal */
   margin-left:max(-40px,calc(-1 * clamp(8px,2vw,40px)))!important;
   margin-right:max(-40px,calc(-1 * clamp(8px,2vw,40px)))!important;
@@ -7307,7 +7309,7 @@ section:not(.hero) :is(p,li,dd,blockquote,figcaption){text-wrap:pretty}
   .infographic-strip{margin-top:16px!important;margin-bottom:0!important}
   .hero-scroll-hint{margin-top:14px!important}
 }
-@media(max-width:1300px){
+@media(max-width:1240px){
   .tn-tabs,.tn-utils{display:none}
   .tn-burger{display:flex}
   .tn-brand{flex:1}
@@ -7318,7 +7320,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
 /* v45.411 · [barra-superior] · Propuesta Claude Design «Barra superior del portal PLADECO»: capítulos con número y nombre
    (sin íconos ni cajas), flecha visible del desplegable, parte activa marcada, herramientas sin recuadro ni borde verde,
    asistente con nombre y sin botón de inicio aparte (el logo ya lleva al inicio). */
-@media(min-width:1301px){
+@media(min-width:1241px){
   #topnav .tn-pladeco-pill{display:none}
   #topnav .tn-brand{flex:0 0 auto;padding-right:28px}
   #topnav .tn-tabs{flex:1 1 auto;justify-content:flex-start;gap:4px}
@@ -7340,7 +7342,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
 #topnav .tn-utils-group .tn-util.tn-a11y-btn{width:auto;padding:0 12px 0 10px;gap:7px;border:none;border-radius:10px;font-size:13px;font-weight:500}
 #topnav .tn-utils-group .tn-util.tn-a11y-btn .ico{color:currentColor}
 #topnav .tn-utils-group .tn-util[data-abre-asistente]{width:auto;padding:0 12px 0 10px;gap:7px;margin-left:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:500;font-family:inherit}
-@media(min-width:1301px) and (max-width:1440px){
+@media(min-width:1241px) and (max-width:1440px){
   #topnav .tn-brand{padding-right:16px}
   #topnav .tn-tab.tn-macro .tn-tab-btn{padding:0 11px}
 }
@@ -12076,11 +12078,11 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
 
   <!-- STAT CARDS · 5 ESTADOS -->
   <div class="ict-sgrid">
-    <div class="ict-scard exc" data-estado="Excelente" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-exc">0</div><div class="ict-slbl">Excelente</div><div class="ict-spct" id="ict-pct-exc">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-exc" style="width:0%"></div></div></div>
-    <div class="ict-scard bue" data-estado="Bueno" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-bue">0</div><div class="ict-slbl">Bueno</div><div class="ict-spct" id="ict-pct-bue">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-bue" style="width:0%"></div></div></div>
-    <div class="ict-scard reg" data-estado="Regular" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-reg">0</div><div class="ict-slbl">Regular</div><div class="ict-spct" id="ict-pct-reg">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-reg" style="width:0%"></div></div></div>
-    <div class="ict-scard def" data-estado="Deficiente" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-def">0</div><div class="ict-slbl">Deficiente</div><div class="ict-spct" id="ict-pct-def">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-def" style="width:0%"></div></div></div>
-    <div class="ict-scard cri" data-estado="Cr&iacute;tico" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-cri">0</div><div class="ict-slbl">Cr&iacute;tico</div><div class="ict-spct" id="ict-pct-cri">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-cri" style="width:0%"></div></div></div>
+    <div class="ict-scard exc" data-estado="Excelente" role="button" tabindex="0" aria-pressed="false" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-exc">0</div><div class="ict-slbl">Excelente</div><div class="ict-spct" id="ict-pct-exc">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-exc" style="width:0%"></div></div></div>
+    <div class="ict-scard bue" data-estado="Bueno" role="button" tabindex="0" aria-pressed="false" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-bue">0</div><div class="ict-slbl">Bueno</div><div class="ict-spct" id="ict-pct-bue">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-bue" style="width:0%"></div></div></div>
+    <div class="ict-scard reg" data-estado="Regular" role="button" tabindex="0" aria-pressed="false" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-reg">0</div><div class="ict-slbl">Regular</div><div class="ict-spct" id="ict-pct-reg">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-reg" style="width:0%"></div></div></div>
+    <div class="ict-scard def" data-estado="Deficiente" role="button" tabindex="0" aria-pressed="false" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-def">0</div><div class="ict-slbl">Deficiente</div><div class="ict-spct" id="ict-pct-def">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-def" style="width:0%"></div></div></div>
+    <div class="ict-scard cri" data-estado="Cr&iacute;tico" role="button" tabindex="0" aria-pressed="false" onclick="ictSetEstado(this)"><div class="ict-snum" id="ict-cnt-cri">0</div><div class="ict-slbl">Cr&iacute;tico</div><div class="ict-spct" id="ict-pct-cri">&mdash;</div><div class="ict-sbar"><div class="ict-sbar-f" id="ict-bar-cri" style="width:0%"></div></div></div>
   </div>
 
   <!-- ZONA STRIP · 4 ZONAS -->
@@ -12123,7 +12125,7 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
       <div id="ictMap" class="ict-map"></div>
       <div class="ict-slide-panel" id="ictSlidePanel">
         <div class="ict-sp-head">
-          <button class="ict-sp-close" type="button" onclick="ictClosePanel()">&times;</button>
+          <button class="ict-sp-close" type="button" aria-label="Cerrar la ficha" onclick="ictClosePanel()">&times;</button>
           <div id="ict-sp-zona-badge" class="ict-sp-zona-badge"></div>
           <div class="ict-sp-estado" id="ict-sp-estado"></div>
           <div class="ict-sp-nombre" id="ict-sp-nombre"></div>
@@ -31990,7 +31992,7 @@ function ictRenderZonaStrip(data){
     var cri=all.filter(function(e){return e.estado==='Crítico'||e.estado==='Deficiente';}).length;
     var btn=document.createElement('div');
     btn.className='ict-zona-btn'+(ICT_S.zonaF===z?' active':'');
-    btn.dataset.zona=z;
+    btn.dataset.zona=z;btn.tabIndex=0;btn.setAttribute('role','button');btn.setAttribute('aria-pressed',ICT_S.zonaF===z?'true':'false');
     btn.onclick=function(){ictSetZona(z);};
     btn.innerHTML='<span class="ict-zona-icon">'+ICT_ZICO[z]+'</span>'
       +'<div class="ict-zona-info">'
@@ -36021,7 +36023,7 @@ function initSectionReadingTime(raices){
 // ══════════════════════════════════════════════════════
 // F7: NOTIFICACIONES TOAST
 // ══════════════════════════════════════════════════════
-function showToast(msg,type='info'){
+function showToast(msg,type='info',ms=5000){
   const c=document.getElementById('toastContainer');
   if(!c)return;
   const icons={info:'&#128161;',success:'&#10004;',warning:'&#9888;'};
@@ -36031,7 +36033,9 @@ function showToast(msg,type='info'){
      aviso no sea solo visual; el ícono decorativo va con aria-hidden y la ×, que no tenía nombre, con aria-label */
   t.innerHTML='<div class="toast-body"><span class="toast-icon" aria-hidden="true">'+(icons[type]||icons.info)+'</span><span class="toast-msg">'+msg+'</span><button type="button" class="toast-close" aria-label="Cerrar aviso" onclick="this.closest(\'.toast\').classList.add(\'toast-exit\');setTimeout(()=>this.closest(\'.toast\')?.remove(),300)">&times;</button></div><div class="toast-progress"><div class="toast-progress-bar"></div></div>';
   c.appendChild(t);
-  setTimeout(()=>{if(t.parentNode){t.classList.add('toast-exit');setTimeout(()=>t.remove(),300);}},3200);
+  /* v45.447 · [auditoria-visual] · duraba 3,2 s, poco para leerlo; ahora 5 s y espera mientras se apunta o se enfoca */
+  const cerrar=()=>{ if(!t.parentNode)return; if(t.matches(':hover')||t.contains(document.activeElement)){setTimeout(cerrar,1500);return;} t.classList.add('toast-exit');setTimeout(()=>t.remove(),300); };
+  setTimeout(cerrar,ms);
 }
 const toastShown=new Set();
 function initToastTriggers(){
@@ -37103,14 +37107,14 @@ function restartQuiz(){quizState={i:0,score:0,ans:[]};renderQuiz();}
 // ══════════════════════════════════════════════════════
 // TOUR INTERACTIVO GUIADO
 // ══════════════════════════════════════════════════════
+/* v45.447 · [auditoria-visual] · los pasos anteriores describían cosas que ya no están (panel #planStatus, tema oscuro,
+   buscador y asistente flotantes en computador). Cada paso apunta ahora a un elemento visible; si no lo está, se omite. */
 var TOUR_STEPS=[
-  {sel:'#planStatus',title:'¿Cómo va el plan?',text:'Panel ejecutivo con 6 KPIs en tiempo real sobre el avance del PLADECO. Las cifras se actualizan con el progreso de las 225 acciones.'},
-  {sel:'.search-fab',title:'Buscador full-text',text:'Encuentra cualquier palabra en las 75 secciones. Atajo de teclado: Ctrl+K (Cmd+K en Mac).'},
-  {sel:'.dark-toggle',title:'Tema claro / oscuro',text:'Cambia entre modos visuales. También disponible en el sidebar y con la tecla "D" (si activas los atajos de una tecla en Ctrl+K → Atajos de teclado). Se guarda tu preferencia.'},   /* v45.362 · [interaccion] · la tecla «D» ahora depende del interruptor de atajos (WCAG 2.1.4) */
-  {sel:'#censo .share-btn',title:'Compartir cada sección',text:'Copia el link directo a la sección actual. Útil para enviar a concejales, funcionarios o vecinos.'},
-  {sel:'#censo .fav-toggle',title:'Mi PLADECO · Favoritos',text:'Marca tus secciones favoritas con la estrella. Aparecen en el sidebar para acceso rápido.'},
-  {sel:'.chatbot-fab',title:'Asistente Contigo Rengo',text:'85 temas respondidos automáticamente: PLADECO, Censo, índices, FODA, sociedad civil, glosario y mucho más.'},
-  {sel:'#institucional',title:'¡Listo!',text:'Has completado el tour. Explora libremente, usa el buscador y vuelve cuando quieras. Tu opinión nos importa: usa el "Reporte Ciudadano" en la sección Participa.'}
+  {sel:'#topnav .tn-tabs|#topnav .tn-burger',title:'El menú',text:'El portal tiene cuatro partes: introducción, diagnóstico, planificación y cierre. Cada una abre sus capítulos.'},
+  {sel:'#hero .hero-search|.mobile-bottom-nav .mbn-btn:nth-child(2)',title:'El buscador',text:'Escribe una palabra y encuentra las secciones donde aparece. En computador también se abre con Ctrl+K (Cmd+K en Mac).'},
+  {sel:'nav.pv-portada .pv-portada-head',title:'Explora el Plan',text:'Aquí está el índice completo, con los capítulos de cada parte. Elige uno para empezar.'},
+  {sel:'#topnav .tn-a11y-btn|.mobile-bottom-nav .mbn-btn:nth-child(4)',title:'Accesibilidad',text:'Ajusta el portal a tu forma de leer: tamaño del texto, contraste y otras opciones.'},
+  {sel:'#topnav .tn-util[data-abre-asistente]|.mobile-bottom-nav .mbn-btn:nth-child(5)',title:'El asistente',text:'Responde preguntas frecuentes sobre el plan y te lleva a la sección que corresponde.'}
 ];
 /* v45.362 · [interaccion] · revisión independiente · dos afirmaciones del tour que el grupo dejó para validación editorial
    quedan en el registro de datos pendientes (window.discrepanciasDatos, tabla visible al final de #metodologia), como pide
@@ -37121,59 +37125,66 @@ var TOUR_STEPS=[
 (function(){
   var D=window.discrepanciasDatos; if(!D||!D.push) return;
   function hay(id){ for(var i=0;i<D.length;i++){ if(D[i]&&D[i].id===id) return true; } return false; }
-  if(!hay('tour-panel-avance')) D.push({id:'tour-panel-avance', tema:'Tour guiado · paso «¿Cómo va el plan?»', estado:'por validar',
+  if(!hay('tour-panel-avance')) D.push({id:'tour-panel-avance', tema:'Tour guiado · paso «¿Cómo va el plan?»', estado:'resuelto',
     valores:['Primer paso del tour guiado: «Panel ejecutivo con 6 KPIs en tiempo real sobre el avance del PLADECO. Las cifras se actualizan con el progreso de las 225 acciones»',
              'El paso señala el elemento #planStatus, que no existe en el portal: la nota aparece al centro de la pantalla sin indicar ningún panel'],
     nota:'El paso describe un panel de seis indicadores sobre el avance del plan que se actualizaría con el progreso de las acciones, y el portal no identifica a qué panel se refiere. No se modificó el texto del paso.',
-    resolucion:'Pendiente. Requiere confirmar a qué panel se refiere y si su información se actualiza con el avance de las acciones; si no existe, retirar o reescribir el paso.'});
-  if(!hay('tour-temas-asistente')) D.push({id:'tour-temas-asistente', tema:'Tour guiado · temas del asistente', estado:'por validar',
+    resolucion:'Resuelto en v45.447: el paso se retiró del recorrido, porque el panel no existe en el portal.'});
+  if(!hay('tour-temas-asistente')) D.push({id:'tour-temas-asistente', tema:'Tour guiado · temas del asistente', estado:'resuelto',
     valores:['Sexto paso del tour guiado: «85 temas respondidos automáticamente»',
              'Base de respuestas del asistente (CHATBOT_QA): 109 entradas escritas, más 14 preguntas frecuentes que se agregan al cargar el portal (123 en total)'],
     nota:'La cifra del tour no coincide con la cantidad de entradas del asistente, y no está definido qué cuenta como «tema» (cada entrada agrupa varias formas de preguntar lo mismo). No se modificó el texto del paso.',
-    resolucion:'Pendiente. Requiere definir el criterio y fijar la cifra, o retirarla del paso.'});
+    resolucion:'Resuelto en v45.447: la cifra se retiró del recorrido.'});
 })();
 var tourIdx=0;
+function tourDestino(step){
+  var o=String(step.sel).split('|');
+  for(var i=0;i<o.length;i++){var e=document.querySelector(o[i]);if(e){var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden')return e;}}
+  return null;
+}
+var tourPasos=[],tourVolver=null;
 function startTour(){
-  tourIdx=0;
+  if(document.body.classList.contains('pv-on')&&window.PV&&typeof PV.show==='function')PV.show('portada');
+  tourVolver=document.activeElement;
   if(!document.getElementById('tourBackdrop')){
-    var bd=document.createElement('div');bd.id='tourBackdrop';bd.className='tour-backdrop';document.body.appendChild(bd);
-    var st=document.createElement('div');st.id='tourStep';st.className='tour-step';document.body.appendChild(st);
+    var bd=document.createElement('div');bd.id='tourBackdrop';bd.className='tour-foco';bd.setAttribute('aria-hidden','true');document.body.appendChild(bd);
+    var st=document.createElement('div');st.id='tourStep';st.className='tour-step';st.tabIndex=-1;st.setAttribute('role','dialog');st.setAttribute('aria-labelledby','tourTit');st.setAttribute('aria-describedby','tourTxt');document.body.appendChild(st);
   }
-  showTourStep();
+  document.removeEventListener('keydown',tourKeyHandler);
   document.addEventListener('keydown',tourKeyHandler);
+  window.addEventListener('resize',tourUbicar);window.addEventListener('scroll',tourUbicar,{passive:true});
+  setTimeout(function(){tourPasos=TOUR_STEPS.filter(tourDestino);tourIdx=0;showTourStep();},150);
 }
 function tourKeyHandler(e){if(e.key==='Escape')endTour();if(e.key==='ArrowRight')nextTourStep();if(e.key==='ArrowLeft')prevTourStep();}
-function showTourStep(){
-  var step=TOUR_STEPS[tourIdx];if(!step)return endTour();
-  var bd=document.getElementById('tourBackdrop'),st=document.getElementById('tourStep');
-  bd.classList.add('active');
-  document.querySelectorAll('.tour-highlight').forEach(function(el){el.classList.remove('tour-highlight');});
-  var target=document.querySelector(step.sel);
-  if(target){
-    target.scrollIntoView({behavior:'smooth',block:'center'});
-    setTimeout(function(){
-      target.classList.add('tour-highlight');
-      var r=target.getBoundingClientRect();
-      var sx=window.scrollX,sy=window.scrollY;
-      var top=r.bottom+sy+18,left=r.left+sx;
-      if(left+340>innerWidth)left=innerWidth-360;
-      if(top+200>document.documentElement.scrollHeight)top=r.top+sy-220;
-      if(top<10)top=r.bottom+sy+18;
-      st.style.top=top+'px';st.style.left=Math.max(10,left)+'px';
-    },400);
-  }else{
-    st.style.top='50%';st.style.left='50%';st.style.transform='translate(-50%,-50%)';
-  }
-  st.innerHTML='<div class="tour-num">PASO '+(tourIdx+1)+' DE '+TOUR_STEPS.length+'</div><div class="tour-title">'+step.title+'</div><div class="tour-text">'+step.text+'</div><div class="tour-actions"><button type="button" class="tour-btn btn btn--enlace" onclick="endTour()">Salir</button><div style="display:flex;gap:6px">'+(tourIdx>0?'<button type="button" class="tour-btn btn btn--contorno" onclick="prevTourStep()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-l"></use></svg> Atrás</button>':'')+'<button type="button" class="tour-btn btn btn--solido" onclick="nextTourStep()">'+(tourIdx===TOUR_STEPS.length-1?'Finalizar':'Siguiente <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-r"></use></svg>')+'</button></div></div>';
-  st.classList.add('active');
+function tourUbicar(){
+  var step=tourPasos[tourIdx],bd=document.getElementById('tourBackdrop'),st=document.getElementById('tourStep');
+  if(!step||!bd||!st||!st.classList.contains('active'))return;
+  var el=tourDestino(step);if(!el)return;
+  var r=el.getBoundingClientRect(),m=6,W=document.documentElement.clientWidth,H=window.innerHeight;
+  bd.style.left=(r.left-m)+'px';bd.style.top=(r.top-m)+'px';bd.style.width=(r.width+2*m)+'px';bd.style.height=(r.height+2*m)+'px';
+  var w=st.offsetWidth,h=st.offsetHeight,top=r.bottom+m+12;
+  if(top+h>H-12)top=r.top-m-12-h;
+  top=Math.max(12,Math.min(top,H-h-12));
+  st.style.top=top+'px';st.style.left=Math.max(12,Math.min(r.left+r.width/2-w/2,W-w-12))+'px';
 }
-function nextTourStep(){tourIdx++;if(tourIdx>=TOUR_STEPS.length)return endTour();showTourStep();}
+function showTourStep(){
+  var step=tourPasos[tourIdx];if(!step)return endTour();
+  var el=tourDestino(step),bd=document.getElementById('tourBackdrop'),st=document.getElementById('tourStep');
+  var r=el&&el.getBoundingClientRect();
+  if(r&&(r.top<70||r.bottom>window.innerHeight-70)&&!el.closest('#topnav,.mobile-bottom-nav'))window.scrollTo({top:Math.max(0,r.top+window.scrollY-window.innerHeight/3),behavior:'auto'});
+  st.innerHTML='<div class="tour-num">Paso '+(tourIdx+1)+' de '+tourPasos.length+'</div><div class="tour-title" id="tourTit">'+step.title+'</div><div class="tour-text" id="tourTxt">'+step.text+'</div><div class="tour-actions"><button type="button" class="tour-btn btn btn--enlace" onclick="endTour()">Salir</button><div style="display:flex;gap:6px">'+(tourIdx>0?'<button type="button" class="tour-btn btn btn--contorno" onclick="prevTourStep()"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-l"></use></svg> Atrás</button>':'')+'<button type="button" class="tour-btn btn btn--solido" onclick="nextTourStep()">'+(tourIdx===tourPasos.length-1?'Finalizar':'Siguiente <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-r"></use></svg>')+'</button></div></div>';
+  bd.classList.add('active');st.classList.add('active');
+  tourUbicar();try{st.focus({preventScroll:true});}catch(e){}
+}
+function nextTourStep(){tourIdx++;if(tourIdx>=tourPasos.length)return endTour();showTourStep();}
 function prevTourStep(){if(tourIdx>0){tourIdx--;showTourStep();}}
 function endTour(){
   document.getElementById('tourBackdrop')?.classList.remove('active');
   document.getElementById('tourStep')?.classList.remove('active');
   document.querySelectorAll('.tour-highlight').forEach(function(el){el.classList.remove('tour-highlight');});
   document.removeEventListener('keydown',tourKeyHandler);
+  window.removeEventListener('resize',tourUbicar);window.removeEventListener('scroll',tourUbicar);
+  try{if(tourVolver&&tourVolver.isConnected)tourVolver.focus({preventScroll:true});}catch(e){}
   // Marcar como visto
   try{localStorage.setItem('pladeco-tour-done','1');}catch(e){}
   // v36: badge al completar el tour
@@ -37186,7 +37197,7 @@ function maybeOfferTour(){
     if(localStorage.getItem('pladeco-tour-offered')==='1')return;
     setTimeout(function(){
       if(typeof showToast==='function'){
-        showToast('🧭 ¿Primera vez? Ofrecemos un tour guiado en sección Aprende → Tour','info');
+        showToast('¿Primera vez en el portal? <button type="button" class="toast-accion" onclick="this.closest(\'.toast\').remove();startTour()">Hacer el recorrido</button>','info',10000);
       }
       /* v45.356 · [flotantes] · §2.20 · este aviso ya se recordaba, pero la escritura corre dentro del setTimeout,
          fuera del try/catch de arriba: si setItem fallaba (por ejemplo, con la cuota llena) el error quedaba sin capturar */
@@ -43652,7 +43663,7 @@ body.dark .pv-nav-ctx,body.dark .pv-nav .pv-d{color:#5cc98a}
   }
   .mbn-btn:active{color:var(--success-txt,#15803d)}
   .mbn-ico{font-size:19px;line-height:1}
-  .mbn-lbl{font-size:9.5px;font-weight:600;letter-spacing:.02em}
+  .mbn-lbl{font-size:11px;font-weight:600;letter-spacing:.02em}
 
   /* Espacio inferior para que el contenido no quede tapado */
   body{padding-bottom:62px}
@@ -45007,13 +45018,32 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
   function dismissed(){try{return localStorage.getItem(KEY);}catch(e){return false;}}
   function hide(){banner.classList.remove('pwa-show');}
   function setDismissed(){try{localStorage.setItem(KEY,'1');}catch(e){}hide();}
+  /* v45.447 · [auditoria-visual] · el aviso quedaba fijo sobre el contenido en todas las vistas, también en computador.
+     Ahora: solo en celular o tableta, una vez por visita, desde la segunda vista; se retira al cambiar de vista o a los 15 s. */
+  var SES='pladeco-pwa-visita';
+  function movil(){return !!(window.matchMedia&&window.matchMedia('(max-width:1024px) and (pointer:coarse)').matches);}
+  function visto(){try{return sessionStorage.getItem(SES)==='1';}catch(e){return false;}}
+  function ofrecer(){
+    if(!movil()||visto())return;
+    window.addEventListener('hashchange',function(){
+      if(dismissed()||visto())return;
+      setTimeout(function(){
+        if(dismissed()||visto())return;
+        try{sessionStorage.setItem(SES,'1');}catch(e){}
+        banner.classList.add('pwa-show');
+        window.addEventListener('hashchange',hide,{once:true});
+        setTimeout(function(){if(!banner.contains(document.activeElement))hide();},15000);
+      },2500);
+    },{once:true});
+  }
   /* standalone = ya instalada */
   var standalone=window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
   /* Android/Chrome: prompt nativo */
   window.addEventListener('beforeinstallprompt',function(e){
+    if(!movil())return; /* en computador el navegador ya ofrece instalar desde su barra */
     e.preventDefault();deferred=e;
     if(dismissed()||standalone)return;
-    banner.classList.add('pwa-show');
+    ofrecer();
   });
   btn&&btn.addEventListener('click',function(){
     if(deferred){deferred.prompt();deferred=null;hide();}
@@ -45026,7 +45056,7 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
   if(isIOS&&!standalone&&!dismissed()){
     if(sub)sub.innerHTML='Toca &#128241; <strong>Compartir</strong> y luego &laquo;A&ntilde;adir a inicio&raquo;';
     if(btn)btn.textContent='Entendido';
-    setTimeout(function(){banner.classList.add('pwa-show');},3500);
+    ofrecer();
   }
 })();
 </script>
@@ -45130,7 +45160,7 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
     wrap.appendChild(btn); wrap.appendChild(panel);
     /* v45.398 · [graficos-sin-color] · Propuesta E4: el botón va siempre al pie de la tarjeta del gráfico (dentro de ella).
        Antes se insertaba como hermano de la tarjeta y, en las rejillas .viz-row, ocupaba una celda y desplazaba los gráficos. */
-    if(host&&host!==canvas.parentElement&&host.matches&&host.matches('figure,.viz-card,.sv-chart-card,.sv-chart-box,.chart-card,.chart-box,.mbht-card,.prosp-card')) host.appendChild(wrap);
+    if(host&&host.matches&&host.matches('figure,.viz-card,.sv-chart-card,.sv-chart-box,.chart-card,.chart-box,.mbht-card,.prosp-card')) host.appendChild(wrap);
     else { var cont=canvas.parentElement; if(cont&&cont.parentNode) cont.parentNode.insertBefore(wrap, cont.nextSibling); else document.body.appendChild(wrap); }
   }
   function run(){ try{ document.querySelectorAll('canvas').forEach(enhance); }catch(e){} }
@@ -55252,11 +55282,11 @@ html body section.fx-host.fx-fila>.sec-header+.fx-tabs{grid-column:2;justify-sel
   html body .fx-tabs.pt-lista.fx-pocas+.pt-ctrl{display:none!important}
 }
 /* 3 · un solo botón flotante en escritorio: «Volver arriba», a la derecha y solo al bajar (ya lo hacía: .show) */
-@media(min-width:1301px){
+@media(min-width:1241px){
   html body #searchFab,html body #chatFab,html body #chatFabOcultar{display:none!important}
   html body #btnTop.back-to-top{left:auto!important;right:calc(24px + env(safe-area-inset-right,0px))!important}
 }
-@media(min-width:769px) and (max-width:1300px){html body #searchFab.search-fab{display:none!important}}
+@media(min-width:769px) and (max-width:1240px){html body #searchFab.search-fab{display:none!important}}
 /* 4 · «Explora el Plan» */
 html body nav.pv-portada .pv-parte[data-parte="0"]{--pc:#1e3a8a}
 html body nav.pv-portada .pv-parte[data-parte="1"]{--pc:#9a3412}
@@ -58167,6 +58197,54 @@ html body #main-content#main-content .cx-lista[data-fs="nota"]>li{font-size:var(
   function correr(){document.querySelectorAll('.sec-header').forEach(function(h){try{entrada(h)}catch(e){}})}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',correr);else correr();
   window.addEventListener('load',correr);
+})();
+</script>
+
+<!-- ═══ v45.447 · [auditoria-visual] · correcciones de la auditoría visual e interactiva ═══ -->
+<style id="auditoria-447">
+/* ruta de pasos: mismo ancho que el contenido en todas las vistas; con un solo paso no orienta y se oculta */
+html body section .sg-ruta{width:100%!important;margin-left:0!important;margin-right:0!important}
+html body section .sg-ruta:has(.sg-ruta-pasos>li:only-child){display:none!important}
+/* encabezado de la ficha económica, a la izquierda como los demás */
+html body #ficha-comunal .sec-header{text-align:left}
+html body #histTitle em{color:inherit}
+/* «En breve» con una sola cifra: la celda ocupa toda la fila (antes dejaba un bloque gris vacío) */
+html body #main-content .sg-breve .sg-breve-cifras li:not([hidden]){max-width:none!important}
+@media(max-width:760px){
+  html body section.fx-host.fx-fila>.sec-header+.fx-tabs{justify-self:stretch!important}
+}
+@media(max-width:768px){
+  /* «Guardar» vuelve a la esquina del título: ocupaba una línea propia bajo la bajada */
+  html body .sec-header>.fav-toggle{position:absolute!important;top:0!important;right:0!important;margin:0!important}
+  /* filete del sobretítulo a la altura de la primera línea, también en pantallas táctiles */
+  html body .sec-header>.badge::before{top:.7em!important}
+  html body .ict-sp-close{min-width:44px;min-height:44px}
+}
+html body footer h5{font-size:12px!important}
+html body :is(.ict-scard,.ict-zona-btn):focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.toast-accion{background:none;border:0;padding:6px 2px;font:inherit;font-weight:700;color:#15803d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* recorrido: recuadro sobre el elemento real en vez de fondo difuminado */
+.tour-foco{position:fixed;z-index:100000;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(11,22,40,.62);pointer-events:none;display:none}
+.tour-foco.active{display:block}
+html body .tour-step{position:fixed!important;transform:none!important;z-index:100001!important;max-width:min(340px,calc(100vw - 24px))}
+html body .tour-step .tour-num{text-transform:none;letter-spacing:0}
+html body .tour-step:focus{outline:none}
+</style>
+<script id="auditoria-447-js">
+(function(){
+  'use strict';
+  /* tarjetas y zonas del Índice de Calidad Territorial: se podían usar solo con el mouse */
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var b=e.target&&e.target.closest&&e.target.closest('.ict-scard,.ict-zona-btn'); if(!b||b!==e.target)return;
+    e.preventDefault(); var z=b.dataset.zona; b.click();
+    if(z){var n=[].find.call(document.querySelectorAll('.ict-zona-btn'),function(x){return x.dataset.zona===z;}); if(n)n.focus();}
+  });
+  if(typeof window.ictApplyAll==='function'){
+    var o=window.ictApplyAll;
+    window.ictApplyAll=function(){var r=o.apply(this,arguments);
+      document.querySelectorAll('.ict-scard').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.estado===ICT_S.estadoF?'true':'false');});return r;};
+  }
 })();
 </script>
 
