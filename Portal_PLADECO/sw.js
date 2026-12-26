@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.58
+// PLADECO Rengo 2025-2035 · Service Worker v70.59
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.59: v45.451 - Conteo de espacios públicos corregido: la Medialuna de Rengo tiene dos registros en el catastro de abril de 2026 (56 y 63), según confirmó el equipo, así que los 65 registros corresponden a 64 espacios. Se corrigen los textos y contadores que decían «65 espacios», en el portal y en el asistente, y se agrega la aclaración en la sección ICT y en el registro de discrepancias. El catastro y el ICT comunal (48/100) no cambian: se siguen calculando por registro, como en el informe.
 // v70.58: v45.450 - Reconocimiento de la SUBDERE: las cifras del banner pasan de 33 a 34 comunas entre 345, y de una de dos a una de tres en la Región de O'Higgins (Litueche, Rancagua y Rengo), según la prensa de diciembre de 2026 y con aprobación del usuario. El valor anterior queda en el registro de discrepancias, que sigue por documentar hasta contar con el documento de la SUBDERE.
 // v70.57: v45.449 - Reconocimiento de la SUBDERE en la portada: el detalle suma la foto de la entrega del diploma, la iniciativa reconocida («Portal Interactivo Plan de Desarrollo Comunal 2025-2035», categoría Modernización e Innovación Municipal) y su fuente de prensa (El Rancagüino, 18-12-2026). Las cifras del banner no cambian; la diferencia con la prensa (34 comunas en el país y tres en la región) queda en el registro de discrepancias.
 // v70.56: v45.448 - «Red de actores» pasa del capítulo VI (Cómo se cumple) al Diagnóstico, capítulo IV, con el nombre «Cómo funcionan las instituciones» y el mismo enlace #red-actores. Pestaña nueva «Cómo funcionan»: los cuatro grupos de instituciones con su papel y un selector que muestra, para cada uno de los 41 actores, con quién coordina, a quién informa y qué vínculos formales tiene, leído de los mismos datos del mapa de la red. Las pestañas Red de gobernanza y Co-responsabilidad municipal quedan sin cambios. Gestión del plan enlaza a la vista. Novedades actualizada.
 // v70.55: v45.447 - Auditoría visual e interactiva (39 vistas en 1440 y 375 px): los paneles grises que quedaban corridos a la izquierda pasan a fondo blanco y alineados; el menú completo se ve desde 1241 px (antes 1301); el aviso de instalación aparece solo en celular o tableta, una vez por visita, y se retira solo; el botón «Ver los datos en una tabla» queda dentro de su tarjeta y los gráficos vuelven a ir lado a lado; ruta de pasos, pestañas y botón «Guardar» alineados en celular; encabezado de Economía a la izquierda; recorrido guiado rehecho con cinco pasos que señalan elementos reales; tarjetas del Índice de Calidad Territorial usables con teclado; avisos breves duran 5 s y rótulos mínimos de 11 px en la barra del celular. Sin cambios en cifras ni fuentes.
-// v70.54: v45.446 - Año del Plan Regulador Comunal corregido: dos menciones decían «PRC de 2011»; ahora dicen 2008, según el decreto alcaldicio N° 617 (MD) del 21 de agosto de 2008, citado en el Diario Oficial del 15-01-2020 (con modificaciones hasta la N° 6, Diario Oficial del 04-04-2023). Sin cambios: la cita textual «instrumento regulador del 2011» y la frase «16 años sin actualización».
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.58';
-const RELEASE='v45.450'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.59';
+const RELEASE='v45.451'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';

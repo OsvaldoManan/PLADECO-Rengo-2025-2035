@@ -12059,6 +12059,7 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
     <div class="badge" style="background:rgba(245,146,29,.15);color:var(--warning-txt,#92400e)">PLADECO &middot; Secci&oacute;n 11.3</div>
     <h2>&Iacute;ndice de Calidad Territorial &middot; Espacios p&uacute;blicos</h2>
     <p>Levantamiento territorial actualizado en <strong>Abril 2026</strong> con catastro georreferenciado de <strong>65 puntos de observaci&oacute;n</strong> distribuidos en <strong>5 agrupaciones territoriales</strong>: Zona Urbana Central de Rengo (n=15), Localidades y Periferias Rurales (n=15), Conjuntos Habitacionales y Plazas Vecinales (n=15), Expansi&oacute;n Urbana y Equipamiento Mayor (n=12) y Equipamiento Institucional y Bordes Cr&iacute;ticos (n=8).</p>
+    <p>Los 65 puntos corresponden a <strong>64 espacios distintos</strong>: la Medialuna de Rengo tiene dos registros, &laquo;Medialuna de Rengo&raquo; y &laquo;Medialuna y Galp&oacute;n Asociado&raquo;. Los conteos y el ICT de esta secci&oacute;n se mantienen por registro, como en el informe de abril de 2026.</p>
 <p>Cada punto fue evaluado mediante un protocolo estandarizado de <strong>5 variables</strong> (estado de infraestructura, &aacute;reas verdes, iluminaci&oacute;n/seguridad, accesibilidad universal, limpieza/mantenci&oacute;n) y clasificado en escala ordinal de <strong>5 categor&iacute;as</strong> (Excelente=5 / Bueno=4 / Regular=3 / Deficiente=2 / Cr&iacute;tico=1).</p>
 <p>El &Iacute;ndice de Calidad Territorial (ICT) normaliza estos puntajes en escala 0-100. Cada espacio incluye coordenadas GPS, tipolog&iacute;a, problem&aacute;ticas identificadas y propuestas de intervenci&oacute;n con instrumentos identificables (FRIL, PMU, FNDR, Consejo de Monumentos Nacionales, Patrimonio Cultural).</p>
   </div>
@@ -12432,7 +12433,7 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
             <th>Zona</th>
             <th>Habitantes</th>
             <th>UV</th>
-            <th>N&deg; espacios catastrados</th>
+            <th>N&deg; de registros</th>
             <th>ICT promedio</th>
             <th>Estado dominante</th>
             <th>Proyectos PLADECO</th>
@@ -24441,7 +24442,7 @@ body.dark #inversion-bip-sni .bip-eje-tag{color:#7ea4d8}
     <article class="glosario-term" data-cat="ind" data-keys="ict calidad territorial espacios publicos">
       <header><span class="glosario-acronym">ICT</span><span class="badge badge--info">&Iacute;ndices</span></header>
       <h3>&Iacute;ndice de Calidad Territorial</h3>
-      <p>Aplicado a 65 espacios p&uacute;blicos de Rengo. Eval&uacute;a accesibilidad, conectividad, mantenimiento, seguridad y paisaje.</p>
+      <p>Aplicado a 64 espacios p&uacute;blicos de Rengo, en 65 registros. Eval&uacute;a accesibilidad, conectividad, mantenimiento, seguridad y paisaje.</p>
     </article>
 
     <article class="glosario-term" data-cat="ind" data-keys="mbht matriz bienestar humano territorial">
@@ -31984,7 +31985,7 @@ function ictBuildStatCards(){
   // Update puente cards
   var cri=ICT_ESPACIOS.filter(function(e){return e.estado==='Crítico';}).length;
   var def=ICT_ESPACIOS.filter(function(e){return e.estado==='Deficiente';}).length;
-  var pc=document.getElementById('ictPuenteCriCount');if(pc) pc.textContent=cri+' espacios críticos';
+  var pc=document.getElementById('ictPuenteCriCount');if(pc) pc.textContent=(cri-(ICT_ESPACIOS.some(function(e){return e.id===63;})?1:0))+' espacios críticos ('+cri+' registros)' /* v45.451: la Medialuna tiene dos registros, 56 y 63 */;
   var pd=document.getElementById('ictPuenteDefCount');if(pd) pd.textContent=def+' espacios deficientes';
   var rural=ICT_ESPACIOS.filter(function(e){return e.zona==='Rural Disperso';});
   var pr=document.getElementById('ictPuenteZonaRural');if(pr) pr.textContent='Rural ICT: '+ictGICT(rural)+'/100';
@@ -32024,7 +32025,7 @@ function ictRenderInsight(data){
   if(!ICT_S.estadoF&&!ICT_S.zonaF&&!ICT_S.tipoF&&!ICT_S.search){
     var zStats=ICT_ZONAS.map(function(z){var arr=ICT_ESPACIOS.filter(function(e){return e.zona===z;});return{z:z,ict:ictGICT(arr)};});
     var worst=zStats.sort(function(a,b){return a.ict-b.ict;})[0];
-    msg='<strong>'+ICT_ESPACIOS.length+' espacios</strong> · ICT comunal: <strong>'+ictGICT(ICT_ESPACIOS)+'/100</strong> · Zona de mayor brecha: <span class="danger">'+ICT_ZICO[worst.z]+' '+worst.z+' ('+worst.ict+'/100)</span>';
+    msg='<strong>'+ICT_ESPACIOS.length+' registros</strong> · ICT comunal: <strong>'+ictGICT(ICT_ESPACIOS)+'/100</strong> · Zona de mayor brecha: <span class="danger">'+ICT_ZICO[worst.z]+' '+worst.z+' ('+worst.ict+'/100)</span>';
   } else if(ICT_S.zonaF){
     var urgentes=cri+def;
     var urgPct=Math.round(urgentes/n*100);
@@ -32263,7 +32264,7 @@ function ictUpdateMapMarkers(data){
     else if(ictMapInst.hasLayer(m)){ try{ m.closePopup(); }catch(_){} ictMapInst.removeLayer(m); }
   });
   var c=document.getElementById('ictMapCuenta');
-  if(c){ var t='Se muestran '+n+' de '+ICT_ESPACIOS.length+' espacios'; if(c.textContent!==t) c.textContent=t; }
+  if(c){ var t='Se muestran '+n+' de '+ICT_ESPACIOS.length+' registros'; if(c.textContent!==t) c.textContent=t; }
 }
 
 /* v45.362 · [mapas] · leyenda y filtros del mapa: cada estado con su valor ICT (100, 75, 50, 25 y 0) y la regla de
@@ -32329,7 +32330,7 @@ function ictInitCharts(){
     data:{labels:ICT_ZONAS.map(function(z){return ICT_ZICO[z]+' '+z;}),datasets:[{label:'ICT Prom',data:zonaICTs,backgroundColor:ICT_ZONAS.map(function(z){return ICT_ZHEX[z]+'bb';}),borderColor:ICT_ZONAS.map(function(z){return ICT_ZHEX[z];}),borderWidth:2,borderRadius:5}]},
     options:{responsive:true,
       onClick:function(ev,els){if(els.length){var z=ICT_ZONAS[els[0].index];ICT_S.zonaF=ICT_S.zonaF===z?null:z;ictApplyAll();}},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var z=ICT_ZONAS[ctx.dataIndex];var cnt=ICT_ESPACIOS.filter(function(e){return e.zona===z;}).length;return ' ICT: '+ctx.parsed.y+'/100 · '+cnt+' espacios';},afterLabel:function(ctx){var z=ICT_ZONAS[ctx.dataIndex];var cri=ICT_ESPACIOS.filter(function(e){return e.zona===z&&(e.estado==='Crítico'||e.estado==='Deficiente');}).length;return ' Urgentes: '+cri;}}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){var z=ICT_ZONAS[ctx.dataIndex];var cnt=ICT_ESPACIOS.filter(function(e){return e.zona===z;}).length;return ' ICT: '+ctx.parsed.y+'/100 · '+cnt+' registros';},afterLabel:function(ctx){var z=ICT_ZONAS[ctx.dataIndex];var cri=ICT_ESPACIOS.filter(function(e){return e.zona===z&&(e.estado==='Crítico'||e.estado==='Deficiente');}).length;return ' Urgentes: '+cri;}}}},
       scales:{y:{min:0,max:100,grid:{color:'rgba(128,128,128,.08)'},ticks:{font:{size:11},color:'rgba(128,128,128,.7)'}},x:{grid:{display:false},ticks:{font:{size:11},color:'rgba(128,128,128,.8)'}}}}
   });
   var sorted=ICT_ESPACIOS.slice().sort(function(a,b){return ictN(b.estado)-ictN(a.estado)||a.nombre.localeCompare(b.nombre);});
@@ -45378,7 +45379,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
       explicacion:'Mirada interna de la organización municipal: cultura, capacidades, articulación entre direcciones y percepción de la gestión.',
       recomendacion:'Las brechas de coordinación y control interno son la principal restricción de implementación: el Eje 6 debe abordarlas para que el resto del Plan sea ejecutable.'},
     'ict-espacios-publicos':{eje:3,fuente:'Catastro SECPLAC de espacios públicos (65 puntos)',borrador:false,
-      explicacion:'Índice de Calidad Territorial de 65 espacios públicos georreferenciados, con su estado de conservación y problemas detectados en terreno.',
+      explicacion:'Índice de Calidad Territorial de 64 espacios públicos georreferenciados (65 registros), con su estado de conservación y problemas detectados en terreno.',
       recomendacion:'Los espacios en estado deficiente o crítico constituyen una cartera de intervención priorizable de inmediato, con bajo costo relativo y alto impacto barrial.'},
     'comparador':{eje:6,fuente:'INE · CASEN · SINIM · CPLT · SUBDERE',borrador:false,
       explicacion:'Posición relativa de Rengo frente a las comunas vecinas y a la región en indicadores demográficos, sociales y de gestión municipal.',
@@ -47673,7 +47674,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
     ictMap:{
       after:'.ict-map-wrap',
       tipo:'Mapa de puntos · índice', titulo:'Mapa de Espacios Públicos (ICT)',
-      muestra:'65 espacios públicos georreferenciados, coloreados por estado de conservación (Índice de Calidad Territorial, ICT 0–100) y agrupables por zona.',
+      muestra:'64 espacios públicos georreferenciados, en 65 registros, coloreados por estado de conservación (Índice de Calidad Territorial, ICT 0–100) y agrupables por zona.',
       norm:'El ICT es un <b>índice normalizado 0–100</b> derivado de una evaluación ordinal en terreno; no es un conteo. El color codifica el estado, no la cantidad.',
       cobertura:'65 de 65 puntos georreferenciados (100%, registro GPS en terreno).',
       geodesia:'Datum WGS84.',
@@ -48252,7 +48253,7 @@ body.dark #situacion-financiera .fin-block-h{color:#7ea4d8}
     {titulo:'Faltan áreas verdes donde vive la gente',
      dato:'1,96 m²', unidad:'de área verde por habitante; la OMS recomienda entre 9 y 10',
      texto:'El déficit de espacio público de calidad afecta la vida de barrio y la salud cotidiana, y se concentra en los sectores más densos.',
-     fuente:'FODA comunal · debilidad D7', evidencia:'#ict-espacios-publicos', evidenciaTxt:'Ver los 65 espacios catastrados',
+     fuente:'FODA comunal · debilidad D7', evidencia:'#ict-espacios-publicos', evidenciaTxt:'Ver los 64 espacios catastrados',
      respuesta:'#matriz', respuestaTxt:'Eje 4 · Ordenamiento territorial'},
     {titulo:'Se formulan proyectos, pero cuesta ejecutarlos',
      dato:'30,7%', unidad:'de materialización de la cartera de inversión (BIP)',
@@ -50261,7 +50262,7 @@ body #main-content .leaflet-popup-content .ini-pop li{font-size:12px;line-height
     h += '<div class="ini-p"><p class="ini-p-t"><span class="ini-n">2</span> La evidencia</p>';
     if(d.catastro.total){
       h += '<div class="ini-datos">'
-        + '<div class="ini-d"><div class="ini-d-v">' + d.catastro.total + '</div><div class="ini-d-l">espacios públicos catastrados</div></div>'
+        + '<div class="ini-d"><div class="ini-d-v">' + d.catastro.total + '</div><div class="ini-d-l">registros del catastro de espacios públicos</div></div>'
         + '<div class="ini-d"><div class="ini-d-v">' + d.catastro.malos + '</div><div class="ini-d-l">en estado deficiente o crítico</div></div>'
         + '<div class="ini-d"><div class="ini-d-v">' + num(d.catastro.problemas) + '</div><div class="ini-d-l">problemas registrados uno por uno</div></div>'
         + '</div>';
@@ -50339,7 +50340,7 @@ body #main-content .leaflet-popup-content .ini-pop li{font-size:12px;line-height
 
     /* ── enlaces ── */
     h += '<div class="ini-links">'
-      + '<a href="#ict-espacios-publicos">Ver los ' + d.catastro.total + ' espacios catastrados en el mapa</a>'
+      + '<a href="#ict-espacios-publicos">Ver los ' + d.catastro.total + ' registros del catastro en el mapa</a>'
       + '<a href="#voz">Lo que dijeron los vecinos</a>'
       + '<a href="#poa">Estado de las acciones en el plan operativo</a>'
       + '<a href="#semaforo">Semáforo de metas</a>'
@@ -50392,7 +50393,7 @@ body #main-content .leaflet-popup-content .ini-pop li{font-size:12px;line-height
       +   '<p class="ini-p-t"><span class="ini-n" aria-hidden="true">'+ico('ico-pin')+'</span> Dónde está el problema que atiende</p>'
       +   '<p class="ini-mapa-rotulo" id="iniMapaRot"><b>Catastro municipal de espacios públicos, no la ubicación de la acción.</b></p>'
       +   '<p class="ini-mapa-sub">La matriz no registra dónde se ejecutará la acción Nº '+d.n+'. Lo que se ve son los '
-      +   esp.length+' espacios públicos que el catastro municipal recorrió, con el estado en que los encontró: '
+      +   esp.length+' registros del catastro municipal de espacios públicos, con el estado en que los encontró: '
       +   'el universo que esta acción tendría que atender.</p>'
       + '</div>'
       + '<div class="ini-mapa-cuerpo">'
@@ -51780,7 +51781,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       pregunta: '¿En qué estado están las plazas, parques y espacios públicos?',
       cifras: [
         { cifra: '48', texto: 'de 100 es el Índice de Calidad Territorial promedio de la comuna', fuente: 'Catastro SECPLAC' },
-        { cifra: '65', texto: 'espacios públicos catastrados con GPS en 5 agrupaciones territoriales', fuente: 'Catastro SECPLAC' },
+        { cifra: '64', texto: 'espacios públicos catastrados con GPS (65 registros) en 5 agrupaciones territoriales', fuente: 'Catastro SECPLAC' },
         { cifra: '25/100', texto: 'en el rural disperso, la zona de mayor brecha', fuente: 'Catastro SECPLAC' }
       ],
       fuentes: 'Informe Levantamiento para el Análisis del Espacio Público de la Comuna de Rengo (SECPLAC, abril 2026)',
@@ -52303,9 +52304,13 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
      nota:'Una lectura suma 115 en total; la otra, 129.',
      resolucion:'Confirmar el número de entrevistas y su composición.'},
     {id:'ict-56-65', tema:'Número de espacios públicos del catastro ICT', estado:'por validar',
-     valores:['«ICT 56 Espacios Públicos» en la fuente de #cuadernillo','65 puntos de observación en #ict-espacios-publicos y en las demás secciones'],
+     valores:['«ICT 56 Espacios Públicos» en la fuente de #cuadernillo','65 puntos de observación, que son 64 espacios distintos, en #ict-espacios-publicos y en las demás secciones'],
      nota:'El cuadernillo cita una cifra distinta a la del catastro de abril de 2026.',
      resolucion:'Confirmar cuántos espacios usa el cuadernillo y corregir el rótulo.'},
+    {id:'ict-medialuna-dos-registros', tema:'Medialuna de Rengo con dos registros en el catastro ICT', estado:'resuelto',
+     valores:['Registro 56: «Medialuna de Rengo»','Registro 63: «Medialuna y Galpón Asociado (Sector Cultural)», con la misma coordenada y el mismo estado'],
+     nota:'El equipo confirmó el 25-12-2026 que son el mismo espacio: 65 registros corresponden a 64 espacios.',
+     resolucion:'Corregido en v45.451: los textos dicen 64 espacios en 65 registros. El catastro y el ICT de 48/100 se mantienen por registro, como en el informe de abril de 2026.'},
     {id:'migrantes-2024', tema:'Población migrante internacional 2024', estado:'por validar',
      valores:['2.796 (Censo 2024) en #antes-despues','3.245, 5,1% de la población (INE/DEM 2024) en #etnografia'],
      nota:'Son fuentes distintas (censo y estimación INE/DEM), pero el portal no lo aclara al citarlas.',
@@ -54353,9 +54358,9 @@ body.dark .mapa-ampliar button{background:#1a2332;color:#E8EDF1;border-color:#47
         M.tpMap = {
           after:'.tp-map-card',
           tipo:'Mapa de capas superpuestas', titulo:'Territorios prioritarios · cruce de capas',
-          muestra:'<b>Capa base:</b> el ICP de las '+nLoc+' localidades (círculo con tamaño según la población y color en cuatro niveles; más oscuro = más vulnerable). <b>Capas de contexto</b>, apagadas al abrir: '+nIct+' espacios del catastro (color por estado, de Excelente a Crítico) y los siniestros de tránsito 2020–2024 por severidad.',
+          muestra:'<b>Capa base:</b> el ICP de las '+nLoc+' localidades (círculo con tamaño según la población y color en cuatro niveles; más oscuro = más vulnerable). <b>Capas de contexto</b>, apagadas al abrir: '+nIct+' registros del catastro de espacios públicos (color por estado, de Excelente a Crítico) y los siniestros de tránsito 2020–2024 por severidad.',
           norm:'El ICP es un <b>índice normalizado</b> (0 a 1; 1 = máxima vulnerabilidad). El estado del catastro es <b>ordinal</b> (ICT 100, 75, 50, 25 y 0). Los siniestros son <b>conteos absolutos</b>: no hay tasa por exposición (faltan aforos) ni por población.',
-          cobertura:nLoc+' localidades con ICP; '+nIct+' espacios del catastro con coordenada y 903 de los 905 siniestros registrados. En el ranking, cada espacio o siniestro se atribuye a la localidad más cercana, si su punto queda a '+dec(radio,1)+' km o menos: <b>contexto provisional</b>, no una atribución administrativa.',
+          cobertura:nLoc+' localidades con ICP; '+nIct+' registros del catastro de espacios públicos con coordenada y 903 de los 905 siniestros registrados. En el ranking, cada espacio o siniestro se atribuye a la localidad más cercana, si su punto queda a '+dec(radio,1)+' km o menos: <b>contexto provisional</b>, no una atribución administrativa.',
           geodesia:'Datum WGS84 · un punto por localidad (posición referencial); no se dibujan límites de localidad.',
           fuente:'ICP: elaboración propia con datos INE Censo 2024 · ICT: Catastro SECPLAC de espacios públicos · Siniestros: CONASET · Carabineros de Chile', corte:'2024 · abril 2026 · 2020–2024'
         };
@@ -55078,7 +55083,7 @@ body.dark .pl-pata-compartida{stroke:#cbd5e1}
     tpMap:'Usa las mismas 24 coordenadas de localidad del mapa del censo (ver su línea de precisión): 10 quedan a más de 1 km del nodo de lugar de OpenStreetMap homónimo. El radio de atribución de 2,5 km es mayor que esas diferencias en todos los casos salvo Camarico (5,6 km) y La Ariana (3,5 km).',
     mbhtMap:'Un punto por distrito con coordenadas de 3 decimales (±100 m), escritas en el portal; el resumen por distrito no trae coordenadas ni límites, de modo que la posición es referencial y no puede cotejarse con una fuente oficial. Los 11 puntos caen dentro del límite comunal.',
     mapSC:'87 de las 89 organizaciones traen coordenadas con 4 o más decimales (±10 m o menos) y 2 con 3 decimales. Dos coordenadas se repiten (8 y 2 organizaciones): no son sedes propias. Los 89 puntos caen dentro del límite comunal.',
-    ictMap:'47 de los 65 espacios traen coordenadas con 4 decimales (±10 m) y 18 con 2 o 3 (±100 m a ±1 km); dos pares de espacios comparten coordenada. Los macrosectores son rectángulos de referencia y las zonas, círculos de radio fijo: delimitan áreas aproximadas, no límites administrativos. Los 65 puntos caen dentro del límite comunal.',
+    ictMap:'47 de los 65 registros traen coordenadas con 4 decimales (±10 m) y 18 con 2 o 3 (±100 m a ±1 km); dos pares de registros comparten coordenada; uno es la Medialuna, registrada dos veces. Los macrosectores son rectángulos de referencia y las zonas, círculos de radio fijo: delimitan áreas aproximadas, no límites administrativos. Los 65 puntos caen dentro del límite comunal.',
     svMap:'903 de los 905 siniestros tienen coordenada (CONASET); 1 de ellos cae fuera del límite comunal (registro de 2023 en -34,188, -70,721, unos 24 km al norte) y queda registrado para validación, sin excluirlo del conteo.'
   };
   function fichas(){

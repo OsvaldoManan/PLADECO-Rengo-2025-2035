@@ -459,7 +459,7 @@
       nodo(b.titulo, b.dato, b.fuente, b.enlace, 'Ver en los desafíos del plan', '<p class="sg-dg-pend"><a href="' + esc(b.registro) + '">' + esc(b.pendiente) + '</a></p>') + '</li>' +
       '<li class="sg-dg-col sg-dg-evidencia" data-vinculo="explicito"><p class="sg-dg-etapa">Evidencia</p>' +
       c.evidencias.map(function (e) {
-        var dato = e.dato === 'catastro' ? (total + ' espacios catastrados, ' + malos + ' en estado deficiente o crítico') : e.dato;
+        var dato = e.dato === 'catastro' ? (total + ' registros del catastro, ' + malos + ' en estado deficiente o crítico') : e.dato;
         return nodo(e.titulo, dato, e.fuente, e.enlace, e.enlace === '#voz' ? 'Ver la participación' : 'Ver el catastro', e.nota ? '<p class="sg-dg-n-f">' + esc(e.nota) + '</p>' : '');
       }).join('') + '</li>' +
       '<li class="sg-dg-col sg-dg-objetivo" data-vinculo="pendiente"><p class="sg-dg-etapa">Objetivo del plan</p>' +
