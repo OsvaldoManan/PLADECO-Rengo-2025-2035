@@ -1,5 +1,7 @@
 # Maqueta 3D de la comuna de Rengo
 
+Creador: Osvaldo Mañán.
+
 Prototipo del 25-12-2026. `maqueta_3d_rengo.html` funciona sin internet: lleva dentro three.js r147, las tipografías y los datos.
 
 - Se regenera con `python3 scripts/armar.py`. Lee `../06_Mapa_3D/datos` y `../censo2024-manzanas.json`; también lee `datos/`, que se baja con `python3 scripts/descargar.py edificios` y `calles`.
@@ -76,3 +78,15 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - `scripts/calles_accidentes.py` escribe `datos/calles_accidentes.json`. Un accidente cuenta para una calle si está a 25 m o menos de su eje; en una esquina cuenta para las dos. El color de cada tramo indica los accidentes de esa calle a 75 m o menos.
 - De 905 registros se usan 817. Se excluyen 86 que comparten una misma coordenada (esquina de Riquelme con Colo-Colo; 72 son de 2020), porque no se sabe dónde ocurrieron, y 2 sin ubicación.
 - Límites: no considera el flujo de vehículos, así que no mide peligrosidad. Los accidentes son de 2020-2024 y las obras de 2025-2026, por lo que no muestra el efecto de las obras. «Sin obra encontrada» significa que las fuentes revisadas no nombran esa calle. Los colectores de aguas lluvias no son una obra de seguridad vial y su ficha nombra calles, no tramos.
+
+- Vista por colegio (`#accidentes=colegios`): accidentes a 200 m o menos, en línea recta, del punto de cada establecimiento (Mineduc). Los radios se cruzan en el centro, así que las filas no se suman. No indica si participaron estudiantes ni si fue en horario escolar.
+- Cada calle y la lista de colegios tienen una ficha para imprimir, con años, tipos de accidente, obras y fuentes. Avenida Riquelme y Colo-Colo llevan una nota: les falta parte de los registros.
+
+## Terreno, ciudad y espacios más realistas (26-12-2026)
+
+- `datos/realismo.json` reúne lo que `armar.py` suma al modelo: `S2` y `S2V` (color del suelo, comuna y valle), `VEG` (altura de vegetación), `RZ` (detalle del relieve), `VS` (superficie de cada calle), `AR` y `PT_PAR` (árboles y parques), `SD`, `EP` y `AN` (recintos, espacios del catastro y andenes). Lo generan los guiones de `scripts/realismo/`.
+- **De datos:** color del suelo (Sentinel-2, escena del 16-02-2026, 10 m; contiene datos modificados de Copernicus Sentinel 2026), altura de vegetación (Meta y World Resources Institute, CC BY 4.0), ubicación, tamaño y orientación de los edificios (Google Open Buildings v3), trazado y superficie de calles, árboles, plazas y recintos (OpenStreetMap, ODbL; `datos/recintos_osm.json`).
+- **De referencia, no medido:** tipo y color de los techos, altura de las casas, ancho de calles y veredas, líneas de la autopista, forma de los árboles, hileras de cultivos, matorral, grano del suelo y ancho del agua. La superficie de una calle es supuesta cuando OpenStreetMap no la registra.
+- Los senderos y la pileta de la Plaza de Rengo no aparecen: no están en las fuentes abiertas. Falta el plano municipal.
+- No se usan imágenes de Google Earth, Google Maps, Esri ni Bing: sus condiciones no permiten copiarlas.
+- `datos/sentinel2_rengo_10m.png` y `datos/altura_vegetacion_x8.png` quedan fuera del repositorio por tamaño.
