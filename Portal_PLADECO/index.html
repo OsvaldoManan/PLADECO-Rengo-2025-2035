@@ -7474,6 +7474,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     'mvv':navIco('institution'),'contexto':navIco('books'),'historia':navIco('scroll'),'educacion':navIco('education'),'encuesta':navIco('clipboard'),
     /* Macro 02 · Diagnóstico */
     'dashboard':navIco('chart'),'ficha-comunal':navIco('doc'),'censo':navIco('clipboard'),'comparador':navIco('scale'),'visualizaciones-avanzadas':navIco('trend'),
+    'consulta-direccion':navIco('map'),'que-se-esta-haciendo':navIco('buildings'),
     'ict-espacios-publicos':navIco('tree'),'seguridad-vial':navIco('traffic'),'seguridad-publica':navIco('shield'),'movilidad-vial':navIco('trend'),'mbht-bienestar':navIco('heart'),'analisis-estrategico-censo':navIco('target'),'proyeccion-poblacion':navIco('people'),
     'datos-vivo':navIco('bolt'),'graficos':navIco('chart'),'mapa':navIco('map'),'territorios-prioritarios':navIco('target'),'territorio':navIco('globe'),'comparador-uv':navIco('scale'),'desigualdad':navIco('warning'),
     'territorial-adv':navIco('buildings'),'nna':navIco('people'),'sociedad-civil':navIco('people'),'voz':navIco('megaphone'),'suenos':navIco('bulb'),'foda':navIco('puzzle'),
@@ -8033,13 +8034,15 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#consulta-direccion">Consulta tu dirección</a><p class="nv-obj">Buscar tu calle y ver la zona del plan regulador, las áreas de riesgo, los servicios a pie y las obras del entorno.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#que-se-esta-haciendo">Qué se está haciendo</a><p class="nv-obj">Revisar 113 obras, estudios y compras públicas según su etapa, su sector, su monto y su fuente.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-25">25 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">Rengo en 3D</a><p class="nv-obj">Recorrer una maqueta de la comuna y ver sobre el terreno los planes reguladores, las áreas de riesgo, los servicios cercanos y las obras en las calles con más accidentes.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-25">25 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#red-actores">Cómo funcionan las instituciones</a><p class="nv-obj">Elegir una institución y ver con quién coordina, a quién informa y qué vínculos formales tiene. Ahora está en el diagnóstico.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-16">16 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#por-que-portal">Por qué existe este portal</a><p class="nv-obj">Conocer el motivo, la función y el objetivo del portal, y cómo apoya una planificación basada en el territorio.</p></div></li>
     </ul>
     <details class="nv-mas">
-      <summary>Ver las 28 novedades anteriores</summary>
+      <summary>Ver las 30 novedades anteriores</summary>
       <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-25">25 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#red-actores">Cómo funcionan las instituciones</a><p class="nv-obj">Elegir una institución y ver con quién coordina, a quién informa y qué vínculos formales tiene. Ahora está en el diagnóstico.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-16">16 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#por-que-portal">Por qué existe este portal</a><p class="nv-obj">Conocer el motivo, la función y el objetivo del portal, y cómo apoya una planificación basada en el territorio.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-15">15 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#estrategia-energetica">Trazabilidad de los datos de energía</a><p class="nv-obj">Seguir cada cifra de la Estrategia Energética Local hasta su archivo en el portal y su fuente, y bajarla en CSV.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-15">15 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#estrategia-energetica">Estrategia Energética Local, con un mapa 3D del sol</a><p class="nv-obj">Ver qué terrenos de Rengo son más aptos para paneles solares y cómo cae la sombra de los cerros a cada hora.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-13">13 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#seguridad-vial">Siniestros de tránsito sector por sector</a><p class="nv-obj">Ver cuántos siniestros hubo en cada sector de Rengo, su gravedad y su evolución por año.</p></div></li>
@@ -16470,6 +16473,103 @@ html body #main-content #estrategia-energetica .eel-traz .eel-lt small,html body
   })();
   </script>
 </section>
+<!-- ═══ v45.456 · [vecinos] · CONSULTA TU DIRECCIÓN y QUÉ SE ESTÁ HACIENDO: pedido del usuario (26-12-2026). El código y los datos están en
+     vecinos/ y se cargan solo al llegar a cada vista. La búsqueda ocurre en el equipo de la persona. Método y límites en vecinos/README.md. ═══ -->
+<style id="vecinos-css">
+.vz{display:flex;flex-direction:column;gap:20px;color:#13294a}
+.vz-f{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.vz-c{position:relative;flex:1 1 220px;min-width:0}
+html body #main-content .vz label{display:block;margin:0 0 4px;font-size:14px!important;font-weight:600;color:#13294a}
+html body #main-content .vz input,html body #main-content .vz select{box-sizing:border-box;width:100%;height:48px;padding:0 14px;border:1px solid #6b7a90;border-radius:8px;background:#fff;color:#13294a;font:inherit;font-size:16px!important}
+html body #main-content .vz select:disabled,html body #main-content .vz input:disabled{background:#f3f5f8;color:#5b6880;opacity:1}
+html body #main-content .vz :is(input,select,summary,a,.leaflet-container):focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
+html body #main-content .vz h3{margin:0 0 6px;font-size:22px!important;line-height:1.25!important;color:#13294a;text-align:left!important}
+html body #main-content .vz h4{margin:0 0 4px;font-size:18px!important;line-height:1.35!important;color:#13294a;text-align:left!important}
+html body #main-content .vz :is(p,li){margin:0;max-width:78ch;font-size:16px!important;line-height:1.55!important;color:#3d4f66;text-align:left!important}
+html body #main-content .vz :is(p.qh-f,.qh-f,.cd-chica){font-size:14px!important;line-height:1.5!important;color:#3d4f66}
+html body #main-content .vz :is(p,li) a{color:#1a3d8f;text-decoration:underline}
+html body #main-content .vz li b{color:#13294a}
+.vz summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:15px;font-weight:600;color:#1a3d8f}
+.vz details p{margin:0 0 8px!important}
+html body #main-content .vz .cd-aviso{max-width:none!important;padding:12px 16px;border-radius:10px;background:#f3f5f8;color:#13294a}
+.cd-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+#cd-mapa{height:min(72vh,600px);border:1px solid #d5dde6;border-radius:10px;overflow:hidden;background:#f7f8fa;z-index:0;isolation:isolate}
+html body #cd-mapa :is(canvas,svg){max-width:none!important;max-height:none!important} /* la regla general de imágenes dejaba los lienzos en ancho cero */
+.cd-izq{position:sticky;top:96px}
+.cd-rot span{position:absolute;white-space:nowrap;font:600 11.5px/1 'Instrument Sans',system-ui,sans-serif;color:#24364f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.cd-ley{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none}
+html body #main-content .vz :is(.cd-chica,#cd-res p,#cd-res li,.qh-g p){max-width:78ch!important}
+html body #main-content .vz .cd-ley li{display:flex;align-items:center;gap:6px;font-size:14px!important}
+.cd-ley i{width:14px;height:14px;border-radius:3px;border:1px solid rgba(19,41,74,.25)}
+#cd-op{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;max-height:320px;overflow:auto;background:#fff;border:1px solid #6b7a90;border-radius:8px;box-shadow:0 8px 24px rgba(19,41,74,.18)}
+html body #main-content #cd-op li{min-height:44px;padding:10px;border-radius:6px;cursor:pointer;color:#13294a;max-width:none}
+html body #main-content #cd-op li small{display:block;font-size:14px;color:#3d4f66}
+html body #main-content #cd-op li:hover,html body #main-content #cd-op li[aria-selected="true"]{background:#e3e9f4}
+html body #main-content #cd-op li.cd-no{cursor:default;background:none}
+.cd-b{padding:16px 0;border-top:1px solid #d5dde6}.cd-b p+p,.cd-b ul+p,.cd-b details+p{margin-top:6px!important}.cd-b ul{margin:0;padding-left:20px}
+#cd-res>p{margin:0 0 12px!important}
+#qh-etapas{display:flex;flex-wrap:wrap;gap:8px}
+.qh-g{margin:0 0 28px}.qh-ul{list-style:none;margin:12px 0 0;padding:0}
+html body #main-content .qh-ul>li{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:4px 24px;max-width:none;padding:16px 0;border-top:1px solid #d5dde6}
+html body #main-content .qh-ul .qh-m{text-align:right!important;font-weight:700;color:#13294a;font-variant-numeric:tabular-nums}
+html body #main-content .qh-ul .qh-sm{font-weight:400;color:#3d4f66}
+@media(max-width:900px){.cd-dos{grid-template-columns:minmax(0,1fr);gap:20px}.cd-izq{position:static}#cd-mapa{height:320px}}
+@media(max-width:600px){html body #main-content .qh-ul>li{grid-template-columns:minmax(0,1fr)}html body #main-content .qh-ul .qh-m{text-align:left!important}.vz-c{flex-basis:100%}}
+@media print{.vz-f,#qh-etapas,#cd-mapa,.cd-ley{display:none!important}}
+</style>
+<section id="consulta-direccion" class="reveal">
+  <div class="sec-header"><h2>Consulta tu dirección</h2><p>Busca tu calle y la esquina más cercana. Verás la zona del plan regulador, las áreas de riesgo, los servicios a pie y las obras del entorno.</p></div>
+  <div class="vz">
+    <p class="cd-aviso">Esta consulta es referencial. No reemplaza el certificado de informaciones previas, que entrega la Dirección de Obras Municipales y dice qué se puede construir en un terreno.</p>
+    <div class="vz-f">
+      <div class="vz-c"><label for="cd-calle">Calle o pasaje</label><input id="cd-calle" type="text" role="combobox" aria-expanded="false" aria-controls="cd-op" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Por ejemplo, Arturo Prat" disabled><ul id="cd-op" role="listbox" aria-label="Calles encontradas" hidden></ul></div>
+      <div class="vz-c"><label for="cd-esq">Esquina con</label><select id="cd-esq" disabled><option value="">Primero elige la calle</option></select></div>
+      <button type="button" class="eel-btn" id="cd-ubi">Usar mi ubicación</button>
+    </div>
+    <p class="cd-chica">También puedes tocar el mapa. No se busca por número de casa, porque no hay un registro público de la numeración. La calle que escribes y tu ubicación no salen de tu equipo.</p>
+    <p class="cd-chica" id="cd-estado" role="status"></p>
+    <div class="cd-dos">
+      <div class="cd-izq">
+        <div id="cd-mapa" role="region" aria-label="Mapa de Rengo con sus calles, las zonas del plan regulador y las áreas de riesgo"></div>
+        <ul class="cd-ley"><li><i style="background:#F3DDB0"></i>Centro</li><li><i style="background:#E3E9F4"></i>Vivienda</li><li><i style="background:#D9E4F7"></i>Equipamiento</li><li><i style="background:#CFE6D2"></i>Área verde</li><li><i style="background:#DDD6E3"></i>Industria</li><li><i style="background:#F1D9D3"></i>Restricción</li><li><i style="background:rgba(63,131,201,.45)"></i>Riesgo de inundación</li><li><i style="background:rgba(169,103,43,.45)"></i>Riesgo de remoción</li></ul>
+      </div>
+      <div id="cd-res"><h3>Elige un punto</h3><p>Escribe tu calle, elige la esquina o toca el mapa. El resultado aparece aquí con la fuente de cada dato.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═══ v45.456 · [vecinos] · QUÉ SE ESTÁ HACIENDO (los estilos y el código son los de «Consulta tu dirección») ═══ -->
+<section id="que-se-esta-haciendo" class="reveal">
+  <div class="sec-header"><h2>Qué se está haciendo</h2><p>Obras, estudios y compras públicas en la comuna, según su etapa. Cada una muestra su fuente y la fecha del dato.</p></div>
+  <div class="vz">
+    <div id="qh-etapas" role="group" aria-label="Etapa"></div>
+    <div class="vz-f">
+      <div class="vz-c"><label for="qh-sector">Sector</label><select id="qh-sector"><option value="">Todos los sectores</option></select></div>
+      <div class="vz-c"><label for="qh-tema">Tema</label><select id="qh-tema"><option value="">Todos los temas</option></select></div>
+      <div class="vz-c"><label for="qh-busca">Buscar</label><input id="qh-busca" type="search" autocomplete="off" placeholder="Calle, plaza o colegio"></div>
+    </div>
+    <p class="cd-chica" id="qh-estado" role="status"></p>
+    <div id="qh-lista"></div>
+    <div>
+      <h3>Antes de usar esta lista</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>Reúne lo que publican tres fuentes. No es un registro en vivo: una obra pudo avanzar o detenerse después de la fecha del dato.</li>
+        <li>El monto es el costo total o el aporte que informa la fuente. No es lo que ya se gastó.</li>
+        <li>La etapa es una lectura de este portal a partir de esas fuentes. Los casos que no coinciden están en «Por confirmar».</li>
+        <li>Pueden faltar obras de otros organismos que esas fuentes no incluyen.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fuentes</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li><a href="https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/registro-de-proyectos-de-inversion" target="_blank" rel="noopener noreferrer">Banco Integrado de Proyectos</a>, Ministerio de Desarrollo Social y Familia. Dato de noviembre de 2026.</li>
+        <li><a href="https://inversionmunicipal.subdere.gov.cl" target="_blank" rel="noopener noreferrer">Portal Ciudadano de Inversión Local</a>, SUBDERE. Dato del 12 de junio de 2026. La lista completa está en <a href="#inversion-subdere">Cartera SUBDERE</a>.</li>
+        <li><a href="https://municipalidadrengo.cl/noticias/cuenta-publica-2025/" target="_blank" rel="noopener noreferrer">Cuenta Pública 2025</a>, Municipalidad de Rengo, páginas 207 a 223.</li>
+      </ul>
+      <p style="margin-top:8px"><a href="vecinos/obras.json" download>Descargar la lista (JSON)</a>. <a href="vecinos/README.md" target="_blank" rel="noopener">Cómo se armó</a>.</p>
+    </div>
+  </div>
+</section>
+<script src="vecinos/vecinos.js" defer></script>
 <!-- ═══ v45.453 · [rengo-3d] · RENGO EN 3D: maqueta de la comuna (07_Maqueta_3D/maqueta_3d_rengo.html, 2,7 MB, autocontenida). Solo se carga
      cuando la persona la abre. En celular se abre a pantalla completa. Método y límites en 07_Maqueta_3D/README.md. ═══ -->
 <style id="r3d-css">
@@ -44432,11 +44532,11 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
       ['capitulo-1','I','El PLADECO','Qué es el plan, qué lo orienta, cómo se hizo y la historia de Rengo.',['que-es-pladeco','como-se-hizo','historia']]]},
     {parte:'macro-diagnostico',caps:[
       ['capitulo-2','II','Rengo en datos','Los indicadores de la comuna, su población, su economía, las brechas entre sus localidades, su clima y su energía.',['indicadores','poblacion','economia','brechas','clima','estrategia-energetica','bienestar']],
-      ['capitulo-3','III','Tu territorio','Tu barrio o localidad, la comuna en 3D, los espacios públicos, la seguridad y el tránsito.',['tu-barrio','rengo-3d','ict-espacios-publicos','seguridad-publica','transito-movilidad']],
+      ['capitulo-3','III','Tu territorio','Tu barrio o localidad, lo que rodea tu dirección, la comuna en 3D, los espacios públicos, la seguridad y el tránsito.',['tu-barrio','consulta-direccion','rengo-3d','ict-espacios-publicos','seguridad-publica','transito-movilidad']],
       ['capitulo-4','IV','Lo que dijo la comunidad','Las voces de vecinos y vecinas, niños, niñas y jóvenes, organizaciones y funcionarios municipales, y cómo funcionan las instituciones.',['voces','nna','diagnostico-inst','red-actores','tejer-comunes','galeria']]]},
     {parte:'macro-planificacion',caps:[
       ['capitulo-5','V','El plan','Por qué este plan, de dónde partimos, qué decide y cómo se conecta con la región y los ODS.',['plan-mirada','por-que-este-plan','foda-escenarios','decisiones','matriz','trazabilidad-coherencia','region-ods']],
-      ['capitulo-6','VI','Cómo se cumple','Las metas y su seguimiento, quién ejecuta las acciones y con qué recursos.',['metas-seguimiento','gestion-plan','recursos']],
+      ['capitulo-6','VI','Cómo se cumple','Las metas y su seguimiento, las obras en marcha, quién ejecuta las acciones y con qué recursos.',['metas-seguimiento','que-se-esta-haciendo','gestion-plan','recursos']],
       ['capitulo-7','VII','Concejo Municipal','Lo que revisa, pregunta y exige el Concejo Municipal antes y después de votar el plan.',['concejo']]]},
     {parte:'macro-cierre',caps:[
       ['capitulo-8','VIII','Participa','Las formas de participar hoy en el PLADECO.',['participa-hoy']],
