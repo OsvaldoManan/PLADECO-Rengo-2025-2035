@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.60
+// PLADECO Rengo 2025-2035 · Service Worker v70.61
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.61: v45.453 - «Rengo en 3D»: maqueta de la comuna en el Diagnóstico (Tu territorio, #rengo-3d), con acceso desde la portada y las novedades. Muestra planes reguladores, áreas de riesgo (inundación y remoción según el Plan Regulador Intercomunal Río Claro; incendio forestal según CONAF, 2024), servicios cercanos a pie y dónde falta invertir, con fuentes y límites a la vista. Se corrige la frase «La zona precordillerana tiene riesgo muy alto» de incendio forestal en los fundamentos de dos acciones: ahora da los porcentajes de amenaza del mapa de CONAF y su fuente; el texto anterior queda en el registro de discrepancias.
 // v70.60: v45.452 - Catastro de espacios públicos: se corrige la ubicación de cuatro registros según las fotografías del informe de abril de 2026 (34, Complejo Deportivo Rosario Norte; 53, Oficina DIDECO Localidad de Rosario; 60, Plaza Barrial Consolidada; 65, Comisaría de Carabineros), que estaban entre 90 m y 1,7 km de su lugar. Los valores anteriores quedan en el registro de discrepancias. No cambian los estados, los conteos ni el ICT comunal (48/100).
 // v70.59: v45.451 - Conteo de espacios públicos corregido: la Medialuna de Rengo tiene dos registros en el catastro de abril de 2026 (56 y 63), según confirmó el equipo, así que los 65 registros corresponden a 64 espacios. Se corrigen los textos y contadores que decían «65 espacios», en el portal y en el asistente, y se agrega la aclaración en la sección ICT y en el registro de discrepancias. El catastro y el ICT comunal (48/100) no cambian: se siguen calculando por registro, como en el informe.
 // v70.58: v45.450 - Reconocimiento de la SUBDERE: las cifras del banner pasan de 33 a 34 comunas entre 345, y de una de dos a una de tres en la Región de O'Higgins (Litueche, Rancagua y Rengo), según la prensa de diciembre de 2026 y con aprobación del usuario. El valor anterior queda en el registro de discrepancias, que sigue por documentar hasta contar con el documento de la SUBDERE.
 // v70.57: v45.449 - Reconocimiento de la SUBDERE en la portada: el detalle suma la foto de la entrega del diploma, la iniciativa reconocida («Portal Interactivo Plan de Desarrollo Comunal 2025-2035», categoría Modernización e Innovación Municipal) y su fuente de prensa (El Rancagüino, 18-12-2026). Las cifras del banner no cambian; la diferencia con la prensa (34 comunas en el país y tres en la región) queda en el registro de discrepancias.
-// v70.56: v45.448 - «Red de actores» pasa del capítulo VI (Cómo se cumple) al Diagnóstico, capítulo IV, con el nombre «Cómo funcionan las instituciones» y el mismo enlace #red-actores. Pestaña nueva «Cómo funcionan»: los cuatro grupos de instituciones con su papel y un selector que muestra, para cada uno de los 41 actores, con quién coordina, a quién informa y qué vínculos formales tiene, leído de los mismos datos del mapa de la red. Las pestañas Red de gobernanza y Co-responsabilidad municipal quedan sin cambios. Gestión del plan enlaza a la vista. Novedades actualizada.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.60';
-const RELEASE='v45.452'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.61';
+const RELEASE='v45.453'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
