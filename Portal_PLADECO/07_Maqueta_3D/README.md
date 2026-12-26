@@ -68,3 +68,11 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - En incendio forestal no se estiman personas ni se listan colegios: cada celda mide 10 m, y casi toda la ciudad queda cerca de alguna vegetación, de modo que el resultado alarmaría sin orientar.
 - Cada riesgo muestra su fuente, con enlace, en el panel y en la hoja impresa. No quitarla.
 - Los lugares son puntos: si están a 50 m o menos del borde, se indica la distancia y conviene revisarlos en terreno.
+
+## Accidentes y obras por calle (25-12-2026)
+
+- Se abre con `#accidentes=1`. Cruza los accidentes de tránsito 2020-2024 (CONASET y Carabineros de Chile, `../seguridad-vial.json`) con 27 obras y trabajos que nombran una calle.
+- `datos/obras_calles.json`: obras tomadas de la Cuenta Pública 2025 (páginas indicadas en cada una), el Banco Integrado de Proyectos 2026 y SUBDERE. Cada una lleva estado, monto si se conoce, código y fuente. Cuatro proyectos para varios sectores van aparte (`sin_calle`).
+- `scripts/calles_accidentes.py` escribe `datos/calles_accidentes.json`. Un accidente cuenta para una calle si está a 25 m o menos de su eje; en una esquina cuenta para las dos. El color de cada tramo indica los accidentes de esa calle a 75 m o menos.
+- De 905 registros se usan 817. Se excluyen 86 que comparten una misma coordenada (esquina de Riquelme con Colo-Colo; 72 son de 2020), porque no se sabe dónde ocurrieron, y 2 sin ubicación.
+- Límites: no considera el flujo de vehículos, así que no mide peligrosidad. Los accidentes son de 2020-2024 y las obras de 2025-2026, por lo que no muestra el efecto de las obras. «Sin obra encontrada» significa que las fuentes revisadas no nombran esa calle. Los colectores de aguas lluvias no son una obra de seguridad vial y su ficha nombra calles, no tramos.
