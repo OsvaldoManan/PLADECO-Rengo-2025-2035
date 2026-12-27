@@ -25618,10 +25618,11 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
   <div class="sec-header">
     <div class="badge" style="background:#fce7f3;color:#db2777">Evoluci&oacute;n Intercensal</div>
     <h2>Rengo: antes y despu&#233;s</h2>
-    <p>An&aacute;lisis comparativo entre el <strong>Censo 2017</strong> y el <strong>Censo 2024</strong> (INE): 7 a&ntilde;os de cambios cuantificables en demograf&iacute;a, vivienda, educaci&oacute;n y servicios b&aacute;sicos. Esta mirada longitudinal permite identificar las <strong>tendencias estructurales</strong> de la comuna &mdash;crecimiento demogr&aacute;fico, envejecimiento, expansi&oacute;n del &aacute;rea urbana, mejoramiento de cobertura de servicios&mdash; e informar las proyecciones para el horizonte PLADECO 2035.</p>
+<p>Qué cambió entre el <strong>Censo 2017</strong> y el <strong>Censo 2024</strong> (INE). Solo comparamos los datos que tienen respaldo oficial en ambos censos: la población y el agua de la red pública. En los demás mostramos el dato de 2024.</p>
   </div>
   <div class="comparador-grid" id="comparadorGrid"></div>
-  <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuente:</strong> INE Censo de Poblaci&oacute;n y Vivienda 2017 (l&iacute;nea base) y 2024 (l&iacute;nea actual) &bull; Sistematizaci&oacute;n SECPLAC Rengo &bull; Archivo Municipal &middot; Registro fotogr&aacute;fico de proyectos ejecutados 2017-2024.</div>
+  <p class="ad-nota" style="font-size:15px;line-height:1.6;max-width:78ch;margin:16px 0">«Sin dato comparable» significa que no encontramos el valor oficial de 2017 o que ese censo no hizo la pregunta. En agua, alcantarillado y electricidad, el porcentaje se calcula sobre las viviendas que tienen respuesta. El 27 de diciembre de 2026 corregimos esta tabla: antes mostraba valores de 2017 sin respaldo.</p>
+  <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuente:</strong> INE, Censos de Poblaci&oacute;n y Vivienda 2017 y 2024, bases por manzana y entidad. Porcentajes de servicios: c&aacute;lculo propio.</div>
   <div class="sec-relacionadas">
     <div class="sr-label">Profundiza en estas secciones relacionadas</div>
     <div class="sr-links">
@@ -30638,36 +30639,39 @@ function compromisosResumenQA(){
 function renderAntesDespues(){
   const el=document.getElementById('comparadorGrid');
   if(!el)return;
+  /* v45.460 · solo se compara con 2017 lo que tiene respaldo en el INE; agua: viviendas que respondieron (2017: 18.076 de 18.690; 2024: 21.279 de 21.811) */
   const demo=[
-    {label:'Población total',v2017:'62.707',v2024:'63.620',delta:'+1,5%',pct:1.5,up:true,positive:true},
-    {label:'Viviendas',v2017:'21.845',v2024:'25.124',delta:'+15,0%',pct:15,up:true,positive:true},
-    {label:'Hogares',v2017:'19.120',v2024:'22.338',delta:'+16,8%',pct:16.8,up:true,positive:true},
-    {label:'Migrantes internacionales',v2017:'486',v2024:'2.796',delta:'+475%',pct:100,up:true,positive:null},
-    {label:'Pueblos originarios',v2017:'2.410',v2024:'3.813',delta:'+58,2%',pct:58.2,up:true,positive:null},
-    {label:'Edad mediana',v2017:'33 años',v2024:'37 años',delta:'+4 años',pct:12.1,up:false,positive:false},
-    {label:'Adultos mayores (60+)',v2017:'14,8%',v2024:'19,7%',delta:'+4,9 pp',pct:33.1,up:false,positive:false}
+    {label:'Población total',v2017:'58.825',v2024:'63.620',delta:'+8,2%',pct:8.2,up:true,positive:true},
+    {label:'Viviendas',v2024:'25.124'},
+    {label:'Hogares',v2024:'22.338'},
+    {label:'Migrantes internacionales',v2024:'2.796'},
+    {label:'Pueblos originarios',v2024:'3.813'},
+    {label:'Edad mediana',v2024:'37 años'},
+    {label:'Adultos mayores (60+)',v2024:'19,7%'}
   ];
   const serv=[
-    {label:'Agua red pública',v2017:'85,1%',v2024:'90,3%',delta:'+5,2 pp',pct:6.1,up:true,positive:true},
-    {label:'Alcantarillado',v2017:'65,2%',v2024:'72,5%',delta:'+7,3 pp',pct:11.2,up:true,positive:true},
-    {label:'Electricidad',v2017:'99,2%',v2024:'99,7%',delta:'+0,5 pp',pct:0.5,up:true,positive:true},
-    {label:'Internet hogares',v2017:'52,8%',v2024:'91,4%',delta:'+38,6 pp',pct:73.1,up:true,positive:true},
-    {label:'Escolaridad promedio',v2017:'10,9 años',v2024:'11,8 años',delta:'+0,9 años',pct:8.3,up:true,positive:true},
-    {label:'Analfabetismo',v2017:'3,8%',v2024:'2,6%',delta:'-1,2 pp',pct:31.6,up:true,positive:true},
-    {label:'Hacinamiento',v2017:'7,1%',v2024:'5,7%',delta:'-1,4 pp',pct:19.7,up:true,positive:true}
+    {label:'Viviendas con agua de la red pública',v2017:'96,7%',v2024:'97,6%',delta:'+0,9 pp',pct:0.9,up:true,positive:true},
+    {label:'Viviendas con alcantarillado',v2024:'78,3%'},
+    {label:'Viviendas con electricidad',v2024:'99,7%'},
+    {label:'Hogares con internet',v2024:'91,4%'},
+    {label:'Escolaridad promedio',v2024:'11,8 años'},
+    {label:'Analfabetismo',v2024:'2,6%'},
+    {label:'Hacinamiento',v2024:'5,7%'}
   ];
-  /* Summary cards */
-  const allData=[...demo,...serv];
-  const mejoras=allData.filter(d=>d.positive===true).length;
-  const desafios=allData.filter(d=>d.positive===false).length;
-  const neutros=allData.filter(d=>d.positive===null).length;
-  let summaryHTML=`<div class="cmp-summary">
-    <div class="cmp-summary-card"><div class="cmp-s-val" style="color:var(--success-txt,#15803d)">📈 ${mejoras}</div><div class="cmp-s-label">Indicadores que mejoraron</div></div>
-    <div class="cmp-summary-card"><div class="cmp-s-val" style="color:var(--danger-txt,#b91c1c)">📉 ${desafios}</div><div class="cmp-s-label">Desafíos emergentes</div></div>
-    <div class="cmp-summary-card"><div class="cmp-s-val" style="color:#6366f1">📊 ${neutros}</div><div class="cmp-s-label">Cambios estructurales</div></div>
+  const conDos=[...demo,...serv].filter(d=>d.v2017).length, soloHoy=demo.length+serv.length-conDos;
+  const summaryHTML=`<div class="cmp-summary" style="grid-column:1/-1;margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+    <div class="cmp-summary-card"><div class="cmp-s-val">${conDos}</div><div class="cmp-s-label">Datos que se pueden comparar con 2017</div></div>
+    <div class="cmp-summary-card"><div class="cmp-s-val">${soloHoy}</div><div class="cmp-s-label">Datos solo de 2024</div></div>
   </div>`;
   function renderCol(titulo,icono,datos){
     return `<div class="comparador-col"><h4>${icono} ${titulo}</h4>${datos.map(d=>{
+      if(!d.v2017) return `<div class="comparador-row">
+        <span class="cmp-label">${d.label}</span>
+        <div class="cmp-big-delta" style="text-align:right">
+          <span class="cmp-val">${d.v2024}</span>
+          <span style="display:block;color:var(--text2)">2017: sin dato comparable</span>
+        </div>
+      </div>`;
       const barClass=d.positive===true?'up':d.positive===false?'down':'neutral';
       const barW=Math.max(4,Math.min(100,d.pct*1.2));
       return `<div class="comparador-row" style="--bar-w:${barW}%">
@@ -31043,7 +31047,7 @@ window.changelog=[
   {fecha:'2026-05', titulo:'Inversión y reencuadre del diagnóstico', cambios:['Cartera SUBDERE (110 proyectos) y sección BIP-SNI','Comparador de instrumentos 2019 vs 2025','Ficha Comunal reencuadrada como diagnóstico económico-laboral']},
   {fecha:'2025', titulo:'Construcción de la base del portal', cambios:['Censo 2024, índices territoriales y 21 unidades vecinales','Matriz estratégica, semáforo de metas y participación ciudadana']}
 ];
-const CENSO_2024={poblacion_total:63620,hombres:30925,mujeres:32695,indice_masculinidad:94.6,densidad:93.1,superficie:683.7,urbano:50823,rural:12797,pct_urbano:79.9,pct_rural:20.1,viviendas_total:25124,viviendas_ocupadas:23556,viviendas_desocupadas:1568,hogares:22338,hacinamiento_pct:5.7,edad_mediana:37,menores_0_17:14827,pct_menores_0_17:23.3,jovenes_18_24:5557,pct_jovenes_18_24:8.7,adultos_25_44:19059,pct_adultos_25_44:30.0,adultos_45_59:11654,pct_adultos_45_59:18.3,mayores_60:12523,pct_mayores_60:19.7,migrantes:2796,pct_migrantes:4.4,pueblos_originarios:3813,pct_pueblos_orig:6.0,afrodescendientes:222,escolaridad_promedio:11.8,analfabetismo:2.6,discapacidad:7256,pct_discapacidad:12.1,tasa_ocupacion:52.5,tasa_desocupacion:9.0,agua_red:90.3,alcantarillado:72.5,electricidad:99.7,internet:91.4,jefatura_femenina:51.2,hogares_unipersonales:19.6};
+const CENSO_2024={poblacion_total:63620,hombres:30925,mujeres:32695,indice_masculinidad:94.6,densidad:93.1,superficie:683.7,urbano:50823,rural:12797,pct_urbano:79.9,pct_rural:20.1,viviendas_total:25124,viviendas_ocupadas:23556,viviendas_desocupadas:1568,hogares:22338,hacinamiento_pct:5.7,edad_mediana:37,menores_0_17:14827,pct_menores_0_17:23.3,jovenes_18_24:5557,pct_jovenes_18_24:8.7,adultos_25_44:19059,pct_adultos_25_44:30.0,adultos_45_59:11654,pct_adultos_45_59:18.3,mayores_60:12523,pct_mayores_60:19.7,migrantes:2796,pct_migrantes:4.4,pueblos_originarios:3813,pct_pueblos_orig:6.0,afrodescendientes:222,escolaridad_promedio:11.8,analfabetismo:2.6,discapacidad:7256,pct_discapacidad:12.1,tasa_ocupacion:52.5,tasa_desocupacion:9.0,agua_red:97.6,alcantarillado:78.3,electricidad:99.7,internet:91.4,jefatura_femenina:51.2,hogares_unipersonales:19.6};
 const CENSO_PIRAMIDE={grupos:['0-5','6-13','14-17','18-24','25-44','45-59','60+'],hombres:[2019,3462,1749,2672,9184,5651,6188],mujeres:[2104,3635,1858,2885,9875,6003,6335]};
 /* v45.426 · [censo-cifras-ine] · personas con otra nacionalidad (3.050), microdatos del Censo 2024, INE */
 const CENSO_NACIONALIDADES=[{pais:'Venezuela',n:1164,pct:38.2},{pais:'Bolivia',n:775,pct:25.4},{pais:'Haití',n:388,pct:12.7},{pais:'Colombia',n:231,pct:7.6},{pais:'Perú',n:100,pct:3.3},{pais:'Otros',n:392,pct:12.9}];
@@ -51629,10 +51633,22 @@ window.DIAGRAMAS_CASO = (window.DIAGRAMAS_CASO && !window.DIAGRAMAS_CASO.nodeTyp
  resolucion:'Pendiente. Requiere la fuente y la unidad de cada serie.'},
 
 /* ── Grupo B · Población ── */
-{id:'reorg-poblacion-2017', tema:'Población 2017', estado:'por validar',
- valores:['62.707 hab. (+1,5% a 2024): #antes-despues (renderAntesDespues, l. 26029) y su molde (l. 47238)','58.825 hab.: #proyeccion-poblacion (PROY_CENSOS, l. 29068) y #mvv (l. 12299)','Tasa 2017-2024 de 1,11% anual en #proyeccion-poblacion: compatible con 58.825, no con 62.707'],
- nota:'Al fusionar las vistas de población, las dos cifras quedarían en pestañas vecinas. Detectado en la revisión de reorganización (grupo B).',
- resolucion:'Pendiente. Requiere la población oficial del Censo 2017.'},
+{id:'reorg-poblacion-2017', tema:'Población 2017', estado:'resuelto',
+ valores:['62.707 hab. (+1,5% a 2024): #antes-despues','58.825 hab.: #proyeccion-poblacion y #mvv'],
+ nota:'La población oficial del Censo 2017 (INE) es 58.825. No se encontró respaldo para 62.707.',
+ resolucion:'Corregido en v45.460: #antes-despues muestra 58.825 en 2017 y un aumento de 8,2% a 2024.'},
+{id:'censo-agua-alcantarillado-base', tema:'Agua y alcantarillado en el Censo 2024', estado:'resuelto',
+ valores:['Agua de la red pública: 90,3% (21.279 de 23.556 viviendas ocupadas)','Alcantarillado: 72,5% (17.076 de 23.556)'],
+ nota:'Se dividía por todas las viviendas ocupadas, incluidas 1.745 sin respuesta sobre servicios. Corresponde dividir por las 21.811 que sí la tienen.',
+ resolucion:'Corregido en v45.460 en #censo, #antes-despues y el asistente: agua 97,6% y alcantarillado 78,3%.'},
+{id:'antes-despues-2017-sin-respaldo', tema:'Valores de 2017 en «Rengo: antes y después»', estado:'por validar',
+ valores:['Viviendas 21.845, hogares 19.120, migrantes 486, pueblos originarios 2.410, edad mediana 33, 60 años o más 14,8%','Alcantarillado 65,2%, electricidad 99,2%, internet 52,8%, escolaridad 10,9, analfabetismo 3,8%, hacinamiento 7,1%','Asistente: internet 62%, escolaridad 10,2, agua 82%'],
+ nota:'No se encontró la fuente de estos valores. El agua de 2017 (85,1%) sí se pudo corregir: 96,7%, 18.076 de 18.690 viviendas.',
+ resolucion:'Desde v45.460 no se muestran: la vista indica «sin dato comparable». Pendiente obtener los valores oficiales de 2017.'},
+{id:'servicios-plan-frente-a-censo', tema:'Agua y alcantarillado en los fundamentos del plan', estado:'por validar',
+ valores:['Fundamentos de acciones, FODA y desafíos: agua 93,1%; alcantarillado 75,1%, urbano 82,3% y rural 51,4%','INE, Censo 2024, viviendas con respuesta: agua 97,6%; alcantarillado 78,3%, urbano 90,7% y rural 28,5%'],
+ nota:'Los textos del plan citan el Censo 2024, pero sus porcentajes no coinciden con la base por manzana y entidad del INE.',
+ resolucion:'Pendiente. No se cambia el texto del plan: requiere que el equipo confirme la fuente y la forma de cálculo.'},
 {id:'reorg-envejecimiento-2035', tema:'Índice de envejecimiento 2035', estado:'por validar',
  valores:['100 («1 mayor por joven», «alcanzará 100 en 2035»): recuadro y lectura de #censo','96,8: KPI y Gráfico 5 de #proyeccion-poblacion'],
  nota:'Detectado en la revisión de reorganización (grupo B).',
@@ -52445,11 +52461,11 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       corto: 'Antes y después',
       pregunta: '¿Qué cambió en Rengo entre los censos de 2017 y 2024?',
       cifras: [
-        { cifra: '63.620', texto: 'habitantes en 2024, frente a 62.707 en 2017 (+1,5%)', fuente: 'INE, Censos 2017 y 2024' },
-        { cifra: '91,4%', texto: 'de hogares con internet, desde 52,8%', fuente: 'INE, Censos 2017 y 2024' },
-        { cifra: '37 años', texto: 'de edad mediana, desde 33', fuente: 'INE, Censos 2017 y 2024' }
+        { cifra: '63.620', texto: 'habitantes en 2024, frente a 58.825 en 2017 (+8,2%)', fuente: 'INE, Censos 2017 y 2024' },
+        { cifra: '97,6%', texto: 'de las viviendas con agua de la red pública, desde 96,7%', fuente: 'INE, Censos 2017 y 2024' },
+        { cifra: '37 años', texto: 'de edad mediana en 2024', fuente: 'INE, Censo 2024' }
       ],
-      fuentes: 'INE, Censos de Población y Vivienda 2017 y 2024 · sistematización SECPLAC · archivo municipal',
+      fuentes: 'INE, Censos de Población y Vivienda 2017 y 2024 · cálculo propio de los porcentajes',
       corte: 'Censos 2017 y 2024'
     },
     /* ── Capítulo X · Participa ── */
