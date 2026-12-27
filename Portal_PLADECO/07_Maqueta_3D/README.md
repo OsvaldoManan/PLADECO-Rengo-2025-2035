@@ -101,61 +101,75 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Mapas públicos de la comuna (26-12-2026)
 
-- Pestaña «Mapas»: 44 mapas en nueve grupos. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Pestaña «Mapas»: 58 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
 - Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
-- Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
+- Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los catorce siguientes, también del 27-12-2026 (seis del Censo 2024 por manzana y ocho de MINVU, MIDESO, MINSAL, CNR, SERNAGEOMIN y SERNATUR), los arma `scripts/mapas_nuevos.py` y los depura `preparar2.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
 - **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
 - **No se comparan entre sí:** la superficie construida 1985-2015 (celdas completas de 30 m) y la de edificios 2016-2023 (solo techos).
 - **Sismos:** la profundidad se dibuja comprimida ocho veces. La vista muestra el pasado; no predice.
 - **Licencias:** varios servicios de organismos chilenos no declaran una licencia explícita. Se cita a la institución, como pide IDE Chile. El detalle está en cada `ficha.json`.
 - **Sin incluir:** datos de CIREN y del catastro de vegetación de CONAF (falta permiso), geología de SERNAGEOMIN (servidor caído al consultar) y expedientes del SEIA (su sitio no admite lectura automática).
 
-| Mapa | Clave | Fuente |
-|---|---|---|
-| Crecimiento de la ciudad, 1985 a 2015 | `crecimiento` | Centro Aeroespacial Alemán (DLR), World Settlement Footprint Evolution (CC BY 4.0) |
-| Edificios nuevos, 2016 a 2023 | `edificios_nuevos` | Google Research, Open Buildings 2.5D Temporal (CC BY 4.0) |
-| Calor del suelo en verano | `calor` | USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
-| Áreas quemadas, 2000 a 2026 | `quemas` | NASA, MODIS MCD64A1 v6.1 (datos abiertos), febrero de 2000 a octubre de 2026 |
-| Pérdida de árboles, 2001 a 2025 | `arboles` | Universidad de Maryland, Global Forest Change v1.13, Hansen y otros (CC BY 4.0) |
-| Luces de noche, 2014 y 2024 | `luces` | Earth Observation Group, compuestos VIIRS, publicados por el Banco Mundial y la Universidad de Michigan, Light Every Night (abiertos con atribución, ODbL y CC BY 4.0) |
-| Otoño: viñas y huertos en color | `otono` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
-| Invierno: cordillera con nieve | `invierno` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
-| Primavera: deshielo | `primavera` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
-| Humedales | `humedales` | Ministerio del Medio Ambiente, inventario de humedales, 2024. Servido por la Superintendencia del Medio Ambiente |
-| Glaciares | `glaciares` | Dirección General de Aguas, Inventario Público de Glaciares 2022 |
-| Canales de riego | `canales` | Comisión Nacional de Riego, 2020. Servido por la Superintendencia del Medio Ambiente |
-| Embalses y estaciones de agua | `estaciones` | Dirección General de Aguas (red hidrométrica) y Dirección de Obras Hidráulicas, MOP |
-| Hacia dónde corre el agua | `subcuencas` | Dirección General de Aguas, Banco Nacional de Aguas. Servido por la Superintendencia del Medio Ambiente |
-| Límites a nuevos derechos de agua | `aguas` | Dirección General de Aguas, actualización de julio de 2026 |
-| Qué cubre el suelo | `cobertura` | ESA WorldCover 2021 (CC BY 4.0). Contiene datos modificados de Copernicus Sentinel 2021 |
-| Qué tan inclinado es el terreno | `pendiente` | Cálculo propio con Copernicus DEM GLO-30. © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por la Unión Europea y la ESA |
-| Sitios prioritarios de biodiversidad | `biodiversidad` | Ministerio del Medio Ambiente, 2020. Servido por la Superintendencia del Medio Ambiente |
-| Vegetación natural de cada zona | `ecosistemas` | Ministerio del Medio Ambiente, pisos vegetacionales de Luebert y Pliscoff. Servido por la Superintendencia del Medio Ambiente |
-| Sismos bajo la comuna | `sismos` | Servicio Geológico de Estados Unidos (USGS), catálogo ComCat |
-| Fallas geológicas en estudio | `fallas` | Maldonado y otros (2021), Scientific Data 8:20; Melnick, Maldonado y Contreras (2020), PANGAEA (CC BY 4.0) |
-| Jardines infantiles y salas cuna | `jardines` | Ministerio de Educación, Centro de Estudios: matrícula 2025 y ubicación 2021 |
-| Farmacias | `farmacias` | Ministerio de Salud, Farmanet, y © OpenStreetMap contributors (ODbL) |
-| Puntos de reciclaje | `reciclaje` | Ministerio del Medio Ambiente, Puntos Limpios. Consultado el 26-12-2026 |
-| Quién entrega el agua potable | `agua_potable` | Dirección de Obras Hidráulicas, MOP (actualización indicada: 30-06-2026), y Superintendencia de Servicios Sanitarios |
-| Personas mayores y calor | `mayores_calor` | Cálculo propio con INE, Censo 2024 (CC BY-SA 4.0), y USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
-| Caminos según su superficie | `caminos` | Dirección de Vialidad, MOP. Consultado el 26-12-2026 |
-| Puentes y vehículos por día | `transito` | Dirección de Vialidad, MOP: puentes y Plan Nacional de Censos 2025 |
-| Ciclovías | `ciclovias` | © OpenStreetMap contributors (ODbL) y Ministerio de Obras Públicas, abril de 2025 |
-| Paraderos y estaciones | `transporte` | © OpenStreetMap contributors (ODbL), 26-12-2026 |
-| Accidentes con personas heridas, por año | `siniestros` | CONASET y Carabineros de Chile, 2020-2024 |
-| Bencineras | `bencineras` | © OpenStreetMap contributors (ODbL), contrastado con la Comisión Nacional de Energía |
-| Líneas de alta tensión | `electrica` | Ministerio de Energía, servido por la Superintendencia del Medio Ambiente, y © OpenStreetMap contributors (ODbL) |
-| Parques solares | `solares` | Contorno: © OpenStreetMap contributors (ODbL). Potencia: Ministerio de Energía, 2024-2025 |
-| Calidad del aire | `aire` | Ministerio del Medio Ambiente, SINCA, estación Rengo. Datos de 2017 a 2025 |
-| Proyectos con evaluación ambiental | `ambiental` | Superintendencia del Medio Ambiente, registro de resoluciones de calificación ambiental |
-| Red de salud y emergencia | `salud` | Ministerio de Salud: establecimientos (junio de 2026), Bomberos (2023) y SAMU |
-| Tiempo al hospital más cercano | `hospital` | Ministerio de Salud, análisis de distancia a hospitales, 2025 |
-| Estado del pavimento, 2019 | `pavimento` | Dirección de Vialidad, MOP |
-| Viviendas que faltan, 2024 | `deficit` | MINVU, déficit cuantitativo 2024 con datos del Censo 2024 (INE) |
-| Vivienda social y proyectos con subsidio | `vivienda_social` | MINVU, Catastro Nacional de Viviendas Sociales, DS19 y DS49 |
-| Plazas y áreas verdes | `areas_verdes` | MINVU, SEREMI, catastro cargado en 2020 |
-| Puntos críticos de invierno, 2026 | `puntos_criticos` | Capa publicada por el Ministerio de Salud, julio de 2026; no indica qué organismo la elaboró |
-| Obras y emergencias del MOP | `obras_mop` | Ministerio de Obras Públicas, consultado el 27-12-2026 |
+| Tema | Mapa | Clave | Fuente |
+|---|---|---|---|
+| Personas y hogares | Personas de 60 años o más | `mayores` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0). Porcentajes de elaboración propia |
+| Personas y hogares | Niñas y niños de 0 a 13 años | `ninez` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0). Porcentajes de elaboración propia |
+| Personas y hogares | Años de estudio | `escolaridad` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0) |
+| Personas y hogares | Hogares con internet | `internet` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0). Porcentajes de elaboración propia |
+| Personas y hogares | Viviendas con agua de la red pública | `agua_red` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0). Porcentajes de elaboración propia |
+| Personas y hogares | Viviendas hacinadas | `hacinamiento` | INE, Censo de Población y Vivienda 2024, base por manzana y entidad (CC BY-SA 4.0). Porcentajes de elaboración propia |
+| Personas y hogares | Personas mayores y calor | `mayores_calor` | Cálculo propio con INE, Censo 2024 (CC BY-SA 4.0), y USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
+| Vivienda y barrios | Viviendas que faltan, 2024 | `deficit` | Ministerio de Vivienda y Urbanismo, déficit habitacional cuantitativo 2024, con datos del Censo 2024 del INE |
+| Vivienda y barrios | Vivienda social y proyectos con subsidio | `vivienda_social` | Ministerio de Vivienda y Urbanismo, Catastro Nacional de Viviendas Sociales y registros de subsidios DS19 y DS49 |
+| Vivienda y barrios | Barrios del programa Quiero Mi Barrio | `barrios` | Ministerio de Vivienda y Urbanismo, Programa de Recuperación de Barrios |
+| Vivienda y barrios | Unidades vecinales | `unidades_vecinales` | Ministerio de Desarrollo Social y Familia, unidades vecinales, servidas por el Ministerio de Vivienda y Urbanismo |
+| Vivienda y barrios | Plazas y áreas verdes | `areas_verdes` | Ministerio de Vivienda y Urbanismo, SEREMI, catastro de áreas verdes, cargado en 2020 |
+| Salud, educación y servicios | Red de salud y emergencia | `salud` | Ministerio de Salud, establecimientos vigentes a junio de 2026, cuarteles de Bomberos y bases SAMU |
+| Salud, educación y servicios | Tiempo al hospital más cercano | `hospital` | Ministerio de Salud, análisis de distancia a hospitales, 2025 |
+| Salud, educación y servicios | Farmacias | `farmacias` | Ministerio de Salud, Farmanet, y © OpenStreetMap contributors (ODbL) |
+| Salud, educación y servicios | Jardines infantiles y salas cuna | `jardines` | Ministerio de Educación, Centro de Estudios: matrícula 2025 y ubicación 2021 |
+| Salud, educación y servicios | Quién entrega el agua potable | `agua_potable` | Dirección de Obras Hidráulicas, MOP (actualización indicada: 30-06-2026), y Superintendencia de Servicios Sanitarios |
+| Salud, educación y servicios | Puntos de reciclaje | `reciclaje` | Ministerio del Medio Ambiente, Puntos Limpios. Consultado el 26-12-2026 |
+| Caminos y transporte | Caminos según su superficie | `caminos` | Dirección de Vialidad, MOP. Consultado el 26-12-2026 |
+| Caminos y transporte | Estado del pavimento, 2019 | `pavimento` | Dirección de Vialidad, MOP, auscultación automatizada de pavimentos |
+| Caminos y transporte | Puentes y vehículos por día | `transito` | Dirección de Vialidad, MOP: puentes y Plan Nacional de Censos 2025 |
+| Caminos y transporte | Paraderos y estaciones | `transporte` | © OpenStreetMap contributors (ODbL), 26-12-2026 |
+| Caminos y transporte | Ciclovías | `ciclovias` | © OpenStreetMap contributors (ODbL) y Ministerio de Obras Públicas, abril de 2025 |
+| Caminos y transporte | Bencineras | `bencineras` | © OpenStreetMap contributors (ODbL), contrastado con la Comisión Nacional de Energía |
+| Caminos y transporte | Accidentes con personas heridas, por año | `siniestros` | CONASET y Carabineros de Chile, 2020-2024 |
+| Invierno, riesgos y obras | Puntos críticos de invierno, 2026 | `puntos_criticos` | Capa «Puntos críticos, invierno 2026» publicada por el Ministerio de Salud, julio de 2026. No indica qué organismo la elaboró |
+| Invierno, riesgos y obras | Sumideros y aguas lluvias | `aguas_lluvias` | Ministerio de Vivienda y Urbanismo, catastro de aguas lluvias de O'Higgins, capa «Rengo», actualizada en septiembre de 2026 |
+| Invierno, riesgos y obras | Zonas que se inundaron en 2023 | `inundacion_2023` | Capa «Áreas de inundación 2023» publicada por el Ministerio de Salud, actualizada en 2024 |
+| Invierno, riesgos y obras | Áreas quemadas, 2000 a 2026 | `quemas` | NASA, MODIS MCD64A1 v6.1 (datos abiertos), febrero de 2000 a octubre de 2026 |
+| Invierno, riesgos y obras | Sismos bajo la comuna | `sismos` | Servicio Geológico de Estados Unidos (USGS), catálogo ComCat |
+| Invierno, riesgos y obras | Fallas geológicas en estudio | `fallas` | Maldonado y otros (2021), Scientific Data 8:20; Melnick, Maldonado y Contreras (2020), PANGAEA (CC BY 4.0) |
+| Invierno, riesgos y obras | Obras y emergencias del MOP | `obras_mop` | Ministerio de Obras Públicas, contratos de obra y emergencias en infraestructura. Consultado el 27-12-2026 |
+| Agua y riego | Canales de riego | `canales` | Comisión Nacional de Riego, 2020. Servido por la Superintendencia del Medio Ambiente |
+| Agua y riego | Bocatomas de los canales | `bocatomas` | Comisión Nacional de Riego, bocatomas, servidas por el Ministerio de Obras Públicas, 2022 |
+| Agua y riego | Embalses y estaciones de agua | `estaciones` | Dirección General de Aguas (red hidrométrica) y Dirección de Obras Hidráulicas, MOP |
+| Agua y riego | Hacia dónde corre el agua | `subcuencas` | Dirección General de Aguas, Banco Nacional de Aguas. Servido por la Superintendencia del Medio Ambiente |
+| Agua y riego | Límites a nuevos derechos de agua | `aguas` | Dirección General de Aguas, actualización de julio de 2026 |
+| Agua y riego | Humedales | `humedales` | Ministerio del Medio Ambiente, inventario de humedales, 2024. Servido por la Superintendencia del Medio Ambiente |
+| Agua y riego | Glaciares | `glaciares` | Dirección General de Aguas, Inventario Público de Glaciares 2022 |
+| Naturaleza, suelo y clima | Qué cubre el suelo | `cobertura` | ESA WorldCover 2021 (CC BY 4.0). Contiene datos modificados de Copernicus Sentinel 2021 |
+| Naturaleza, suelo y clima | Qué tan inclinado es el terreno | `pendiente` | Cálculo propio con Copernicus DEM GLO-30. © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por la Unión Europea y la ESA |
+| Naturaleza, suelo y clima | Sitios prioritarios de biodiversidad | `biodiversidad` | Ministerio del Medio Ambiente, 2020. Servido por la Superintendencia del Medio Ambiente |
+| Naturaleza, suelo y clima | Vegetación natural de cada zona | `ecosistemas` | Ministerio del Medio Ambiente, pisos vegetacionales de Luebert y Pliscoff. Servido por la Superintendencia del Medio Ambiente |
+| Naturaleza, suelo y clima | Calor del suelo en verano | `calor` | USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
+| Naturaleza, suelo y clima | Calidad del aire | `aire` | Ministerio del Medio Ambiente, SINCA, estación Rengo. Datos de 2017 a 2025 |
+| Naturaleza, suelo y clima | Otoño: viñas y huertos en color | `otono` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Naturaleza, suelo y clima | Invierno: cordillera con nieve | `invierno` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Naturaleza, suelo y clima | Primavera: deshielo | `primavera` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Economía, energía y turismo | Atractivos turísticos | `atractivos` | Servicio Nacional de Turismo, atractivos turísticos, servidos por el Ministerio de Obras Públicas en 2025 |
+| Economía, energía y turismo | Faenas mineras | `mineria` | Servicio Nacional de Geología y Minería, instalaciones mineras, noviembre de 2025 |
+| Economía, energía y turismo | Líneas de alta tensión | `electrica` | Ministerio de Energía, servido por la Superintendencia del Medio Ambiente, y © OpenStreetMap contributors (ODbL) |
+| Economía, energía y turismo | Parques solares | `solares` | Contorno: © OpenStreetMap contributors (ODbL). Potencia: Ministerio de Energía, 2024-2025 |
+| Economía, energía y turismo | Proyectos con evaluación ambiental | `ambiental` | Superintendencia del Medio Ambiente, registro de resoluciones de calificación ambiental |
+| Cómo ha cambiado | Límite urbano consolidado, 1993 a 2022 | `limite_urbano` | Ministerio de Vivienda y Urbanismo, crecimiento urbano, mediciones de 1993, 2002, 2006, 2011, 2017 y 2022 |
+| Cómo ha cambiado | Crecimiento de la ciudad, 1985 a 2015 | `crecimiento` | Centro Aeroespacial Alemán (DLR), World Settlement Footprint Evolution (CC BY 4.0) |
+| Cómo ha cambiado | Edificios nuevos, 2016 a 2023 | `edificios_nuevos` | Google Research, Open Buildings 2.5D Temporal (CC BY 4.0) |
+| Cómo ha cambiado | Pérdida de árboles, 2001 a 2025 | `arboles` | Universidad de Maryland, Global Forest Change v1.13, Hansen y otros (CC BY 4.0) |
+| Cómo ha cambiado | Luces de noche, 2014 y 2024 | `luces` | Earth Observation Group, compuestos VIIRS, publicados por el Banco Mundial y la Universidad de Michigan, Light Every Night (abiertos con atribución, ODbL y CC BY 4.0) |
 
 **Decisiones sobre los ocho mapas del 27-12-2026**
 
@@ -164,3 +178,13 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - Los contratos de conservación de caminos van aparte: uno figura «Terminado» con 73,66 % de avance físico, tal como lo informa el MOP.
 - Se corrigieron erratas y mayúsculas en nombres de lugares, no los datos.
 - No se incluyen capas con datos de personas o situaciones sensibles.
+
+**Decisiones sobre los catorce mapas siguientes (27-12-2026)**
+
+- Censo 2024: se usa `censo2024-manzanas.json`, el mismo archivo del portal, y solo manzanas y sectores con 20 personas o más. Los cortes de color los elegimos nosotros. Las formas se guardan una vez (`D.MP.z`) y cada mapa solo indica el color.
+- Aguas lluvias: el estado viene como texto libre, con erratas; se agrupó en bueno, dañado y tapado o sucio. La regla está en `est()` de `preparar2.py`. La fuente no da la fecha de la revisión.
+- Zonas con agua en 2023: la publica el Ministerio de Salud, sin autor ni fecha exacta. Es un hecho pasado y el mapa lo dice.
+- Límite urbano consolidado: no es el del plan regulador ni se compara con la superficie construida de la DLR. La medición de 2006 repite la de 2002 en la ciudad de Rengo.
+- Minería: solo las faenas, sin titulares, polvorines ni campamentos.
+- Unidades vecinales: la «R» del código se interpreta como «rural»; falta confirmarlo.
+- No se incluyen campamentos, usuarios de programas sociales o agrícolas, denuncias ni daños con datos de contacto de personas.
