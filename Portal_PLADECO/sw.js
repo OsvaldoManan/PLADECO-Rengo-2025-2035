@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.72
+// PLADECO Rengo 2025-2035 · Service Worker v70.73
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.73: v45.465 - Portada, menú y rutas: la portada parte con la pregunta «¿Qué quieres conocer de Rengo?» y ordena estado del plan, cifras, territorio, ejes, avance, participación, reconocimientos, novedades y datos abiertos. El menú queda en siete entradas, con ruta de navegación y botón Volver en cada sección; los enlaces anteriores siguen funcionando. En el celular, la barra inferior lleva a Inicio, Mi territorio, Buscar, Avances y Menú. Los objetivos de la portada se cuentan desde la matriz: son 27; los 32 son los objetivos institucionales.
 // v70.72: v45.464 - Datos y seguimiento: un solo catálogo de unidades vecinales y localidades para todos los mapas, tablas y calculadoras; «Tu barrio» estrena ficha territorial con enlace propio. Una acción sin reporte ya no figura con 0 %: queda «Sin reporte» en tablas, promedios, compromisos y descargas. Vista nueva «Avances del plan» con tablero filtrable y ficha de cada una de las 225 acciones (#accion/91); vistas nuevas «Estado del PLADECO» y «¿Qué pasó con las propuestas de la comunidad?». La planilla de seguimiento suma diez columnas opcionales, vacías. Se retira la proyección de la calculadora, que no tenía respaldo. Los enlaces anteriores siguen funcionando.
 // v70.71: v45.463 - Visitas y experiencia de uso: el contador deja de sumar las pruebas del equipo y los robots, habla de visitas y no de personas, y muestra desde dónde llegan; en la portada, pregunta voluntaria «¿Desde dónde nos visitas?»; al final de cada sección, «¿Te sirvió esta sección?»; la lista de hitos de la portada queda plegada; se actualiza la política de privacidad. El contador nuevo requiere instalar la versión 2 de backend-appscript.js en la planilla.
 // v70.70: v45.462 - «Rengo en 3D»: se actualiza la formación académica del creador de la maqueta, a pedido suyo.
 // v70.69: v45.461 - Vista nueva «Cómo moverse en Rengo» (Tu territorio, #como-moverse): mapa de 103 paraderos registrados en OpenStreetMap, estaciones de tren y terminal de buses; por localidad, la distancia al paradero registrado más cercano y el tiempo estimado en auto a la Plaza de Armas; recorridos, frecuencias y tarifas 2025 de Galbus. No muestra recorridos rurales, porque no se encontró una fuente pública vigente, y lo dice. Método y límites en vecinos/README.md.
-// v70.68: v45.460 - Correcciones en «Rengo: antes y después», el Censo y el asistente. Agua de la red pública 2024: 97,6% (decía 90,3%) y alcantarillado: 78,3% (decía 72,5%); antes se dividía por viviendas sin respuesta. Población 2017: 58.825 (decía 62.707), con un aumento de 8,2% a 2024. Agua 2017: 96,7% (decía 85,1%). Los demás valores de 2017 no tenían respaldo y ahora dicen «sin dato comparable». Queda por validar la diferencia entre el Censo 2024 y los porcentajes de agua y alcantarillado que citan los fundamentos del plan; esos textos no cambian.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.72';
-const RELEASE='v45.464'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.73';
+const RELEASE='v45.465'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -65,6 +65,8 @@ const STATIC_ASSETS=[
   './lf-mode.css',
   './lf-mode.js',
   './institucional.css',
+  './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/portada.js','./nucleo/estado-pladeco.json',
+  './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',
   './graficos/sg-graficos.js',
   './graficos/sistema-grafico.js',
