@@ -1,0 +1,191 @@
+/* nucleo/avances.js · tablero de seguimiento, ficha de cada acción, estado del plan y trazabilidad de propuestas.
+   Regla: sin reporte no hay avance. Un avance ausente es null y nunca se muestra ni se promedia como 0 %. */
+(function(){
+  'use strict';
+  if(typeof _POL==='undefined'||!_POL.length) return;
+  window.POA_ESTADO=window.POA_ESTADO||{};window.POA_META_LINK=window.POA_META_LINK||{};
+  var EST={'sin reporte':'Sin reporte','programada':'Programada','no iniciada':'No iniciada, confirmada','en formulación':'En formulación','en ejecución':'En ejecución','suspendida':'Suspendida','atrasada':'Atrasada','finalizada':'Finalizada','cancelada':'Cancelada','no aplica':'No aplica'};
+  var FIN=['idea','formulación','postulación','financiamiento aprobado','licitación','ejecución','recepción','cierre'];
+  var PLAZO={C:'Corto plazo (2026 a 2028)',M:'Mediano plazo (2029 a 2031)',L:'Largo plazo (2032 a 2035)'},RANGO={C:[2026,2028],M:[2029,2031],L:[2032,2035]};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+  function n1(v){return Number(v).toLocaleString('es-CL',{maximumFractionDigits:1});}
+  function limpio(t){return String(t||'').replace(/O"H/g,'O’H').replace(/(\S?)"([^"]*)"/g,function(m,a,b){return (a&&a!=='('?a+' ':a)+'«'+b.trim()+'»';}).trim();}
+  /* une solo variantes de escritura del mismo nombre */
+  var DIR={'secplac':'SECPLAC','secplan':'SECPLAC','informatica':'Informática','unidad de informatica':'Informática','administracion':'Administración Municipal','administracion municipal':'Administración Municipal','secretaria municipal':'Secretaría Municipal','dir transito':'Dirección de Tránsito','direccion transito':'Dirección de Tránsito','transito':'Dirección de Tránsito','depto medio ambiente':'Depto. de Medio Ambiente','dpto medio ambiente':'Depto. de Medio Ambiente','dir seguridad publica':'Dirección de Seguridad Pública','direccion seguridad publica':'Dirección de Seguridad Pública','dsp':'Dirección de Seguridad Pública','proteccion civil':'Dirección de Protección Civil','direccion proteccion civil':'Dirección de Protección Civil','innovacion y gestion':'Innovación y Gestión','depto salud':'Depto. de Salud Municipal','depto salud municipal':'Depto. de Salud Municipal','direccion aseo y ornato':'Aseo y Ornato','concejo':'Concejo Municipal','juridica':'Asesoría Jurídica','asesoria juridica':'Asesoría Jurídica','dir des economico':'Desarrollo Económico','desarrollo economico':'Desarrollo Económico','depto deportes':'Depto. de Deportes','depto vivienda':'Depto. de Vivienda','unidad ma':'Unidad de Medio Ambiente (por crear)','unidad ma por crear':'Unidad de Medio Ambiente (por crear)','depto cultura':'Cultura'};
+  function partes(t,mapa){var v={};String(t||'').split(/\s*\+\s*|\s*\/\s*|,\s*/).forEach(function(x){x=x.trim();if(x)v[(mapa&&mapa[norm(x)])||x.replace(/O"H/,'O’H')]=1;});return Object.keys(v);}
+  function ejeNom(i){var E=(typeof EJES!=='undefined')&&EJES[i-1];return E?E.name:'Eje '+i;}
+  function ejeCorto(i){var E=(typeof EJES!=='undefined')&&EJES[i-1];return E?(E.short||E.name):'Eje '+i;}
+  function armar(){return _POL.map(function(p){
+    var o=POA_ESTADO[p[0]]||{},e=EST[o.estado]?o.estado:'sin reporte';
+    return {id:p[0],eje:p[1],oe:p[2]||'',oeNom:String(p[3]||'').replace(/^OE \d+\.\d+\s*/,''),area:p[4]||'',titulo:limpio(p[5]),desc:limpio(p[6]),diag:limpio(p[7]),ind:p[8]||'',base:p[9]||'',m28:p[10]||'',m35:p[11]||'',
+      plazo:String(p[12]||'').trim(),resp:String(p[13]||'').trim(),fin:String(p[14]||'').trim(),ods:String(p[15]||'').trim(),dirs:partes(p[13],DIR),fuentes:partes(p[14]),
+      estado:e,avance:typeof o.avance==='number'?o.avance:null,avFin:typeof o.avFin==='number'?o.avFin:null,anio:o.anio||null,rep:o};
+  });}
+  var D=armar();window.accionesPOA=D;
+  function rep(a){return a.estado!=='sin reporte';}
+  function prom(l,k){var v=l.filter(function(a){return a[k]!==null;});return v.length?{v:v.reduce(function(t,a){return t+a[k];},0)/v.length,n:v.length}:null;}
+  function pct(p){return p?n1(p.v)+' %':'Sin información suficiente';}
+
+  /* ── tablero ── */
+  var F0={eje:'',oe:'',dir:'',estado:'',fin:'',plazo:'',anio:'',terr:'',q:''},F=Object.assign({},F0),AGR='eje',TODAS=false;
+  function terrIds(){var t=F.terr&&window.Territorio&&Territorio.porId(F.terr);if(!t)return null;return (Territorio.acciones(t)||[]).map(function(p){return p[0];});}
+  function lista(){
+    var q=norm(F.q),ids=terrIds();
+    return D.filter(function(a){
+      if(F.eje&&a.eje!==+F.eje||F.oe&&a.oe!==F.oe||F.dir&&a.dirs.indexOf(F.dir)<0||F.estado&&a.estado!==F.estado||F.fin&&a.fuentes.indexOf(F.fin)<0||F.plazo&&a.plazo!==F.plazo)return false;
+      if(F.anio){var r=a.anio?[a.anio,a.anio]:RANGO[a.plazo];if(!r||+F.anio<r[0]||+F.anio>r[1])return false;}
+      if(ids&&ids.indexOf(a.id)<0)return false;
+      return !q||q===String(a.id)||q.split(' ').every(function(w){return norm(a.id+' '+a.titulo+' '+a.area+' '+a.oe+' '+a.oeNom+' '+a.resp+' '+a.ods).indexOf(w)>=0;});
+    });
+  }
+  function cuenta(k){var c={};D.forEach(function(a){(Array.isArray(a[k])?a[k]:[a[k]]).forEach(function(v){c[v]=(c[v]||0)+1;});});return c;}
+  function op(v,t,s){return '<option value="'+esc(v)+'"'+(String(s)===String(v)?' selected':'')+'>'+esc(t)+'</option>';}
+  function campo(k,l,o){return '<label class="av-c"><span>'+l+'</span><select data-f="'+k+'">'+op('','Todos',F[k])+o+'</select></label>';}
+  function filtros(){
+    var oes={};D.forEach(function(a){if(!F.eje||a.eje===+F.eje)oes[a.oe]=a.oeNom;});
+    var cd=cuenta('dirs'),cf=cuenta('fuentes'),ce=cuenta('estado'),al=function(a,b){return a.localeCompare(b,'es');},T=window.TERRITORIOS,an=[];for(var y=2026;y<=2035;y++)an.push(y);
+    return '<label class="av-c av-q"><span>Buscar por número, nombre o tema</span><input type="search" data-f="q" value="'+esc(F.q)+'" placeholder="Por ejemplo: 91, ciclovías, veredas"></label>'
+      +campo('eje','Eje',[1,2,3,4,5,6].map(function(i){return op(i,i+'. '+ejeCorto(i),F.eje);}).join(''))
+      +campo('oe','Objetivo',Object.keys(oes).sort(function(a,b){return a.localeCompare(b,'es',{numeric:true});}).map(function(k){return op(k,k+' '+oes[k].slice(0,60),F.oe);}).join(''))
+      +campo('dir','Dirección o unidad',Object.keys(cd).sort(al).map(function(k){return op(k,k+' ('+cd[k]+')',F.dir);}).join(''))
+      +campo('estado','Estado',Object.keys(EST).map(function(k){return op(k,EST[k]+' ('+(ce[k]||0)+')',F.estado);}).join(''))
+      +'<details class="av-mas"'+(F.fin||F.plazo||F.anio||F.terr?' open':'')+'><summary>Más filtros</summary><div class="av-filtros">'
+      +campo('plazo','Horizonte',Object.keys(PLAZO).map(function(k){return op(k,PLAZO[k],F.plazo);}).join(''))
+      +campo('anio','Año previsto',an.map(function(y){return op(y,y,F.anio);}).join(''))
+      +campo('fin','Fuente posible de financiamiento',Object.keys(cf).sort(al).map(function(k){return op(k,k+' ('+cf[k]+')',F.fin);}).join(''))
+      +campo('terr','Localidad o unidad vecinal que nombra',T?'<optgroup label="Localidades">'+T.loc.map(function(t){return op(t.id,t.n,F.terr);}).join('')+'</optgroup><optgroup label="Unidades vecinales">'+T.uv.map(function(t){return op(t.id,t.n+' ('+t.c+')',F.terr);}).join('')+'</optgroup>':'')+'</div></details>';
+  }
+  function kpi(v,t,s){return '<div class="av-k"><dt>'+t+'</dt><dd'+(String(v).length>8?' class="av-txt"':'')+'>'+v+'</dd>'+(s?'<p>'+s+'</p>':'')+'</div>';}
+  function estadoTag(a){return '<span class="av-e" data-e="'+esc(a.estado)+'">'+EST[a.estado]+'</span>';}
+  function grupos(l){
+    var g={},nom={eje:function(k){return k+'. '+ejeCorto(k);},oe:function(k){return k;},dirs:String,plazo:function(k){return PLAZO[k]||'Sin plazo';},fuentes:String,estado:function(k){return EST[k];}}[AGR];
+    l.forEach(function(a){(Array.isArray(a[AGR])?a[AGR]:[a[AGR]]).forEach(function(k){(g[k]=g[k]||[]).push(a);});});
+    var ks=Object.keys(g);ks.sort(AGR==='eje'||AGR==='oe'?function(a,b){return a.localeCompare(b,'es',{numeric:true});}:AGR==='plazo'?function(a,b){return 'CML'.indexOf(a)-'CML'.indexOf(b);}:function(a,b){return g[b].length-g[a].length;});
+    var mx=Math.max.apply(null,ks.map(function(k){return g[k].length;}).concat(1));
+    return '<div class="av-scroll" tabindex="0" role="region" aria-label="Resumen por grupo"><table class="av-t"><thead><tr><th scope="col">Grupo</th><th scope="col">Acciones planificadas</th><th scope="col">Con reporte</th><th scope="col">Cobertura</th><th scope="col">Avance físico</th></tr></thead><tbody>'
+      +ks.map(function(k){var r=g[k].filter(rep).length;return '<tr><th scope="row">'+esc(nom(k))+'</th><td><span class="av-b"><i style="width:'+(100*g[k].length/mx)+'%"></i></span>'+g[k].length+'</td><td>'+r+'</td><td>'+n1(100*r/g[k].length)+' %</td><td>'+pct(prom(g[k],'avance'))+'</td></tr>';}).join('')+'</tbody></table></div>'
+      +(AGR==='dirs'||AGR==='fuentes'?'<p class="nt-nota">Una acción puede tener varias '+(AGR==='dirs'?'unidades':'fuentes')+', así que la suma supera el total de acciones.'+(AGR==='fuentes'?' Son fuentes posibles que indica el plan. No significan que el dinero esté asignado.':'')+'</p>':'');
+  }
+  function pinta(foco){
+    var box=document.getElementById('avTablero');if(!box)return;
+    var l=lista(),r=l.filter(rep),filtrado=l.length!==D.length,S=window.seguimientoPlanilla&&seguimientoPlanilla.acciones,c={};l.forEach(function(a){c[a.estado]=(c[a.estado]||0)+1;});
+    function cn(k){return r.length?String(c[k]||0):'Sin reporte';}
+    box.querySelector('.av-filtros').innerHTML=filtros();
+    box.querySelector('.av-res').innerHTML='<dl class="av-ks">'+kpi(l.length,'Acciones planificadas',filtrado?'de '+D.length+' en todo el plan':'')+kpi(r.length,'Acciones con reporte','')+kpi(l.length?n1(100*r.length/l.length)+' %':'Sin acciones','Cobertura del seguimiento','Acciones con reporte sobre planificadas')
+      +kpi(pct(prom(l,'avance')),'Avance físico',prom(l,'avance')?'Promedio simple de '+prom(l,'avance').n+' acciones que informan avance':'Ninguna acción informa avance')+kpi(pct(prom(l,'avFin')),'Avance financiero',prom(l,'avFin')?'Promedio simple de '+prom(l,'avFin').n+' acciones':'Ninguna acción informa gasto')
+      +kpi(S&&S.corte?S.corte.toLocaleDateString('es-CL'):'Sin fecha','Fecha de corte',S&&S.corte?'Último reporte recibido':'No se ha recibido ningún reporte')+'</dl>'
+      +'<p class="av-est"><strong>Por estado:</strong> '+(r.length?Object.keys(EST).filter(function(k){return c[k];}).map(function(k){return EST[k].toLowerCase()+' '+c[k];}).join(', ')+'.':'todavía no se sabe cuántas acciones están programadas, en ejecución, atrasadas o finalizadas, porque ninguna tiene reporte.')+'</p>';
+    box.querySelector('.av-grupos').innerHTML=l.length?grupos(l):'';
+    var v=TODAS?l:l.slice(0,25);
+    box.querySelector('.av-n').textContent=l.length===1?'1 acción':l.length+' acciones';
+    box.querySelector('.av-lista').innerHTML=l.length?'<table class="av-t av-acc"><thead><tr><th scope="col">N.º</th><th scope="col">Acción</th><th scope="col">Eje</th><th scope="col">Unidad responsable</th><th scope="col">Horizonte</th><th scope="col">Estado</th><th scope="col">Avance físico</th></tr></thead><tbody>'
+      +v.map(function(a){return '<tr><td data-l="N.º">'+a.id+'</td><th scope="row"><a href="#accion/'+a.id+'">'+esc(a.titulo)+'</a></th><td data-l="Eje">'+esc(ejeCorto(a.eje))+'</td><td data-l="Unidad">'+esc(a.dirs.join(', '))+'</td><td data-l="Horizonte">'+esc((PLAZO[a.plazo]||'Sin plazo').replace(/ \(.*/,''))+'</td><td data-l="Estado">'+estadoTag(a)+'</td><td data-l="Avance">'+(a.avance===null?'Sin información':n1(a.avance)+' %')+'</td></tr>';}).join('')+'</tbody></table>'
+      +(l.length>v.length?'<button type="button" class="av-btn" data-av="todas">Mostrar las '+l.length+' acciones</button>':''):'<p class="av-vacio">Ninguna acción cumple con estos filtros. <button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button></p>';
+    if(foco){var e=box.querySelector('[data-f="'+foco+'"]');if(e){e.focus();if(foco==='q')e.setSelectionRange(e.value.length,e.value.length);}}
+  }
+  function consulta(){return Object.keys(F).filter(function(k){return F[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(F[k]);}).join('&');}
+  function url(){try{var c=consulta();history.replaceState(null,'','#poa'+(c?'/'+c:''));}catch(e){}}
+  function csv(l){
+    var f=[['numero','accion','eje','objetivo','unidad_responsable','horizonte','fuentes_posibles','ods','estado','avance_fisico','avance_financiero','fecha_corte','nota']];
+    l.forEach(function(a){f.push([a.id,a.titulo,a.eje+'. '+ejeNom(a.eje),a.oe+' '+a.oeNom,a.resp,PLAZO[a.plazo]||'',a.fin,a.ods,EST[a.estado],a.avance===null?'':n1(a.avance),a.avFin===null?'':n1(a.avFin),a.rep.corte||'',a.rep.nota||(rep(a)?'':'Sin reporte de seguimiento: no equivale a 0 %')]);});
+    if(window.Territorio)Territorio.bajar('acciones-pladeco-rengo.csv',f);
+  }
+  function avisa(b,t){var x=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=x;},2500);}
+  function copiar(b,u){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){avisa(b,'Enlace copiado');},function(){avisa(b,u);});else avisa(b,u);}
+  var RAIZ=location.href.split('#')[0];
+
+  /* ── ficha de una acción ── */
+  function dl(f){return '<dl class="av-dl">'+f.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+(x[1]||'<span class="av-nd">Sin información</span>')+'</dd></div>';}).join('')+'</dl>';}
+  function fichaAccion(id){
+    var a=D.filter(function(x){return x.id===+id;})[0],box=document.getElementById('avFicha');if(!box)return;
+    var sel=document.getElementById('avSel');if(sel)sel.value=a?a.id:'';
+    if(!a){box.innerHTML='<p class="av-vacio">Elige una acción en la lista para ver su ficha.</p>';return;}
+    var r=a.rep,T=window.Territorio,ter=T?T.uv.concat(T.loc).filter(function(t){return (T.acciones(t)||[]).some(function(p){return p[0]===a.id;});}):[];
+    var fi=FIN.indexOf(r.estadoFin),i=D.indexOf(a);
+    var rel=D.filter(function(x){return x!==a&&x.oe===a.oe;}).slice(0,5),par=origenes(a);
+    box.innerHTML='<article class="av-ficha"><header><p class="av-num">Acción '+a.id+' de '+D.length+'</p><h3 tabindex="-1">'+esc(a.titulo)+'</h3><p>'+estadoTag(a)+'</p></header>'
+      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de seguimiento.</strong> No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.</p>')
+      +'<section><h4>Qué se propone</h4><p>'+esc(a.desc)+'</p></section><section><h4>Qué problema aborda</h4><p>'+esc(a.diag)+'</p><p class="nt-nota">Texto de la matriz del plan. Algunas de sus cifras no indican la fuente.</p></section>'
+      +'<section><h4>Ubicación en el plan</h4>'+dl([['Eje',a.eje+'. '+esc(ejeNom(a.eje))],['Objetivo',esc(a.oe+' '+a.oeNom)],['Área',esc(a.area)],['Objetivos de Desarrollo Sostenible',esc(a.ods)]])+'</section>'
+      +'<section><h4>Quién responde y cuándo</h4>'+dl([['Unidades municipales',esc(a.dirs.join(', '))],['Horizonte',esc(PLAZO[a.plazo]||'')],['Fecha de inicio',esc(r.inicio)],['Fecha de término',esc(r.termino)],['Próximo hito',esc(r.hito)],['Último reporte',esc(r.corte)]])+'</section>'
+      +'<section><h4>Cómo se medirá</h4>'+dl([['Indicadores',esc(a.ind)],['Línea base',esc(a.base)],['Meta 2028',esc(a.m28)],['Meta 2035',esc(a.m35)],['Avance físico',a.avance===null?'':n1(a.avance)+' %']])+'</section>'
+      +'<section><h4>Financiamiento</h4>'+dl([['Fuentes posibles según el plan',esc(a.fuentes.join(', '))],['Presupuesto aprobado',esc(r.aprobado)],['Presupuesto ejecutado',esc(r.ejecutado)],['Avance financiero',a.avFin===null?'':n1(a.avFin)+' %'],['Código BIP',esc(r.bip)],['Mercado Público',esc(r.mp)]])
+      +(fi>=0?'<ol class="av-fin" aria-label="Etapa del financiamiento">'+FIN.map(function(x,k){return '<li'+(k===fi?' aria-current="step"':'')+(k<fi?' class="ok"':'')+'>'+x+'</li>';}).join('')+'</ol>':'')
+      +'<p class="nt-nota">Una fuente posible no es dinero asignado. La etapa de financiamiento aparece cuando la unidad responsable la informa.</p></section>'
+      +'<section><h4>Territorio</h4>'+(ter.length?'<p>El texto de la acción nombra: '+ter.map(function(t){return '<a href="#mapa/'+t.id+'">'+esc(t.n)+'</a>';}).join(', ')+'.</p>':'<p>El texto de la acción no nombra una localidad ni una unidad vecinal.</p>')+'<p class="nt-nota">La matriz no registra el lugar donde se ejecutará cada acción.</p></section>'
+      +'<section><h4>Origen participativo</h4>'+(par.length?'<p>Su justificación cita: '+par.map(function(o){return o.t.toLowerCase();}).join(', ')+'.</p>':'<p>Su justificación no cita un instrumento de participación.</p>')+'</section>'
+      +(r.nota||r.respaldo?'<section><h4>Reporte</h4><p>'+esc(r.nota)+'</p>'+(/^https:\/\//.test(r.respaldo||'')?'<p><a href="'+esc(r.respaldo)+'" target="_blank" rel="noopener">Documento de respaldo</a></p>':'')+'</section>':'')
+      +(rel.length?'<section><h4>Otras acciones del mismo objetivo</h4><ul>'+rel.map(function(x){return '<li><a href="#accion/'+x.id+'">'+x.id+'. '+esc(x.titulo)+'</a></li>';}).join('')+'</ul></section>':'')
+      +'<p class="nt-nota">Fuente: matriz estratégica del PLADECO 2025-2035 y planilla de seguimiento de SECPLAC. No hay fotografías ni historial de cambios registrados para esta acción.</p>'
+      +'<div class="nt-acc"><button type="button" class="av-btn" data-av="copiar-accion">Copiar enlace</button><button type="button" class="av-btn" data-av="csv-accion">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir</button>'
+      +(i>0?'<a class="av-btn" href="#accion/'+D[i-1].id+'">Acción anterior</a>':'')+(i<D.length-1?'<a class="av-btn" href="#accion/'+D[i+1].id+'">Acción siguiente</a>':'')+'</div></article>';
+    box.setAttribute('data-id',a.id);
+  }
+
+  /* ── propuestas de la comunidad: qué instrumento cita la justificación de cada acción ── */
+  var ORI=[{k:'encuesta',t:'Encuesta ciudadana',p:'Vecinas y vecinos',r:/encuesta ciudadana|n=119/i},{k:'nna',t:'Encuesta a niñas, niños y adolescentes',p:'Niñas, niños y adolescentes',r:/encuesta NNA|n=21|NNA (evalúa|identifica|\(encuesta)|% (de )?NNA/i},{k:'jjvv',t:'Entrevistas a juntas de vecinos',p:'Organizaciones comunitarias',r:/JJVV[^.]{0,25}entrevistadas/i},{k:'etno',t:'Etnografía social',p:'Vecinas y vecinos',r:/etnograf[ií]a social/i},{k:'func',t:'Encuesta a funcionarios municipales',p:'Funcionarios municipales',r:/encuesta funcionaria|n=116|% de los funcionarios/i}];
+  function origenes(a){return ORI.filter(function(o){return o.r.test(a.diag);});}
+  var G={ori:'',eje:'',terr:'',tema:'',estado:''};
+  function propuestas(foco){
+    var box=document.getElementById('avPropuestas');if(!box)return;
+    var con=D.filter(function(a){return origenes(a).length;}),t=G.terr&&window.Territorio?(Territorio.acciones(Territorio.porId(G.terr))||[]).map(function(p){return p[0];}):null;
+    var l=con.filter(function(a){return (!G.ori||origenes(a).some(function(o){return o.k===G.ori;}))&&(!G.eje||a.eje===+G.eje)&&(!t||t.indexOf(a.id)>=0)&&(!G.tema||a.area===G.tema)&&(!G.estado||a.estado===G.estado);});
+    var ar={};con.forEach(function(a){if(a.area)ar[a.area]=1;});
+    function s(k,n,o){return '<label class="av-c"><span>'+n+'</span><select data-g="'+k+'">'+op('','Todos',G[k])+o+'</select></label>';}
+    box.innerHTML='<div class="av-filtros">'+s('ori','Quién participó',ORI.map(function(o){return op(o.k,o.p+': '+o.t.toLowerCase(),G.ori);}).join(''))+s('eje','Eje',[1,2,3,4,5,6].map(function(i){return op(i,i+'. '+ejeCorto(i),G.eje);}).join(''))+s('tema','Tema',Object.keys(ar).sort().map(function(k){return op(k,k,G.tema);}).join(''))
+      +s('terr','Territorio que nombra',window.TERRITORIOS?TERRITORIOS.loc.map(function(x){return op(x.id,x.n,G.terr);}).join(''):'')+s('estado','Estado',Object.keys(EST).map(function(k){return op(k,EST[k],G.estado);}).join(''))+'</div>'
+      +'<p role="status"><strong>'+l.length+' de '+D.length+' acciones</strong> citan en su justificación un instrumento de participación'+(l.length!==con.length?' y cumplen con estos filtros':'')+'.</p>'
+      +'<div class="av-scroll" tabindex="0" role="region" aria-label="Acciones con origen participativo"><table class="av-t av-acc"><thead><tr><th scope="col">Lo que dijo la comunidad</th><th scope="col">Acción del plan</th><th scope="col">Objetivo</th><th scope="col">Responsable</th><th scope="col">Fuentes posibles</th><th scope="col">Estado</th></tr></thead><tbody>'
+      +l.slice(0,foco==='todas'?999:20).map(function(a){var o=origenes(a),fr=(a.diag.match(/[^.]+(?:\.\d[^.]*)*\./g)||[]).filter(function(x){return o[0].r.test(x);})[0]||'';
+        return '<tr><td data-l="Dicho por">'+esc(fr.trim())+' <small>'+esc(o.map(function(x){return x.t;}).join(', '))+'</small></td><th scope="row"><a href="#accion/'+a.id+'">'+a.id+'. '+esc(a.titulo)+'</a></th><td data-l="Objetivo">'+esc(a.oe)+'</td><td data-l="Responsable">'+esc(a.dirs.join(', '))+'</td><td data-l="Fuentes">'+esc(a.fuentes.join(', '))+'</td><td data-l="Estado">'+estadoTag(a)+'</td></tr>';}).join('')+'</tbody></table></div>'
+      +(foco!=='todas'&&l.length>20?'<button type="button" class="av-btn" data-av="prop-todas">Mostrar las '+l.length+'</button>':'');
+    if(foco&&foco!=='todas'){var e=box.querySelector('[data-g="'+foco+'"]');if(e)e.focus();}
+  }
+
+  /* ── estado del plan: una sola fuente, nucleo/estado-pladeco.json ── */
+  function etapas(){
+    var b=[].slice.call(document.querySelectorAll('[data-estado-pladeco]'));if(!b.length)return;
+    fetch('nucleo/estado-pladeco.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+      window.ESTADO_PLADECO=j;
+      b.forEach(function(x){var corto=x.getAttribute('data-estado-pladeco')==='corto';
+        x.innerHTML='<ol class="ep">'+j.etapas.map(function(e){var ok=e.estado==='Con respaldo publicado';
+          return '<li class="'+(ok?'ok':'')+'"><strong>'+esc(e.etapa)+'</strong><span class="ep-e">'+esc(e.estado)+'</span>'+(corto?'':'<dl class="av-dl"><div><dt>Fecha</dt><dd>'+esc(e.fecha||'Sin fecha registrada')+'</dd></div><div><dt>Respaldo</dt><dd>'+(e.enlace?'<a href="'+esc(e.enlace)+'">'+esc(e.documento)+'</a>':'Sin documento registrado')+'</dd></div><div><dt>Unidad</dt><dd>'+esc(e.unidad||'Sin información')+'</dd></div></dl>'+(e.nota?'<p>'+esc(e.nota)+'</p>':''))+'</li>';}).join('')+'</ol>'
+          +'<dl class="av-dl ep-f">'+j.fechas.map(function(f){return '<div><dt>'+esc(f.que)+'</dt><dd>'+esc(f.que==='Actualización del portal'&&window.versionInfo?versionInfo.ultimaActualizacion:f.fecha||'Sin fecha registrada')+'</dd></div>';}).join('')+'</dl>';});
+    }).catch(function(){b.forEach(function(x){x.innerHTML='<p class="av-vacio">No se pudo cargar el estado del plan. Recarga la página para intentarlo otra vez.</p>';});});
+  }
+
+  /* ── eventos ── */
+  var tq;
+  document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('#avTablero input[data-f]')){clearTimeout(tq);var v=e.target.value;tq=setTimeout(function(){F.q=v;TODAS=false;pinta('q');url();},250);}});
+  document.addEventListener('change',function(e){
+    var x=e.target;if(!x.matches)return;
+    if(x.matches('#avTablero select[data-f]')){var k=x.getAttribute('data-f');F[k]=x.value;if(k==='eje')F.oe='';TODAS=false;pinta(k);url();}
+    else if(x.id==='avAgr'){AGR=x.value;pinta();}
+    else if(x.matches('[data-g]')){var g=x.getAttribute('data-g');G[g]=x.value;propuestas(g);}
+    else if(x.id==='avSel'&&x.value)location.hash='#accion/'+x.value;
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-av]');if(!b)return;var k=b.getAttribute('data-av'),id=(document.getElementById('avFicha')||{getAttribute:function(){}}).getAttribute('data-id');
+    if(k==='limpiar'){F=Object.assign({},F0);TODAS=false;pinta();url();}else if(k==='todas'){TODAS=true;pinta();}
+    else if(k==='csv')csv(lista());else if(k==='csv-accion')csv(D.filter(function(a){return a.id===+id;}));
+    else if(k==='copiar'){var c=consulta();copiar(b,RAIZ+'#poa'+(c?'/'+c:''));}else if(k==='copiar-accion')copiar(b,RAIZ+'#accion/'+id);
+    else if(k==='imprimir')window.print();else if(k==='prop-todas')propuestas('todas');
+  });
+  window.__pvSub=window.__pvSub||{};
+  window.__pvSub.poa={aplicar:function(s){F=Object.assign({},F0);String(s||'').split('&').forEach(function(p){var i=p.indexOf('='),k=p.slice(0,i);if(k in F0)try{F[k]=decodeURIComponent(p.slice(i+1));}catch(e){}});TODAS=false;pinta();setTimeout(url,0);},estado:function(){return '';}};
+  window.__pvSub.accion={aplicar:function(s){fichaAccion(parseInt(s,10));setTimeout(function(){try{history.replaceState(null,'','#accion/'+parseInt(s,10));}catch(e){}var h=document.querySelector('#avFicha h3');if(h)h.focus({preventScroll:true});},120);},estado:function(){return '';}};
+  window.__poaRecargar=function(){D=armar();window.accionesPOA=D;pinta();propuestas();var b=document.getElementById('avFicha');if(b&&b.getAttribute('data-id'))fichaAccion(b.getAttribute('data-id'));};
+  window.__poaReset=function(){F=Object.assign({},F0);pinta();};
+  window.Avances={estados:EST,acciones:function(){return D;},origenes:origenes,ejeNombre:ejeNom,ejeCorto:ejeCorto,plazo:PLAZO,filtrar:function(f){F=Object.assign({},F0,f);return lista();},resumen:function(){return {total:D.length,rep:D.filter(rep).length,fis:prom(D,'avance')};}};
+  var hecho=false;
+  function dibujar(){if(hecho)return;hecho=true;pinta();propuestas();etapas();var s=document.getElementById('avSel');if(s)s.innerHTML='<option value="">Elige una acción</option>'+D.map(function(a){return '<option value="'+a.id+'">'+a.id+'. '+esc(a.titulo)+'</option>';}).join('');var b=document.getElementById('avFicha');if(b&&!b.getAttribute('data-id'))fichaAccion(0);else if(b&&s)s.value=b.getAttribute('data-id');}
+  /* el tablero se dibuja al abrir la vista de avances o la de propuestas, no en la portada */
+  document.addEventListener('pv:vista',function(e){var i=e.detail&&e.detail.id;if(/^(avances|propuestas)$/.test(i))dibujar();else if(i==='portada'||i==='estado-plan')etapas();});
+  /* este archivo se carga después del motor de vistas: se atiende la vista y la dirección con que se abrió el portal */
+  if(window.PV&&PV.actual){
+    var act=PV.actual(),h0=String(window.__hashInicial||location.hash).replace(/^#/,''),k0=h0.split('/')[0],r0=h0.slice(k0.length+1);
+    if(/^(avances|propuestas)$/.test(act)){dibujar();if(r0&&(k0==='poa'||k0==='accion'))window.__pvSub[k0].aplicar(r0);}
+    else if(act==='portada'||act==='estado-plan')etapas();
+  }
+})();
