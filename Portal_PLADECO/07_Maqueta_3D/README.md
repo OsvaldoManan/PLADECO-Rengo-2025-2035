@@ -101,9 +101,9 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Mapas públicos de la comuna (26-12-2026)
 
-- Pestaña «Mapas»: 36 mapas en siete grupos. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Pestaña «Mapas»: 44 mapas en nueve grupos. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
 - Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
-- Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad` y `tiempo`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
+- Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
 - **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
 - **No se comparan entre sí:** la superficie construida 1985-2015 (celdas completas de 30 m) y la de edificios 2016-2023 (solo techos).
 - **Sismos:** la profundidad se dibuja comprimida ocho veces. La vista muestra el pasado; no predice.
@@ -148,3 +148,19 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 | Parques solares | `solares` | Contorno: © OpenStreetMap contributors (ODbL). Potencia: Ministerio de Energía, 2024-2025 |
 | Calidad del aire | `aire` | Ministerio del Medio Ambiente, SINCA, estación Rengo. Datos de 2017 a 2025 |
 | Proyectos con evaluación ambiental | `ambiental` | Superintendencia del Medio Ambiente, registro de resoluciones de calificación ambiental |
+| Red de salud y emergencia | `salud` | Ministerio de Salud: establecimientos (junio de 2026), Bomberos (2023) y SAMU |
+| Tiempo al hospital más cercano | `hospital` | Ministerio de Salud, análisis de distancia a hospitales, 2025 |
+| Estado del pavimento, 2019 | `pavimento` | Dirección de Vialidad, MOP |
+| Viviendas que faltan, 2024 | `deficit` | MINVU, déficit cuantitativo 2024 con datos del Censo 2024 (INE) |
+| Vivienda social y proyectos con subsidio | `vivienda_social` | MINVU, Catastro Nacional de Viviendas Sociales, DS19 y DS49 |
+| Plazas y áreas verdes | `areas_verdes` | MINVU, SEREMI, catastro cargado en 2020 |
+| Puntos críticos de invierno, 2026 | `puntos_criticos` | Capa publicada por el Ministerio de Salud, julio de 2026; no indica qué organismo la elaboró |
+| Obras y emergencias del MOP | `obras_mop` | Ministerio de Obras Públicas, consultado el 27-12-2026 |
+
+**Decisiones sobre los ocho mapas del 27-12-2026**
+
+- El déficit suma 1.388 viviendas por manzana y sector; el plan usa el total comunal de 1.401. No se cambia ninguna de las dos y el mapa lo explica.
+- En el pavimento, si un tramo tiene dos pistas con distinto estado se muestra el peor.
+- Los contratos de conservación de caminos van aparte: uno figura «Terminado» con 73,66 % de avance físico, tal como lo informa el MOP.
+- Se corrigieron erratas y mayúsculas en nombres de lugares, no los datos.
+- No se incluyen capas con datos de personas o situaciones sensibles.
