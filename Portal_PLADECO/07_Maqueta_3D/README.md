@@ -90,3 +90,61 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - Los senderos y la pileta de la Plaza de Rengo no aparecen: no están en las fuentes abiertas. Falta el plano municipal.
 - No se usan imágenes de Google Earth, Google Maps, Esri ni Bing: sus condiciones no permiten copiarlas.
 - `datos/sentinel2_rengo_10m.png` y `datos/altura_vegetacion_x8.png` quedan fuera del repositorio por tamaño.
+
+## Cielo, momentos del día y recorrido (26-12-2026)
+
+- Enlaces: `#hora=manana|mediodia|atardecer|noche`, `#recorrido=1`, `#nubes=0` y `#calidad=0|1|2` (fija la calidad; sin él se ajusta sola). Se combinan con los demás, por ejemplo `#vista=centro&hora=noche`.
+- En planes, riesgos, accidentes, cercanía, inversión, proyectos y altura por población la luz vuelve siempre a la neutra, aunque se haya elegido otro momento. Lo mismo en las hojas para imprimir. La regla está en `esDato()`: una capa nueva de datos con colores propios debe agregarse ahí, y en `pieImagen()` para que la imagen guardada lleve su leyenda y su fuente.
+- **De referencia, no medido:** colores del cielo, nubes, brillo y movimiento del agua, luna, ventanas encendidas y luces de calle (una cada 42 m de calle urbana). No es el catastro de luminarias. La posición del sol sí se calcula, con la fecha elegida en «Sombras según la hora» (por defecto, 21 de diciembre).
+- Recorrido aéreo: nueve paradas en `PAR`, de unos 75 segundos. Si el equipo pide menos movimiento, cambia de vista sin animar.
+- La calidad baja sola si el equipo no llega a 40 cuadros por segundo. El agua y las nubes se detienen tras 45 segundos sin uso (15 en celular).
+
+## Mapas públicos de la comuna (26-12-2026)
+
+- Pestaña «Mapas»: 36 mapas en siete grupos. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
+- Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad` y `tiempo`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
+- **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
+- **No se comparan entre sí:** la superficie construida 1985-2015 (celdas completas de 30 m) y la de edificios 2016-2023 (solo techos).
+- **Sismos:** la profundidad se dibuja comprimida ocho veces. La vista muestra el pasado; no predice.
+- **Licencias:** varios servicios de organismos chilenos no declaran una licencia explícita. Se cita a la institución, como pide IDE Chile. El detalle está en cada `ficha.json`.
+- **Sin incluir:** datos de CIREN y del catastro de vegetación de CONAF (falta permiso), geología de SERNAGEOMIN (servidor caído al consultar) y expedientes del SEIA (su sitio no admite lectura automática).
+
+| Mapa | Clave | Fuente |
+|---|---|---|
+| Crecimiento de la ciudad, 1985 a 2015 | `crecimiento` | Centro Aeroespacial Alemán (DLR), World Settlement Footprint Evolution (CC BY 4.0) |
+| Edificios nuevos, 2016 a 2023 | `edificios_nuevos` | Google Research, Open Buildings 2.5D Temporal (CC BY 4.0) |
+| Calor del suelo en verano | `calor` | USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
+| Áreas quemadas, 2000 a 2026 | `quemas` | NASA, MODIS MCD64A1 v6.1 (datos abiertos), febrero de 2000 a octubre de 2026 |
+| Pérdida de árboles, 2001 a 2025 | `arboles` | Universidad de Maryland, Global Forest Change v1.13, Hansen y otros (CC BY 4.0) |
+| Luces de noche, 2014 y 2024 | `luces` | Earth Observation Group, compuestos VIIRS, publicados por el Banco Mundial y la Universidad de Michigan, Light Every Night (abiertos con atribución, ODbL y CC BY 4.0) |
+| Otoño: viñas y huertos en color | `otono` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Invierno: cordillera con nieve | `invierno` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Primavera: deshielo | `primavera` | Contiene datos modificados de Copernicus Sentinel 2025 y 2026 (Sentinel-2) |
+| Humedales | `humedales` | Ministerio del Medio Ambiente, inventario de humedales, 2024. Servido por la Superintendencia del Medio Ambiente |
+| Glaciares | `glaciares` | Dirección General de Aguas, Inventario Público de Glaciares 2022 |
+| Canales de riego | `canales` | Comisión Nacional de Riego, 2020. Servido por la Superintendencia del Medio Ambiente |
+| Embalses y estaciones de agua | `estaciones` | Dirección General de Aguas (red hidrométrica) y Dirección de Obras Hidráulicas, MOP |
+| Hacia dónde corre el agua | `subcuencas` | Dirección General de Aguas, Banco Nacional de Aguas. Servido por la Superintendencia del Medio Ambiente |
+| Límites a nuevos derechos de agua | `aguas` | Dirección General de Aguas, actualización de julio de 2026 |
+| Qué cubre el suelo | `cobertura` | ESA WorldCover 2021 (CC BY 4.0). Contiene datos modificados de Copernicus Sentinel 2021 |
+| Qué tan inclinado es el terreno | `pendiente` | Cálculo propio con Copernicus DEM GLO-30. © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, provisto por la Unión Europea y la ESA |
+| Sitios prioritarios de biodiversidad | `biodiversidad` | Ministerio del Medio Ambiente, 2020. Servido por la Superintendencia del Medio Ambiente |
+| Vegetación natural de cada zona | `ecosistemas` | Ministerio del Medio Ambiente, pisos vegetacionales de Luebert y Pliscoff. Servido por la Superintendencia del Medio Ambiente |
+| Sismos bajo la comuna | `sismos` | Servicio Geológico de Estados Unidos (USGS), catálogo ComCat |
+| Fallas geológicas en estudio | `fallas` | Maldonado y otros (2021), Scientific Data 8:20; Melnick, Maldonado y Contreras (2020), PANGAEA (CC BY 4.0) |
+| Jardines infantiles y salas cuna | `jardines` | Ministerio de Educación, Centro de Estudios: matrícula 2025 y ubicación 2021 |
+| Farmacias | `farmacias` | Ministerio de Salud, Farmanet, y © OpenStreetMap contributors (ODbL) |
+| Puntos de reciclaje | `reciclaje` | Ministerio del Medio Ambiente, Puntos Limpios. Consultado el 26-12-2026 |
+| Quién entrega el agua potable | `agua_potable` | Dirección de Obras Hidráulicas, MOP (actualización indicada: 30-06-2026), y Superintendencia de Servicios Sanitarios |
+| Personas mayores y calor | `mayores_calor` | Cálculo propio con INE, Censo 2024 (CC BY-SA 4.0), y USGS y NASA, Landsat 8 y 9 (dominio público): mediana de 18 imágenes de enero y febrero de 2022, 2023, 2025 y 2026 |
+| Caminos según su superficie | `caminos` | Dirección de Vialidad, MOP. Consultado el 26-12-2026 |
+| Puentes y vehículos por día | `transito` | Dirección de Vialidad, MOP: puentes y Plan Nacional de Censos 2025 |
+| Ciclovías | `ciclovias` | © OpenStreetMap contributors (ODbL) y Ministerio de Obras Públicas, abril de 2025 |
+| Paraderos y estaciones | `transporte` | © OpenStreetMap contributors (ODbL), 26-12-2026 |
+| Accidentes con personas heridas, por año | `siniestros` | CONASET y Carabineros de Chile, 2020-2024 |
+| Bencineras | `bencineras` | © OpenStreetMap contributors (ODbL), contrastado con la Comisión Nacional de Energía |
+| Líneas de alta tensión | `electrica` | Ministerio de Energía, servido por la Superintendencia del Medio Ambiente, y © OpenStreetMap contributors (ODbL) |
+| Parques solares | `solares` | Contorno: © OpenStreetMap contributors (ODbL). Potencia: Ministerio de Energía, 2024-2025 |
+| Calidad del aire | `aire` | Ministerio del Medio Ambiente, SINCA, estación Rengo. Datos de 2017 a 2025 |
+| Proyectos con evaluación ambiental | `ambiental` | Superintendencia del Medio Ambiente, registro de resoluciones de calificación ambiental |

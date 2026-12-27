@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.64
+// PLADECO Rengo 2025-2035 · Service Worker v70.65
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.65: v45.457 - «Rengo en 3D» suma la pestaña «Mapas», con 36 mapas públicos de la comuna en siete grupos: cómo ha cambiado (ciudad desde 1985, edificios nuevos, calor del suelo, quemas, árboles, luces y estaciones del año), agua y nieve, naturaleza y suelo, tierra y sismos, servicios, caminos y transporte, y energía y ambiente. Cada mapa lleva su leyenda, sus límites y su fuente; algunos avanzan año por año, y se pueden presentar uno por uno. También se suman cielo, momentos del día, nubes, agua en movimiento, recorrido aéreo, pantalla completa y guardar imagen. Método y licencias en 07_Maqueta_3D/README.md.
 // v70.64: v45.456 - Dos vistas nuevas. «Consulta tu dirección» (Tu territorio, #consulta-direccion): por calle y esquina o tocando el mapa muestra la zona del plan regulador, las áreas de riesgo, los servicios a pie y las obras del entorno, cada dato con su fuente; la búsqueda no sale del equipo de la persona. «Qué se está haciendo» (Cómo se cumple, #que-se-esta-haciendo): 113 obras, estudios y compras por etapa, sector, tema y monto, según el Banco Integrado de Proyectos, SUBDERE y la Cuenta Pública 2025. Método y límites en vecinos/README.md.
 // v70.63: v45.455 - Maqueta 3D más realista: el suelo usa una imagen satelital de febrero de 2026 (Copernicus Sentinel-2) y la altura de vegetación de Meta y WRI; edificios con techos variados, calles con calzada y veredas, plazas y árboles. Accidentes cerca de colegios (200 m) y ficha para imprimir por calle. En «Rengo en 3D», para qué sirve la maqueta y quién la creó. Se corrige la franja vacía bajo la portada. Alturas, techos, anchos de calle e hileras son de referencia, y así se indica.
 // v70.62: v45.454 - «Rengo en 3D» suma «Accidentes y obras por calle» (#accidentes=1): los tramos con más accidentes de tránsito 2020-2024 (CONASET y Carabineros) y las obras públicas que nombran cada calle, según la Cuenta Pública 2025, el Banco Integrado de Proyectos 2026 y SUBDERE, con fuentes, códigos y límites a la vista; acceso desde #rengo-3d y #seguridad-vial. La sección del Banco Integrado de Proyectos (#inversion-bip-sni) deja de mostrar 10 proyectos de ejemplo y muestra las 49 iniciativas oficiales de 2026 en una tabla con buscador; el cambio queda en el registro de discrepancias.
 // v70.61: v45.453 - «Rengo en 3D»: maqueta de la comuna en el Diagnóstico (Tu territorio, #rengo-3d), con acceso desde la portada y las novedades. Muestra planes reguladores, áreas de riesgo (inundación y remoción según el Plan Regulador Intercomunal Río Claro; incendio forestal según CONAF, 2024), servicios cercanos a pie y dónde falta invertir, con fuentes y límites a la vista. Se corrige la frase «La zona precordillerana tiene riesgo muy alto» de incendio forestal en los fundamentos de dos acciones: ahora da los porcentajes de amenaza del mapa de CONAF y su fuente; el texto anterior queda en el registro de discrepancias.
-// v70.60: v45.452 - Catastro de espacios públicos: se corrige la ubicación de cuatro registros según las fotografías del informe de abril de 2026 (34, Complejo Deportivo Rosario Norte; 53, Oficina DIDECO Localidad de Rosario; 60, Plaza Barrial Consolidada; 65, Comisaría de Carabineros), que estaban entre 90 m y 1,7 km de su lugar. Los valores anteriores quedan en el registro de discrepancias. No cambian los estados, los conteos ni el ICT comunal (48/100).
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.64';
-const RELEASE='v45.456'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.65';
+const RELEASE='v45.457'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
