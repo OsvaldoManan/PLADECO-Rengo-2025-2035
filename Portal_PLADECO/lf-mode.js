@@ -58,7 +58,7 @@
     if(entry.estado_validacion==='validado'){
       h+='<div class="lf-sello"><span class="lf-sello-ico" aria-hidden="true">&#9989;</span><span>Texto <strong>validado por vecinos y vecinas de Rengo</strong>'+(entry.fecha_validacion?' &middot; '+esc(entry.fecha_validacion):'')+'.</span></div>';
     }else{
-      h+='<div class="lf-borrador"><span class="lf-borrador-ico" aria-hidden="true">&#9998;</span><span>Versión preliminar. Todavía la estamos revisando con vecinos y vecinas de Rengo.</span></div>';
+      h+='<div class="lf-borrador"><span class="lf-borrador-ico" aria-hidden="true">&#9998;</span><span>Versión preliminar. Falta revisarla con vecinos y vecinas de Rengo.</span></div>';
     }
     /* v45.393 · salida visible: el conmutador ya no está en la barra (v45.385) */
     h+='<p class="lf-salir-fila"><button type="button" class="lf-salir" data-lf-salir>Ver el texto completo de esta sección</button></p>';
@@ -88,10 +88,14 @@
       var sec=document.getElementById(id); if(!sec)return;
       if(sec.querySelector(':scope > .lf-panel'))return;
       sec.insertAdjacentHTML('afterbegin',buildPanel(DATA.secciones[id]));
-      sec.classList.add('lf-on');
+      if(!DATA.secciones[id].mantiene_contenido)sec.classList.add('lf-on');   /* mapa, tablero y formularios siguen a la vista bajo el resumen */
     });
   }
-  function currentSectionId(){return (location.hash||'').replace(/^#/,'')||'inicio';}
+  /* v45.467 · la sección abierta se lee de la vista, no de la dirección: con las pestañas, «#poblacion/hoy» no coincidía con ningún id */
+  function currentSectionId(){
+    var P=window.PV,a=P&&P.actual?P.actual():'';if(!a||a==='portada')return 'inicio';
+    var h=document.getElementById(a),x=h&&h.querySelector('.fx-panel:not([hidden])>section[id]');return x?x.id:a;
+  }
   function maybeFallback(){
     var id=currentSectionId();
     if(DATA.secciones[id])return;                 /* adaptada: ya tiene panel */

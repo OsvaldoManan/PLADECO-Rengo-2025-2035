@@ -5619,12 +5619,26 @@ body.dark .ict-method-block,body.dark .ict-agrup-card,body.dark .ict-glos-card,b
 .a11y-row button:hover{border-color:var(--primary);color:var(--primary)}
 .a11y-row button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .a11y-row button.danger{color:var(--danger-txt,#b91c1c)}
-body.a11y-large{font-size:18px}
-body.a11y-xlarge{font-size:21px}
-body.a11y-contrast{background:#000!important;color:#fff!important}
-body.a11y-contrast .card,body.a11y-contrast .card2,body.a11y-contrast section{background:#000!important;color:#fff!important;border-color:#fff!important}
-body.a11y-contrast h1,body.a11y-contrast h2,body.a11y-contrast h3,body.a11y-contrast h4{color:#fdb94d!important}
-body.a11y-contrast a{color:#67e8f9!important;text-decoration:underline!important}
+/* v45.467 · antes estas opciones cambiaban el tamaño o el color del body y casi nada del contenido lo heredaba */
+body.a11y-large{--zt:1.15}body.a11y-xlarge{--zt:1.3}
+@media(max-width:760px){body.a11y-xlarge{--zt:1.25}}
+body:is(.a11y-large,.a11y-xlarge) :is(#main-content,footer,#chatPanel,.cmd-box,#a11yPanel){zoom:var(--zt)}
+body:is(.a11y-large,.a11y-xlarge) :is(.leaflet-container,#r3d-marco){zoom:calc(1/var(--zt))}
+html body:is(.a11y-large,.a11y-xlarge) #main-content>#hero.hz{width:calc(100vw/var(--zt));margin-left:calc(50% - 50vw/var(--zt))!important}
+@media screen{
+html:has(>body.a11y-contrast.a11y-contrast.a11y-contrast),html body.a11y-contrast.a11y-contrast.a11y-contrast{background:#000!important;color:#fff!important}
+html body.a11y-contrast #main-content#main-content#main-content :not(svg *,canvas,img,.leaflet-container *,.acc-pill,.acc-pill *),
+html body.a11y-contrast :is(footer,#chatPanel,.cmd-box,#a11yPanel,.tn-drop,.mobile-bottom-nav,#topnav) :not(#nada,svg *,canvas,img){background-color:#000!important;background-image:none!important;color:#fff!important;border-color:#fff!important;text-shadow:none!important}
+html body.a11y-contrast ::placeholder{color:#fff!important;opacity:.85!important}
+html body.a11y-contrast #topnav [class*=burger] span:not(#nada#nada){background-color:#fff!important}
+html body.a11y-contrast :is(#main-content,footer,#chatPanel,.cmd-box,#a11yPanel,.tn-drop,#topnav,.mobile-bottom-nav){background:#000!important}
+html body.a11y-contrast #main-content#main-content#main-content :is(h1,h2,h3,h4,h5):not(#nada#nada){color:#FFD54A!important}
+html body.a11y-contrast #main-content#main-content#main-content :is(a,a *):not(#nada#nada,.leaflet-container *){color:#7FE9FF!important;text-decoration:underline!important}
+html body.a11y-contrast #main-content#main-content#main-content :is(button,select,input,textarea,.btn,.pm-b):not(#nada#nada){border:2px solid #fff!important}
+html body.a11y-contrast #main-content .hz-foto,html body.a11y-contrast #main-content .hz-foto:after{display:none!important}
+html body.a11y-contrast :focus-visible{outline:4px solid #FFD54A!important;outline-offset:2px!important}
+html body.a11y-contrast #main-content canvas{background:#fff}
+}
 body.a11y-tts-active{cursor:help}
 body.a11y-tts-active *{cursor:help!important}
 .a11y-reading-mode{background:#fef9e7;padding:20px;border-radius:var(--r-lg);margin:14px 0;font-family:'Atkinson Hyperlegible',Verdana,sans-serif;line-height:1.9;font-size:16px;color:#1c1917;border:2px solid #f5921d}
@@ -10869,7 +10883,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid #2d9a4d;border-radius:10px;padding:14px 16px">
         <div style="font-size:13px;font-weight:700;color:var(--success-txt,#15803d);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">Transparencia CPLT</div>
         <div style="font-size:26px;font-weight:700;color:var(--text);line-height:1">97,89%</div>
-        <div style="font-size:13px;color:var(--text2);margin-top:4px">1&deg; regional &middot; +15,85 pp sobre media nacional</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px">CPLT 2024. Posici&oacute;n regional por validar</div>
         <div style="font-size:13px;color:var(--text2);margin-top:4px;font-style:italic">CPLT 2024</div>
       </div>
 
@@ -10903,7 +10917,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
 
     </div>
     <div style="margin-top:14px;padding:14px 18px;background:rgba(45,154,77,.05);border-left:3px solid var(--accent);border-radius:7px;font-size:14px;color:var(--text);line-height:1.55">
-      <strong>Lectura del contexto:</strong> Rengo lidera en activos institucionales (empresas, transparencia, instrumentos como el PACCC) pero queda rezagada en gesti&oacute;n financiera (captaci&oacute;n bajo el promedio regional) y en eficiencia de implementaci&oacute;n (materializaci&oacute;n en ca&iacute;da). El PLADECO 2025-2035 busca convertir el liderazgo formal en resultados verificables.
+      <strong>Lectura del contexto:</strong> Rengo tiene activos institucionales (empresas, transparencia, instrumentos como el PACCC) pero queda rezagada en gesti&oacute;n financiera (captaci&oacute;n bajo el promedio regional) y en eficiencia de implementaci&oacute;n (materializaci&oacute;n en ca&iacute;da). El PLADECO 2025-2035 busca convertir el liderazgo formal en resultados verificables.
     </div>
   </div>
   <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuentes:</strong> INE Censo 2024 (poblaci&oacute;n, ruralidad) &middot; MIDESO CASEN 2022 (pobreza multidimensional) &middot; SUBDERE-SINIM 2023 (FCM, IDH municipal) &middot; PNUD IDH Comunal 2024 &middot; SIEDU Mineduc (escolaridad promedio). Las cifras son aproximadas para fines comparativos del PLADECO.</div>
@@ -11602,7 +11616,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
     <div class="callout-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-book"></use></svg></div>
     <div class="callout-body">
       <div style="font-size:11px;font-weight:700;color:var(--success-txt,#15803d);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">Lectura del Diagn&oacute;stico</div>
-      Las 4 brechas urgentes (6 Ley Karin, COSOC sin sesionar, 50% instrumentos solo en papel, materializaci&oacute;n 30,7%) tienen una caracter&iacute;stica com&uacute;n: ninguna requiere inversi&oacute;n significativa, todas se pueden cerrar en torno a 90 d&iacute;as y todas crecen en riesgo legal y pol&iacute;tico cada mes que pasan sin acci&oacute;n. El costo de omitirlas (multas hasta 100 UTM, exposici&oacute;n de la legitimidad jur&iacute;dica del propio PLADECO, fondos no captados) supera estructuralmente el costo de corregirlas. Son la prueba m&aacute;s concreta de que el problema institucional de Rengo no es de capacidad sino de articulaci&oacute;n: el municipio que produce un sitio web 1&deg; regional puede cerrar 6 brechas de Ley Karin en un mes.
+      Las 4 brechas urgentes (6 Ley Karin, COSOC sin sesionar, 50% instrumentos solo en papel, materializaci&oacute;n 30,7%) tienen una caracter&iacute;stica com&uacute;n: ninguna requiere inversi&oacute;n significativa, todas se pueden cerrar en torno a 90 d&iacute;as y todas crecen en riesgo legal y pol&iacute;tico cada mes que pasan sin acci&oacute;n. El costo de omitirlas (multas hasta 100 UTM, exposici&oacute;n de la legitimidad jur&iacute;dica del propio PLADECO, fondos no captados) supera estructuralmente el costo de corregirlas. Son la prueba m&aacute;s concreta de que el problema institucional de Rengo no es de capacidad sino de articulaci&oacute;n: el municipio que alcanza 97,89% en transparencia activa puede cerrar 6 brechas de Ley Karin en un mes.
     </div>
   </div>
 
@@ -16083,9 +16097,9 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
     <p>Elige una localidad o unidad vecinal &#8212; en el selector, en la lista o sobre el mapa &#8212; y consulta su ficha con los datos disponibles y su procedencia.</p>
   </div>
   <div class="map-controls">
-    <button class="map-ctrl-btn active" onclick="setMapLayer(this,'pop')">Poblaci&#243;n</button>
-    <button class="map-ctrl-btn" onclick="setMapLayer(this,'inv')">Inversi&#243;n BIP</button>
-    <button class="map-ctrl-btn" onclick="setMapLayer(this,'bip')">Proyectos BIP</button>
+    <button class="map-ctrl-btn active" aria-pressed="true" onclick="setMapLayer(this,'pop')">Poblaci&#243;n</button>
+    <button class="map-ctrl-btn" aria-pressed="false" onclick="setMapLayer(this,'inv')">Inversi&#243;n BIP</button>
+    <button class="map-ctrl-btn" aria-pressed="false" onclick="setMapLayer(this,'bip')">Proyectos BIP</button>
   </div>
   <div class="map-wrap" id="mapContainer"></div>
   <!-- ═══ v45.405 · [capas-estado] · CAPAS OFICIALES DEL ESTADO SOBRE EL MAPA ═══
@@ -26132,7 +26146,7 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
   <div class="sec-header">
     <div class="badge badge--success">Gobierno Abierto &middot; Transparencia Activa</div>
     <h2 id="daH"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chart"></use></svg> Datos abiertos PLADECO</h2>
-    <p>Todos los conjuntos de datos del diagn&oacute;stico, ordenados por tipo de diagn&oacute;stico y por &aacute;rea, publicados bajo licencia abierta, <strong>descargables, citables y descubribles</strong> por buscadores y agregadores de datos. El primer PLADECO chileno con un cat&aacute;logo de datos abiertos catalogado con est&aacute;ndar internacional (schema.org/Dataset).</p>
+    <p>Todos los conjuntos de datos del diagn&oacute;stico, ordenados por tipo de diagn&oacute;stico y por &aacute;rea, publicados bajo licencia abierta, <strong>descargables, citables y descubribles</strong> por buscadores y agregadores de datos. Cada conjunto tiene su ficha con el estándar schema.org/Dataset.</p>
   </div>
   <div class="da-license-banner">
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">
@@ -27426,10 +27440,10 @@ const ARGUMENTOS=[
   {title:'La violencia intrafamiliar requiere intervención integral',body:'426 casos de VIF mujer al año con una tasa de denuncia estimada entre 18-28%. El consumo de alcohol y drogas (1.073 casos SENDA) es factor de riesgo directo. Las localidades rurales presentan menor acceso a servicios de protección.',data:'426 casos VIF · 1.073 SENDA · 18-28% denuncia',tags:[{t:'Urgente',c:'#ef4444'},{t:'Eje 5',c:'#d62828'}],eje:5,color:'#d62828'},
   {title:'La desigualdad territorial es estructural',body:'El Gini de inversión per cápita es 0,741 (desigualdad muy alta). Esmeralda concentra $54.689M mientras 9 localidades urbanas tienen inversión BIP $0. La brecha urbano-rural no es solo económica sino de acceso a servicios básicos.',data:'Gini 0,741 · CR5: 67,1% · 9 UV con $0 BIP',tags:[{t:'Estructural',c:'#ef4444'},{t:'Transversal',c:'#4361ee'}],eje:0,color:'#4361ee'},
   {title:'La cobertura preescolar define el futuro de la comuna',body:'Con 50,9% de cobertura parvularia, más de 1.600 niños quedan sin acceso a educación inicial. La matrícula en jardines VTF cayó 27,9%. Sin intervención temprana se perpetúan ciclos de pobreza y deserción escolar.',data:'50,9% cobertura · -27,9% VTF · 1.600 NNA sin acceso',tags:[{t:'Crítico',c:'#ef4444'},{t:'Eje 3',c:'#2a9d8f'}],eje:3,color:'#2a9d8f'},
-  {title:'El Metrotren puede transformar la economía comunal',body:'La conectividad ferroviaria con Santiago convertirá a Rengo en polo de servicios y turismo. El Valle de Apalta, las 4.439 empresas locales y la manufactura regional (953 unidades, 1° regional) son activos que el transporte potenciaría.',data:'4.439 empresas · 953 manufactura · Valle de Apalta',tags:[{t:'Oportunidad',c:'#22c55e'},{t:'Eje 2',c:'#f4a261'}],eje:2,color:'#f4a261'},
+  {title:'El Metrotren puede transformar la economía comunal',body:'La conectividad ferroviaria con Santiago convertirá a Rengo en polo de servicios y turismo. El Valle de Apalta, las 4.439 empresas locales y la manufactura (953 unidades) son activos que el transporte potenciaría.',data:'4.439 empresas · 953 manufactura · Valle de Apalta',tags:[{t:'Oportunidad',c:'#22c55e'},{t:'Eje 2',c:'#f4a261'}],eje:2,color:'#f4a261'},
   {title:'La fragmentación departamental impide articulación',body:'Los departamentos municipales operan como islas sin coordinación transversal. DOM-SECPLAC comparten 41 acciones pero sin protocolos formales de co-gestión. El PLADECO requiere una institucionalidad que rompa los silos.',data:'14 departamentos · 127 vínculos · 41 co-participaciones top',tags:[{t:'Institucional',c:'#f59e0b'},{t:'Eje 6',c:'#457b9d'}],eje:6,color:'#457b9d'},
   {title:'Los NNA demandan ser escuchados en la planificación',body:'100% de NNA encuestados quiere participar, pero solo 24% se siente escuchado. 76% ha presenciado violencia escolar y 42% reporta ansiedad. Los niños y adolescentes no son solo beneficiarios: son actores del desarrollo.',data:'100% quiere participar · 24% escuchado · 4.036 encuestados',tags:[{t:'Derechos',c:'#809fd2'},{t:'Eje 1',c:'#e63946'}],eje:1,color:'#e63946'},
-  {title:'La transparencia ganada debe consolidarse institucionalmente',body:'Con 97,89% en el índice CPLT, Rengo se ubica 15,85 puntos sobre la media nacional y registra la transparencia más alta de la región. Sumado al 1° lugar regional en sitio web municipal, son logros frágiles si no se blindan ante los ciclos políticos.',data:'CPLT 97,89% · +15,85 pp sobre media nacional · 1° web regional',tags:[{t:'Fortaleza',c:'#22c55e'},{t:'Eje 6',c:'#457b9d'}],eje:6,color:'#457b9d'},
+  {title:'La transparencia ganada debe consolidarse institucionalmente',body:'Con 97,89% en el índice CPLT, Rengo se ubica 15,85 puntos sobre la media nacional. Es un logro frágil si no se blinda ante los ciclos políticos.',data:'CPLT 97,89% · +15,85 pp sobre media nacional',tags:[{t:'Fortaleza',c:'#22c55e'},{t:'Eje 6',c:'#457b9d'}],eje:6,color:'#457b9d'},
   {title:'La salud comunal necesita un hospital que ya fue prometido',body:'Los $20.000M comprometidos para un hospital de alta complejidad no se han materializado. Mientras tanto, la red APS (3 CESFAM + SAR + SAPU) absorbe 91.606 consultas/año y las listas de espera de especialistas crecen.',data:'$20.000M comprometidos · 91.606 consultas · 0 hospital',tags:[{t:'Urgente',c:'#ef4444'},{t:'Eje 1',c:'#e63946'}],eje:1,color:'#e63946'},
   {title:'El cambio climático ya afecta la base productiva',body:'20 años de megasequía redujeron la producción agrícola un 30%. 36,41% del suelo presenta erosión, 35,3% de hogares usa leña contaminante. El PACCC fue aprobado pero carece de presupuesto y responsable asignado.',data:'Sequía 20 años · -30% producción · 36,41% erosión',tags:[{t:'Ambiental',c:'#22c55e'},{t:'Eje 4',c:'#3d68ae'}],eje:4,color:'#3d68ae'},
   {title:'La paradoja central: liderazgo formal sin bienestar percibido',body:'Rengo lidera casi todos los indicadores institucionales de la región, pero el 100% de sus niños, niñas y adolescentes evalúa negativamente la comuna como lugar para vivir. El liderazgo formal —97,89% de transparencia, 12 instrumentos de gestión en decreto— no se traduce en bienestar: el 50% de esos instrumentos existe solo en papel y apenas el 30,7% de la inversión comprometida se materializa. Cerrar esa distancia es el propósito de este PLADECO.',data:'100% NNA evalúa negativo · 50% instrumentos solo en papel · 30,7% materialización',tags:[{t:'Estructural',c:'#ef4444'},{t:'Transversal',c:'#4361ee'}],eje:0,color:'#4361ee'},
@@ -27628,6 +27642,7 @@ function setMapLayer(btn,mode){
   currentMapLayer=mode;
   document.querySelectorAll('.map-ctrl-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
+  document.querySelectorAll('.map-ctrl-btn').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
   updateMapMarkers(mode);
 }
 
@@ -36086,7 +36101,7 @@ function initToastTriggers(){
   /* v45.356 · [flotantes] · §2.20 · el aviso de #financiamiento decía «$144 acciones municipales»: el signo $ no
      corresponde (144 es un número de acciones, no un monto). Se usa la frase de la propia sección (#financiamiento,
      «Hallazgo clave»: 144 de las 225 acciones son de responsabilidad municipal directa). */
-  const triggers={semaforo:'🏆 Rengo, 1° regional en Transparencia con 97,89%',ejes:'🎯 6 ejes con 225 políticas',financiamiento:'💰 144 de las 225 acciones son de responsabilidad municipal directa'};
+  const triggers={semaforo:'97,89% en transparencia activa (CPLT 2024)',ejes:'🎯 6 ejes con 225 políticas',financiamiento:'💰 144 de las 225 acciones son de responsabilidad municipal directa'};
   /* v45.356 · [flotantes] · §2.20 · los tres avisos volvían en cada visita (toastShown vivía solo en memoria).
      Ahora los ya mostrados se guardan en localStorage (pladeco-avisos-vistos, con try/catch) y no se vuelven a
      observar; si el almacenamiento está bloqueado se comportan como antes, una vez por visita. */
@@ -38173,8 +38188,11 @@ function a11ySetSize(size){
   ['a11yBtnN','a11yBtnL','a11yBtnXL'].forEach(function(id){document.getElementById(id).classList.remove('active');});
   document.getElementById('a11yBtn'+(size==='normal'?'N':size==='large'?'L':'XL')).classList.add('active');
 }
+/* los correctores de contraste dejan colores en línea con !important; en alto contraste deben ceder */
+function suavizaContraste(){document.querySelectorAll('[style*="important"]').forEach(function(e){['color','background','background-color','background-image','border-color'].forEach(function(p){if(e.style.getPropertyPriority(p)==='important')e.style.setProperty(p,e.style.getPropertyValue(p));});});}
 function a11yToggleContrast(){
   var on=document.body.classList.toggle('a11y-contrast');
+  if(on)suavizaContraste();
   try{localStorage.setItem('pladeco-a11y-contrast',on?'1':'0');}catch(_){}
   document.getElementById('a11yBtnC').classList.toggle('active',on);
 }
@@ -38215,7 +38233,7 @@ function initA11y(){
     var size=localStorage.getItem('pladeco-a11y-size')||'normal';
     var contrast=localStorage.getItem('pladeco-a11y-contrast')==='1';
     if(size!=='normal')a11ySetSize(size);else document.getElementById('a11yBtnN').classList.add('active');
-    if(contrast){document.body.classList.add('a11y-contrast');document.getElementById('a11yBtnC').classList.add('active');}
+    if(contrast){document.body.classList.add('a11y-contrast');suavizaContraste();setTimeout(suavizaContraste,1500);document.getElementById('a11yBtnC').classList.add('active');}
   }catch(_){}
 }
 
@@ -43901,7 +43919,8 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
 .fx-host .fx-panel[hidden]{display:none!important}
 .fx-host .fx-panel{padding-top:var(--esp-5,24px)}
 .fx-nota{margin:var(--esp-3,12px) 0;padding:12px 16px;border-left:3px solid var(--accent,#15803d);background:var(--card2,rgba(148,163,184,.08));border-radius:8px;font-size:14px;line-height:1.55;color:var(--text,#0f172a)}
-@media print{.fx-host .fx-panel[hidden]{display:block!important}.fx-host .fx-tabs{display:none!important}}
+/* v45.467 · se imprime solo la pestaña abierta: antes salían todas (33 páginas para una ficha) */
+@media print{.fx-host .fx-panel[hidden]{display:none!important}.fx-host .fx-tabs{display:none!important}}
 </style>
 <script>
 (function(){
@@ -48361,6 +48380,20 @@ body.dark .nt-pend{background:#3A2C0A;color:#FBE3AE}body.dark .nt-ok{background:
 .et-card .et-ind-f,.et-card .et-nota{font-size:14px}
 #comparador-uv .comp-radar-wrap{height:340px}
 </style>
+<style id="nucleo-impresion">
+#cab-imp{display:none}
+@media print{
+  @page{size:letter;margin:16mm 14mm}
+  html body>*:not(main):not(#main-content):not(:has(#main-content)),html body #topnav,html body .topnav,html body footer,html body #kbdCheat,html body #mvvViewer,html body #herr,html body .pv-nav,html body .sg-ruta,html body .sg-sigue,html body .group-divider,html body .back-to-top,html body .search-fab,html body .leaflet-control-container,html body .btn-fav,html body .vg-fila{display:none!important}
+  html body #cab-imp{display:block!important;margin:0 0 6mm;padding:0 0 3mm;border-bottom:1pt solid #102943;font-size:10pt;line-height:1.4;color:#102943}#cab-imp b{font-size:12pt}
+  html body,html body #main-content{background:#fff!important;padding:0!important;margin:0!important;max-width:none!important}
+  html body #main-content :is(p,li,td,th,dd,dt,label){font-size:10.5pt!important;line-height:1.45!important}
+  html body #main-content section{padding:0 0 4mm!important}
+  html body #main-content#main-content :is(section,div,article,ul,ol,table){break-inside:auto!important;break-before:auto!important;break-after:auto!important}
+  html body #main-content#main-content :is(tr,li,figure,canvas,svg,.leaflet-container,.kpi,dl>div){break-inside:avoid!important}html body #main-content button.fav,html body #main-content .sec-header>button{display:none!important}html body #main-content :is(h2,h3,h4){break-after:avoid}
+  html body #main-content .sec-header>p{max-width:none!important}
+}
+</style>
 <script src="nucleo/buscador.js" defer></script>
 <script src="nucleo/respuestas.js" defer></script>
 <script src="nucleo/portada.js" defer></script>
@@ -48511,7 +48544,7 @@ body.dark .nt-pend{background:#3A2C0A;color:#FBE3AE}body.dark .nt-ok{background:
         if(prev[0]) el.style.setProperty('color', prev[0], prev[1]||'');
         el.removeAttribute(MARCA);
       }
-      if(el.tagName==='CANVAS'||el.tagName==='SVG'||el.closest('.leaflet-container,.hz,.pm-b')) continue;   /* .hz y .pm-b: contraste medido a mano */
+      if(el.tagName==='CANVAS'||el.tagName==='SVG'||el.closest('.leaflet-container,.hz,.pm-b,.a11y-contrast')) continue;   /* .hz y .pm-b: contraste medido a mano */
       if(!el.getClientRects().length) continue;
       var t=''; for(var j=0;j<el.childNodes.length;j++){ if(el.childNodes[j].nodeType===3) t+=el.childNodes[j].nodeValue; }
       if(!t.trim()) continue;
@@ -50701,10 +50734,10 @@ window.DIAGRAMAS_CASO = (window.DIAGRAMAS_CASO && !window.DIAGRAMAS_CASO.nodeTyp
  valores:['Eje Rosario–Rengo 2015: 5.505 en la idea fuerza y la línea temporal; 5.504 en la tabla, VIAL_DATA y #mvTmdaDesc','Emisiones de pesados: 19–38% en cifras, análisis, indicadores y MOLDE_SECCIONES; 16–33% en la recomendación 3 (l. 12336)','Proyección 2035 del eje principal: ~14.600 en la línea temporal; ~14.580 en la tabla'],
  nota:'Contradicciones dentro de una misma vista. Detectado en la revisión de reorganización (grupo C).',
  resolucion:'Pendiente.'},
-{id:'reorg-calculadora-225-30', tema:'Acciones que cruza la calculadora territorial', estado:'por validar',
+{id:'reorg-calculadora-225-30', tema:'Acciones que cruza la calculadora territorial', estado:'resuelto',
  valores:['«225 acciones priorizadas»: encabezado de #calculadora-uv y MOLDE_SECCIONES','30 acciones en CUV_ACCIONES («30 acciones de mayor impacto territorial», comentario de l. 27315)'],
  nota:'La fuente de la calculadora cita además «MBHT v5 (665 manzanas)» (ver «mbht-poblacion-distritos»). Detectado en la revisión de reorganización (grupo C).',
- resolucion:'Pendiente. El municipio debe decidir si la calculadora dice 30 acciones modeladas en vez de 225.'},
+ resolucion:'Resuelto en v45.464: se retiró la proyección con 30 acciones modeladas. La vista muestra solo las acciones de la matriz cuyo texto nombra el territorio.'},
 {id:'reorg-cuadernillo-paginas-ranking', tema:'Cuadernillo: lo que promete frente a lo que genera', estado:'por validar',
  valores:['Texto de #cuadernillo: «Documento ejecutivo de 4 páginas» y «ranking comparativo con otras UV»','_renderCuadernilloPDF arma una sola página (no llama a addPage) y no incluye ranking'],
  nota:'No es una cifra de fuente, pero no debería pasar tal cual a la vista fusionada. Detectado en la revisión de reorganización (grupo C).',
@@ -50963,7 +50996,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       corto: 'Comparador regional',
       pregunta: '¿Dónde se ubica Rengo frente a la región y a sus comunas vecinas?',
       cifras: [
-        { cifra: '97,89%', texto: 'en transparencia activa, 1° regional', fuente: 'CPLT 2024' },
+        { cifra: '97,89%', texto: 'en transparencia activa', fuente: 'CPLT 2024' },
         { cifra: '6,28%', texto: 'de captación de fondos externos, frente a 13,89% de promedio regional', fuente: 'Comparador del portal' },
         { cifra: '30,7%', texto: 'de materialización de la inversión, desde 49,4% en la década anterior', fuente: 'BIP · cartera 2014-2025' }
       ],
@@ -52058,7 +52091,7 @@ main .fx-panel section .sec-header>.badge:first-child{display:none!important}
       if(fs<min-0.01){el.style.setProperty('font-size',min+'px','important');fs=min;}
       if(ESCRITORIO()&&/^(P|LI|DD)$/.test(el.tagName)&&txt.length>=140&&fs<16&&!el.closest('table,.dpv-wrap')){el.style.setProperty('font-size','16px','important');fs=16;}
       /* 1 · contraste */
-      if(el.__alCon||el.closest('.hz,.pm-b'))return;
+      if(el.__alCon||el.closest('.hz,.pm-b,.a11y-contrast'))return;
       var f=fondo(el); if(!f){pend=true;return;} if(f.op<0.2)return;
       var fg=parse(cs.color); if(!fg)return;
       var fw=parseInt(cs.fontWeight,10)||400, grande=fs>=24||(fs>=18.66&&fw>=700), umbral=grande?3:4.5;
@@ -52815,7 +52848,7 @@ main ul:not([class]) > li,main ol:not([class]) > li{max-width:75ch}
     if(!s)return {r:l*255,g:l*255,b:l*255};var q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;return {r:f(p,q,h+1/3)*255,g:f(p,q,h)*255,b:f(p,q,h-1/3)*255};}
   function hex(c){return '#'+[c.r,c.g,c.b].map(function(v){v=Math.round(Math.max(0,Math.min(255,v)));return (v<16?'0':'')+v.toString(16);}).join('');}
   function ajustar(el){
-    if(el.closest('.hz,.pm-b'))return;
+    if(el.closest('.hz,.pm-b,.a11y-contrast'))return;
     var cs=getComputedStyle(el);
     if(cs.visibility==='hidden'||cs.backgroundClip==='text'||cs.webkitBackgroundClip==='text')return;
     var fg=rgb(cs.color);if(!fg||fg.a===0)return;

@@ -22,6 +22,9 @@
   });
   ['pv:vista','fx:panel','hashchange'].forEach(function(ev){(ev==='hashchange'?window:document).addEventListener(ev,function(){setTimeout(pinta,30);});});
   setTimeout(pinta,0);
+  /* encabezado de lo impreso: institución, sección, enlace y fecha */
+  var ci=document.createElement('div');ci.id='cab-imp';ci.setAttribute('data-pv-global','');ci.setAttribute('aria-hidden','true');main.insertBefore(ci,main.firstChild);
+  window.addEventListener('beforeprint',function(){ci.innerHTML='<b>Municipalidad de Rengo, PLADECO 2025-2035</b><br><span></span>';ci.lastChild.textContent=nombre()+'. '+location.href+'. Impreso el '+new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})+'.';});
 
   /* sin conexión: qué sigue funcionando y qué no */
   var r=document.createElement('div');r.id='sinred';r.hidden=true;r.setAttribute('role','status');document.body.appendChild(r);
