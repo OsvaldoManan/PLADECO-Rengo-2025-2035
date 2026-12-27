@@ -79,3 +79,17 @@ var UV_CUADERNILLO={
   'uv-lachimba':{nombre:'UV La Chimba',tipo:'Rural',pob:600,viv:195,ivsh:.15,iddc:.29,ibdt:.42,ivft:.09,icht:.56,ipsb:.33,icp:.31,espacios:2,proyectos:['Fibra &oacute;ptica La Chimba','Centro comunitario','Capacitaci&oacute;n'],destacado:'Mayor brecha digital territorial (IBDT 0.42)'},
   'uv-elplacer':{nombre:'UV El Placer / La Ariana',tipo:'Rural',pob:73,viv:28,ivsh:.11,iddc:.40,ibdt:.39,ivft:.18,icht:.60,ipsb:.44,icp:.34,espacios:0,proyectos:['Programa cuidados El Placer','Apoyo discapacidad La Ariana','Telemedicina'],destacado:'Mayor dependencia de cuidados (IDDC 0.40) — programa prioritario'}
 };
+
+/* v45.467 · calendario retirado de #participa: eventos de junio a agosto de 2026 sin acta, convocatoria ni enlace que los respalde. */
+(window.REGISTROS_PREVIOS=window.REGISTROS_PREVIOS||{}).calendario=[
+  {d:1,m:'JUN',y:2026,title:'Sesión Concejo Municipal · Aprobación PLADECO',meta:'Salón de Honor · 10:00',tag:'concejo'},
+  {d:8,m:'JUN',y:2026,title:'Mesa COSOC · Validación final ejes estratégicos',meta:'Salón Plenario · 15:00',tag:'cosoc'},
+  {d:15,m:'JUN',y:2026,title:'Taller Territorial · Rosario Urbano',meta:'Sede JJVV Rosario · 18:30',tag:'taller'},
+  {d:22,m:'JUN',y:2026,title:'Taller Territorial · Apalta + La Chimba',meta:'Sede Comunitaria Apalta · 19:00',tag:'taller'},
+  {d:5,m:'JUL',y:2026,title:'Lanzamiento Presupuesto Participativo 2026',meta:'Plaza de Armas · 11:00',tag:'taller'},
+  {d:12,m:'JUL',y:2026,title:'Sesión Concejo · Cuenta Pública Mid-Year',meta:'Salón de Honor · 10:00',tag:'concejo'},
+  {d:19,m:'JUL',y:2026,title:'Mesa Hídrica Río Claro · Embalse El Bollenar',meta:'JV Río Claro · 17:00',tag:'cosoc'},
+  {d:26,m:'JUL',y:2026,title:'Taller Territorial · Sectores rurales sur',meta:'Sede Cerrillos · 18:30',tag:'taller'},
+  {d:3,m:'AGO',y:2026,title:'Votación Presupuesto Participativo (vinculante)',meta:'21 UV · todo el día',tag:'taller'},
+  {d:10,m:'AGO',y:2026,title:'COSOC · Seguimiento implementación trimestral',meta:'Salón Plenario · 15:00',tag:'cosoc'}
+];

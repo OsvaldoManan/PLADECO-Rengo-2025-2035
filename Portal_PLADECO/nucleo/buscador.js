@@ -188,9 +188,10 @@
       c.addEventListener('change',function(e){F[e.target.getAttribute('data-f')]=e.target.value;F.cat='';pinta();});
       $('bqRec').checked=recientes().on;$('bqRec').addEventListener('change',function(){guardaRec({on:this.checked,l:[]});if(!$('cmdInput').value)pinta();});}
     [].forEach.call(c.querySelectorAll('select'),function(s){s.value=F[s.getAttribute('data-f')];});}
-  document.addEventListener('click',function(e){
+  /* en window y en captura: el enrutador atiende los enlaces «#» en document y detenía el clic antes de que el buscador se cerrara */
+  window.addEventListener('click',function(e){
     var p=$('cmdPalette'),t=e.target.closest&&e.target.closest('button,a');if(!p||!t||!p.contains(t))return;var i=$('cmdInput'),v;
-    if(t.classList.contains('bq-i')){var x=LIS[+t.getAttribute('data-i')];anota(i.value);if(typeof x.ir==='function'){e.preventDefault();closeCmdPalette();x.ir();}else if(x.ir[0]==='#'){e.preventDefault();var h=x.ir;closeCmdPalette();if(location.hash===h&&window.PV)PV.go(h.slice(1).split('/')[0]);location.hash=h;}return;}
+    if(t.classList.contains('bq-i')){var x=LIS[+t.getAttribute('data-i')];anota(i.value);if(typeof x.ir==='function'){e.preventDefault();e.stopPropagation();closeCmdPalette();x.ir();}else if(x.ir[0]==='#'){e.preventDefault();e.stopPropagation();var h=x.ir;closeCmdPalette();if(location.hash===h&&window.PV)PV.go(h.slice(1).split('/')[0]);location.hash=h;}return;}
     if((v=t.getAttribute('data-q'))!==null){i.value=v;cmdQuery=v;F.cat='';ab={};pinta();i.focus();}
     else if((v=t.getAttribute('data-cat'))!==null){F.cat=v;pinta();}
     else if((v=t.getAttribute('data-mas'))!==null){ab[v]=1;var n=document.querySelectorAll('#cmdResults .cmd-item').length;pinta();}
@@ -198,7 +199,7 @@
     else if(t.hasAttribute('data-borra')){guardaRec({on:true,l:[]});pinta();}
     else if(t.hasAttribute('data-cierra'))closeCmdPalette();
     else if(t.hasAttribute('data-texto'))texto(i.value);
-  });
+  },true);
   /* búsqueda en el texto completo: solo si se pide, porque obliga a dibujar las secciones que aún no se abren */
   function texto(q){var b=$('bqTexto'),yo=turno;b.innerHTML='<div class="cmd-group-label" role="status">Leyendo las secciones…</div>';
     (function mira(){if(yo!==turno)return;if(!_cmdTextoListo()){_cmdPrepararTexto();setTimeout(mira,250);return;}
