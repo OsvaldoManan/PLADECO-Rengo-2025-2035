@@ -7474,7 +7474,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     'mvv':navIco('institution'),'contexto':navIco('books'),'historia':navIco('scroll'),'educacion':navIco('education'),'encuesta':navIco('clipboard'),
     /* Macro 02 · Diagnóstico */
     'dashboard':navIco('chart'),'ficha-comunal':navIco('doc'),'censo':navIco('clipboard'),'comparador':navIco('scale'),'visualizaciones-avanzadas':navIco('trend'),
-    'consulta-direccion':navIco('map'),'que-se-esta-haciendo':navIco('buildings'),
+    'consulta-direccion':navIco('map'),'como-moverse':navIco('traffic'),'que-se-esta-haciendo':navIco('buildings'),
     'ict-espacios-publicos':navIco('tree'),'seguridad-vial':navIco('traffic'),'seguridad-publica':navIco('shield'),'movilidad-vial':navIco('trend'),'mbht-bienestar':navIco('heart'),'analisis-estrategico-censo':navIco('target'),'proyeccion-poblacion':navIco('people'),
     'datos-vivo':navIco('bolt'),'graficos':navIco('chart'),'mapa':navIco('map'),'territorios-prioritarios':navIco('target'),'territorio':navIco('globe'),'comparador-uv':navIco('scale'),'desigualdad':navIco('warning'),
     'territorial-adv':navIco('buildings'),'nna':navIco('people'),'sociedad-civil':navIco('people'),'voz':navIco('megaphone'),'suenos':navIco('bulb'),'foda':navIco('puzzle'),
@@ -8034,13 +8034,14 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-27">27 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#como-moverse">Cómo moverse en Rengo</a><p class="nv-obj">Ver los paraderos, los buses y trenes, las tarifas publicadas y la distancia de tu localidad al centro, cada dato con su fuente.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-27">27 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">Catorce mapas nuevos, ordenados por tema</a><p class="nv-obj">Ver quiénes viven en cada manzana, los sumideros, las unidades vecinales, el límite urbano desde 1993 y los atractivos turísticos, cada mapa con su fuente y sus límites.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-27">27 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">Ocho mapas nuevos de instituciones públicas</a><p class="nv-obj">Ver el tiempo al hospital, los puntos críticos de invierno, dónde faltan viviendas, las plazas, el pavimento y las obras del MOP, cada mapa con su fuente y sus límites.</p></div></li>
-      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">36 mapas nuevos en «Rengo en 3D»</a><p class="nv-obj">Ver cómo creció la ciudad, los canales, los humedales, los sismos, el calor del suelo y los servicios, cada mapa con su fuente y sus límites.</p></div></li>
     </ul>
     <details class="nv-mas">
-      <summary>Ver las 33 novedades anteriores</summary>
+      <summary>Ver las 34 novedades anteriores</summary>
       <ul class="nv-lista">
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">36 mapas nuevos en «Rengo en 3D»</a><p class="nv-obj">Ver cómo creció la ciudad, los canales, los humedales, los sismos, el calor del suelo y los servicios, cada mapa con su fuente y sus límites.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#consulta-direccion">Consulta tu dirección</a><p class="nv-obj">Buscar tu calle y ver la zona del plan regulador, las áreas de riesgo, los servicios a pie y las obras del entorno.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-26">26 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#que-se-esta-haciendo">Qué se está haciendo</a><p class="nv-obj">Revisar 113 obras, estudios y compras públicas según su etapa, su sector, su monto y su fuente.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-25">25 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">Rengo en 3D</a><p class="nv-obj">Recorrer una maqueta de la comuna y ver sobre el terreno los planes reguladores, las áreas de riesgo, los servicios cercanos y las obras en las calles con más accidentes.</p></div></li>
@@ -16540,6 +16541,88 @@ html body #main-content .qh-ul .qh-sm{font-weight:400;color:#3d4f66}
     </div>
   </div>
 </section>
+<!-- ═══ v45.461 · [transporte] · CÓMO MOVERSE EN RENGO: pedido del usuario (27-12-2026). Datos y código en vecinos/transporte.*; usa los
+     estilos .vz de «Consulta tu dirección». Los recorridos rurales NO se dibujan: no hay fuente pública vigente. ═══ -->
+<style id="transporte-css">
+#cm-mapa{height:min(68vh,540px);border:1px solid #d5dde6;border-radius:10px;overflow:hidden;background:#f3f5f8;z-index:0;isolation:isolate}
+html body #cm-mapa :is(canvas,svg){max-width:none!important;max-height:none!important}
+html body #main-content .vz .cm-dl{display:block;margin:12px 0 0}
+html body #main-content .vz .cm-dl dt{margin:0;padding-top:12px;border-top:1px solid #d5dde6;font-size:14px!important;font-weight:400;color:#3d4f66}
+html body #main-content .vz .cm-dl dd{margin:0 0 12px;color:#13294a;font-size:18px!important;line-height:1.4!important}
+html body #main-content .vz .cm-dl dd span{display:block}
+html body #main-content .vz .cm-t{overflow-x:auto;margin-top:12px}
+html body #main-content .vz .cm-t :is(th,td){white-space:normal!important}html body #main-content .vz .cm-t [role=rowheader]{font-weight:600}
+html body #main-content .vz .cm-t thead{display:table-header-group!important;width:auto!important;min-width:0!important}html body #main-content .vz .cm-t tbody{display:table-row-group!important;width:auto!important;min-width:0!important}
+@media(max-width:600px){html body #main-content .vz .cm-t :is(th,td){padding:10px 8px!important;font-size:14px!important;min-width:0!important}html body #main-content .vz .cm-t table{min-width:0!important}}
+html body #main-content .vz .cm-t table{display:table!important;width:100%!important;white-space:normal!important;border-collapse:collapse;font-size:15px!important}
+html body #main-content .vz .cm-t :is(th,td){padding:10px 12px 10px 0;border:0;border-bottom:1px solid #d5dde6;background:none;color:#13294a;text-align:right!important;font-size:15px!important;line-height:1.4;text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+html body #main-content .vz .cm-t tr>:first-child{text-align:left!important}
+html body #main-content .vz .cm-t thead th{font-weight:600;color:#3d4f66;vertical-align:bottom}
+@media(max-width:900px){#cm-mapa{height:320px}}
+@media print{#cm-mapa,#como-moverse .cd-ley,#como-moverse .vz-f{display:none!important}}
+</style>
+<section id="como-moverse" class="reveal">
+  <div class="sec-header"><h2>Cómo moverse en Rengo</h2><p>Paraderos, trenes y buses de la comuna, y qué tan lejos está cada localidad del centro.</p></div>
+  <div class="vz">
+    <p class="cd-aviso">Faltan los recorridos y horarios de la locomoción rural. No encontramos una fuente pública vigente, así que no los mostramos. Antes de viajar, confirma con la empresa.</p>
+    <div class="vz-f"><div class="vz-c" style="flex:0 1 360px"><label for="cm-loc">Busca tu localidad</label><select id="cm-loc" disabled><option value="">Elige una localidad</option></select></div></div>
+    <p class="cd-chica" id="cm-estado" role="status">Cargando los datos.</p>
+    <div class="cd-dos">
+      <div>
+        <div id="cm-mapa" role="region" aria-label="Mapa de paraderos, estaciones de tren y terminal de buses de Rengo"></div>
+        <ul class="cd-ley"><li><i style="background:#1a3d8f;border-radius:50%"></i>Paradero</li><li><i style="background:#a63d2f;border-radius:50%"></i>Estación de tren</li><li><i style="background:#8a5a00;border-radius:50%"></i>Terminal de buses</li></ul>
+      </div>
+      <div id="cm-res" aria-live="polite"></div>
+    </div>
+    <div>
+      <h3>Qué tan cerca está un paradero</h3>
+      <p>El 85 % de la población vive a 800 metros o menos de un paradero registrado, en línea recta. En Esmeralda, Los Gomeros, Pueblo Hundido y Las Nieves el más cercano está, en promedio, a más de 1,5 km. OpenStreetMap registra 103 paraderos en la comuna, pero pueden faltar algunos, así que esta distancia no prueba que falte transporte.</p>
+      <details><summary>Ver las 40 localidades en una tabla</summary>
+        <div class="cm-t" tabindex="0" role="region" aria-label="Tabla de localidades"><table><thead><tr><th scope="col">Localidad</th><th scope="col">Habitantes</th><th scope="col">Al paradero registrado</th><th scope="col">En auto a la Plaza de Armas</th></tr></thead><tbody id="cm-tabla"></tbody></table></div>
+      </details>
+    </div>
+    <div>
+      <h3>Buses a otras ciudades</h3>
+      <p>Galbus publica estos recorridos. Todos paran en el Cruce Rosario y en el Terminal Mercado Rengo.</p>
+      <div class="cm-t" tabindex="0" role="region" aria-label="Recorridos de Galbus"><table><thead><tr><th scope="col">Recorrido</th><th scope="col">Pasa cada</th></tr></thead><tbody>
+        <tr><td role="rowheader">Rancagua a Rengo, ida y vuelta</td><td>10 a 20 minutos, según el día</td></tr>
+        <tr><td role="rowheader">Rancagua a San Fernando, por Pelequén</td><td>20 a 40 minutos, según el día</td></tr>
+        <tr><td role="rowheader">Rancagua a Santa Inés, por San Vicente, Peumo y Las Cabras</td><td>20 minutos, de lunes a viernes</td></tr>
+      </tbody></table></div>
+      <h4 style="margin-top:20px!important">Tarifas de 2025</h4>
+      <div class="cm-t" tabindex="0" role="region" aria-label="Tarifas de Galbus en 2025"><table><thead><tr><th scope="col">Desde Rengo a</th><th scope="col">General</th><th scope="col">Escolar</th><th scope="col">Personas mayores</th></tr></thead><tbody>
+        <tr><td role="rowheader">Rancagua</td><td>$1.820</td><td>$600</td><td>$900</td></tr>
+        <tr><td role="rowheader">San Fernando</td><td>$1.820</td><td>$600</td><td>$900</td></tr>
+        <tr><td role="rowheader">San Vicente</td><td>$1.820</td><td>$600</td><td>$900</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:10px">La tarifa general entre Rosario y Rengo es de $1.000. Estos valores pueden haber cambiado en 2026. En todos los buses de la región, las personas de 65 años o más pagan la mitad, según el Ministerio de Transportes.</p>
+    </div>
+    <div>
+      <h3>Tren</h3>
+      <p>El tren San Fernando–Estación Central tiene estación en Rengo y en Rosario. También para en Requínoa, Rancagua y otras ciudades hasta Santiago. Revisa los horarios y las tarifas vigentes en <a href="https://www.efe.cl/nuestros-servicios/tren-san-fernando/servicio-y-trazado/" target="_blank" rel="noopener noreferrer">el sitio de EFE</a>.</p>
+    </div>
+    <div>
+      <h3>Lo que falta saber del transporte rural</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>El Ministerio de Transportes financia 61 servicios para zonas aisladas y rurales de la región. En su lista de junio de 2026 no aparece ninguno de Rengo.</li>
+        <li>Eso no significa que no haya locomoción rural: puede funcionar sin ese aporte.</li>
+        <li>Falta que la Seremi de Transportes, el municipio o los operadores entreguen los recorridos y horarios vigentes.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fuentes</h3>
+      <ul style="margin:0;padding-left:20px">
+        <li>Paraderos y calles: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL), consultado el 27 de diciembre de 2026.</li>
+        <li>Buses: <a href="https://www.galbus.cl/" target="_blank" rel="noopener noreferrer">recorridos</a> y <a href="https://www.galbus.cl/wp-content/uploads/2025/07/TARIFERO-2025.pdf" target="_blank" rel="noopener noreferrer">tarifario 2025</a> de Galbus, consultados el 27 de diciembre de 2026.</li>
+        <li>Tren: <a href="https://www.efe.cl/nuestros-servicios/tren-san-fernando/servicio-y-trazado/" target="_blank" rel="noopener noreferrer">EFE Trenes de Chile</a>, consultado el 27 de diciembre de 2026.</li>
+        <li>Servicios rurales con aporte del Estado y rebaja para personas mayores: <a href="https://dtpr.gob.cl/wp-content/uploads/2026/06/Ficha-Ohiggins-2026-V4.pdf" target="_blank" rel="noopener noreferrer">Subsidios al transporte público, Región de O’Higgins</a>, Ministerio de Transportes, junio de 2026.</li>
+        <li>Habitantes por localidad: INE, Censo 2024.</li>
+        <li>Distancias y tiempos en auto: cálculo propio. El tiempo se estima con OSRM sobre las calles de OpenStreetMap. <a href="vecinos/README.md" target="_blank" rel="noopener">Cómo se calculó</a>. <a href="vecinos/transporte.json" download>Descargar los datos (JSON)</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script src="vecinos/transporte.js" defer></script>
 <!-- ═══ v45.456 · [vecinos] · QUÉ SE ESTÁ HACIENDO (los estilos y el código son los de «Consulta tu dirección») ═══ -->
 <section id="que-se-esta-haciendo" class="reveal">
   <div class="sec-header"><h2>Qué se está haciendo</h2><p>Obras, estudios y compras públicas en la comuna, según su etapa. Cada una muestra su fuente y la fecha del dato.</p></div>
@@ -44667,7 +44750,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
       ['capitulo-1','I','El PLADECO','Qué es el plan, qué lo orienta, cómo se hizo y la historia de Rengo.',['que-es-pladeco','como-se-hizo','historia']]]},
     {parte:'macro-diagnostico',caps:[
       ['capitulo-2','II','Rengo en datos','Los indicadores de la comuna, su población, su economía, las brechas entre sus localidades, su clima y su energía.',['indicadores','poblacion','economia','brechas','clima','estrategia-energetica','bienestar']],
-      ['capitulo-3','III','Tu territorio','Tu barrio o localidad, lo que rodea tu dirección, la comuna en 3D, los espacios públicos, la seguridad y el tránsito.',['tu-barrio','consulta-direccion','rengo-3d','ict-espacios-publicos','seguridad-publica','transito-movilidad']],
+      ['capitulo-3','III','Tu territorio','Tu barrio o localidad, lo que rodea tu dirección, cómo moverse, la comuna en 3D, los espacios públicos, la seguridad y el tránsito.',['tu-barrio','consulta-direccion','como-moverse','rengo-3d','ict-espacios-publicos','seguridad-publica','transito-movilidad']],
       ['capitulo-4','IV','Lo que dijo la comunidad','Las voces de vecinos y vecinas, niños, niñas y jóvenes, organizaciones y funcionarios municipales, y cómo funcionan las instituciones.',['voces','nna','diagnostico-inst','red-actores','tejer-comunes','galeria']]]},
     {parte:'macro-planificacion',caps:[
       ['capitulo-5','V','El plan','Por qué este plan, de dónde partimos, qué decide y cómo se conecta con la región y los ODS.',['plan-mirada','por-que-este-plan','foda-escenarios','decisiones','matriz','trazabilidad-coherencia','region-ods']],

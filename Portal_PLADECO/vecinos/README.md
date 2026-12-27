@@ -32,6 +32,13 @@ Comprobación del 26 de diciembre de 2026: en 197 esquinas se comparó el result
 
 Los montos del Banco Integrado de Proyectos y de SUBDERE se leen de los datos del portal. Los de la Cuenta Pública 2025 se copiaron de las páginas citadas (207 a 223). `obras.py` falla si queda fuera un proyecto del BIP 2026 o uno abierto de SUBDERE. Las iniciativas que aparecen en más de una fuente se cuentan una vez.
 
+## Cómo moverse en Rengo
+
+- **Paraderos.** Los 103 que OpenStreetMap registra dentro de la comuna. Pueden faltar algunos.
+- **Distancia al paradero.** En línea recta, desde el punto central de cada manzana o entidad del Censo 2024 hasta el paradero registrado más cercano, aunque esté fuera de la comuna. Por localidad es el promedio, según la población de cada unidad. En las entidades rurales grandes es menos precisa.
+- **Tiempo en auto.** Desde la unidad habitada más cercana al centro de población de cada localidad hasta la Plaza de Armas. Se calculó con el servicio público de OSRM el 27 de diciembre de 2026, sin congestión. El Baluarte y Tipaume no tienen estimación, porque el camino registrado más cercano está a más de 1 km.
+- **Recorridos rurales.** No se muestran. Las únicas listas públicas encontradas son de servicios especiales para las elecciones de 2017 y 2023.
+
 ## Fuentes
 
 - Plan Regulador Comunal de Rengo y Plan Regulador Intercomunal Río Claro: MINVU.
@@ -39,4 +46,6 @@ Los montos del Banco Integrado de Proyectos y de SUBDERE se leen de los datos de
 - Colegios: Mineduc. Centros de salud: DEIS, Ministerio de Salud. Localidades: INE, Censo 2024.
 - Obras: Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (12 de junio de 2026) y Cuenta Pública 2025.
 
-Los programas `direccion.py`, `obras.py` y `07_Maqueta_3D/scripts/cercania.py` están en el equipo de trabajo y no se publican con el portal.
+- Transporte: OpenStreetMap contributors (ODbL), Galbus (tarifario 2025), EFE Trenes de Chile y Ministerio de Transportes (junio de 2026).
+
+Los programas `direccion.py`, `obras.py`, `transporte.py` y `07_Maqueta_3D/scripts/cercania.py` están en el equipo de trabajo y no se publican con el portal.
