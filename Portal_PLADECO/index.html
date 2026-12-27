@@ -71,7 +71,10 @@ html.pv-arranque #hero:not(.pv-completo){visibility:hidden}
      navy que estaban más abajo. Se unificó al navy institucional (era #1A6B3A verde, que además
      provocaba un destello verde antes de que corriera el JS). El toggle de tema la actualiza
      dinámicamente (querySelector toma esta misma) entre #0c1f36 (claro) y #0b1624 (oscuro). -->
-<meta name="theme-color" content="#0c1f36">
+<meta name="theme-color" content="#0b1f35">
+<!-- v45.470 · [rediseno] · orden de capas del sistema de diseño: con !important gana la primera (ver diseno/SISTEMA.md) -->
+<style>@layer ds-modos,ds-tema,ds;</style>
+<script src="diseno/interfaz.js" defer></script>
 <meta name="generator" content="Portal PLADECO Rengo">
 <link rel="canonical" href="https://osvaldomanan.github.io/PLADECO-Rengo-2025-2035/Portal_PLADECO/">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
@@ -5624,7 +5627,8 @@ body.a11y-large{--zt:1.15}body.a11y-xlarge{--zt:1.3}
 @media(max-width:760px){body.a11y-xlarge{--zt:1.25}}
 body:is(.a11y-large,.a11y-xlarge) :is(#main-content,footer,#chatPanel,.cmd-box,#a11yPanel){zoom:var(--zt)}
 body:is(.a11y-large,.a11y-xlarge) :is(.leaflet-container,#r3d-marco){zoom:calc(1/var(--zt))}
-html body:is(.a11y-large,.a11y-xlarge):not(#mv) #main-content>#hero.hero{width:calc(100vw/var(--zt))!important;margin-left:calc(50% - 50vw/var(--zt))!important;margin-right:0!important}
+@layer ds-modos{html body:is(.a11y-large,.a11y-xlarge):not(#mv) #main-content>#hero.hero{width:calc(100vw/var(--zt))!important;margin-left:calc(50% - 50vw/var(--zt))!important;margin-right:0!important}}
+@layer ds-modos{
 @media screen{
 html:has(>body.a11y-contrast.a11y-contrast.a11y-contrast),html body.a11y-contrast.a11y-contrast.a11y-contrast{background:#000!important;color:#fff!important}
 html body.a11y-contrast #main-content#main-content#main-content :not(svg *,canvas,img,.leaflet-container *,.acc-pill,.acc-pill *),
@@ -5638,6 +5642,9 @@ html body.a11y-contrast #main-content#main-content#main-content :is(button,selec
 html body.a11y-contrast #main-content #hero .hero-col-img{display:none!important}
 html body.a11y-contrast :focus-visible{outline:4px solid #FFD54A!important;outline-offset:2px!important}
 html body.a11y-contrast #main-content canvas{background:#fff}
+html body.a11y-contrast :is(#miga,#main-content .sec-header):not(#nada#nada#nada){box-shadow:none!important;border-image:none!important;background:#000!important}
+html body.a11y-contrast :is(#miga,#main-content .sec-header):not(#nada#nada#nada)::before,html body.a11y-contrast :is(#miga,#main-content .sec-header):not(#nada#nada#nada)::after{background:#000!important;box-shadow:none!important}
+}
 }
 body.a11y-tts-active{cursor:help}
 body.a11y-tts-active *{cursor:help!important}
@@ -6714,6 +6721,7 @@ body.dark .gob-metric{background:var(--card,#1a2332)}
 <link rel="stylesheet" href="lf-mode.css" media="print" onload="this.media='all';this.onload=null"><noscript><link rel="stylesheet" href="lf-mode.css"></noscript>
 <!-- Refinamiento institucional · cargar ULTIMO para ganar la cascada de tokens (radios/sombras sobrias) + sistema de iconos -->
 <link rel="stylesheet" href="institucional.css">
+<link rel="stylesheet" href="diseno/sistema.css">
 <!-- v45.357 · Sistema gráfico territorial (paquete piloto): piezas y tokens propios; ver graficos/LEEME.md -->
 <link rel="stylesheet" href="graficos/sistema-grafico.css">
 <script src="graficos/sg-graficos.js" defer></script>
@@ -7925,7 +7933,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
   }
   function tuneHero(){
     var hero=document.querySelector('.hero');
-    if(!hero)return;
+    if(!hero||document.querySelector('link[href="diseno/sistema.css"]'))return; /* v45.470 · [rediseno] · los espacios de la portada los da diseno/sistema.css */
     var big=window.innerWidth>=1000;
     function S(el,p,v){if(!el)return;if(big){el.style.setProperty(p,v,'important');}else{el.style.removeProperty(p);}}
     /* v45.399 · [portada-plena] · la portada va de borde a borde: sin relleno propio; el aire lo da .hero-grid */
@@ -7950,8 +7958,10 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     if(!href||href.charAt(0)!=='#'||href.length<2)return false;
     var el; try{el=document.querySelector(href);}catch(e){return false;}
     if(!el)return false;
-    var off=hdrH()+10, tries=0;
+    if(el.matches('#main-content>section[id]')||el.closest('.fx-panel')){var mg=document.getElementById('miga');if(mg)el=mg;} /* v45.470 · [rediseno] · una vista parte arriba, con la ruta, el título y las pestañas a la vista */
+    var off=hdrH(), tries=0;
     function step(){
+      if(!el.getClientRects().length){if(tries++<4)setTimeout(step,170);return;}
       var top=el.getBoundingClientRect().top;
       window.scrollTo({top:top+window.pageYOffset-off,behavior:'auto'});
       tries++;
@@ -8166,18 +8176,28 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     </aside>
     <div class="hero-grid">
       <div class="hero-col-txt">
-        <!-- v45.362 · [carga] · WebP a 560×306 (el doble de los 280 px máximos visibles; 22.948 bytes frente a 125.523 del PNG
-             de 3103×1696, que queda como respaldo). width/height con la proporción real; el tamaño lo fija .hero-logo. -->
-        <picture>
-          <source type="image/webp" srcset="Logo-Pladeco-Blanco-560.webp">
-          <img class="hero-logo" src="Logo-Pladeco-Blanco.png" alt="" aria-hidden="true" width="560" height="306" loading="eager" decoding="async" fetchpriority="high">
-        </picture>
+        <!-- v45.470 · [rediseno] · el logo PLADECO ya está en la barra superior, a la vista en la misma pantalla: aquí va el nombre del municipio -->
+        <p class="hx-marca">Municipalidad de Rengo</p>
         <h1 class="hero-title">Plan de Desarrollo Comunal de Rengo <span class="hero-title-yr">2025&ndash;2035</span></h1>
         <p class="sub">Conoce las prioridades de Rengo, explora tu territorio y consulta c&oacute;mo se proyecta el desarrollo de la comuna. Este portal re&uacute;ne el diagn&oacute;stico, los seis ejes estrat&eacute;gicos y las acciones del plan, con sus fuentes abiertas a consulta.</p>
-        <p class="hero-estado" id="heroEstado" hidden></p>
         <!-- v45.412 · [mejoras-visuales] · punto 6: el plan en cifras, en el espacio libre de la derecha (solo escritorio).
              Cifras que el portal repite sin variación: 225 acciones priorizadas (20 menciones), 6 ejes estratégicos (18) y
              6 decisiones del plan (9). Los KPI quedan fuera: el portal dice 10 en 26 lugares y 16 en otros 2. -->
+        <button class="hero-search" type="button" onclick="if(typeof openCmdPalette==='function')openCmdPalette()" aria-label="Buscar en el portal">
+          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg>
+          <span class="hero-search-ph">Buscar secciones, datos, indicadores&hellip;</span>
+          <kbd class="hero-search-kbd">Ctrl K</kbd>
+        </button>
+        <div class="hx-sug" role="group" aria-label="Búsquedas sugeridas"><span>Prueba con</span><button type="button" data-busca="Agua potable">Agua potable</button><button type="button" data-busca="Seguridad">Seguridad</button><button type="button" data-busca="Áreas verdes">Áreas verdes</button><button type="button" data-busca="Mi unidad vecinal">Mi unidad vecinal</button></div>
+        <div class="hero-cta"><!-- v45.356 · [sistema-visual] · §2.32 · niveles comunes (sólido / contorno sobre oscuro); mismos destinos -->
+          <!-- v45.398 · [portada-puertas] · Propuesta E6: los tres botones pasan a ser puertas con una línea que dice qué hay
+               detrás. Mismos destinos y mismos nombres; las líneas describen la vista de destino tal como es hoy. -->
+          <a class="hcta btn btn--solido btn--sobre-oscuro" href="#matriz"><svg class="ico hcta-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-book"></use></svg><span class="hcta-tit">Conocer el plan</span><span class="hcta-desc">Los ejes del plan, sus objetivos y sus acciones.</span><svg class="ico hcta-fl" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow"></use></svg></a>
+          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#mapa"><svg class="ico hcta-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-map"></use></svg><span class="hcta-tit">Explorar mi territorio</span><span class="hcta-desc">Tu barrio o localidad en el mapa, con sus datos.</span><svg class="ico hcta-fl" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow"></use></svg></a>
+          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#cronograma-gantt"><svg class="ico hcta-ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-calendar"></use></svg><span class="hcta-tit">Consultar avances</span><span class="hcta-desc">Cronograma del proceso de elaboración del plan.</span><svg class="ico hcta-fl" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-arrow"></use></svg></a>
+        </div>
+      </div>
+      <div class="hx-der">
         <aside class="hero-cifras" aria-labelledby="heroCifrasTit">
           <p class="hero-cifras-tit" id="heroCifrasTit">El plan en cifras</p>
           <!-- v45.430 · [cifras-interactivas] · pedido del usuario (12-12-2026): cada cifra es un enlace a su sección. -->
@@ -8186,19 +8206,8 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
             <li><a class="hc-link" href="#matriz"><b>6</b><span>ejes estrat&eacute;gicos</span><em>Ver los ejes</em></a></li>
             <li><a class="hc-link" href="#decisiones"><b>6</b><span>decisiones del plan</span><em>Ver las decisiones</em></a></li>
           </ul>
+          <p class="hero-estado" id="heroEstado" hidden></p>
         </aside>
-        <div class="hero-cta"><!-- v45.356 · [sistema-visual] · §2.32 · niveles comunes (sólido / contorno sobre oscuro); mismos destinos -->
-          <!-- v45.398 · [portada-puertas] · Propuesta E6: los tres botones pasan a ser puertas con una línea que dice qué hay
-               detrás. Mismos destinos y mismos nombres; las líneas describen la vista de destino tal como es hoy. -->
-          <a class="hcta btn btn--solido btn--sobre-oscuro" href="#matriz"><span class="hcta-tit">Conocer el plan</span><span class="hcta-desc">Los ejes del plan, sus objetivos y sus acciones.</span></a>
-          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#mapa"><span class="hcta-tit">Explorar mi territorio</span><span class="hcta-desc">Tu barrio o localidad en el mapa, con sus datos.</span></a>
-          <a class="hcta btn btn--contorno btn--sobre-oscuro" href="#cronograma-gantt"><span class="hcta-tit">Consultar avances</span><span class="hcta-desc">Cronograma del proceso de elaboración del plan.</span></a>
-        </div>
-        <button class="hero-search" type="button" onclick="if(typeof openCmdPalette==='function')openCmdPalette()" aria-label="Buscar en el portal">
-          <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg>
-          <span class="hero-search-ph">Buscar secciones, datos, indicadores&hellip;</span>
-          <kbd class="hero-search-kbd">Ctrl K</kbd>
-        </button>
       </div>
       <figure class="hero-col-img">
         <picture>
@@ -9253,6 +9262,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
      antes, pero desde el propio sitio: si el CDN estaba bloqueado, esta etiqueta bloqueaba el pintado
      hasta agotar el tiempo de espera y después ningún gráfico se dibujaba. -->
 <script src="vendor/chartjs/chart.umd.min.js"></script>
+<script src="diseno/graficos.js"></script><!-- v45.470 · [rediseno] · aspecto común de los gráficos -->
 <script>
 /* ─── v45.50 · Blindaje de Chart.js · v45.187 · vuelve a IIFE sincrono porque Chart.js ya es sync ─── */
 (function(){
@@ -9286,6 +9296,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       if(ch.options&&ch.options.plugins&&ch.options.plugins.legend&&ch.options.plugins.legend.labels){ch.options.plugins.legend.labels.color=tc;}
       var cardColor=getComputedStyle(document.documentElement).getPropertyValue('--card').trim()||'#fff';
       if(ch.config&&(ch.config.type==='doughnut'||ch.config.type==='pie')){ch.data.datasets.forEach(function(ds){if(ds.borderColor)ds.borderColor=cardColor;});}
+      if(window.DS_GRAF_TEMA)DS_GRAF_TEMA(ch);
       ch.update('none');
     }catch(e){}
   }
@@ -9318,7 +9329,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
   }
   function build(st){
     if(st.dead||st.real)return;
-    applyChrome(st.cfg);
+    applyChrome(st.cfg);if(window.DS_GRAF)DS_GRAF(st.cfg,st.cv);
     try{st.real=new RealChart(st.cv,st.cfg);}
     catch(e){st.dead=true;console.warn('[Chart] no se pudo crear el gráfico:',e&&e.message);return;}
     if(st.stash){for(var k in st.stash){try{st.real[k]=st.stash[k];}catch(e){}}}
@@ -9371,7 +9382,7 @@ body.dark #comparador-instrumentos .ci-sm-ar{color:#e57373}
       cv=document.createElement('canvas');
     }
     if(window.__chartsEager===true){
-      applyChrome(config);
+      applyChrome(config);if(window.DS_GRAF)DS_GRAF(config,cv);
       try{return new RealChart(cv,config);}catch(e){console.warn('[Chart] no se pudo crear el gráfico:',e&&e.message);return null;}
     }
     var st={cv:cv,cfg:config||{},qDark:!!(document.body&&document.body.classList.contains('dark'))};
@@ -26933,13 +26944,13 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
       <ul>
         <li><span class="fc-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-institution"></use></svg></span> Alcalde: Enrique Del Barrio H.<br><a href="mailto:alcaldedelbarrio@munirengo.cl" style="color:#86efac;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.01em">alcaldedelbarrio@munirengo.cl</a></li>
         <li><span class="fc-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg></span> Dir. SECPLAC: Daniel Castillo C.<br><a href="mailto:dcastillo@munirengo.cl" style="color:#86efac;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.01em">dcastillo@munirengo.cl</a></li>
-        <li><span class="fc-icon">&#128100;</span> Encargado: Osvaldo Ma&#241;&#225;n A.<br><a href="mailto:omanan@munirengo.cl" style="color:#86efac;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.01em">omanan@munirengo.cl</a></li>
+        <li><span class="fc-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-people"></use></svg></span> Encargado: Osvaldo Ma&#241;&#225;n A.<br><a href="mailto:omanan@munirengo.cl" style="color:#86efac;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.01em">omanan@munirengo.cl</a></li>
       </ul>
       <div style="margin-top:14px;padding:10px 12px;background:rgba(45,154,77,.08);border-left:3px solid #2d9a4d;border-radius:5px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.88)">
         <strong style="color:#86efac">Contacto del portal:</strong> Ante cualquier solicitud de informaci&oacute;n o comentarios sobre este portal, contactarse con <a href="mailto:omanan@munirengo.cl" style="color:#fff;font-weight:700;text-decoration:underline">omanan@munirengo.cl</a>
       </div>
     </div>
-    <div class="footer-col">
+    <div class="footer-col footer-atajos">
       <h3>Atajos de teclado</h3>
       <ul>
         <li><kbd>Ctrl+K</kbd> B&#250;squeda global</li>
@@ -26959,8 +26970,8 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
         <li><a href="https://municipalidadrengo.cl/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-globe"></use></svg> municipalidadrengo.cl</a></li>
         <li><a href="https://www.facebook.com/MuniRengo/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Facebook /MuniRengo</a></li>
         <li><a href="https://www.instagram.com/munirengo" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Instagram @munirengo</a></li>
-        <li><a href="https://twitter.com/MuniRengo" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">&#119979; X (Twitter) @MuniRengo</a></li>
-        <li><a href="https://www.youtube.com/channel/UCf53Al1hx6svp7cZ5tw4c7Q" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">&#9654; YouTube oficial</a></li>
+        <li><a href="https://twitter.com/MuniRengo" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">X (Twitter) @MuniRengo</a></li>
+        <li><a href="https://www.youtube.com/channel/UCf53Al1hx6svp7cZ5tw4c7Q" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">YouTube oficial</a></li>
         <li><a href="mailto:contacto@municipalidadrengo.cl" style="color:inherit;text-decoration:none">contacto@municipalidadrengo.cl</a></li>
       </ul>
     </div>
@@ -26976,6 +26987,18 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
         <li><a href="tel:+56722358000" style="color:inherit;text-decoration:none">+56 72 2 358 000</a></li>
       </ul>
     </div>
+    <nav class="footer-col" aria-label="Accesos del pie">
+      <h3>Explorar el portal</h3>
+      <ul>
+        <li><a href="#que-es-pladeco">Qué es el PLADECO</a></li>
+        <li><a href="#mapa">Mi barrio o localidad</a></li>
+        <li><a href="#accion">Las 225 acciones</a></li>
+        <li><a href="#poa">Tablero de seguimiento</a></li>
+        <li><a href="#documentos">Documentos</a></li>
+        <li><a href="#datos-abiertos">Bases de datos y cartografía</a></li>
+        <li><a href="#bitacora">Historial de actualizaciones</a></li>
+      </ul>
+    </nav>
     <!-- v45.151 · Sobre este portal · Bloque institucional de participacion ciudadana -->
     <div class="footer-col footer-about" style="grid-column:1/-1">
       <h3><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-globe"></use></svg> Sobre este portal &middot; Construido con la comunidad</h3>
@@ -26996,13 +27019,13 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
           <div class="footer-about-desc">Entrevistas en profundidad con el equipo municipal sobre <strong>gesti&oacute;n, prioridades y desaf&iacute;os</strong> estrat&eacute;gicos.</div>
         </div>
         <div class="footer-about-card" style="--fac:#fbbf24">
-          <div class="footer-about-ico">&#127793;</div>
+          <div class="footer-about-ico"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-sprout"></use></svg></div>
           <div class="footer-about-num">+15</div>
           <div class="footer-about-lbl">Organizaciones funcionales</div>
           <div class="footer-about-desc">Juntas de vecinos, clubes deportivos, agrupaciones culturales, cooperativas y otras <strong>organizaciones de inter&eacute;s comunal</strong>.</div>
         </div>
         <div class="footer-about-card" style="--fac:#c7d5eb">
-          <div class="footer-about-ico">&#129490;</div>
+          <div class="footer-about-ico"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-child"></use></svg></div>
           <div class="footer-about-num">4.036<span class="footer-about-num-plus">+21</span></div>
           <div class="footer-about-lbl">&laquo;Semillas de Rengo&raquo;</div>
           <div class="footer-about-desc"><strong>4.036 NNA</strong> encuestados a trav&eacute;s de la Oficina Local de la Ni&ntilde;ez (<strong>OLN</strong>) + <strong>21 integrantes</strong> del Consejo Consultivo de Ni&ntilde;os, Ni&ntilde;as y Adolescentes.</div>
@@ -27013,7 +27036,7 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
         <p>La <strong>transparencia</strong> y la <strong>reutilizaci&oacute;n del conocimiento</strong> son principios centrales de este instrumento de gesti&oacute;n: todos los datos, gr&aacute;ficos y documentos del proceso est&aacute;n disponibles bajo licencia <strong>Creative Commons BY-SA 4.0</strong> para que puedan ser libremente consultados, citados y reutilizados por la ciudadan&iacute;a, la academia y otras instituciones.</p>
       </div>
     </div>
-    <div class="footer-col" style="grid-column:1/-1">
+    <div class="footer-col footer-cita" style="grid-column:1/-1">
       <h3><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg> C&oacute;mo citar este portal</h3>
       <div style="font-size:11.5px;line-height:1.7;color:rgba(255,255,255,.7);background:rgba(255,255,255,.04);padding:12px 14px;border-radius:7px;border:1px dashed rgba(255,255,255,.15);font-family:'Georgia',serif;font-style:italic">
         Ilustre Municipalidad de Rengo. (2026). <em>PLADECO Rengo 2025-2035 &middot; Portal Estrat&eacute;gico</em> [Sitio web]. Secretar&iacute;a Comunal de Planificaci&oacute;n (SECPLAC). Recuperado de <a href="https://osvaldomanan.github.io/PLADECO-Rengo-2025-2035/Portal_PLADECO/" target="_blank" rel="noopener" style="color:#7ddb9d">https://osvaldomanan.github.io/PLADECO-Rengo-2025-2035/Portal_PLADECO/</a> &middot; Sitio institucional: <a href="https://municipalidadrengo.cl/" target="_blank" rel="noopener" style="color:#7ddb9d">municipalidadrengo.cl</a>
@@ -27021,6 +27044,7 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
     </div>
   </div>
   <div class="footer-bottom">
+    <span class="footer-ac"><button type="button" data-ds="accesibilidad">Opciones de accesibilidad</button><button type="button" data-ds="subir">Volver arriba</button></span>
     <span>&#169; 2026 Secretar&iacute;a de Planificaci&oacute;n Comunal &middot; Municipalidad de Rengo</span>
     <span><a href="?vista=completa" style="color:#7ddb9d;text-decoration:underline" title="Todas las secciones en una sola p&aacute;gina lineal, para lectura continua o imprimir">Documento completo (lectura lineal / imprimir)</a></span>
     <span id="footerVersion" class="foot-ver"><span id="swVerTxt" role="status" aria-live="polite">Verificando versi&oacute;n&hellip;</span> <button type="button" id="swCheckBtn" class="foot-upd-btn" title="Buscar actualizaci&oacute;n del portal">Buscar actualizaci&oacute;n</button></span><!-- v45.356 · [sistema-visual] · §2.32 · el sello anuncia el resultado de la búsqueda (región viva) -->
@@ -50560,7 +50584,7 @@ body.dark .img-cred{border-left-color:var(--id-azul,#7FA8D4)}
 <script>
 (function(){
   'use strict';
-  var IDS=[];   /* v45.465 · los tres viven dentro de bloques de la portada que el motor ya oculta */
+  var IDS=['rutas-inicio'];   /* desafíos y ejes viven en #inicio-ejes, que el motor ya oculta; las rutas se insertan después */
   function sincronizar(){
     var ref=document.getElementById('intro-rutas'); if(!ref) return;
     var oculto=ref.classList.contains('pv-hidden');

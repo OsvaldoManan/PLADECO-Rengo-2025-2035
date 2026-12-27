@@ -31,12 +31,21 @@ window.MENU=[
   /* de una sección a su categoría y nombre; la primera aparición manda */
   window.MENU_DE=function(id){for(var i=0;i<MENU.length;i++)for(var j=0;j<MENU[i].g.length;j++)for(var k=0;k<MENU[i].g[j][1].length;k++)if(MENU[i].g[j][1][k][0]===id)return {i:i,cat:MENU[i],n:MENU[i].g[j][1][k][1]};return null;};
   function num(i){return '<span class="tn-tab-num">'+(i+1)+'</span> ';}
+  /* v45.470 · [rediseno] · ícono de línea por destino; sin entrada, el de documento */
+  var IC={historia:'scroll',poblacion:'people',indicadores:'chart','ficha-comunal':'briefcase','campo-agricultura':'wheat',comparador:'scale',brechas:'people',colegios:'education',bienestar:'health','seguridad-publica':'shield',clima:'leaf','estrategia-energetica':'bolt','transito-movilidad':'traffic','territorial-adv':'buildings','diagnostico-inst':'institution','red-actores':'link',
+    mapa:'pin','consulta-direccion':'search',territorio:'map','comparador-uv':'scale','rengo-3d':'mountain','ict-espacios-publicos':'tree','como-moverse':'bike',desigualdad:'target','territorios-prioritarios':'flag','bienestar-mapa':'home','que-se-esta-haciendo':'buildings','calculadora-uv':'calculator',cuadernillo:'printer',
+    'que-es-pladeco':'book','estado-plan':'info',resumen:'eye',mvv:'star','por-que-este-plan':'bulb',matriz:'target',decisiones:'scale',accion:'check','foda-escenarios':'puzzle','region-ods':'globe','trazabilidad-coherencia':'link','cronograma-gantt':'calendar',comisiones:'people',gestion:'gear',concejo:'institution',metodologia:'clipboard',
+    voz:'megaphone',nna:'child','sociedad-civil':'people','voz-institucional':'briefcase',suenos:'star',etnografia:'note',propuestas:'cycle','tejer-comunes':'link','participacion-electoral':'vote',galeria:'image',participa:'chat',encuesta:'clipboard','presupuesto-participativo':'money',
+    poa:'chart',semaforo:'traffic','metas-trayectoria':'trend',compromisos:'check','visualizaciones-avanzadas':'clock',financiamiento:'money','inversion-bip-sni':'folder','inversion-subdere':'institution','situacion-financiera':'chart','cuenta-publica':'scroll','compras-publicas':'store',
+    documentos:'books','datos-abiertos':'download','bienestar-fuente':'quote',faq:'info',glosario:'book',educacion:'education',bitacora:'clock',institucional:'institution',visitas:'eye'};
+  window.MENU_ICO=IC;
   window.MENU_HTML=function(){
     var car='<svg class="tn-tab-car" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-d"></use></svg>',d='<a class="tn-tab-btn tn-inicio" href="#inicio">Inicio</a>',m='<a class="tn-minicio" href="#inicio">Inicio</a>';
     MENU.forEach(function(c,i){
-      var g=c.g.map(function(x,k){return '<div class="tn-drop-group"><div class="tn-drop-group-head">'+esc(x[0])+'</div>'+x[1].map(function(e){return '<a href="#'+e[0]+'"><span>'+esc(e[1])+'</span></a>';}).join('')+'</div>';}).join('');
-      d+='<div class="tn-tab tn-macro" data-macro="'+i+'"><button class="tn-tab-btn" type="button" aria-expanded="false" aria-haspopup="true">'+num(i)+esc(c.n)+car+'</button><div class="tn-drop tn-drop-macro">'+g+'</div></div>';
-      m+='<div class="tn-mgroup tn-mgroup-macro"><button class="tn-mgroup-btn" type="button" aria-expanded="false"><span class="tn-mnom">'+num(i)+esc(c.n)+'</span><span class="tn-mchev" aria-hidden="true">&#9662;</span></button><div class="tn-mlinks">'+g.replace(/tn-drop-group-head/g,'tn-m-sub-head').replace(/tn-drop-group/g,'tn-m-sub')+'</div></div>';
+      var g=c.g.map(function(x,k){return '<div class="tn-drop-group"><div class="tn-drop-group-head">'+esc(x[0])+'</div>'+x[1].map(function(e){return '<a href="#'+e[0]+'"><svg class="ico ds-mi" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+(IC[e[0]]||'doc')+'"></use></svg><span>'+esc(e[1])+'</span></a>';}).join('')+'</div>';}).join('');
+      d+='<div class="tn-tab tn-macro" data-macro="'+i+'"><button class="tn-tab-btn" type="button" aria-expanded="false" aria-haspopup="true">'+num(i)+esc(c.n)+car+'</button><div class="tn-drop tn-drop-macro"><p class="ds-dintro">'+esc(c.d)+'</p>'+g+'</div></div>';
+      var gm=g.replace(/<svg class="ico ds-mi".*?<\/svg>/g,'');
+      m+='<div class="tn-mgroup tn-mgroup-macro"><button class="tn-mgroup-btn" type="button" aria-expanded="false"><span class="tn-mnom">'+num(i)+esc(c.n)+'</span><span class="tn-mchev" aria-hidden="true">&#9662;</span></button><div class="tn-mlinks">'+gm.replace(/tn-drop-group-head/g,'tn-m-sub-head').replace(/tn-drop-group/g,'tn-m-sub')+'</div></div>';
     });
     return {d:d,m:m};
   };
