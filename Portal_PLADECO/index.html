@@ -26913,16 +26913,17 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
   <div class="cmd-box">
     <div class="cmd-input-wrap">
       <span class="cmd-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-search"></use></svg></span>
-      <input type="text" id="cmdInput" placeholder="Escribe para buscar, o elige una categoría&hellip;" aria-label="Buscar secciones, capítulos, acciones o texto del portal" oninput="searchCmd(this.value)" autocomplete="off">
-      <span class="cmd-esc">ESC</span>
+      <input type="text" id="cmdInput" role="combobox" aria-expanded="false" aria-controls="cmdResults" aria-autocomplete="list" placeholder="Un barrio, un tema o un número de acción" aria-label="Buscar en el portal" oninput="searchCmd(this.value)" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="cmd-x" onclick="closeCmdPalette()">Cerrar</button>
     </div>
-    <div class="cmd-cats" id="cmdCats"></div>
+    <div class="bq-sug" id="cmdSug"></div>
+    <div class="bq-fil" id="cmdFil"></div>
+    <div class="cmd-cats" id="cmdCats" role="group" aria-label="Tipo de resultado"></div>
     <div class="cmd-context" id="cmdContext" role="status" aria-live="polite"></div>
-    <div class="cmd-results" id="cmdResults"></div>
+    <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Resultados"></div>
     <div class="cmd-foot">
-      <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> moverse</span>
-      <span><kbd>&crarr;</kbd> abrir</span>
-      <span><kbd>Esc</kbd> cerrar</span>
+      <label class="bq-rec"><input type="checkbox" id="bqRec"> Recordar mis búsquedas en este equipo</label>
+      <span class="bq-tec"><kbd>&uarr;</kbd><kbd>&darr;</kbd> moverse <kbd>&crarr;</kbd> abrir <kbd>Esc</kbd> cerrar</span>
     </div>
   </div>
 </div>
@@ -35037,7 +35038,7 @@ const CMD_SECTIONS=[
   {id:'diagramas',name:'Diagramas Metodológicos (16)',svg:'puzzle',cat:'Documentación',desc:'16 esquemas de la metodología del plan'},
   {id:'encuesta',name:'Encuesta Ciudadana',svg:'note',cat:'Participación',desc:'Participa respondiendo la encuesta'}
 ];
-let cmdIdx=-1, cmdQuery='', cmdCat=null;
+let cmdIdx=-1, cmdQuery='';
 /* ── v45.362 · [interaccion] · UN SOLO BUSCADOR ──
    QUÉ PASABA: Ctrl+K tenía tres oyentes y abría a la vez esta paleta (z-index 10000), la capa de búsqueda en el texto
    (#searchOverlay) y la paleta v40 (.cmdp, z-index 9000); el foco terminaba en el campo de la .cmdp, debajo de la paleta
@@ -35057,13 +35058,7 @@ let cmdIdx=-1, cmdQuery='', cmdCat=null;
    búsqueda tardaba 1,8 s en escritorio (una tarea de 1,5 s) y 9,0 s a 412 px con CPU 4× (una tarea de 8,1 s).
    Al cerrar sin elegir (Esc, fondo), el foco vuelve al control que abrió la paleta; al elegir, lo recibe el encabezado
    de la vista abierta (motor de vistas). */
-var CMD_ACCIONES=[
-  {id:'a11y',name:'Accesibilidad',svg:'gear',desc:'Tamaño del texto, tema, contraste, lectura fácil, voz, espaciado, enlaces, animaciones y tramas',run:function(){ if(typeof toggleA11y==='function') toggleA11y(); }},
-  {id:'tema',name:'Cambiar tema (claro u oscuro)',svg:'moon',desc:'Alterna el modo de visualización',run:function(){ if(typeof window.alternarTema==='function') window.alternarTema(); }},
-  {id:'tour',name:'Tour guiado',svg:'flag',desc:'Recorrido por las herramientas del portal',run:function(){ if(typeof startTour==='function') startTour(); }},
-  {id:'atajos',name:'Atajos de teclado',svg:'info',desc:'Lista de atajos y el interruptor de los de una sola tecla',run:function(){ if(typeof openKbdCheat==='function') openKbdCheat(); }}
-];
-var cmdOpener=null, _cmdTexto=null, _cmdTextoQ=null, _cmdDibujo=false, _cmdTimer=null, _cmdEspera=null;
+var cmdOpener=null, _cmdDibujo=false, _cmdTimer=null;
 /* dibujo en tandas de lo pendiente (una vez por carga) y consulta de si ya terminó, sin forzar nada síncrono */
 function _cmdPrepararTexto(){
   if(_cmdDibujo) return; _cmdDibujo=true;
@@ -35083,198 +35078,16 @@ function _cmdTextoListo(){
     return ahora-_cmdPendT>2500;
   }catch(e){ return true; }
 }
-function _cmdNorm(s){ return (typeof _sinTildes==='function')?_sinTildes(s||''):stripAccents(String(s||'').toLowerCase()); }
-function cmdAccionesFiltradas(){
-  if(cmdCat) return [];
-  const ql=_cmdNorm((cmdQuery||'').trim());
-  return CMD_ACCIONES.filter(function(a){ return !ql || _cmdNorm(a.name).indexOf(ql)>=0 || _cmdNorm(a.desc).indexOf(ql)>=0; });
-}
-function cmdCapitulosFiltrados(){
-  const ql=_cmdNorm((cmdQuery||'').trim());
-  if(!ql||cmdCat||!(window.PV&&PV.chapters)) return [];
-  return PV.chapters.filter(function(c){ return _cmdNorm('capitulo '+(c.roman||'')+' '+c.name+' '+(c.desc||'')).indexOf(ql)>=0; });
-}
-/* texto completo: searchPortal devuelve las 20 secciones con más coincidencias (y deja el total en searchPortal.total).
-   Las que tienen el término en su título (h2) van con las secciones (porTitulo: así la paleta encuentra las 75 secciones
-   por su nombre visible, no solo las 37 de CMD_SECTIONS); el resto, en «En el texto». Se omiten las repetidas. */
-function cmdTextoFiltrado(q,lista){
-  if(cmdCat||q.length<2||typeof searchPortal!=='function') return {porTitulo:[],items:[],total:0,mostradas:0};
-  if(_cmdTextoQ!==q&&!_cmdTextoListo()){
-    /* el dibujo en tandas no terminó: se vuelve a mirar en 250 ms, sin bloquear (ver «UN SOLO BUSCADOR») */
-    _cmdPrepararTexto(); clearTimeout(_cmdEspera);
-    _cmdEspera=setTimeout(function(){ const p=document.getElementById('cmdPalette'); if(p&&p.classList.contains('open')&&(cmdQuery||'').trim()===q) renderCmd(); },250);
-    return {porTitulo:[],items:[],total:0,mostradas:0,pendiente:true};
-  }
-  if(_cmdTextoQ!==q){ try{ _cmdTexto=searchPortal(q); }catch(e){ _cmdTexto=[]; } _cmdTextoQ=q; }
-  const ya={}; lista.forEach(function(s){ ya[s.id]=1; });
-  const r=(_cmdTexto||[]).filter(function(x){ return !ya[x.id]; }), total=(typeof searchPortal.total==='number')?searchPortal.total:(_cmdTexto||[]).length;
-  return {porTitulo:r.filter(function(x){ return x.titulo; }), items:r.filter(function(x){ return !x.titulo; }), total:total, mostradas:(_cmdTexto||[]).length};
-}
-function cmdSnip(s){ return cmdEsc(s).replace(/&lt;mark&gt;/g,'<mark>').replace(/&lt;\/mark&gt;/g,'</mark>'); }
-function cmdAccionHtml(a){
-  return '<div class="cmd-item cmd-accion" role="option" onclick="cmdAccion(\''+a.id+'\')">'+
-    '<span class="cmd-sec-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+a.svg+'"></use></svg></span>'+
-    '<span class="cmd-sec-text"><span class="cmd-sec-name">'+cmdEsc(a.name)+'</span><span class="cmd-sec-desc">'+cmdEsc(a.desc)+'</span></span>'+
-    '<span class="cmd-sec-cat">Acción</span></div>';
-}
-function cmdCapituloHtml(c){
-  return '<div class="cmd-item" role="option" onclick="goToSection(\''+c.id+'\');closeCmdPalette()">'+
-    '<span class="cmd-sec-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span>'+
-    '<span class="cmd-sec-text"><span class="cmd-sec-name">Capítulo '+cmdEsc(c.roman||'')+' · '+cmdEsc(c.name)+'</span>'+(c.desc?'<span class="cmd-sec-desc">'+cmdEsc(c.desc)+'</span>':'')+'</span>'+
-    '<span class="cmd-sec-cat">'+c.units.length+(c.units.length===1?' sección':' secciones')+'</span></div>';
-}
-/* v45.362 · [interaccion] · revisión independiente · la capa retirada (#searchOverlay) rotulaba cada resultado del texto con
-   su capítulo (.sr-cat, lo que el asistente llama «la categoría temática de cada resultado»); la paleta los listaba sin él.
-   Vuelve como la etiqueta de la derecha que ya llevan las secciones por nombre («Capítulo III»), tomada del motor de vistas;
-   sin motor (?vista=completa) no se muestra, y hasta 480 px tampoco (ver la regla junto a los extractos, en «CAPAS Y
-   CONTROLES GLOBALES»). Medido en Edge sin interfaz a 1440 px con diez búsquedas: 180 de 187 resultados con etiqueta; los
-   otros 7 son secciones de la portada (#ejes-prioridades, #desafios-plan, #intro-rutas), fuera de los capítulos. La
-   paleta con los resultados del texto a la vista, sin fallos de contraste en claro ni en oscuro. */
-function cmdCapituloDe(id){
-  try{
-    if(!(window.PV&&PV.units)) return '';
-    const el=document.getElementById(id);
-    for(var i=0;i<PV.units.length;i++){
-      var u=PV.units[i];
-      var dentro=u.id===id||(el&&u.els&&u.els.some(function(x){ return x!==el&&x.contains&&x.contains(el); }));   /* también secciones anidadas */
-      if(dentro) return (u.chapter&&u.chapter.roman)?'Capítulo '+u.chapter.roman:'';
-    }
-  }catch(e){}
-  return '';
-}
-function cmdTextoHtml(r){
-  const cap=cmdCapituloDe(r.id);
-  return '<div class="cmd-item cmd-texto" role="option" onclick="goToSection(\''+r.id+'\');closeCmdPalette()">'+
-    '<span class="cmd-sec-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-doc"></use></svg></span>'+
-    '<span class="cmd-sec-text"><span class="cmd-sec-name">'+cmdEsc(r.title)+'</span>'+(r.snippet?'<span class="cmd-snip">'+cmdSnip(r.snippet)+'</span>':'')+'</span>'+
-    (cap?'<span class="cmd-sec-cat">'+cmdEsc(cap)+'</span>':'')+'</div>';
-}
-/* v45.413 · [mejoras-visuales-2] · punto 8 · los resultados del texto se agrupan por capítulo, en el orden del menú, con el
-   color de su parte (el de «Explora el Plan»); dentro de cada capítulo conservan el orden por coincidencias. Lo que no
-   pertenece a un capítulo (la portada) va al final con el rótulo «Otras secciones». Sin motor de vistas: lista plana. */
-function cmdCapObjDe(id){
-  try{
-    if(!(window.PV&&PV.units)) return null;
-    const el=document.getElementById(id);
-    for(var i=0;i<PV.units.length;i++){
-      var u=PV.units[i];
-      if(u.id===id||(el&&u.els&&u.els.some(function(x){ return x!==el&&x.contains&&x.contains(el); }))) return u.chapter||null;
-    }
-  }catch(e){}
-  return null;
-}
-function cmdTextoPorCapitulo(items){
-  if(!items.length) return '';
-  if(!(window.PV&&PV.chapters)) return items.map(cmdTextoHtml).join('');
-  const orden=PV.chapters.map(function(c){ return c.id; }), grupos={}, otros=[];
-  items.forEach(function(r){ const c=cmdCapObjDe(r.id); if(c&&orden.indexOf(c.id)>=0){ (grupos[c.id]=grupos[c.id]||{c:c,l:[]}).l.push(r); } else otros.push(r); });
-  let h='';
-  orden.forEach(function(id){
-    const g=grupos[id]; if(!g) return;
-    const col=(window.__capColor?window.__capColor(id):'#1e3a8a');
-    h+='<div class="cmd-cap-rot" role="presentation" style="--cap-c:'+col+'">Capítulo '+cmdEsc(g.c.roman||'')+' · '+cmdEsc(g.c.name||'')+'</div>'+g.l.map(cmdTextoHtml).join('');
-  });
-  if(otros.length) h+='<div class="cmd-cap-rot" role="presentation" style="--cap-c:#475569">Otras secciones</div>'+otros.map(cmdTextoHtml).join('');
-  return h;
-}
-function cmdAccion(id){
-  const a=CMD_ACCIONES.filter(function(x){ return x.id===id; })[0];
-  closeCmdPalette();
-  if(a){ try{ a.run(); }catch(e){} }
-}
-/* categorías distintas con conteo · orden: más nutridas primero, luego alfabético */
-function cmdCategories(){
-  const m={};
-  CMD_SECTIONS.forEach(function(s){m[s.cat]=(m[s.cat]||0)+1;});
-  return Object.keys(m).map(function(c){return {cat:c,n:m[c]};})
-    .sort(function(a,b){return (b.n-a.n) || a.cat.localeCompare(b.cat,'es');});
-}
-/* escape mínimo para reflejar el texto buscado sin inyectar HTML */
-function cmdEsc(s){return (s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-/* filtra por categoría activa Y/O texto (nombre, categoría o descripción · sin tildes) */
-function cmdFiltered(){
-  const ql=stripAccents((cmdQuery||'').toLowerCase()).trim();
-  return CMD_SECTIONS.filter(function(s){
-    if(cmdCat && s.cat!==cmdCat) return false;
-    if(!ql) return true;
-    return stripAccents(s.name.toLowerCase()).includes(ql)
-        || stripAccents(s.cat.toLowerCase()).includes(ql)
-        || stripAccents((s.desc||'').toLowerCase()).includes(ql);
-  });
-}
-function cmdItemHtml(s){
-  return '<div class="cmd-item" role="option" onclick="goToSection(\''+s.id+'\');closeCmdPalette()">'+
-    '<span class="cmd-sec-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-'+s.svg+'"></use></svg></span>'+
-    '<span class="cmd-sec-text"><span class="cmd-sec-name">'+s.name+'</span>'+
-      (s.desc?'<span class="cmd-sec-desc">'+s.desc+'</span>':'')+'</span>'+
-    '<span class="cmd-sec-cat">'+s.cat+'</span>'+
-  '</div>';
-}
-/* dibuja chips de categoría + resultados (agrupados si no hay texto; planos si lo hay) */
-function renderCmd(){
-  const cats=cmdCategories();
-  const catsEl=document.getElementById('cmdCats');
-  if(catsEl){
-    let chips='<button type="button" class="cmd-cat-chip'+(cmdCat?'':' active')+'" onclick="setCmdCat(null)">Todas <span class="cmd-cat-n">'+CMD_SECTIONS.length+'</span></button>';
-    chips+=cats.map(function(c){
-      return '<button type="button" class="cmd-cat-chip'+(cmdCat===c.cat?' active':'')+'" onclick="setCmdCat(\''+c.cat.replace(/'/g,"\\'")+'\')">'+c.cat+' <span class="cmd-cat-n">'+c.n+'</span></button>';
-    }).join('');
-    catsEl.innerHTML=chips;
-  }
-  const res=document.getElementById('cmdResults');
-  const list=cmdFiltered();
-  /* v45.362 · [interaccion] · acciones, capítulos y texto completo en la misma lista (ver «UN SOLO BUSCADOR») */
-  const q=(cmdQuery||'').trim();
-  const acciones=cmdAccionesFiltradas(), caps=cmdCapitulosFiltrados(), texto=cmdTextoFiltrado(q,list);
-  const nNombre=list.length+texto.porTitulo.length+acciones.length+caps.length;
-  /* línea de contexto: conteo + filtro activo */
-  const ctxEl=document.getElementById('cmdContext');
-  if(ctxEl){
-    if(q){
-      let t='<strong>'+nNombre+'</strong> '+(nNombre===1?'resultado':'resultados')+' por nombre';
-      if(q.length>=2&&!cmdCat&&texto.pendiente){ t+=' &middot; preparando la búsqueda en el texto de las secciones&hellip;'; }
-      else if(q.length>=2&&!cmdCat){ t+=' &middot; el término aparece en el texto de <strong>'+texto.total+'</strong> '+(texto.total===1?'sección':'secciones')+(texto.total>texto.mostradas?' (se listan las '+texto.mostradas+' con más coincidencias)':''); }
-      ctxEl.innerHTML=t+' para &laquo;'+cmdEsc(q)+'&raquo;'+(cmdCat?(' en '+cmdCat):'');
-    }
-    else if(cmdCat){ ctxEl.innerHTML='Categoría <strong>'+cmdCat+'</strong> &middot; '+list.length+' '+(list.length===1?'sección':'secciones'); }
-    else { ctxEl.innerHTML='<strong>'+CMD_SECTIONS.length+'</strong> secciones en <strong>'+cats.length+'</strong> categorías'; }
-  }
-  if(!list.length&&!acciones.length&&!caps.length&&!texto.items.length&&!texto.porTitulo.length){
-    res.classList.remove('cmd-grouped');
-    res.innerHTML=texto.pendiente?'<div class="cmd-empty">Buscando en el texto de las secciones&hellip;</div>'   /* v45.362 · [interaccion] */
-      :'<div class="cmd-empty">Sin coincidencias.<br>Prueba con otra palabra o elige otra categoría.</div>';
-    cmdIdx=-1; return;
-  }
-  const grouped=!q;        /* sin texto → vista por categorías · con texto → lista por tipo */
-  res.classList.toggle('cmd-grouped',grouped);
-  let html='';
-  function grupo(rotulo,cuerpo){ return cuerpo?'<div class="cmd-group"><div class="cmd-group-label">'+rotulo+'</div>'+cuerpo+'</div>':''; }
-  if(grouped){
-    html+=grupo('Acciones',acciones.map(cmdAccionHtml).join(''));
-    cats.forEach(function(c){
-      const items=list.filter(function(s){return s.cat===c.cat;});
-      if(!items.length) return;
-      html+='<div class="cmd-group"><div class="cmd-group-label">'+c.cat+'</div>'+items.map(cmdItemHtml).join('')+'</div>';
-    });
-  }else{
-    html+=grupo('Secciones',list.map(cmdItemHtml).join('')+texto.porTitulo.map(cmdTextoHtml).join(''));
-    html+=grupo('Capítulos',caps.map(cmdCapituloHtml).join(''));
-    html+=grupo('Acciones',acciones.map(cmdAccionHtml).join(''));
-    html+=grupo('En el texto de las secciones',cmdTextoPorCapitulo(texto.items));   /* v45.413 · [mejoras-visuales-2] · punto 8 */
-  }
-  res.innerHTML=html;
-  const items=res.querySelectorAll('.cmd-item');
-  items.forEach(function(it,i){it.setAttribute('data-idx',i);it.classList.toggle('active',i===0);});
-  cmdIdx=items.length?0:-1;
-}
+/* v45.466 · [buscador] · resultados, filtros y categorías: nucleo/buscador.js */
+function renderCmd(){ if(window.Buscador) Buscador.pinta(); }
 function openCmdPalette(){
   const pal=document.getElementById('cmdPalette');
   if(!pal) return;
   /* v45.362 · [interaccion] · se recuerda quién abrió la paleta para devolverle el foco al cerrar sin elegir */
   if(!pal.classList.contains('open')){ const a=document.activeElement; cmdOpener=(a&&a!==document.body&&!pal.contains(a))?a:null; }
   pal.classList.add('open');
-  cmdQuery=''; cmdCat=null; cmdIdx=-1; clearTimeout(_cmdTimer);
-  _cmdPrepararTexto();   /* v45.362 · [interaccion] · dibujo en tandas de lo pendiente, 150 ms después de abrir (una vez) */
+  cmdQuery=''; cmdIdx=-1; clearTimeout(_cmdTimer);
+  if(window.Buscador) Buscador.limpiar();
   const inp=document.getElementById('cmdInput');
   if(inp){inp.value='';}
   renderCmd();
@@ -35301,15 +35114,8 @@ function closeCmdPalette(){
 }
 function searchCmd(q){
   cmdQuery=q||'';
-  /* v45.362 · [interaccion] · el primer carácter adelanta en tandas el dibujo de lo que falta (índice del texto completo) */
-  if(cmdQuery.trim()) _cmdPrepararTexto();
   clearTimeout(_cmdTimer);
   if(cmdQuery.trim().length>=2){ _cmdTimer=setTimeout(renderCmd,120); } else { renderCmd(); }
-}
-function setCmdCat(c){
-  cmdCat=(cmdCat===c)?null:c;   /* clic en la misma categoría = quitar filtro */
-  renderCmd();
-  const inp=document.getElementById('cmdInput'); if(inp){inp.focus();}
 }
 function goToSection(id){
   const el=document.getElementById(id);
@@ -35348,14 +35154,14 @@ document.addEventListener('keydown',function(e){
   if(e.key==='ArrowDown'){
     e.preventDefault();
     cmdIdx=Math.min(cmdIdx+1,items.length-1);
-    items.forEach((it,i)=>it.classList.toggle('active',i===cmdIdx));
+    if(window.Buscador) Buscador.activo();
     if(items[cmdIdx])items[cmdIdx].scrollIntoView({block:'nearest'});
   }else if(e.key==='ArrowUp'){
     e.preventDefault();
     cmdIdx=Math.max(cmdIdx-1,0);
-    items.forEach((it,i)=>it.classList.toggle('active',i===cmdIdx));
+    if(window.Buscador) Buscador.activo();
     if(items[cmdIdx])items[cmdIdx].scrollIntoView({block:'nearest'});
-  }else if(e.key==='Enter'&&cmdIdx>=0){
+  }else if(e.key==='Enter'&&cmdIdx>=0&&items[cmdIdx]&&(!e.target.closest||!e.target.closest('button,select,a,.cmd-foot'))){
     e.preventDefault();
     items[cmdIdx].click();
   }
@@ -35496,7 +35302,7 @@ window.cargarChatbotQA=function(){
   });
   return window.__chatQAPromesa;
 };
-const CHAT_SUGGESTIONS=['¿Qué es el PLADECO?','Proyectos SUBDERE','Comparador de instrumentos','Red de gobernanza','¿Cuántos habitantes?','Localidad más vulnerable','Metas del semáforo','Prospectiva 2035','¿Cómo participo?','Sociedad Civil','Análisis Estratégico Censal','FAQ','Buscador del portal','Calculadora por UV','Ficha Comunal','Presupuesto Participativo','Canales oficiales'];
+const CHAT_SUGGESTIONS=['¿Qué proyectos existen para mi sector?','¿Cuántas personas viven en Rengo?','¿Qué contempla el PLADECO para Rosario?','¿Qué iniciativas existen en seguridad?','¿Qué proyectos de ciclovías contempla la comuna?','¿Cómo puedo participar?','¿Dónde descargo el documento?','¿Cuál es el avance del PLADECO?'];
 const chatHistory=new Set();
 let chatOpen=false;
 /* v45.114 · toggleChatbot defensivo: guards completos + exposición explícita a window */
@@ -35658,14 +35464,10 @@ function chatDynFinanciamiento(){
   r+='Dependencia FNDR: **54,4%** de la inversión proviene de fondos externos (meta 2035: reducir a 35%).';
   return r;
 }
+/* v45.466 · [asistente] · antes calculaba «Avance alto, medio o bajo» como línea base ÷ meta: eso no es avance medido */
 function chatDynMetas(){
-  let r='**Medidores de Progreso hacia Metas 2035:**\n\n';
-  METAS.forEach(m=>{
-    const pct=m.dec?(m.m35<=0?100:Math.max(0,Math.min(100,(m.m35/m.lb)*100))):(m.m35===0?0:Math.min(100,(m.lb/m.m35)*100));
-    const bar=pct>66?'Avance alto ·':pct>33?'Avance medio ·':'Avance bajo ·';
-    r+=bar+' **'+m.n+'**: LB '+m.lb+' → Meta '+m.m35+' ('+pct.toFixed(0)+'% '+(m.dec?'↓':'↑')+')\n';
-  });
-  return r;
+  const f=v=>Number(v).toLocaleString('es-CL',{maximumFractionDigits:3});
+  return '**Metas del plan al 2035**\n\n'+METAS.map(m=>'• **'+m.n+'**: parte en '+f(m.lb)+' y busca '+(m.dec?'bajar':'llegar')+' a '+f(m.m35)).join('\n')+'\n\nSon la línea base y la meta que fija el plan. No indican cuánto se ha avanzado: eso lo informa el tablero de seguimiento.';
 }
 function chatDynPoliticas(){
   const acc=typeof EJE_ACC!=='undefined'?EJE_ACC:[58,18,14,53,32,50];
@@ -35745,9 +35547,25 @@ function chatLookupLocalidad(q){
   return r;
 }
 /* ── Main answer engine ── */
-function answerChat(q){
+function addRespuesta(a){
+  const e=cmdEsc2, msgs=document.getElementById('chatMessages'), d=document.createElement('div');
+  d.className='chatbot-msg bot cr';
+  d.innerHTML='<strong>Contigo Rengo</strong>'+(a.tipo?'<span class="cr-t">'+e(a.tipo)+'</span>':'')+'<p class="cr-c">'+e(a.corto)+'</p>'+(a.explica?'<p>'+e(a.explica)+'</p>':'')+
+    (a.lista&&a.lista.length?'<ul>'+a.lista.map(function(x){return '<li><a href="'+e(x[1])+'" data-chat-ir>'+e(x[0])+'</a></li>';}).join('')+'</ul>':'')+
+    (a.aviso?'<p class="cr-a">'+e(a.aviso)+'</p>':'')+(a.fuente?'<p class="cr-f">Fuente: '+e(a.fuente)+'.'+(a.fecha?' '+e(a.fecha)+'.':'')+'</p>':'')+
+    (a.ir?'<a class="cr-b" href="'+e(a.ir[0])+'" data-chat-ir>'+e(a.ir[1])+'</a>':'')+(a.busca?'<button type="button" class="cr-b" data-chat-busca="'+e(a.busca)+'">Ver todos los resultados</button>':'');
+  msgs.appendChild(d); msgs.scrollTop=d.offsetTop-msgs.offsetTop-8;
+  showSuggestions(a.rel&&a.rel.length?a.rel:null);
+}
+function cmdEsc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+document.addEventListener('click',function(ev){
+  const t=ev.target.closest&&ev.target.closest('[data-chat-ir],[data-chat-busca]'); if(!t) return;
+  if(chatOpen) toggleChatbot();
+  if(t.hasAttribute('data-chat-busca')&&window.Buscador) Buscador.abrir(t.getAttribute('data-chat-busca'));
+});
+function answerChat(q,sinPropia){
   /* v45.402 · [rendimiento] · la base CHATBOT_QA llega bajo demanda (chatbot-qa.js): se espera antes de responder */
-  if(!window.__chatQAListo&&window.cargarChatbotQA){ window.cargarChatbotQA().then(function(){ answerChat(q); }); return; }
+  if(!window.__chatQAListo&&window.cargarChatbotQA){ window.cargarChatbotQA().then(function(){ answerChat(q,sinPropia); }); return; }
   const ql=stripAccents(q.toLowerCase().trim());
   if(!ql){showSuggestions();return;}
   chatHistory.add(ql);
@@ -35803,9 +35621,12 @@ function answerChat(q){
     if(cmd==='movilidad'||cmd==='tmda'){askChat('Sistema vial flujo vehicular TMDA');return;}
   }
 
+  /* 1b. respuesta con fuente, fecha y enlace (nucleo/respuestas.js); si no hay, sigue la base escrita */
+  if(!sinPropia&&window.Respuestas){ Respuestas(q).then(function(a){ if(a){ addRespuesta(a); logChatMetric(q,true,a.ir&&a.ir[0]); } else answerChat(q,true); }); return; }
+
   /* 2. Localidad lookup — try to match a place name */
   const locResult=chatLookupLocalidad(ql);
-  if(locResult&&ql.length>=4){
+  if(locResult&&ql.length>=4&&(!window.Buscador||Buscador.analiza(q).terr.length)){
     addBotMsg(locResult,'territorial-adv');
     showSuggestions(['Brecha urbano-rural','Comparar localidades','Ranking vulnerabilidad','Mapa territorial']);
     return;
@@ -35814,11 +35635,11 @@ function answerChat(q){
   /* 3. Keyword + fuzzy matching */
   let best=null,bestScore=0;
   for(const qa of CHATBOT_QA){
-    let score=0;
+    let score=0,firme=false;   /* firme: la pregunta contiene la clave completa, o casi igual */
     for(const k of qa.keys){
       const kn=stripAccents(k.toLowerCase());
-      if(ql===kn) score+=kn.length*3;
-      else if(ql.includes(kn)) score+=kn.length;
+      if(ql===kn){ score+=kn.length*3; firme=true; }
+      else if((' '+ql.replace(/[^a-z0-9ñ]+/g,' ')+' ').includes(' '+kn+' ')){ score+=kn.length; firme=true; }
       else if(kn.length>=4&&ql.split(/\s+/).some(w=>w.length>=3&&kn.includes(w))) score+=Math.floor(kn.length*0.5);
       /* Fuzzy trigram matching for typos */
       else{
@@ -35827,13 +35648,16 @@ function answerChat(q){
           if(w.length>=4){
             const sim=trigramSim(w,kn);
             if(sim>0.35) score+=Math.floor(kn.length*sim);
+            if(sim>0.6) firme=true;
           }
         }
       }
     }
-    if(score>bestScore){bestScore=score;best=qa;}
+    if(firme&&score>bestScore){bestScore=score;best=qa;}
   }
 
+  /* v45.466 · la respuesta escrita debe tratar lo que se pregunta: sus claves cubren al menos la mitad de las palabras con contenido */
+  if(best&&window.Buscador){ const ct=Buscador.analiza(q).tok, bk=stripAccents((best.keys||[]).join(' ').toLowerCase()); if(ct.length&&ct.filter(w=>bk.indexOf(w)>=0).length*2<ct.length) best=null; }
   if(best&&bestScore>=3){
     /* Dynamic answer generators for entries with ans:null */
     let answer=best.ans;
@@ -35858,7 +35682,9 @@ function answerChat(q){
       showSuggestions();
     }
   }else{
-    addBotMsg('No encontré una respuesta exacta para "**'+q+'**"en mi base de datos verificada.\n\n**Esto puedo sugerirte:**\n• Prueba el **buscador del portal** (botón abajo) con palabras clave\n• Escribe el nombre de una **localidad** (ej: "Apalta", "Rosario")\n• Usa `!ayuda` para ver **comandos rápidos**\n\n**Contacto directo:**\n• SECPLAC: dcastillo@munirengo.cl\n• Encargado PLADECO: omanan@munirengo.cl\n\nRecuerda que puedo ayudarte con: población, localidades, ejes, metas, FODA, red de gobernanza, participación e indicadores.');
+    const B=window.Buscador?Buscador.buscar(q,{}):null, l=[];
+    if(B) B.grupos.forEach(function(g){ g.items.slice(0,2).forEach(function(x){ if(l.length<5&&typeof x.e.ir==='string') l.push([x.e.t,x.e.ir]); }); });
+    addRespuesta(l.length?{corto:'No tengo una respuesta directa, pero esto se relaciona con tu pregunta.',lista:l,busca:q}:{corto:'No encontré información sobre eso en el portal.',explica:'Prueba con otras palabras o con el nombre de tu localidad. Para trámites, escribe a la Municipalidad.',rel:null});
     logChatMetric(q,false,null);
     showSuggestions();
   }
@@ -48559,6 +48385,37 @@ html body #main-content #cifras-franja .cf-titulo{font-size:clamp(24px,2.6vw,34p
 .dsf-det>summary{max-width:1152px;margin:0 auto;padding:0 24px;min-height:64px;display:flex;align-items:center;cursor:pointer;font-size:18px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 html body #main-content .ejp-title,html body #main-content .dsf-title{font-size:clamp(24px,2.6vw,34px)!important;font-weight:700!important}html body #main-content :is(.ejp-kicker,.dsf-kicker,.rin-kicker){display:none!important}
 @media(max-width:760px){[data-estado-pladeco="corto"] .ep{grid-template-columns:1fr 1fr!important;gap:4px 16px!important}[data-estado-pladeco="corto"] .ep li{padding-bottom:12px!important}html body #main-content .cifras-franja .hero-stats{grid-template-columns:1fr 1fr!important}.ejp-desc,.ejp-ver{display:none!important}.ejp-card{padding:12px 16px!important}}
+/* ── asistente: columna a la derecha, no tapa el contenido ni la barra ── */
+@media(min-width:769px){html body .chatbot-panel{top:auto;left:auto;right:24px;bottom:24px;width:420px;height:min(720px,calc(100vh - 114px));max-height:none;transform:translateY(12px);border-radius:10px}html body .chatbot-panel.open{transform:none}html body .chatbot-overlay{display:none!important}}
+html body .chatbot-header{background:#102943}html body .chatbot-close{width:44px;height:44px;border:0;background:none;font-size:28px!important;border-radius:6px}html body .chatbot-close:hover{background:rgba(255,255,255,.15)}
+html body .chatbot-disclaimer{font-size:14px;background:#F5F7FA;color:#344054;border-bottom:1px solid #D5DBE4}html[data-theme="dark"] body .chatbot-disclaimer{background:#16283c;color:#d5deea}
+html body .chatbot-msg{font-size:16px;line-height:1.5}html body .chatbot-msg.bot{max-width:100%;border-radius:8px}html body .chatbot-input-row input{font-size:16px;min-height:44px}
+html body .chatbot-suggestions{max-height:148px;overflow-y:auto;flex:none;gap:0 16px;padding:8px 16px;border-top:1px solid var(--border)}
+html body .chatbot-suggestions button,html body .chatbot-suggestions.contextual button{min-height:40px;padding:4px 0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--text)!important;font-size:15px!important;font-weight:400;text-align:left;text-decoration:underline;text-underline-offset:3px;transform:none}html body .chatbot-suggestions button:hover{background:none!important;color:#147A45!important}
+#cmdPalette #cmdInput:focus,#cmdPalette #cmdInput:focus-visible{outline:0!important;box-shadow:none!important;border:0!important}
+/* ── respuestas del asistente ── */
+html body .chatbot-msg.cr{font-size:16px;line-height:1.5}.chatbot-msg.cr p{margin:6px 0 0}.chatbot-msg.cr .cr-c{font-weight:600;font-size:17px}.chatbot-msg.cr ul{margin:8px 0 0;padding-left:18px}.chatbot-msg.cr li{margin:4px 0}.chatbot-msg.cr a{color:inherit;text-underline-offset:3px}
+.cr-t{display:block;margin-top:4px;font-size:14px;color:var(--text2)}.cr-f,.cr-a{font-size:14px;color:var(--text2)}.cr-a{border-left:3px solid #F5B942;padding-left:10px}
+.chatbot-msg.cr .cr-b{display:inline-flex;align-items:center;min-height:44px;margin:4px 16px 0 0;padding:0;border:0;background:none;font-family:inherit;font-size:16px;font-weight:600;color:var(--text);text-decoration:underline;cursor:pointer}
+/* ── buscador ── */
+html body #cmdPalette{padding-top:min(8vh,72px)}html body #cmdPalette .cmd-box{width:760px;max-height:calc(100vh - min(16vh,120px));max-height:calc(100dvh - min(16vh,120px));display:flex;flex-direction:column;border-radius:10px}
+#cmdPalette .cmd-input-wrap{padding:8px 8px 8px 20px}#cmdPalette .cmd-input-wrap input{font-size:18px;min-height:48px;min-width:0}#cmdPalette .cmd-input-wrap:focus-within{box-shadow:inset 0 0 0 2px var(--pl-accion,#2563EB)}
+#cmdPalette .cmd-x{min-height:44px;padding:0 14px;border:0;background:none;color:var(--text);font-family:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bq-sug,.bq-fil{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:8px 20px 0;font-size:14px;color:var(--text2)}.bq-sug:empty,.bq-fil:empty{display:none}
+.bq-sug button,.bq-lk{border:0;background:none;padding:4px 0;min-height:32px;color:var(--text);font-family:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.bq-fil label{display:flex;align-items:center;gap:8px;min-width:0}.bq-fil select{min-height:40px;max-width:230px;padding:0 8px;border:1px solid #8793a5;border-radius:6px;background:var(--card);color:var(--text);font-family:inherit;font-size:15px}
+html body #cmdPalette .cmd-cats{display:flex;flex-wrap:nowrap;gap:0 20px;overflow-x:auto;padding:4px 20px 0;border-bottom:1px solid var(--border);flex:none}#cmdPalette .cmd-cats:empty{display:none}
+#cmdPalette .cmd-cats button{flex:none;min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:var(--text2);font-family:inherit;font-size:15px;cursor:pointer;white-space:nowrap}#cmdPalette .cmd-cats button b{font-weight:400}#cmdPalette .cmd-cats button[aria-pressed="true"]{color:var(--text);font-weight:600;border-bottom-color:#147A45}
+html body #cmdPalette .cmd-context{padding:12px 20px 0;font-size:15px;font-weight:400;line-height:1.45}html body #cmdPalette .cmd-results{max-height:none;flex:1 1 auto;min-height:120px;padding:8px 8px 16px}
+html body #cmdPalette .cmd-group{margin-top:12px}html body #cmdPalette .cmd-group-label{padding:0 12px 4px;font-size:16px;font-weight:600;color:var(--text);text-transform:none;letter-spacing:0;background:none}#cmdPalette .cmd-group-label span{font-weight:400;color:var(--text2)}
+html body #cmdPalette a.bq-i{display:block;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text)}html body #cmdPalette a.bq-i.active{background:#e9eefb;box-shadow:inset 3px 0 0 var(--pl-accion,#2563EB)}html[data-theme="dark"] body #cmdPalette a.bq-i.active{background:#1d3557}
+.bq-t{display:block;font-size:16px;line-height:1.4;font-weight:500}.bq-s{display:block;font-size:14px;line-height:1.45;color:var(--text2)}#cmdPalette mark{background:#fde9b8;color:#172B4D;padding:0 1px;border-radius:2px}
+.bq-n{margin:0;padding:0 12px 4px;font-size:14px;line-height:1.45;color:var(--text2)}#cmdPalette .cmd-group>.bq-lk{margin-left:12px;min-height:44px}
+.bq-ej{margin:4px 8px 4px 12px;min-height:44px;padding:0;border:0;background:none;color:var(--text);font-family:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.bq-r{margin:8px 12px 4px;padding:12px 0;border-top:3px solid #147A45;border-bottom:1px solid var(--border)}.bq-r .bq-n{padding:4px 0}.bq-rc{margin:0;font-size:19px;line-height:1.4;font-weight:600;color:var(--text)}.bq-0{padding:16px 12px 0;font-size:16px;line-height:1.5}
+html body #cmdPalette .cmd-foot{justify-content:space-between;font-size:14px;flex:none}.bq-rec{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}.bq-rec input{width:20px;height:20px}
+#cmdPalette :is(button,select,input[type="checkbox"]):focus-visible{outline:3px solid var(--pl-accion,#2563EB);outline-offset:2px}
+@media(max-width:700px){html body #cmdPalette{padding-top:0}html body #cmdPalette .cmd-box{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}.bq-tec{display:none}.bq-fil{flex-wrap:nowrap}.bq-fil label{flex:1 1 50%;flex-direction:column;align-items:stretch;gap:2px}.bq-fil select{max-width:none;width:100%}.bq-sug{padding-top:4px}#cmdPalette .cmd-input-wrap{padding-left:12px}.bq-sug,.bq-fil,html body #cmdPalette .cmd-cats,html body #cmdPalette .cmd-context{padding-left:12px;padding-right:12px}}
 /* ── módulos de la portada ── */
 .pm{padding:40px 0;border-bottom:1px solid var(--border)}.pm .cf-inner{max-width:1152px;margin:0 auto;padding:0 24px}
 html body #main-content .pm h2{margin:0 0 8px;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.2!important;font-weight:700!important;color:var(--text)!important;text-align:left!important}
@@ -48589,6 +48446,8 @@ a.mbn-btn{text-decoration:none}
 @media(prefers-reduced-motion:reduce){.hz *,.pm *{transition:none!important}}
 @media print{.miga,.hz-b,.mobile-bottom-nav{display:none!important}}
 </style>
+<script src="nucleo/buscador.js" defer></script>
+<script src="nucleo/respuestas.js" defer></script>
 <script src="nucleo/portada.js" defer></script>
 <style id="nucleo-avances">
 .av-filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px;margin:16px 0}
