@@ -14,13 +14,13 @@ window.MENU=[
     ['Conoce el plan',[['que-es-pladeco','Qué es el PLADECO'],['estado-plan','Estado del plan'],['resumen','El plan en una mirada'],['mvv','Misión, visión y principios'],['por-que-este-plan','Por qué este plan']]],
     ['Qué propone',[['matriz','Ejes y objetivos'],['decisiones','Decisiones del plan'],['accion','Las 225 acciones'],['foda-escenarios','FODA y escenarios'],['region-ods','Región y ODS'],['trazabilidad-coherencia','Trazabilidad y coherencia']]],
     ['Cómo se hizo y quién responde',[['cronograma-gantt','Calendario de elaboración'],['comisiones','Comisiones y equipo'],['gestion','Responsables y recursos'],['concejo','Concejo Municipal'],['metodologia','Metodología']]]]},
-  {n:'Avances',id:'avances-menu',d:'Qué se ha informado y con qué recursos.',g:[
-    ['Seguimiento',[['poa','Tablero de seguimiento'],['accion','Ficha de cada acción'],['semaforo','Semáforo de metas'],['metas-trayectoria','Metas año a año'],['compromisos','Compromisos y riesgos'],['visualizaciones-avanzadas','Horizontes del plan']]],
-    ['Recursos y obras',[['financiamiento','Financiamiento del plan'],['inversion-bip-sni','Proyectos de inversión (BIP)'],['inversion-subdere','Cartera SUBDERE'],['situacion-financiera','Finanzas del municipio'],['cuenta-publica','Cuenta pública'],['compras-publicas','Compras públicas']]]]},
   {n:'Participación',id:'participacion',d:'Qué dijo la comunidad y cómo participar.',g:[
     ['Lo que dijo la comunidad',[['voz','Vecinas y vecinos'],['nna','Niñas, niños y adolescentes'],['sociedad-civil','Organizaciones comunitarias'],['voz-institucional','Funcionarios municipales'],['suenos','Sueños 2035'],['etnografia','Trabajo de campo']]],
     ['Qué pasó después',[['propuestas','Qué pasó con las propuestas'],['tejer-comunes','Redes entre organizaciones'],['participacion-electoral','Participación electoral'],['galeria','Fotografías del proceso']]],
     ['Participa',[['participa','Cómo participar'],['encuesta','Encuesta'],['presupuesto-participativo','Presupuesto participativo']]]]},
+  {n:'Avances',id:'avances-menu',d:'Qué se ha informado y con qué recursos.',g:[
+    ['Seguimiento',[['poa','Tablero de seguimiento'],['accion','Ficha de cada acción'],['semaforo','Semáforo de metas'],['metas-trayectoria','Metas año a año'],['compromisos','Compromisos y riesgos'],['visualizaciones-avanzadas','Horizontes del plan']]],
+    ['Recursos y obras',[['financiamiento','Financiamiento del plan'],['inversion-bip-sni','Proyectos de inversión (BIP)'],['inversion-subdere','Cartera SUBDERE'],['situacion-financiera','Finanzas del municipio'],['cuenta-publica','Cuenta pública'],['compras-publicas','Compras públicas']]]]},
   {n:'Datos abiertos',id:'datos',d:'Documentos, bases de datos y ayuda.',g:[
     ['Documentos y datos',[['documentos','Documentos'],['datos-abiertos','Bases de datos y cartografía'],['bienestar-fuente','Cómo citar la matriz de bienestar']]],
     ['Ayuda y portal',[['faq','Preguntas frecuentes'],['glosario','Glosario'],['educacion','Aprende'],['bitacora','Historial de actualizaciones'],['institucional','Información del portal'],['visitas','Visitas al portal']]]]}
@@ -30,12 +30,13 @@ window.MENU=[
   function host(id){var e=document.getElementById(id);if(!e)return null;var h=e.closest('.fx-host');return h?h.id:id;}
   /* de una sección a su categoría y nombre; la primera aparición manda */
   window.MENU_DE=function(id){for(var i=0;i<MENU.length;i++)for(var j=0;j<MENU[i].g.length;j++)for(var k=0;k<MENU[i].g[j][1].length;k++)if(MENU[i].g[j][1][k][0]===id)return {i:i,cat:MENU[i],n:MENU[i].g[j][1][k][1]};return null;};
+  function num(i){return '<span class="tn-tab-num">'+(i+1)+'</span> ';}
   window.MENU_HTML=function(){
     var car='<svg class="tn-tab-car" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chev-d"></use></svg>',d='<a class="tn-tab-btn tn-inicio" href="#inicio">Inicio</a>',m='<a class="tn-minicio" href="#inicio">Inicio</a>';
     MENU.forEach(function(c,i){
       var g=c.g.map(function(x,k){return '<div class="tn-drop-group"><div class="tn-drop-group-head">'+esc(x[0])+'</div>'+x[1].map(function(e){return '<a href="#'+e[0]+'"><span>'+esc(e[1])+'</span></a>';}).join('')+'</div>';}).join('');
-      d+='<div class="tn-tab tn-macro" data-macro="'+i+'"><button class="tn-tab-btn" type="button" aria-expanded="false" aria-haspopup="true">'+esc(c.n)+car+'</button><div class="tn-drop tn-drop-macro">'+g+'</div></div>';
-      m+='<div class="tn-mgroup tn-mgroup-macro"><button class="tn-mgroup-btn" type="button" aria-expanded="false">'+esc(c.n)+'<span class="tn-mchev" aria-hidden="true">&#9662;</span></button><div class="tn-mlinks">'+g.replace(/tn-drop-group-head/g,'tn-m-sub-head').replace(/tn-drop-group/g,'tn-m-sub')+'</div></div>';
+      d+='<div class="tn-tab tn-macro" data-macro="'+i+'"><button class="tn-tab-btn" type="button" aria-expanded="false" aria-haspopup="true">'+num(i)+esc(c.n)+car+'</button><div class="tn-drop tn-drop-macro">'+g+'</div></div>';
+      m+='<div class="tn-mgroup tn-mgroup-macro"><button class="tn-mgroup-btn" type="button" aria-expanded="false"><span class="tn-mnom">'+num(i)+esc(c.n)+'</span><span class="tn-mchev" aria-hidden="true">&#9662;</span></button><div class="tn-mlinks">'+g.replace(/tn-drop-group-head/g,'tn-m-sub-head').replace(/tn-drop-group/g,'tn-m-sub')+'</div></div>';
     });
     return {d:d,m:m};
   };

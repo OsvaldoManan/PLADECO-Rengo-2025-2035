@@ -14,8 +14,8 @@ Portal PLADECO Rengo 2025-2035. Intervención v45.464 a v45.468, 27 de diciembre
 
 ## Portada, menú y rutas (v45.465)
 
-- Portada con buscador central y cuatro accesos. Las cifras se cuentan desde la matriz.
-- Menú de siete entradas, ruta de ubicación y botón Volver.
+- Portada: en la v45.469 se repuso la anterior por decisión del equipo, con la franja de la SUBDERE y las novedades primero, y después las visitas al portal.
+- Menú de siete entradas, con las seis categorías numeradas y Participación junto a El PLADECO, ruta de ubicación y botón Volver.
 - Barra inferior en el celular: Inicio, Mi territorio, Buscar, Avances y Menú.
 - Las rutas anteriores siguen funcionando.
 

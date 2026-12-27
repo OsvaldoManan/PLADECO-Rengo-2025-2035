@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.76
+// PLADECO Rengo 2025-2035 · Service Worker v70.77
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.77: v45.469 - Portada: vuelve la portada anterior por pedido del usuario (27-12-2026), con la franja de la SUBDERE y las novedades primero. Se retiran de la portada los bloques agregados en la v45.465; su contenido sigue en sus secciones. Visitas al portal: el bloque va después de las novedades, visible desde el inicio, con total, hoy, 7 y 30 días, origen y equipo. Menú: Participación queda junto a El PLADECO y las seis categorías llevan número. Carga: los estilos de la portada van en la cabecera y la página ya no se mueve al cargar (CLS de 1,81 a 0,002 en laboratorio). Novedades: mismo tamaño de letra en todas las tarjetas.
 // v70.76: v45.468 - Accesibilidad que sí cambia la página: el tamaño del texto agranda todo el contenido hasta 30 % y el alto contraste llega a 7:1 o más en las vistas medidas. La lectura fácil vuelve a funcionar en las secciones con pestañas y suma seis resúmenes en versión preliminar. Imprimir una sección saca solo esa sección, con encabezado y fecha: una ficha pasó de 33 a 3 páginas. Se quitaron afirmaciones de liderazgo sin respaldo publicado.
 // v70.75: v45.467 - Accesibilidad, celular y rendimiento. La portada se dibuja en 4,3 s en vez de 10,9 s con red móvil lenta simulada, y la página ya no se mueve al cargar. Letra mínima de 13 px en todo el portal. El reporte ciudadano prepara un correo real; antes decía «registrado» sin enviarlo. La suscripción al boletín declara que no está habilitada y se retiró un calendario con eventos sin respaldo. Nuevo: versión en texto de las 225 acciones y los 61 territorios, ahorro de datos, aviso sin conexión, compartir e informar un error en cada sección. Corregido: el buscador quedaba abierto al elegir un resultado.
 // v70.74: v45.466 - Buscador y asistente nuevos. El buscador usa un índice de territorios, acciones, obras, indicadores, secciones, documentos, espacios, preguntas y siglas: entiende tildes, plurales, errores de tipeo, sinónimos y números de acción; cruza tema y lugar («ciclovías en Rosario») y separa lo que nombra ese lugar de lo que no. Permite filtrar por territorio, tema y tipo, y recordar búsquedas solo si la persona lo activa. El asistente responde con fuente, fecha, enlace y advertencia, y deja de calcular un «avance» a partir de la línea base y la meta.
 // v70.73: v45.465 - Portada, menú y rutas: la portada parte con la pregunta «¿Qué quieres conocer de Rengo?» y ordena estado del plan, cifras, territorio, ejes, avance, participación, reconocimientos, novedades y datos abiertos. El menú queda en siete entradas, con ruta de navegación y botón Volver en cada sección; los enlaces anteriores siguen funcionando. En el celular, la barra inferior lleva a Inicio, Mi territorio, Buscar, Avances y Menú. Los objetivos de la portada se cuentan desde la matriz: son 27; los 32 son los objetivos institucionales.
-// v70.72: v45.464 - Datos y seguimiento: un solo catálogo de unidades vecinales y localidades para todos los mapas, tablas y calculadoras; «Tu barrio» estrena ficha territorial con enlace propio. Una acción sin reporte ya no figura con 0 %: queda «Sin reporte» en tablas, promedios, compromisos y descargas. Vista nueva «Avances del plan» con tablero filtrable y ficha de cada una de las 225 acciones (#accion/91); vistas nuevas «Estado del PLADECO» y «¿Qué pasó con las propuestas de la comunidad?». La planilla de seguimiento suma diez columnas opcionales, vacías. Se retira la proyección de la calculadora, que no tenía respaldo. Los enlaces anteriores siguen funcionando.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.76';
-const RELEASE='v45.468'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.77';
+const RELEASE='v45.469'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -65,7 +65,7 @@ const STATIC_ASSETS=[
   './lf-mode.css',
   './lf-mode.js',
   './institucional.css',
-  './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/portada.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./texto/index.html','./nucleo/estado-pladeco.json',
+  './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./texto/index.html','./nucleo/estado-pladeco.json',
   './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',
   './graficos/sg-graficos.js',

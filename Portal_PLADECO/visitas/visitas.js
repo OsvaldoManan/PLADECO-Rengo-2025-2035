@@ -49,7 +49,12 @@
     if(!s||s.v!==2)return;
     activo=true;
     var h=$('visitas-portada');
-    if(h){$('vpTotal').textContent=num(s.total);$('vpTxt').textContent='visitas desde el '+fecha(s.desde);$('vpMes').textContent=num(s.month)+' en los últimos 30 días';h.hidden=false;pregunta();}
+    if(h){
+      $('vpEst').textContent='';$('vpEst').hidden=true;
+      $('vpTxt').textContent='Total desde el '+fecha(s.desde);
+      $('vpTotal').textContent=num(s.total);$('vpHoy').textContent=num(s.today);$('vpSem').textContent=num(s.week);$('vpMes').textContent=num(s.month);
+      barras($('vpSitio'),pares(s.origenes));barras($('vpEquipo'),pares(s.dispositivos));pregunta();
+    }
     var o=$('visitOrigen');
     if(o){
       o.hidden=false;
@@ -81,6 +86,7 @@
   document.addEventListener('pv:vista',function(e){
     vista=e.detail.id;vistaEl=vista==='portada'?null:e.detail.els[e.detail.els.length-1];util();
   });
+  document.addEventListener('visitas:error',function(){var e=$('vpEst');if(e&&!activo)e.textContent='No pudimos cargar las visitas. Recarga la página para intentarlo de nuevo.';});
   document.addEventListener('visitas:datos',function(e){window.visitasPintar(e.detail);});
   if(window.__visitas)window.visitasPintar(window.__visitas);
 })();

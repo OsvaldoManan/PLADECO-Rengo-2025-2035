@@ -9,5 +9,6 @@ El historial completo del portal está en [`Portal_PLADECO/CHANGELOG.md`](../../
 | v45.466 | 27-12-2026 | Consulta | Buscador, asistente | Índice estructurado y respuestas con fuente |
 | v45.467 | 27-12-2026 | Calidad | Todo el portal | Letra mínima, rendimiento, formularios sin envíos simulados y versión en texto |
 | v45.468 | 27-12-2026 | Corrección | Accesibilidad, impresión, textos | Texto grande, alto contraste, lectura fácil e impresión que funcionan |
+| v45.469 | 27-12-2026 | Portada | Portada, menú, visitas | Vuelve la portada anterior, menú numerado y contador de visitas con todas sus cifras |
 
 Para volver al estado anterior, la etiqueta `respaldo-v45.463` conserva la línea base.

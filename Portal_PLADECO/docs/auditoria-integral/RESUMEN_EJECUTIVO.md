@@ -4,7 +4,7 @@ Para Alcaldía, Administración Municipal, SECPLAN, DIDECO y Concejo Municipal. 
 
 ## En breve
 
-Se revisó el Portal PLADECO completo y se corrigieron los problemas que podían llevar a una conclusión equivocada. También se rehicieron la portada, el menú y el buscador. **Los cambios están listos y probados, pero todavía no se publican.** La tabla completa está al final.
+Se revisó el Portal PLADECO completo y se corrigieron los problemas que podían llevar a una conclusión equivocada. También se rehicieron el menú y el buscador. **Las versiones v45.463 a v45.468 se publicaron el 27-12-2026.** La v45.469 repone la portada anterior por decisión del equipo. La tabla completa está al final.
 
 ## Lo más importante
 
@@ -12,7 +12,7 @@ Se revisó el Portal PLADECO completo y se corrigieron los problemas que podían
 2. **Sin reporte ya no aparece como 0 %.** Ninguna de las 225 acciones tiene un avance informado, y el portal ahora lo dice así.
 3. **Los formularios ya no simulan envíos.** El reporte vecinal decía «registrado» sin enviar nada. Ahora prepara un correo.
 4. **Cada acción y cada territorio tienen su ficha**, con enlace para compartir, fuente y descarga.
-5. **Funciona mejor en el celular.** En pruebas con red lenta, la portada aparece en 4,4 segundos en vez de 10,9.
+5. **Funciona mejor en el celular.** En pruebas con red lenta, la foto de la portada aparece en 5,5 segundos en vez de 10,9 (4,4 con la portada de la v45.465, que se retiró).
 6. **Las ayudas de accesibilidad cambian la página de verdad**: texto grande, alto contraste y lectura fácil.
 
 ## Preguntas que ya se pueden responder
@@ -47,7 +47,7 @@ La portada aún no llega a la meta de 2,5 segundos en el celular: requiere divid
 | Territorio | Cuatro registros contradictorios | Catálogo único de 61 territorios | `nucleo/territorios.*`, `nucleo/territorio.js`, `index.html` | Comparación de selectores | Coinciden | Implementado | Acto administrativo de las unidades vecinales |
 | Seguimiento | Sin reporte figuraba como 0 % | Estado «Sin reporte», tablero y fichas | `nucleo/avances.js`, `seguimiento/` | 225 acciones y valores nulos | Correcto | Implementado | Primer reporte municipal |
 | Estado del plan | Aprobación sin constancia | Vista de etapas con respaldo | `nucleo/estado-pladeco.json` | Revisión de la vista | Correcto | Implementado | Acuerdo o decreto |
-| Portada y menú | Entrada confusa | Buscador central y siete entradas | `nucleo/portada.js`, `nucleo/menu.js`, `index.html` | 204 rutas | Ninguna perdida | Implementado | Ninguno |
+| Portada y menú | Entrada confusa | Menú de siete entradas, seis de ellas numeradas; portada anterior repuesta en la v45.469 | `nucleo/menu.js`, `index.html` | 204 rutas | Ninguna perdida | Implementado | Ninguno |
 | Buscador | No cruzaba tema y lugar | Índice estructurado | `nucleo/buscador.js` | 13 búsquedas | Pertinentes | Implementado | Ninguno |
 | Asistente | Deducía avances | Respuestas con fuente | `nucleo/respuestas.js` | Consultas y teclado | Correcto | Implementado | Ninguno |
 | Participación | Envíos simulados | Correo real y aviso | `index.html` | Formulario en 390 y 1366 px | No guarda ni simula | Implementado | Confirmar la casilla |
