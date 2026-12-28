@@ -16,7 +16,7 @@ El sistema usa capas de CSS: `ds-modos` (alto contraste, texto grande y elemento
 | `fuente/1-base.css` | Encabezados, textos, pestañas, tarjetas, indicadores, notas, botones, tablas, mapas |
 | `fuente/2-portada.css` | Portada |
 | `fuente/3-marco.css` | Barra, menú, pie, buscador, asistente, celular, movimiento reducido |
-| `fuente/4-oscuro.css` | Ajustes del modo oscuro |
+| `fuente/4-oscuro.css` | Ajustes del modo oscuro (sin uso) |
 | `graficos.js` | Paleta, letra, ejes y leyendas de los gráficos. No toca los datos |
 | `interfaz.js` | Sugerencias de búsqueda y botones del pie |
 | `relieve-rengo.svg` | Curvas de nivel de la comuna cada 150 m, sacadas del modelo de elevación de la maqueta 3D |
@@ -88,7 +88,7 @@ Se hicieron en el computador del equipo, con Chrome.
 ## Pendiente
 
 - Probar en teléfonos físicos, Safari, Firefox y lectores de pantalla.
-- El modo oscuro tiene su paleta lista, pero sigue apagado por la decisión del 9 de diciembre de 2026 (v45.395).
+- El portal va siempre en modo claro (decisión del 9 de diciembre de 2026, confirmada el 27). La paleta oscura no se usa.
 - Bajar la carga en celular a 2,5 s exige separar el código de `index.html`.
 
 ## Archivos intervenidos
