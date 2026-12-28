@@ -179,7 +179,7 @@
   function favId(e){return e.c==='acc'?'accion/'+e.n:e.c==='sec'?e.ir.slice(1):'';}
   function esFav(e){if(e.c==='terr'&&window.Intel)return Intel.tiene('territorios',e.id);var i=favId(e);return !!i&&window.getFavs&&getFavs().some(function(f){return f.id===i;});}
   function botones(e){var b=[],h=typeof e.ir==='string'?e.ir:'';
-    if(e.c==='terr'){b.push(['#ficha-territorio/'+e.id,'Abrir ficha','doc',1],['#mapa/'+e.id,'Abrir mapa','map'],['#construye-informe/ciudadano/'+e.id,'Crear su informe','download']);}
+    if(e.c==='terr'){b.push(['#ficha-territorio/'+e.id,'Abrir ficha','doc',1],['#mapa/'+e.id,'Abrir mapa','map'],['#construye-informe/ficha/'+e.id,'Crear su informe','download']);}
     else if(e.c==='doc'&&h[0]!=='#'){b.push([h,'Abrir documento','doc',1,1],[h,'Descargar','download',0,2]);}
     else b.push(['',e.c==='acc'?'Abrir ficha':e.c==='esp'?'Ver el catastro':'Abrir',ICO[e.c],1]);
     if(e.c==='acc')b.push(['#trazabilidad','Consultar fuente','books']);
