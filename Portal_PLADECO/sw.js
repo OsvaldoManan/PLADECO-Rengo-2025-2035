@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.79
+// PLADECO Rengo 2025-2035 · Service Worker v70.80
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.80: v45.472 - El diagrama «Fuentes de Información del PLADECO» ahora es interactivo: al elegir cada uno de los cuatro insumos se ve qué contiene, qué aportó y dónde consultarlo. Las descripciones salen de los documentos del proceso. El diagrama original sigue disponible.
 // v70.79: v45.471 - El portal va siempre en modo claro. Se quitan las menciones al tema oscuro que quedaban en el pie, la ayuda de atajos, el buscador, el asistente y el recorrido guiado, y la tecla D, que ya no hacía nada.
 // v70.78: v45.470 - Rediseño visual de todo el portal, sin cambiar cifras, textos, mapas ni enlaces. La portada muestra el buscador, los tres accesos y las cifras del plan en una sola pantalla. Todas las secciones comparten el mismo encabezado, con el relieve real de Rengo. Gráficos, tablas, tarjetas, pestañas, menú, buscador, asistente y pie usan una sola paleta y un solo juego de íconos. En el celular, las tablas del plan pasan a fichas legibles. Se corrige un error: el bloque «Qué más puedes revisar» aparecía arriba de las secciones interiores. Detalle en diseno/SISTEMA.md.
 // v70.77: v45.469 - Portada: vuelve la portada anterior por pedido del usuario (27-12-2026), con la franja de la SUBDERE y las novedades primero. Se retiran de la portada los bloques agregados en la v45.465; su contenido sigue en sus secciones. Visitas al portal: el bloque va después de las novedades, visible desde el inicio, con total, hoy, 7 y 30 días, origen y equipo. Menú: Participación queda junto a El PLADECO y las seis categorías llevan número. Carga: los estilos de la portada van en la cabecera y la página ya no se mueve al cargar (CLS de 1,81 a 0,002 en laboratorio). Novedades: mismo tamaño de letra en todas las tarjetas.
 // v70.76: v45.468 - Accesibilidad que sí cambia la página: el tamaño del texto agranda todo el contenido hasta 30 % y el alto contraste llega a 7:1 o más en las vistas medidas. La lectura fácil vuelve a funcionar en las secciones con pestañas y suma seis resúmenes en versión preliminar. Imprimir una sección saca solo esa sección, con encabezado y fecha: una ficha pasó de 33 a 3 páginas. Se quitaron afirmaciones de liderazgo sin respaldo publicado.
-// v70.75: v45.467 - Accesibilidad, celular y rendimiento. La portada se dibuja en 4,3 s en vez de 10,9 s con red móvil lenta simulada, y la página ya no se mueve al cargar. Letra mínima de 13 px en todo el portal. El reporte ciudadano prepara un correo real; antes decía «registrado» sin enviarlo. La suscripción al boletín declara que no está habilitada y se retiró un calendario con eventos sin respaldo. Nuevo: versión en texto de las 225 acciones y los 61 territorios, ahorro de datos, aviso sin conexión, compartir e informar un error en cada sección. Corregido: el buscador quedaba abierto al elegir un resultado.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.79';
-const RELEASE='v45.471'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.80';
+const RELEASE='v45.472'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-v52';
@@ -65,7 +65,7 @@ const STATIC_ASSETS=[
   './lf-mode.css',
   './lf-mode.js',
   './institucional.css',
-  './diseno/sistema.css','./diseno/interfaz.js','./diseno/graficos.js','./diseno/relieve-rengo.svg',
+  './diseno/sistema.css','./diseno/interfaz.js','./diseno/graficos.js','./diseno/relieve-rengo.svg','./Logo-Pladeco-Color-420.webp',
   './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./texto/index.html','./nucleo/estado-pladeco.json',
   './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',

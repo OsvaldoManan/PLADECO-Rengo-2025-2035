@@ -17,6 +17,7 @@ El sistema usa capas de CSS: `ds-modos` (alto contraste, texto grande y elemento
 | `fuente/2-portada.css` | Portada |
 | `fuente/3-marco.css` | Barra, menú, pie, buscador, asistente, celular, movimiento reducido |
 | `fuente/4-oscuro.css` | Ajustes del modo oscuro (sin uso) |
+| `fuente/5-fuentes.css` | Diagrama de fuentes del PLADECO (`#fuentesPladeco`) |
 | `graficos.js` | Paleta, letra, ejes y leyendas de los gráficos. No toca los datos |
 | `interfaz.js` | Sugerencias de búsqueda y botones del pie |
 | `relieve-rengo.svg` | Curvas de nivel de la comuna cada 150 m, sacadas del modelo de elevación de la maqueta 3D |
@@ -53,6 +54,7 @@ Radios de 8, 12 y 16 px. Movimientos de 150, 200 y 250 ms, que se anulan si la p
 - **Indicador:** número, nombre, unidad y fuente, sin adornos.
 - **Nota:** borde lateral de 3 px y fondo suave.
 - **Tabla:** encabezado fijo, filas alternadas. En celular, cada fila pasa a ficha.
+- **Diagrama de fuentes:** pestañas alrededor del logo. Se maneja con clic, toque o flechas del teclado. Al imprimir salen los cuatro textos.
 - **Íconos:** de línea, `.ico` con los símbolos `#ico-…` del portal.
 
 ## Qué dejó de mostrarse
