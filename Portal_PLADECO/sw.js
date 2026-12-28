@@ -68,7 +68,7 @@ const STATIC_ASSETS=[
   './diseno/sistema.css','./diseno/interfaz.js','./diseno/graficos.js','./diseno/relieve-rengo.svg','./Logo-Pladeco-Color-420.webp',
   './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./nucleo/portada.js','./nucleo/unidades-vecinales.geojson','./texto/index.html','./nucleo/estado-pladeco.json',
   /* v45.475 · consulta sin conexión: fichas, comparación, Mi Rengo y presentaciones (sin cartografía de terceros) */
-  './inteligencia/base.js','./inteligencia/ficha.js','./inteligencia/porque.js','./inteligencia/comparar.js','./inteligencia/modos.js','./inteligencia/archivos.js',
+  './inteligencia/base.js','./inteligencia/ficha.js','./inteligencia/porque.js','./inteligencia/comparar.js','./inteligencia/modos.js','./inteligencia/archivos.js','./inteligencia/informes.js','./inteligencia/mapas.js','./inteligencia/atlas.json',
   './inteligencia/perfiles.json','./inteligencia/censos.json','./inteligencia/unidades.json','./vecinos/obras.json','./diseno/impresion-inteligencia.css',
   './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',
@@ -111,7 +111,7 @@ const STATIC_ASSETS=[
 self.addEventListener('install',function(e){
   e.waitUntil(
     caches.open(CACHE_STATIC).then(function(c){
-      return c.addAll(STATIC_ASSETS).catch(function(err){
+      return c.addAll(STATIC_ASSETS.map(function(u){return new Request(u,{cache:'reload'});})).catch(function(err){
         console.warn('[SW] Install: algunos assets fallaron pero continuamos:', err);
       });
     }).then(function(){return self.skipWaiting();})

@@ -37,7 +37,7 @@ function pide(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return
 /* ══ Descubre tu territorio ══ */
 (function(){
   var s=$('descubre-territorio'),T=window.TERRITORIOS;if(!s||!T)return;
-  var TE=['per','p60','icp','p60lejos','ppar','pver'],RA=['#E3EDF7','#B9D0E6','#86AFD3','#4E86B8','#1E4976'],P,U,LI,k='per',sel='',z='c',W=1000,H=806;
+  var TE=['per','p60','icp','p60lejos','ppar','pint'],RA=['#E3EDF7','#B9D0E6','#86AFD3','#4E86B8','#1E4976'],P,U,LI,k='per',sel='',z='c',W=1000,H=806;
   function corto(t){return t.n.split(' (')[0];}
   var todos=T.loc.concat(T.uv);$('dtL').innerHTML=todos.map(function(t){return '<option value="'+esc(t.n+(t.c?', '+t.c:''))+'">';}).join('');
   $('dtF').addEventListener('submit',function(e){e.preventDefault();var q=norm($('dtQ').value),t=q&&(todos.find(function(x){return norm(x.n+' '+(x.c||''))===q||norm(x.n)===q||(x.alt||[]).some(function(a){return norm(a)===q;});})||todos.find(function(x){return norm(x.n).indexOf(q)===0;}));

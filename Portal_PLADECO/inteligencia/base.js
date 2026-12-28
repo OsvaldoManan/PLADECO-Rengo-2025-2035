@@ -39,14 +39,15 @@
   function poner(id,o){
     o=o||{};if(id&&!porId(id))return false;if(id===act&&!o.fuerza){if(o.rec!=null)escribe(id,o.rec);return true;}
     act=id;escribe(id,o.rec);
-    if(o.url!==false)try{history[o.apila?'pushState':'replaceState'](history.state,'',dir(id));}catch(e){}
+    if(o.url!==false)try{history[o.apila?'pushState':'replaceState'](history.state,'',dir(id));enURL=id;}catch(e){}
     pintaBarra();D.dispatchEvent(new CustomEvent('miterritorio',{detail:{id:id,territorio:porId(id)}}));
     [].forEach.call(D.querySelectorAll('select[data-territorio]'),function(x){if([].some.call(x.options,function(y){return y.value===id;}))x.value=id;});
     if(!o.eco&&window.Territorio){if(panel()==='mapa')id?Territorio.elegir(id,{}):Territorio.quitar();else if(id)D.dispatchEvent(new CustomEvent('territorio',{detail:{id:id,territorio:porId(id),eco:true}}));}
     return true;
   }
   act=deURL()||(lee(sessionStorage,SK)==='-'?'':lee(sessionStorage,SK)||lee(localStorage,LK));if(!porId(act))act='';if(act)escribe(act);
-  window.addEventListener('popstate',function(){var u=deURL();if(u&&u!==act)poner(u,{url:false});});
+  var enURL=deURL();   /* «Atrás» también vuelve a «sin territorio», pero solo si la dirección cambió */
+  window.addEventListener('popstate',function(){var u=deURL();if(u===enURL)return;enURL=u;if(u!==act)poner(u,{url:false});});
 
   D.addEventListener('territorio',function(e){var d=e.detail||{};if(!d.eco&&d.id)poner(d.id,{eco:true});});
 
@@ -114,7 +115,7 @@
     if(!k.length){vacio();return;}
     json('inteligencia/perfiles.json').then(function(P){
       var q=P.t[t.id],h=k.filter(function(x){return P.ind[x];});if(!q){vacio();return;}
-      c.innerHTML='<p class="it-dato-t">'+esc(corto(t))+' en este tema</p><dl>'+h.map(function(x){var i=P.ind[x];return '<div><dt>'+esc(i[0])+'</dt><dd>'+valor(P.ind,q,x)+'</dd><p>'+(i[9]==='p'||i[9]==='i'||i[9]==='r'?'Comuna: '+valor(P.ind,P.t.comuna,x)+'. ':'')+esc(fte(i))+'.</p></div>';}).join('')+'</dl><p class="it-n">'+esc(esUV(t)?P.nota_uv:P.nota_loc)+' <a href="#ficha-territorio/'+t.id+'">Ver todos sus datos</a></p>';
+      c.innerHTML='<p class="it-dato-t">'+esc(corto(t))+' en este tema</p><dl>'+h.map(function(x){var i=P.ind[x];return '<div><dt>'+esc(i[0])+'</dt><dd>'+valor(P.ind,q,x)+'</dd><p>'+(i[9]==='p'||i[9]==='i'||i[9]==='r'?'Comuna: '+valor(P.ind,P.t.comuna,x)+'. ':'')+esc(fte(i))+'.</p></div>';}).join('')+'</dl><p class="it-n">'+(pocos(q)?'<strong>'+esc(pocos(q))+'</strong> ':'')+esc(esUV(t)?P.nota_uv:P.nota_loc)+' <a href="#ficha-territorio/'+t.id+'">Ver todos sus datos</a></p>';
     }).catch(vacio);
   }
 
@@ -178,9 +179,12 @@
   function ruta(id){window.__pvSub[id]={aplicar:function(s){SUB[id]=s;if(APL[id])setTimeout(function(){APL[id](s);},0);},estado:function(){return '';}};}
   [].forEach.call(D.querySelectorAll('section[data-mod]'),function(s){ruta(s.id);});
   (function(){var m=/^#([a-z0-9-]+)\/(.+)$/.exec(window.__hashInicial||location.hash);if(m&&window.__pvSub[m[1]]&&D.getElementById(m[1])&&D.getElementById(m[1]).hasAttribute('data-mod'))SUB[m[1]]=m[2];})();
-  function url(id,sub){SUB[id]=sub;try{history.replaceState(history.state,'',dir(act,'#'+id+(sub?'/'+sub:'')));}catch(e){}}
+  function url(id,sub){SUB[id]=sub;var v=D.getElementById(id);if(v&&!v.getClientRects().length)return;   /* una vista oculta no toca la dirección */
+    try{history.replaceState(history.state,'',dir(act,'#'+id+(sub?'/'+sub:'')));}catch(e){}}
 
-  window.Intel={esc:esc,norm:norm,ico:ico,el:el,num:num,json:json,script:script,modulo:modulo,registra:function(n,o){MOD[n]=o;},alCambiar:function(id,f){APL[id]=f;},url:url,porId:porId,esUV:esUV,tipo:tipo,corto:corto,aviso:aviso,copiar:copiar,compartir:compartir,enlace:enlace,dir:dir,
+  /* aviso único para lugares con poca población */
+  function pocos(q){return q&&q.per!=null&&q.per<200?'Aquí viven '+num(q.per)+(q.per===1?' persona':' personas')+': un porcentaje cambia mucho con muy poca gente.':'';}
+  window.Intel={pocos:pocos,esc:esc,norm:norm,ico:ico,el:el,num:num,json:json,script:script,modulo:modulo,registra:function(n,o){MOD[n]=o;},alCambiar:function(id,f){APL[id]=f;},url:url,porId:porId,esUV:esUV,tipo:tipo,corto:corto,aviso:aviso,copiar:copiar,compartir:compartir,enlace:enlace,dir:dir,
     lista:lista,tiene:tiene,alternar:alternar,guardados:guardados,guardaTodo:guardaTodo,panel:panel,valor:valor,fte:fte,refrescar:pintaHer,perfiles:function(){return json('inteligencia/perfiles.json');}};
   window.MiTerritorio={actual:function(){return act;},objeto:function(){return porId(act);},poner:poner,elegir:elegir,recuerda:recuerda,recordar:function(on){escribe(act,!!on);}};
   ['pv:vista','fx:panel'].forEach(function(v){D.addEventListener(v,function(){setTimeout(montar,20);});});

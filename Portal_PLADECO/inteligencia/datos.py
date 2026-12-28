@@ -114,21 +114,31 @@ def media(l, k, w):
     v = [(u[k], u[w]) for u in l if u[k] is not None and u[w]]; s = sum(x[1] for x in v); return round(sum(a*b for a, b in v)/s, 1) if s else None
 def parte(l, cond, w='per'):
     s = sum(u[w] or 0 for u in l); return round(100*sum(u[w] or 0 for u in l if cond(u))/s, 1) if s else None
+ZO = j('censo2024-manzanas.json')['zonas']
+def migra(l, zona=None):
+    '''El INE reserva los conteos bajos: si solo se suman las manzanas con dato, el porcentaje sale inflado. Se usa el total oficial donde
+    existe (comuna y tres zonas urbanas); en el resto se exige que el dato cubra al menos 90 % de la población.'''
+    if zona: v = ZO[zona]['v']; return round(100*v[3]/v[0], 1)
+    s = sum(u['per'] for u in l); return razon(l, 'mig', 'per') if s and sum(u['per'] for u in l if u['mig'] is not None)/s >= .9 else None
+def urbanas(l):
+    '''El catastro de áreas verdes solo cubre zonas urbanas: devuelve las manzanas urbanas, o nada si son menos de la mitad de la población.'''
+    m = [u for u in l if u['t'] == 'm']; s = sum(u['per'] for u in l); return m if s and sum(u['per'] for u in m)/s >= .5 else []
 def perfil(e, l, dentro, g=None):
-    per = suma(l, 'per') or 0; q = {}
+    per = suma(l, 'per') or 0; q = {}; um = urbanas(l) if e else [u for u in l if u['t'] == 'm']; pu = sum(u['per'] for u in um)
     q['per'] = per; q['hog'] = suma(l, 'hog'); q['viv'] = suma(l, 'viv')
-    for k, a, b in (('p013', 'n013', 'per'), ('p60', 'n60', 'per'), ('pmig', 'mig', 'per'), ('pocu', 'ocu', 'pet'), ('phac', 'hac', 'vpmp'), ('pint', 'int', 'vpmp'), ('pagua', 'agua', 'vpmp')): q[k] = razon(l, a, b)
+    for k, a, b in (('p013', 'n013', 'per'), ('p60', 'n60', 'per'), ('pocu', 'ocu', 'pet'), ('phac', 'hac', 'vpmp'), ('pint', 'int', 'vpmp'), ('pagua', 'agua', 'vpmp')): q[k] = razon(l, a, b)
+    q['pmig'] = migra(l, None if e and e['nombre'] not in ZO or e and e['tipo'] == 'unidad vecinal' else e['nombre'] if e else 'comuna')
     q['n013'] = suma(l, 'n013'); q['n60'] = suma(l, 'n60'); q['esc'] = media(l, 'esc', 'p18'); q['def'] = suma(l, 'def')
     q['cob'] = round(100*sum(u['per'] for u in l if u['n60'] is not None)/per, 1) if per else None
     if g: q['km2'] = round(area(g), 2); q['dens'] = round(per/q['km2'], 1)
     q['dsal'] = round(media(l, 'dsal', 'per')) if per else None; q['p60lejos'] = parte(l, lambda u: u['dsal'] > 1500, 'n60')
-    q['ppar'] = parte(l, lambda u: u['dpar'] <= 800); q['pver'] = parte(l, lambda u: u['dver'] <= 500)
+    q['ppar'] = parte(l, lambda u: u['dpar'] <= 800); q['pver'] = parte(um, lambda u: u['dver'] <= 500) if um else None
     q['pries'] = parte(l, lambda u: u['ries']); q['pinu'] = parte(l, lambda u: u['inu'])
     q['temp'] = media(l, 'temp', 'per'); q['veg'] = veg(cob.bajo(g)) if g else None
     if g:
         v = edi.bajo(g); q['edn'] = round(100*float((v > 1).sum())/float((v > 0).sum()), 1) if (v > 0).sum() else None
-        av = sum(x[1].get('m2') or 0 for x in AV if en(x[0], g)); q['m2ver'] = round(av/per, 1) if per else None
-        q['nver'] = sum(1 for x in AV if en(x[0], g))
+        av = sum(x[1].get('m2') or 0 for x in AV if en(x[0], g)); q['m2ver'] = round(av/pu, 1) if pu else None
+        q['nver'] = sum(1 for x in AV if en(x[0], g)) if um else None
     q['nesp'] = sum(1 for x in ESP if dentro(x[0])); q['espm'] = sum(1 for x in ESP if dentro(x[0]) and re.match('Defic|Cr', x[1]))
     for k, L in (('nsal', SAL), ('neme', EMER), ('npar', PAR), ('nfar', FAR), ('njar', JAR), ('nrec', RECI), ('npc', PC), ('nedu', EDU), ('nsin', SIN)): q[k] = sum(1 for x in L if dentro(x[0]))
     q['nsinh'] = sum(1 for x in SIN if dentro(x[0]) and x[1]['s'] > 0); q['mat'] = sum((x[1]['m'][-1] or 0) for x in EDU if dentro(x[0]))
@@ -174,7 +184,7 @@ IND = {
  'n60': ['Personas de 60 años o más', 'personas', 'Población', 0, C24, '2024', 'Suma de manzanas y entidades sin reserva estadística.', 'oficial', 0, 'n'],
  'p013': ['Niñas y niños de 0 a 13 años', '% de la población', 'Población', 0, C24, '2024', 'Porcentaje sobre la población con dato.'+CP, 'propia', 1, 'p'],
  'p60': ['Personas de 60 años o más', '% de la población', 'Población', 0, C24, '2024', 'Porcentaje sobre la población con dato.'+CP, 'propia', 1, 'p'],
- 'pmig': ['Personas nacidas en otro país', '% de la población', 'Población', 0, C24, '2024', 'Porcentaje sobre la población con dato.'+CP, 'propia', 1, 'p'],
+ 'pmig': ['Personas nacidas en otro país', '% de la población', 'Población', 0, C24, '2024', 'En la comuna y en las zonas urbanas de Rengo, Rosario y Esmeralda es el total del INE. En los demás lugares se muestra solo si el dato cubre al 90 % de la población, porque el INE reserva los conteos bajos.'+CP, 'propia', 1, 'p'],
  'icp': ['Índice compuesto de vulnerabilidad', 'de 0 a 1, más alto es más vulnerable', 'Vulnerabilidad', 1, 'PLADECO, estudio de vulnerabilidad con datos del Censo 2024', '2024', 'En las localidades es el valor del estudio. En las unidades vecinales es el promedio de sus manzanas y entidades, ponderado por población, calculado por el portal.', 'propia', 3, 'i'],
  'bht': ['Bienestar humano territorial', 'de 0 a 1, más alto es mejor', 'Vulnerabilidad', -1, 'Centro de Inteligencia Territorial, Universidad Adolfo Ibáñez', 'planillas sin fecha registrada', 'Promedio ponderado por población de las manzanas y entidades evaluadas.'+CP, 'propia', 3, 'i'],
  'phac': ['Viviendas hacinadas', '% de las viviendas ocupadas', 'Vivienda', 1, C24, '2024', 'Porcentaje sobre viviendas ocupadas con moradores presentes.'+CP, 'propia', 1, 'p'],
@@ -202,14 +212,16 @@ IND = {
  'nrec': ['Puntos de reciclaje', 'puntos', 'Medio ambiente', 0, 'Ministerio del Medio Ambiente', 'diciembre de 2026', 'Conteo de puntos.', 'propia', 0, 'n'],
  'nesp': ['Espacios públicos catastrados', 'espacios', 'Espacios públicos', 0, 'SECPLAC, catastro de espacios públicos', 'abril de 2026', 'Conteo de puntos.', 'municipal', 0, 'n'],
  'espm': ['Espacios públicos en estado deficiente o crítico', 'espacios', 'Espacios públicos', 1, 'SECPLAC, catastro de espacios públicos', 'abril de 2026', 'Conteo de puntos.', 'municipal', 0, 'n'],
- 'nver': ['Plazas y áreas verdes', 'áreas', 'Espacios públicos', 0, 'Ministerio de Vivienda y Urbanismo', 'cargado en 2020', 'Conteo de áreas.', 'propia', 0, 'n'],
- 'm2ver': ['Áreas verdes por habitante', 'm² por habitante', 'Espacios públicos', -1, 'Ministerio de Vivienda y Urbanismo, y '+C24, '2020 y 2024', 'Superficie de áreas verdes dividida por la población.'+CP, 'propia', 1, 'r'],
- 'pver': ['Personas a 500 m o menos de un área verde', '% de la población', 'Espacios públicos', -1, 'Ministerio de Vivienda y Urbanismo, y '+C24, '2020 y 2024', 'Distancia en línea recta al borde del área.'+CP, 'propia', 1, 'p'],
+ 'nver': ['Plazas y áreas verdes', 'áreas', 'Espacios públicos', 0, 'Ministerio de Vivienda y Urbanismo', 'cargado en 2020', 'Conteo de áreas. El catastro cubre solo zonas urbanas: en los lugares con mayoría de población rural no hay dato.', 'propia', 0, 'n'],
+ 'm2ver': ['Áreas verdes por habitante', 'm² por habitante de zona urbana', 'Espacios públicos', -1, 'Ministerio de Vivienda y Urbanismo, y '+C24, '2020 y 2024', 'Superficie de áreas verdes dividida por la población de las manzanas urbanas. El catastro cubre solo zonas urbanas.'+CP, 'propia', 1, 'r'],
+ 'pver': ['Personas a 500 m o menos de un área verde', '% de la población urbana', 'Espacios públicos', -1, 'Ministerio de Vivienda y Urbanismo, y '+C24, '2020 y 2024', 'Distancia en línea recta al borde del área. Considera solo manzanas urbanas, porque el catastro no cubre el campo.'+CP, 'propia', 1, 'p'],
  'ninv': ['Proyectos históricos asociados', 'proyectos', 'Inversión', 0, 'Banco Integrado de Proyectos', '1997 a 2026', 'Proyectos cuyo nombre identifica la localidad.'+CP, 'propia', 0, 'n'],
  'inv': ['Costo registrado de esos proyectos', 'miles de pesos de cada año', 'Inversión', 0, 'Banco Integrado de Proyectos', '1997 a 2026', 'Suma de costos registrados, sin ajustar por inflación. No es dinero gastado.'+CP, 'propia', 0, 'n'],
  'edn': ['Superficie edificada que apareció entre 2016 y 2023', '% de lo edificado en 2023', 'Crecimiento', 0, 'Google Research, Open Buildings', '2016 a 2023', 'Detección automática en imágenes de satélite.'+CP, 'estimacion', 1, 'p']}
 json.dump({'actualizado': HOY, 'ind': IND, 't': T, 'nota_uv': 'Se cuenta lo que cae dentro del límite que publica el Ministerio de Desarrollo Social.', 'nota_loc': 'La población suma las manzanas y entidades de la localidad. Los puntos, como colegios o paraderos, se cuentan a 2 km o menos del centro de su población, en línea recta. Dos localidades vecinas pueden contar el mismo punto.'}, open(os.path.join(A, 'perfiles.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 K = ['id', 'uv', 'loc', 'ent', 'per', 'n013', 'n60', 'dsal', 'dpar', 'dver', 'dedu', 'temp', 'veg', 'ries', 'inu', 'def', 'phac', 'vpmp']
+for u in U:
+    if u['t'] != 'm': u['dver'] = None
 for u in U: u['phac'] = round(100*u['hac']/u['vpmp'], 1) if u['vpmp'] and u['hac'] is not None else None
 json.dump({'campos': K, 'u': [[u[k] for k in K] for u in U]}, open(os.path.join(A, 'unidades.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 for i in ('uv-u09', 'loc-rosario', 'loc-apalta', 'comuna'): print(i, T[i])
