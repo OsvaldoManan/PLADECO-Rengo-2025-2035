@@ -3840,7 +3840,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* ── Mejora visual: tablas sueltas en mobile reciben scroll horizontal ── */
 @media(max-width:768px){
   section table:not([class*="anest-table"]):not([class*="ict-pmatrix"]){display:block;overflow-x:auto;max-width:100%;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  section table thead,section table tbody{display:table;width:max-content;min-width:100%}
+  /* v45.473 · antes cada grupo era una tabla aparte y los encabezados no coincidían con sus columnas */
+  section table thead{display:table-header-group}section table tbody{display:table-row-group}section table tfoot{display:table-footer-group}
   /* Visual scrollbar más visible */
   section table::-webkit-scrollbar{height:6px}
   section table::-webkit-scrollbar-track{background:rgba(0,0,0,.04);border-radius:3px}
@@ -12366,7 +12367,9 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
     <div class="badge" style="background:rgba(245,146,29,.15);color:var(--warning-txt,#92400e)">PLADECO &middot; Secci&oacute;n 11.3</div>
     <h2>&Iacute;ndice de Calidad Territorial &middot; Espacios p&uacute;blicos</h2>
     <p>Levantamiento territorial actualizado en <strong>Abril 2026</strong> con catastro georreferenciado de <strong>65 puntos de observaci&oacute;n</strong> distribuidos en <strong>5 agrupaciones territoriales</strong>: Zona Urbana Central de Rengo (n=15), Localidades y Periferias Rurales (n=15), Conjuntos Habitacionales y Plazas Vecinales (n=15), Expansi&oacute;n Urbana y Equipamiento Mayor (n=12) y Equipamiento Institucional y Bordes Cr&iacute;ticos (n=8).</p>
-    <p>Los 65 puntos corresponden a <strong>64 espacios distintos</strong>: la Medialuna de Rengo tiene dos registros, &laquo;Medialuna de Rengo&raquo; y &laquo;Medialuna y Galp&oacute;n Asociado&raquo;. Los conteos y el ICT de esta secci&oacute;n se mantienen por registro, como en el informe de abril de 2026.</p>
+  </div>
+  <div class="ds-metodo">
+<p>Los 65 puntos corresponden a <strong>64 espacios distintos</strong>: la Medialuna de Rengo tiene dos registros, &laquo;Medialuna de Rengo&raquo; y &laquo;Medialuna y Galp&oacute;n Asociado&raquo;. Los conteos y el ICT de esta secci&oacute;n se mantienen por registro, como en el informe de abril de 2026.</p>
 <p>Cada punto fue evaluado mediante un protocolo estandarizado de <strong>5 variables</strong> (estado de infraestructura, &aacute;reas verdes, iluminaci&oacute;n/seguridad, accesibilidad universal, limpieza/mantenci&oacute;n) y clasificado en escala ordinal de <strong>5 categor&iacute;as</strong> (Excelente=5 / Bueno=4 / Regular=3 / Deficiente=2 / Cr&iacute;tico=1).</p>
 <p>El &Iacute;ndice de Calidad Territorial (ICT) normaliza estos puntajes en escala 0-100. Cada espacio incluye coordenadas GPS, tipolog&iacute;a, problem&aacute;ticas identificadas y propuestas de intervenci&oacute;n con instrumentos identificables (FRIL, PMU, FNDR, Consejo de Monumentos Nacionales, Patrimonio Cultural).</p>
   </div>
@@ -14196,7 +14199,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
   </div>
 
   <!-- Progress Rings · KPIs visuales de las 4 dimensiones MBHT -->
-  <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center;padding:24px 16px;margin:0 0 22px;background:rgba(45,154,77,.04);border:1px solid var(--border);border-radius:var(--rad-md)">
+  <div class="ds-repetido" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:center;padding:24px 16px;margin:0 0 22px;background:rgba(45,154,77,.04);border:1px solid var(--border);border-radius:var(--rad-md)">
     <div class="progress-ring" data-value="0.528" data-max="1" style="--ring-color:#0369a1">
       <svg class="progress-ring-svg" viewBox="0 0 90 90" aria-hidden="true">
         <circle class="progress-ring-track" cx="45" cy="45" r="35"/>
@@ -26486,85 +26489,6 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
        atribuye la verificación a SECPLAC. -->
   <!-- ───── /Certificación de Auditoría ───── -->
 
-  <!-- ═══ BITÁCORA PÚBLICA DE VERSIONES · v45.122 (Propuesta 10) ═══ -->
-  <div id="bitacora" style="margin:24px 0;padding:22px;background:rgba(71,85,105,.05);border:1px solid var(--border);border-left:4px solid #475569;border-radius:14px">
-    <div style="margin-bottom:16px">
-      <div style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#475569;background:rgba(71,85,105,.1);padding:5px 11px;border-radius:99px;margin-bottom:8px">Bit&aacute;cora P&uacute;blica</div>
-      <h3 style="font-size:19px;font-weight:700;color:var(--text);margin:0 0 6px;line-height:1.3">Registro P&uacute;blico de Versiones del Portal</h3>
-      <p style="font-size:14px;color:var(--text2);margin:0;line-height:1.6">Trazabilidad institucional auditable de TODOS los cambios al portal. Cumple Ley 20.285 de Transparencia Activa (Art. 7 letra f) y mantiene la trazabilidad antes y despu&eacute;s de la aprobaci&oacute;n del plan por el Concejo Municipal (estado formal: <span data-estado-instrumento="minuscula">sin constancia de aprobaci&oacute;n registrada</span>).<!-- v45.356 · decía «post-aprobación del Concejo», como si la aprobación ya hubiera ocurrido --></p>
-    </div>
-
-    <!-- v45.408 · [registro-versiones] · Registro completo: lee CHANGELOG.md (todas las versiones desde v45.1, con la
-         fecha del primer commit que registró cada una) y lo muestra por mes, con buscador. No reescribe ningún texto del
-         CHANGELOG: solo quita la etiqueta técnica entre corchetes del inicio (sigue sirviendo para buscar). La tabla
-         anotada de mayo de 2026 (sección, tipo, responsable) se conserva completa, plegada debajo. -->
-    <div id="rpv" class="rpv" aria-live="polite">
-      <p class="rpv-resumen" id="rpvResumen">Cargando el registro completo de versiones&hellip;</p>
-      <div class="rpv-controles">
-        <label class="rpv-buscar"><span>Buscar en el registro</span>
-          <input type="search" id="rpvBuscar" placeholder="Ej.: equipo, mapa, v45.300, Censo" autocomplete="off" disabled></label>
-        <span class="rpv-cuenta" id="rpvCuenta"></span>
-      </div>
-      <div id="rpvLista" class="rpv-lista"></div>
-      <p class="rpv-nota">Fuente: <a href="CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md del portal</a>. La fecha de cada versi&oacute;n es la del primer registro de esa versi&oacute;n en el repositorio p&uacute;blico de GitHub.</p>
-    </div>
-
-    <details class="rpv-anotada">
-      <summary>Selecci&oacute;n anotada de mayo de 2026, con secci&oacute;n, tipo y responsable</summary>
-    <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin-bottom:14px">
-      <table style="width:100%;border-collapse:collapse;font-size:13px;background:var(--card)">
-        <thead>
-          <tr style="background:rgba(71,85,105,.08);text-align:left">
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Fecha</th>
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Versi&oacute;n</th>
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Secci&oacute;n</th>
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Tipo</th>
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Descripci&oacute;n</th>
-            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Responsable</th>
-          </tr>
-        </thead>
-        <tbody style="font-size:13px;color:var(--text)">
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.213</td><td style="padding:7px 11px">Todo el portal</td><td style="padding:7px 11px"><span style="background:rgba(31,56,100,.1);color:#1F3864;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Redise&ntilde;o</span></td><td style="padding:7px 11px;color:var(--text2)">Continúa el redise&ntilde;o sobrio: se aplanaron los degradados decorativos de fondo (superficies planas), para un aspecto m&aacute;s institucional.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.211</td><td style="padding:7px 11px">Pie de p&aacute;gina</td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Mejora</span></td><td style="padding:7px 11px;color:var(--text2)">El portal se actualiza solo sin interrumpir la lectura y muestra su versi&oacute;n, con un bot&oacute;n &laquo;Buscar actualizaci&oacute;n&raquo;.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.209</td><td style="padding:7px 11px">Cifras de inicio</td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Mejora</span></td><td style="padding:7px 11px;color:var(--text2)">Las cifras de inicio (habitantes, ejes, unidades vecinales&hellip;) ahora son interactivas: al tocarlas llevan a su secci&oacute;n del portal.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.204&ndash;208</td><td style="padding:7px 11px">Todo el portal</td><td style="padding:7px 11px"><span style="background:rgba(31,56,100,.1);color:#1F3864;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Redise&ntilde;o</span></td><td style="padding:7px 11px;color:var(--text2)">Redise&ntilde;o institucional sobrio: &iacute;conos de l&iacute;nea en lugar de emojis y paleta de identidad (azul/granate), retirando colores y efectos decorativos ajenos a un instrumento p&uacute;blico.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">30-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.201&ndash;203</td><td style="padding:7px 11px">Lectura F&aacute;cil</td><td style="padding:7px 11px"><span style="background:rgba(45,154,77,.1);color:var(--success-txt,#15803d);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Accesibilidad</span></td><td style="padding:7px 11px;color:var(--text2)">Nuevo modo Lectura F&aacute;cil (norma UNE 153101): textos en frases simples, pictogramas, audio y asistente, para que m&aacute;s personas comprendan el plan.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">28-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.197</td><td style="padding:7px 11px"><a href="#seguridad-vial" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#seguridad-vial</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Diagn&oacute;stico de Seguridad Vial 2020-2024: siniestralidad de tr&aacute;nsito, mapa interactivo y cartera de proyectos.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#matriz-riesgos" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#matriz-riesgos</a></td><td style="padding:7px 11px"><span style="background:rgba(45,154,77,.1);color:var(--success-txt,#15803d);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Ampliaci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Matriz de riesgo expandida a 12 (institucional/t&eacute;cnico/gobernanza)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#protocolo-actualizacion" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#protocolo-actualizacion</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Protocolo de actualizaci&oacute;n institucionalizado (5 bloques A-E)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#bitacora" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#bitacora</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Bit&aacute;cora p&uacute;blica de versiones (esta tabla)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.121</td><td style="padding:7px 11px"><a href="#inicio" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none" title="El Quick Index vive ahora en la portada">#quickIndex</a></td><td style="padding:7px 11px"><span style="background:rgba(245,158,11,.1);color:var(--warning-txt,#92400e);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Reorganizaci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Quick Index reubicado sobre Explora el Plan, sin redundancia</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.120</td><td style="padding:7px 11px">Leaflet sistema</td><td style="padding:7px 11px"><span style="background:rgba(220,38,38,.1);color:var(--danger-txt,#b91c1c);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Fix t&eacute;cnico</span></td><td style="padding:7px 11px;color:var(--text2)">Wrap de L.map() para auto invalidateSize en cambio de vista</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.118</td><td style="padding:7px 11px">Chatbot RAG</td><td style="padding:7px 11px"><span style="background:rgba(220,38,38,.1);color:var(--danger-txt,#b91c1c);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Fix t&eacute;cnico</span></td><td style="padding:7px 11px;color:var(--text2)">SyntaxError corregido en chartDistribTematica; 85 entradas QA restauradas</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.115</td><td style="padding:7px 11px">Cifras globales</td><td style="padding:7px 11px"><span style="background:rgba(96, 135, 199,.1);color:var(--c-navy,#1F3864);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Dato actualizado</span></td><td style="padding:7px 11px;color:var(--text2)">Empresas unificadas a 4.439 (SII 2024) en 49 ocurrencias</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.97</td><td style="padding:7px 11px"><a href="#validacion-concejo" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#validacion-concejo</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Hoja de Validaci&oacute;n del Concejo: 10 puntos + 3 tipos de voto</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.92</td><td style="padding:7px 11px"><a href="#decisiones" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#decisiones</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">6 Decisiones del Plan con qu&eacute; elige/descarta/indicador</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.91</td><td style="padding:7px 11px"><a href="#resumen" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#resumen</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">S&iacute;ntesis Interpretativa: 4 lecturas del documento</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
-        </tbody>
-      </table>
-    </div>
-    </details>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px">
-      <div style="background:rgba(67,97,238,.06);padding:10px 14px;border-radius:7px"><span id="rpvTotal" style="font-size:18px;font-weight:800;color:#4361ee">10+</span> <span id="rpvTotalTxt" style="color:var(--text2);font-size:13px">deploys ya registrados</span></div>
-      <div style="background:rgba(45,154,77,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--success-txt,#15803d)">8</span> <span style="color:var(--text2);font-size:13px">tipos de cambio</span></div>
-      <div style="background:rgba(96, 135, 199,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--c-navy,#1F3864)">100%</span> <span style="color:var(--text2);font-size:13px">con fuente trazable</span></div>
-      <div style="background:rgba(245,158,11,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--warning-txt,#92400e)">Git</span> <span style="color:var(--text2);font-size:13px">log p&uacute;blico GitHub</span></div>
-    </div>
-
-    <div style="padding:12px 16px;background:rgba(45,154,77,.06);border-radius:10px;font-size:13px;line-height:1.55;color:var(--text2)">
-      <strong style="color:var(--text)">Criterios de trazabilidad post-aprobaci&oacute;n del Concejo:</strong>
-      <ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">
-        <li>Cambio de cifra estad&iacute;stica &rarr; fuente con fecha y emisor + visto bueno SECPLAC</li>
-        <li>Texto que altere sentido &rarr; visto bueno SECPLAC + registro en bit&aacute;cora</li>
-        <li>Compromiso del plan &rarr; acuerdo formal del Concejo Municipal + acta</li>
-        <li>Cambio normativo &rarr; link al instrumento legal aplicable</li>
-        <li>Mejora cosm&eacute;tica &rarr; solo bit&aacute;cora (sin aprobaci&oacute;n formal)</li>
-      </ul>
-      <div style="margin-top:8px"><strong style="color:var(--text)">Bit&aacute;cora completa:</strong> historial git en <a href="https://github.com/OsvaldoManan/PLADECO-Rengo-2025-2035" target="_blank" rel="noopener" style="color:var(--success-txt,#15803d);font-weight:700">repositorio GitHub p&uacute;blico</a>.</div>
-    </div>
-  </div>
-
   <!-- v45.356 · [cifras] §1.1 · SE RETIRA #docs-grid. renderDocsEnhanced() pintaba aquí 6 tarjetas
        («Diagnóstico Comunal», «Plan de Acción 2025-2035», «Argumentario Estratégico», «Matriz de
        Indicadores», «Informe Participación Ciudadana», «Atlas Cartográfico UV») con páginas y pesos
@@ -26574,45 +26498,6 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
        del Centro de Transparencia dice que el documento final no se publica. Se retiran el contenedor,
        la función, su llamada, el arreglo DOCS (sin uso) y renderDocs() (solo leía DOCS y nadie la
        llamaba). Las descargas reales siguen en las 4 rejillas .tr-group de más abajo. -->
-
-  <!-- Diagramas Metodológicos PLADECO -->
-  <div id="diagramas" class="sec-header" style="margin-top:40px">
-    <div class="badge badge--warn">Esquemas &middot; Metodolog&iacute;a</div>
-    <h2>Diagramas Metodol&oacute;gicos PLADECO 2025-2035</h2>
-    <p>16 diagramas que documentan visualmente la metodolog&iacute;a, gobernanza, etnograf&iacute;a y procesos formulativos del PLADECO. Cada esquema est&aacute; disponible en alta resoluci&oacute;n (JPG) para descarga directa, uso docente y citaci&oacute;n en informes t&eacute;cnicos.</p>
-  </div>
-  <div class="diag-grid" id="diagGrid"></div>
-  <div class="diag-counter" id="diagCounter"></div>
-
-  <!-- Gráficos del proceso -->
-  <div id="graficos-proceso" class="sec-header" style="margin-top:40px">
-    <div class="badge" style="background:#eef2f9;color:var(--c-navy,#1F3864)">Visualizaciones</div>
-    <h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chart"></use></svg> Gr&#225;ficos del Proceso PLADECO</h2>
-    <p>73 visualizaciones descargables organizadas en 7 &#225;reas tem&#225;ticas</p>
-  </div>
-  <div class="graf-packs" id="grafPacks"></div>
-  <div class="graf-counter" id="grafCounter"></div>
-
-  <!-- Galería expandible por categoría -->
-  <div class="graf-expand" id="grafExpand" style="display:none">
-    <div class="graf-expand-header" id="grafExpandHeader"></div>
-    <div class="graf-grid" id="grafGrid"></div>
-  </div>
-
-  <!-- Cartografías del proceso -->
-  <div id="cartografias" class="sec-header" style="margin-top:40px">
-    <div class="badge badge--info">Mapas</div>
-    <h2>Cartograf&#237;as del Proceso PLADECO</h2>
-    <p>57 mapas tem&#225;ticos organizados en 8 &#225;reas de an&#225;lisis territorial</p>
-  </div>
-  <div class="graf-packs" id="cartoPacks"></div>
-  <div class="graf-counter" id="cartoCounter"></div>
-  <div class="graf-expand" id="cartoExpand" style="display:none">
-    <div class="graf-expand-header" id="cartoExpandHeader"></div>
-    <div class="graf-grid" id="cartoGrid"></div>
-  </div>
-  
-
 
   <!-- v45.132 · Centro de Transparencia y Descargas (4 tr-groups · 39 archivos) -->
 
@@ -26866,6 +26751,124 @@ html body #main-content .ds-card .ds-title{font-size:17px!important;line-height:
   <div class="tr-note"><strong>Transparencia activa.</strong> Estos documentos respaldan cada etapa del PLADECO y se publican para libre consulta de la ciudadan&iacute;a. Los datos de la MBHT se entregan en formato abierto (Excel) para su an&aacute;lisis y reutilizaci&oacute;n. Las 4 presentaciones t&eacute;cnicas sobre 100 MB se sirven mediante <strong>Git LFS</strong> para garantizar descarga directa sin restricciones (Ley 20.285 de Transparencia). El documento final del plan se publicar&aacute; una vez aprobado por el Concejo Municipal.</div>
 
   <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuente:</strong> Documentos oficiales del proceso de elaboraci&oacute;n del PLADECO Rengo 2025-2035 &middot; SECPLAC, Ilustre Municipalidad de Rengo &middot; Mayo 2026 &middot; <strong>39 archivos publicados</strong> (15 base + 24 presentaciones t&eacute;cnicas, incluyendo 4 v&iacute;a Git LFS).</div>
+  <!-- Diagramas Metodológicos PLADECO -->
+  <div id="diagramas" class="sec-header" style="margin-top:40px">
+    <div class="badge badge--warn">Esquemas &middot; Metodolog&iacute;a</div>
+    <h2>Diagramas Metodol&oacute;gicos PLADECO 2025-2035</h2>
+    <p>16 diagramas que documentan visualmente la metodolog&iacute;a, gobernanza, etnograf&iacute;a y procesos formulativos del PLADECO. Cada esquema est&aacute; disponible en alta resoluci&oacute;n (JPG) para descarga directa, uso docente y citaci&oacute;n en informes t&eacute;cnicos.</p>
+  </div>
+  <div class="diag-grid" id="diagGrid"></div>
+  <div class="diag-counter" id="diagCounter"></div>
+
+  <!-- Gráficos del proceso -->
+  <div id="graficos-proceso" class="sec-header" style="margin-top:40px">
+    <div class="badge" style="background:#eef2f9;color:var(--c-navy,#1F3864)">Visualizaciones</div>
+    <h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-chart"></use></svg> Gr&#225;ficos del Proceso PLADECO</h2>
+    <p>73 visualizaciones descargables organizadas en 7 &#225;reas tem&#225;ticas</p>
+  </div>
+  <div class="graf-packs" id="grafPacks"></div>
+  <div class="graf-counter" id="grafCounter"></div>
+
+  <!-- Galería expandible por categoría -->
+  <div class="graf-expand" id="grafExpand" style="display:none">
+    <div class="graf-expand-header" id="grafExpandHeader"></div>
+    <div class="graf-grid" id="grafGrid"></div>
+  </div>
+
+  <!-- Cartografías del proceso -->
+  <div id="cartografias" class="sec-header" style="margin-top:40px">
+    <div class="badge badge--info">Mapas</div>
+    <h2>Cartograf&#237;as del Proceso PLADECO</h2>
+    <p>57 mapas tem&#225;ticos organizados en 8 &#225;reas de an&#225;lisis territorial</p>
+  </div>
+  <div class="graf-packs" id="cartoPacks"></div>
+  <div class="graf-counter" id="cartoCounter"></div>
+  <div class="graf-expand" id="cartoExpand" style="display:none">
+    <div class="graf-expand-header" id="cartoExpandHeader"></div>
+    <div class="graf-grid" id="cartoGrid"></div>
+  </div>
+  
+
+
+  <!-- ═══ BITÁCORA PÚBLICA DE VERSIONES · v45.122 (Propuesta 10) ═══ -->
+  <div id="bitacora" style="margin:24px 0;padding:22px;background:rgba(71,85,105,.05);border:1px solid var(--border);border-left:4px solid #475569;border-radius:14px">
+    <div style="margin-bottom:16px">
+      <div style="display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#475569;background:rgba(71,85,105,.1);padding:5px 11px;border-radius:99px;margin-bottom:8px">Bit&aacute;cora P&uacute;blica</div>
+      <h3 style="font-size:19px;font-weight:700;color:var(--text);margin:0 0 6px;line-height:1.3">Registro P&uacute;blico de Versiones del Portal</h3>
+      <p style="font-size:14px;color:var(--text2);margin:0;line-height:1.6">Trazabilidad institucional auditable de TODOS los cambios al portal. Cumple Ley 20.285 de Transparencia Activa (Art. 7 letra f) y mantiene la trazabilidad antes y despu&eacute;s de la aprobaci&oacute;n del plan por el Concejo Municipal (estado formal: <span data-estado-instrumento="minuscula">sin constancia de aprobaci&oacute;n registrada</span>).<!-- v45.356 · decía «post-aprobación del Concejo», como si la aprobación ya hubiera ocurrido --></p>
+    </div>
+
+    <!-- v45.408 · [registro-versiones] · Registro completo: lee CHANGELOG.md (todas las versiones desde v45.1, con la
+         fecha del primer commit que registró cada una) y lo muestra por mes, con buscador. No reescribe ningún texto del
+         CHANGELOG: solo quita la etiqueta técnica entre corchetes del inicio (sigue sirviendo para buscar). La tabla
+         anotada de mayo de 2026 (sección, tipo, responsable) se conserva completa, plegada debajo. -->
+    <div id="rpv" class="rpv" aria-live="polite">
+      <p class="rpv-resumen" id="rpvResumen">Cargando el registro completo de versiones&hellip;</p>
+      <div class="rpv-controles">
+        <label class="rpv-buscar"><span>Buscar en el registro</span>
+          <input type="search" id="rpvBuscar" placeholder="Ej.: equipo, mapa, v45.300, Censo" autocomplete="off" disabled></label>
+        <span class="rpv-cuenta" id="rpvCuenta"></span>
+      </div>
+      <div id="rpvLista" class="rpv-lista"></div>
+      <p class="rpv-nota">Fuente: <a href="CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md del portal</a>. La fecha de cada versi&oacute;n es la del primer registro de esa versi&oacute;n en el repositorio p&uacute;blico de GitHub.</p>
+    </div>
+
+    <details class="rpv-anotada">
+      <summary>Selecci&oacute;n anotada de mayo de 2026, con secci&oacute;n, tipo y responsable</summary>
+    <div style="overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin-bottom:14px">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;background:var(--card)">
+        <thead>
+          <tr style="background:rgba(71,85,105,.08);text-align:left">
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Fecha</th>
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Versi&oacute;n</th>
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Secci&oacute;n</th>
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Tipo</th>
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Descripci&oacute;n</th>
+            <th style="padding:9px 11px;border-bottom:2px solid #475569;font-weight:700;color:#475569;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Responsable</th>
+          </tr>
+        </thead>
+        <tbody style="font-size:13px;color:var(--text)">
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.213</td><td style="padding:7px 11px">Todo el portal</td><td style="padding:7px 11px"><span style="background:rgba(31,56,100,.1);color:#1F3864;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Redise&ntilde;o</span></td><td style="padding:7px 11px;color:var(--text2)">Continúa el redise&ntilde;o sobrio: se aplanaron los degradados decorativos de fondo (superficies planas), para un aspecto m&aacute;s institucional.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.211</td><td style="padding:7px 11px">Pie de p&aacute;gina</td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Mejora</span></td><td style="padding:7px 11px;color:var(--text2)">El portal se actualiza solo sin interrumpir la lectura y muestra su versi&oacute;n, con un bot&oacute;n &laquo;Buscar actualizaci&oacute;n&raquo;.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.209</td><td style="padding:7px 11px">Cifras de inicio</td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Mejora</span></td><td style="padding:7px 11px;color:var(--text2)">Las cifras de inicio (habitantes, ejes, unidades vecinales&hellip;) ahora son interactivas: al tocarlas llevan a su secci&oacute;n del portal.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">31-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.204&ndash;208</td><td style="padding:7px 11px">Todo el portal</td><td style="padding:7px 11px"><span style="background:rgba(31,56,100,.1);color:#1F3864;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Redise&ntilde;o</span></td><td style="padding:7px 11px;color:var(--text2)">Redise&ntilde;o institucional sobrio: &iacute;conos de l&iacute;nea en lugar de emojis y paleta de identidad (azul/granate), retirando colores y efectos decorativos ajenos a un instrumento p&uacute;blico.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">30-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.201&ndash;203</td><td style="padding:7px 11px">Lectura F&aacute;cil</td><td style="padding:7px 11px"><span style="background:rgba(45,154,77,.1);color:var(--success-txt,#15803d);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Accesibilidad</span></td><td style="padding:7px 11px;color:var(--text2)">Nuevo modo Lectura F&aacute;cil (norma UNE 153101): textos en frases simples, pictogramas, audio y asistente, para que m&aacute;s personas comprendan el plan.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">28-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.197</td><td style="padding:7px 11px"><a href="#seguridad-vial" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#seguridad-vial</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Diagn&oacute;stico de Seguridad Vial 2020-2024: siniestralidad de tr&aacute;nsito, mapa interactivo y cartera de proyectos.</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#matriz-riesgos" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#matriz-riesgos</a></td><td style="padding:7px 11px"><span style="background:rgba(45,154,77,.1);color:var(--success-txt,#15803d);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Ampliaci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Matriz de riesgo expandida a 12 (institucional/t&eacute;cnico/gobernanza)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#protocolo-actualizacion" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#protocolo-actualizacion</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Protocolo de actualizaci&oacute;n institucionalizado (5 bloques A-E)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">24-May-2026</td><td style="padding:7px 11px;font-weight:700;color:var(--success-txt,#15803d)">v45.122</td><td style="padding:7px 11px"><a href="#bitacora" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#bitacora</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Bit&aacute;cora p&uacute;blica de versiones (esta tabla)</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.121</td><td style="padding:7px 11px"><a href="#inicio" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none" title="El Quick Index vive ahora en la portada">#quickIndex</a></td><td style="padding:7px 11px"><span style="background:rgba(245,158,11,.1);color:var(--warning-txt,#92400e);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Reorganizaci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Quick Index reubicado sobre Explora el Plan, sin redundancia</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.120</td><td style="padding:7px 11px">Leaflet sistema</td><td style="padding:7px 11px"><span style="background:rgba(220,38,38,.1);color:var(--danger-txt,#b91c1c);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Fix t&eacute;cnico</span></td><td style="padding:7px 11px;color:var(--text2)">Wrap de L.map() para auto invalidateSize en cambio de vista</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.118</td><td style="padding:7px 11px">Chatbot RAG</td><td style="padding:7px 11px"><span style="background:rgba(220,38,38,.1);color:var(--danger-txt,#b91c1c);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Fix t&eacute;cnico</span></td><td style="padding:7px 11px;color:var(--text2)">SyntaxError corregido en chartDistribTematica; 85 entradas QA restauradas</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">23-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.115</td><td style="padding:7px 11px">Cifras globales</td><td style="padding:7px 11px"><span style="background:rgba(96, 135, 199,.1);color:var(--c-navy,#1F3864);padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Dato actualizado</span></td><td style="padding:7px 11px;color:var(--text2)">Empresas unificadas a 4.439 (SII 2024) en 49 ocurrencias</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.97</td><td style="padding:7px 11px"><a href="#validacion-concejo" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#validacion-concejo</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">Hoja de Validaci&oacute;n del Concejo: 10 puntos + 3 tipos de voto</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.92</td><td style="padding:7px 11px"><a href="#decisiones" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#decisiones</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">6 Decisiones del Plan con qu&eacute; elige/descarta/indicador</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+          <tr style="border-bottom:1px solid var(--border);background:rgba(0,0,0,.015)"><td style="padding:7px 11px;font-family:monospace">22-May-2026</td><td style="padding:7px 11px;font-weight:700;color:#475569">v45.91</td><td style="padding:7px 11px"><a href="#resumen" style="color:var(--success-txt,#15803d);font-weight:700;text-decoration:none">#resumen</a></td><td style="padding:7px 11px"><span style="background:rgba(67,97,238,.1);color:#4361ee;padding:1px 6px;border-radius:5px;font-size:13px;font-weight:700">Nueva secci&oacute;n</span></td><td style="padding:7px 11px;color:var(--text2)">S&iacute;ntesis Interpretativa: 4 lecturas del documento</td><td style="padding:7px 11px;color:var(--text2)">SECPLAC</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </details>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px">
+      <div style="background:rgba(67,97,238,.06);padding:10px 14px;border-radius:7px"><span id="rpvTotal" style="font-size:18px;font-weight:800;color:#4361ee">10+</span> <span id="rpvTotalTxt" style="color:var(--text2);font-size:13px">deploys ya registrados</span></div>
+      <div style="background:rgba(45,154,77,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--success-txt,#15803d)">8</span> <span style="color:var(--text2);font-size:13px">tipos de cambio</span></div>
+      <div style="background:rgba(96, 135, 199,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--c-navy,#1F3864)">100%</span> <span style="color:var(--text2);font-size:13px">con fuente trazable</span></div>
+      <div style="background:rgba(245,158,11,.06);padding:10px 14px;border-radius:7px"><span style="font-size:18px;font-weight:800;color:var(--warning-txt,#92400e)">Git</span> <span style="color:var(--text2);font-size:13px">log p&uacute;blico GitHub</span></div>
+    </div>
+
+    <div style="padding:12px 16px;background:rgba(45,154,77,.06);border-radius:10px;font-size:13px;line-height:1.55;color:var(--text2)">
+      <strong style="color:var(--text)">Criterios de trazabilidad post-aprobaci&oacute;n del Concejo:</strong>
+      <ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">
+        <li>Cambio de cifra estad&iacute;stica &rarr; fuente con fecha y emisor + visto bueno SECPLAC</li>
+        <li>Texto que altere sentido &rarr; visto bueno SECPLAC + registro en bit&aacute;cora</li>
+        <li>Compromiso del plan &rarr; acuerdo formal del Concejo Municipal + acta</li>
+        <li>Cambio normativo &rarr; link al instrumento legal aplicable</li>
+        <li>Mejora cosm&eacute;tica &rarr; solo bit&aacute;cora (sin aprobaci&oacute;n formal)</li>
+      </ul>
+      <div style="margin-top:8px"><strong style="color:var(--text)">Bit&aacute;cora completa:</strong> historial git en <a href="https://github.com/OsvaldoManan/PLADECO-Rengo-2025-2035" target="_blank" rel="noopener" style="color:var(--success-txt,#15803d);font-weight:700">repositorio GitHub p&uacute;blico</a>.</div>
+    </div>
+  </div>
+
 </section>
 
 
@@ -29010,8 +29013,8 @@ function renderPriorBars(){
   const maxC=Math.max(...PRIOR_CIU.map(p=>p.count));
   el.innerHTML=PRIOR_CIU.map(p=>`
     <div class="prior-row"><span class="pr-label">${p.name}</span>
-    <div class="pr-bar"><div class="pr-fill" style="width:0;background:${p.color}" data-w="${(p.count/maxC*100).toFixed(0)}%">${p.count} menciones</div></div>
-    <span class="pr-count">${(p.count/119*100).toFixed(0)}%</span></div>
+    <div class="pr-bar"><div class="pr-fill" style="width:0;background:${p.color}" data-w="${(p.count/maxC*100).toFixed(0)}%"></div></div>
+    <span class="pr-n">${p.count} menciones</span><span class="pr-count">${(p.count/119*100).toFixed(0)}%</span></div>
   `).join('');
   const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){el.querySelectorAll('.pr-fill').forEach((f,i)=>{setTimeout(()=>{f.style.width=f.dataset.w;},i*80);});obs.unobserve(e.target);}});},{threshold:0.2});
   obs.observe(el);
@@ -45163,6 +45166,7 @@ body.dark .mobile-drawer .md-link[aria-current="page"]{background:rgba(92,201,13
     canvas.__dataAdded=true;
     var title=(canvas.getAttribute('aria-label')||'Datos del gráfico').replace(/^Gr[aá]fico\s*[—:–-]*\s*/i,'').trim()||'Datos del gráfico';
     var host=canvas.closest('figure,.viz-card,.sv-chart-card,.sv-chart-box,.chart-card,.chart-box,.mbht-card,.prosp-card')||canvas.parentElement;
+    if(host.matches('.sv-chart-box')&&host.closest('.sv-chart-card'))host=host.closest('.sv-chart-card'); /* v45.473 · la caja del gráfico tiene alto fijo: el botón quedaba fuera de la tarjeta */
     var wrap=document.createElement('div'); wrap.className='chart-data-wrap';
     var btn=document.createElement('button'); btn.type='button'; btn.className='chart-data-btn'; btn.setAttribute('aria-expanded','false');
     btn.innerHTML='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> <span class="cdb-txt">Ver los datos en una tabla</span>';
@@ -52392,7 +52396,7 @@ html body section#intro-rutas .qi-ruta-card[data-tone="violeta"] .qi-ruta-time,h
     lista.forEach(function(e){var k=e.fecha?e.fecha.slice(0,7):'sin-fecha';if(!grupos[k]){grupos[k]=[];orden.push(k);}grupos[k].push(e);});
     var frag=document.createDocumentFragment();
     orden.forEach(function(k,i){
-      var d=document.createElement('details');d.className='rpv-mes';if(i===0)d.open=true;
+      var d=document.createElement('details');d.className='rpv-mes';
       var s=document.createElement('summary');
       var n=grupos[k].length;
       var mb=document.createElement('b');s.appendChild(mb);mb.textContent=k==='sin-fecha'?'Sin fecha registrada':(MESES[+k.slice(5)-1].replace(/^./,function(c){return c.toUpperCase();})+' de '+k.slice(0,4));

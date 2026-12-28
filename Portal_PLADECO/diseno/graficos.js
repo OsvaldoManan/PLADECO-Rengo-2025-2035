@@ -25,10 +25,11 @@
   var LETRA="'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
   var P=['backgroundColor','borderColor','pointBackgroundColor','pointBorderColor','hoverBackgroundColor'];
   /* un color por barra no significaba nada en estos gráficos (el nombre ya está en el eje): van de un solo color */
-  var UNO=/^(fichaChartVacantes|fichaChartLaboral|chartInfra|chartSalud|chartFunnel|chartCensoMigra|chartAccEje|isChEje|chartPrioridadesInt|visitDailyChart)$/;
+  var UNO=/^(fichaChartVacantes|fichaChartLaboral|chartInfra|chartSalud|chartFunnel|chartCensoMigra|chartAccEje|isChEje|chartPrioridadesInt|visitDailyChart|chartInstVolumen|chartInstDirecciones)$/;
+  function parte(t){t=String(t);if(t.length<=16)return t;var r=[],l='';t.split(' ').forEach(function(w){if(l&&(l+' '+w).length>16){r.push(l);l=w;}else l=l?l+' '+w:w;});r.push(l);return r;}
   window.DS_GRAF=function(cfg,cv){
     try{
-      if(!cfg||!cfg.data)return;var tipo=cfg.type,ods=cv&&/ods/i.test(cv.id||''),tx=tinta('--tx')||'#14243A',t2=tinta('--tx-2')||'#475569',rj=tinta('--chart-grid')||'rgba(20,36,58,.08)',sup=tinta('--superficie')||'#fff';
+      if(!cfg||!cfg.data)return;var cel=window.innerWidth<700;var tipo=cfg.type,ods=cv&&/ods/i.test(cv.id||''),tx=tinta('--tx')||'#14243A',t2=tinta('--tx-2')||'#475569',rj=tinta('--chart-grid')||'rgba(20,36,58,.08)',sup=tinta('--superficie')||'#fff';
       (cfg.data.datasets||[]).forEach(function(d){
         var t=d.type||tipo;if(!ods)P.forEach(function(p){if(d[p]!=null&&typeof d[p]!=='function')d[p]=col(d[p]);});
         if(t==='bar'){if(cv&&UNO.test(cv.id)&&Array.isArray(d.backgroundColor))d.backgroundColor=C.az[osc()?1:0];if(typeof d.borderWidth!=='object')d.borderWidth=0;d.borderRadius=3;if(d.maxBarThickness==null)d.maxBarThickness=36;}
@@ -36,12 +37,20 @@
         if(t==='line'){if(d.borderWidth==null||d.borderWidth>2.5)d.borderWidth=2.5;d.borderCapStyle='round';d.borderJoinStyle='round';if(d.pointRadius==null||d.pointRadius>3)d.pointRadius=3;d.pointHoverRadius=6;}
       });
       var o=cfg.options=cfg.options||{};if(tipo==='doughnut'&&o.cutout==null)o.cutout='64%';
+      /* los anillos ocupaban 420 px de alto para dos o tres categorías */
+      if((tipo==='doughnut'||tipo==='pie')&&cv&&cv.style)cv.style.setProperty('max-height','280px','important');
       for(var k in (o.scales||{})){var s=o.scales[k];if(!s||typeof s!=='object')continue;
         s.ticks=s.ticks||{};if(typeof s.ticks.color!=='function')s.ticks.color=t2;var f=s.ticks.font||{};if(typeof f==='object')s.ticks.font={family:LETRA,size:Math.max(12,f.size||12),weight:'400'};
         s.border=s.border||{};s.border.display=false;if(s.grid&&s.grid.display===false){}else{s.grid=s.grid||{};if(typeof s.grid.color!=='function')s.grid.color=rj;s.grid.drawTicks=false;}
         if(s.ticks.padding==null)s.ticks.padding=8;
         if(s.title&&s.title.display){s.title.color=t2;s.title.font={family:LETRA,size:13,weight:'400'};}
-        if(s.pointLabels){s.pointLabels.color=tx;s.pointLabels.font={family:LETRA,size:13};if(s.angleLines)s.angleLines.color=rj;}}
+        /* con muchas barras el eje saltaba un nombre de cada dos: se muestran todos y el alto acompaña */
+        var nb=(cfg.data.labels||[]).length;
+        if(tipo==='bar'&&k==='y'&&o.indexAxis==='y'&&nb>12){s.ticks.autoSkip=false;if(cv&&cv.style&&cv.closest&&cv.closest('.viz-card'))cv.style.setProperty('max-height',(nb*20+40)+'px','important');}
+        /* en el celular los nombres largos se cortaban en el borde: se parten en líneas de hasta 16 letras */
+        if(cel&&tipo==='bar'&&k==='y'&&o.indexAxis==='y'&&!s.ticks.callback)s.ticks.callback=function(v){return parte(this.getLabelForValue(v));};
+        if(cel&&s.pointLabels&&!s.pointLabels.callback)s.pointLabels.callback=parte;
+        if(s.pointLabels){s.pointLabels.color=tx;s.pointLabels.font={family:LETRA,size:cel?12:13};if(s.angleLines)s.angleLines.color=rj;}}
       var p=o.plugins=o.plugins||{};
       if(p.legend!==false){p.legend=p.legend||{};var l=p.legend.labels=p.legend.labels||{};l.color=tx;l.font={family:LETRA,size:13,weight:'400'};l.usePointStyle=true;l.pointStyle='rectRounded';l.boxWidth=10;l.boxHeight=10;l.padding=16;}
       var tt=p.tooltip;if(tt!==false){tt=p.tooltip=tt||{};tt.backgroundColor=tinta('--chart-tooltip-bg')||'#0B1F35';tt.titleColor='#fff';tt.bodyColor='#E3EAF2';tt.footerColor='#C9D6E4';tt.padding=12;tt.cornerRadius=8;tt.boxPadding=6;tt.titleFont={family:LETRA,size:14,weight:'700'};tt.bodyFont={family:LETRA,size:14};tt.footerFont={family:LETRA,size:13,weight:'400'};tt.usePointStyle=true;tt.borderWidth=0;}

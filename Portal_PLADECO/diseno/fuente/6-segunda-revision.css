@@ -1,0 +1,218 @@
+/* ── segunda revisión (v45.473) · menos cajas, un solo acento, columnas completas ── */
+
+/* 1 · títulos interiores: tres tamaños (24, 21 y 18) */
+#main-content :is(.viz-card,.sv-chart-card,.graf-pack,.fin-chart,.censo-graf,.dcl-graf,.gr-block,.foda-card,.arg-card)>:is(h3,h4){font-size:18px;line-height:1.35}
+
+/* 2 · bordes de color decorativos: neutros. Los avisos con fondo de color conservan el suyo */
+#main-content :is([style*="background:var(--card)"],.arg-card,.strat-card,.team-card,.tr-card,.viz-card,.gr-block,.gr-author)[class],#main-content [style*="background:var(--card)"][style*="border"]{border-color:var(--linea);border-left-width:1px;border-top-width:1px;border-radius:var(--r2)}
+#main-content .team-card::before{content:none}
+
+/* 3 · rejillas sin tarjetas huérfanas */
+@media(min-width:1000px){
+ #main-content :is(.kpi-grid,.fin-kpis,.av-ks,.censo-mini-grid,.erd-deliberaciones,.rh-grid,.nna-grid,.censo-svc-grid,[style*="repeat(auto-fit"]):has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #main-content :is(.kpi-grid,.fin-kpis,.av-ks,[style*="repeat(auto-fit"]):has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #main-content .censo-kpi-grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+ #main-content .censo-kpi-grid .censo-kpi{padding:18px 14px}
+ #main-content .censo-mini-grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+ #main-content :is(.kpi-grid,[style*="repeat(auto-fit"]):has(>:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #main-content :is(.kpi-grid,.rh-grid,.erd-deliberaciones):is(:has(>:nth-child(10):last-child),:has(>:nth-child(15):last-child)){grid-template-columns:repeat(5,minmax(0,1fr))}
+ #main-content [style*="repeat(auto-fit"]:has(>:nth-child(10):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main-content .nna-grid:has(>:nth-child(21):last-child){grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+}
+#main-content .stat-row:has(>.stat-chip){display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+#main-content .stat-chip{min-width:0;padding:14px 12px}
+#main-content .stat-row:has(>.stat-chip:nth-child(7):last-child){display:flex;flex-wrap:wrap}
+#main-content .stat-row:has(>.stat-chip:nth-child(7):last-child)>.stat-chip{flex:1 1 250px}
+#main-content .nna-card{padding:16px 6px}
+#main-content .nna-card *{hyphens:none;overflow-wrap:normal;word-break:normal}
+#main-content .arg-grid{grid-auto-flow:row dense}
+#main-content .erd-deliberacion::before,#main-content .erd-deliberacion::after{content:none}
+
+/* 4 · indicadores: nombre completo en una línea de lectura y el estado siempre debajo */
+#main-content .kpi .kpi-label{display:block}
+#main-content .kpi .kpi-label .kpi-alert{display:flex;width:fit-content;margin:8px 0 0}
+#main-content .kpi .kpi-bar-fill{background:var(--g1)}
+
+/* 5 · Qué es el PLADECO: sin caja exterior ni segunda franja oscura */
+#main-content .contexto-section.contexto-section{border:0;border-radius:0;overflow:visible;background:none}
+#main-content .contexto-section.contexto-section .contexto-header{background:none;border-radius:0;padding:0;margin:0 0 24px}
+#main-content .contexto-section.contexto-section .contexto-header h2{color:var(--tx);font-size:clamp(23px,2.2vw,30px)}
+#main-content .contexto-section.contexto-section .contexto-header h2 .ico{display:none}
+#main-content .contexto-section.contexto-section .contexto-header p{color:var(--tx-2);font-size:17px;max-width:46em}
+#main-content .contexto-section.contexto-section .contexto-body{padding:0}
+#main-content .contexto-metodo-item{display:block;position:relative;padding:14px 16px 14px 52px;line-height:1.4}
+#main-content .contexto-metodo-item .cmi-num{position:absolute;left:14px;top:50%;margin:0;transform:translateY(-50%)}
+#main-content .contexto-pilares{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+#main-content .contexto-pilar{text-align:left}
+#main-content .contexto-pilar *{text-align:left;margin-left:0;justify-content:flex-start}
+
+/* 6 · Historia: la línea de tiempo se lee sin cajas y con un solo tono de realce */
+#main-content .hist-card.hist-card{border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;box-shadow:none;padding:0 0 28px}
+#main-content .hist-card-text{max-width:48em}
+#main-content :is(.hist-card-text,.gr-section p) :is(em,i,strong em,em strong){color:var(--tx)}
+#main-content .hist-item *{--hc:var(--az-600)}
+
+/* 7 · carta Gantt completa en pantalla y sin colores que no significan nada */
+#main-content #cgChart{--cg-label:226px;--cg-colw:18px}
+#main-content #cgChart .cg-h-month{padding-left:0;padding-right:0;font-size:13px;font-weight:600;letter-spacing:-.02em;word-break:normal;overflow-wrap:normal;overflow:visible}
+#main-content #cgChart .cg-h-month .cg-h-year{display:block}
+#main-content :is(.cg-bar-process){background:var(--g1);background-image:none}
+#main-content :is(.cg-pnum,.cg-list-card-num){background:var(--az-800)}
+#main-content .cg-filter-row button :is(.cg-dot,i,span[style*="background"]){display:none}
+
+/* 8 · Economía: portada del bloque en una franja baja; sin cuadros vacíos */
+#main-content .ficha-hero{padding:26px 32px 36px}
+#main-content .ficha-hero .ficha-hero-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
+#main-content .ficha-hero .ficha-pills{display:flex;flex-flow:row wrap;gap:12px}
+#main-content .ficha-hero .ficha-h1-display{font-size:44px;line-height:1.05}
+#main-content .ficha-card-header{background:none;background-image:none;border-bottom:1px solid var(--linea);padding:16px 20px}
+#main-content .ficha-card-header .ficha-card-icon{display:none}
+#main-content .ficha-card-header .ficha-card-title{color:var(--tx);font-size:18px;font-weight:600}
+#main-content .ficha-card-header .ficha-card-src{color:var(--tx-2);border-color:var(--linea-2);background:none}
+#main-content .ficha-row-val{color:var(--tx)}
+
+/* 9 · Clima y Brechas: el bloque ya tiene título, no necesita caja */
+#main-content .fx-panel :is(.mit.dcl,.mit.dcd){border:0;border-radius:0;background:none;box-shadow:none;padding:0}
+#main-content td a:not(.btn){color:var(--enlace)}
+#main-content .mbs.mbs .mbs-sec.mbs-sec{color:var(--enlace)}
+#main-content .mbs-dim{border:1px solid var(--linea);border-radius:var(--r2)}
+
+/* 10 · Bienestar */
+#main-content .drop-cap::first-letter{float:none;font:inherit;color:inherit;margin:0;padding:0}
+#main-content .mbht-intro.mbht-intro{border:0;background:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-bottom:32px}
+#main-content .mbht-intro>p{margin:0;max-width:none}
+#main-content .ds-repetido{display:none}
+#main-content .mbht-hero>svg{display:none}
+#main-content .mbht-hero .mbht-hero-title em{color:inherit;font-style:normal}
+#main-content .mbht-hero .mbht-hero-chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#main-content .mbht-hero .mbht-chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);min-width:0;padding:12px}
+#main-content .mbht-hero .mbht-chip *{color:#fff}
+#main-content .ev-aviso :is(p,.ev-p){max-width:none}
+#main-content .fx-nota{max-width:none}
+#main-content .fx-nota>*{max-width:none}
+#main-content p.fx-nota{width:auto;max-width:none}
+
+/* 11 · Territorio: antes de elegir, el mapa ocupa el ancho y la ficha avisa arriba */
+@media(min-width:900px){
+ #main-content .et-reticula:has(.et-vacio){grid-template-columns:minmax(0,1fr)}
+ #main-content .cd-dos{grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr)}
+}
+#main-content .sg-ficha.sg-ficha{width:auto;max-width:none;margin-left:0;margin-right:0;border:0;border-top:1px solid var(--linea-2);border-radius:0}
+
+/* 12 · Espacios públicos: una sola franja oscura por página */
+#main-content .ict-hero.ict-hero{background:var(--fondo);border-radius:var(--r3)}
+#main-content .ict-hero.ict-hero :is(.ict-h-title,.ict-h-title em){color:var(--tx);font-style:normal}
+#main-content .ict-hero.ict-hero .ict-hero-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+#main-content .ict-hero.ict-hero .ict-h-sub{color:var(--tx-2);max-width:52em}
+#main-content .ict-hero.ict-hero .ict-h-meta{color:var(--tx-3)}
+#main-content .ict-hero.ict-hero .ict-h-badge{background:var(--superficie);border:1px solid var(--linea)}
+#main-content .ict-hero.ict-hero .ict-h-badge *{color:var(--tx)}
+#main-content .ds-metodo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;margin:0 0 32px}
+#main-content .ds-metodo p{margin:0;font-size:16px;line-height:1.6;color:var(--tx-2);max-width:none}
+
+/* 13 · gráficos: el botón de datos queda dentro de la tarjeta */
+#main-content .sv-chart-card>.chart-data-wrap{margin:12px 0 0}
+#main-content .ds-anillo canvas{max-height:280px}
+
+/* 14 · Voz vecinal: una medida, un color */
+#main-content .prior-row .pr-fill{background:var(--g1);color:#fff;white-space:nowrap}
+#main-content .prior-row .pr-bar{background:var(--fondo-2);overflow:visible}
+#main-content .prior-row .pr-n{min-width:104px;font-size:14px;color:var(--tx-2);white-space:nowrap}
+#main-content .rating-card .rc-val{color:var(--tx)}
+
+/* 15 · avisos con dos o más párrafos: a dos columnas, para no dejar media caja vacía */
+@media(min-width:1000px){
+ #main-content :is([style*="border-left:4px"],[style*="border-left:5px"])[style*="background:rgba"]:has(>p+p):not(:has(>table,>.tabla-wrap,>[style*="overflow"])){display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ #main-content :is([style*="border-left:4px"],[style*="border-left:5px"])[style*="background:rgba"]:has(>p+p)>:not(p){grid-column:1/-1}
+ #main-content :is([style*="border-left:4px"],[style*="border-left:5px"])[style*="background:rgba"]:has(>p+p)>p{max-width:none}
+ #main-content .foda-strats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ #main-content .foda-strats .strat-card{margin:0}
+}
+
+/* 16 · FODA: la lista completa a la vista, sin desplazamiento dentro de la tarjeta */
+#main-content .foda-card ul{max-height:none;overflow:visible;padding:0;margin:0}
+#main-content .foda-grid{align-items:start}
+
+/* 17 · tablas anchas */
+#main-content .me-table-wrap :is(td,li,.me-obj-list li){font-size:14px;line-height:1.45}
+#main-content .dpv-tabla{table-layout:fixed;min-width:900px}
+#main-content .dpv-tabla th:nth-child(1){width:15%}#main-content .dpv-tabla th:nth-child(2){width:30%}#main-content .dpv-tabla th:nth-child(3){width:32%}
+#main-content .dpv-tabla tbody :is(th,td){white-space:normal;overflow-wrap:anywhere;font-size:14px}
+
+/* 18 · Gestión del plan: sin la caja gris que envolvía toda la propuesta */
+#main-content .gr-section.gr-section{background:none;border:0;border-top:1px solid var(--linea-2);border-radius:0;padding:32px 0 0}
+#main-content .gr-section.gr-section :is(.gr-block-num){background:var(--az-800);background-image:none;color:#fff}
+
+/* 19 · equipo */
+#main-content .team-card .team-avatar{background:var(--az-600);background-image:none;box-shadow:none}
+#main-content .team-card .team-role{color:var(--tx-2)}
+
+/* 20 · cierre: una navegación, no tres */
+#main-content .cap-nav,#main-content .pv-nav .pv-nav-ctx,#main-content .sg-sintesis:has(.sg-sintesis-lista>li:only-child){display:none}
+#main-content .pv-nav-row .pv-off{display:none}
+#main-content .pv-nav-row:has(.pv-off){grid-template-columns:auto 1fr}
+#main-content .pv-nav-row:has(.pv-next.pv-off){grid-template-columns:1fr auto}
+
+#main-content :is(.graf-pack,.graf-packs) .gp-accent{display:none}
+#main-content .gp-actions{display:grid;grid-template-columns:1fr;gap:8px}
+#main-content .diag-cat{color:var(--tx-2)}
+#main-content .gp-icon,#main-content .gp-tag{background:var(--fondo-2);color:var(--az-600)}
+#main-content .ict-doc-cta.ict-doc-cta a{color:#fff}
+/* 21 · descargas: ocho botones llenos seguidos compiten entre sí */
+#main-content .viz-card .btn.btn--solido:not(.hcta){background:var(--superficie);color:var(--ve-700)}
+#main-content .viz-card .btn.btn--solido:not(.hcta):hover{background:var(--ve-50);color:var(--ve-700)}
+
+@media(max-width:999px){#main-content .mbht-intro.mbht-intro{grid-template-columns:1fr}}
+@media(max-width:700px){
+ #main-content .mbht-hero .mbht-hero-chips{grid-template-columns:1fr 1fr}
+ #main-content .stat-row:has(>.stat-chip){grid-template-columns:1fr 1fr}
+ #main-content .ficha-hero{padding:22px 18px 32px}
+ #main-content .hist-card.hist-card{padding-bottom:20px}
+ #main-content .prior-row .pr-n{display:none}
+}
+@media(max-width:700px){
+ #main-content .censo-kpi-grid{grid-template-columns:1fr 1fr;gap:12px}
+ #main-content .censo-kpi-grid .censo-kpi{padding:16px 14px}
+ #main-content .censo-kpi-grid .ck-val{font-size:24px}
+ #main-content .stat-row:has(>.stat-chip:nth-child(7):last-child)>.stat-chip{flex:1 1 40%}
+ #main-content .pv-nav-row:has(.pv-off){grid-template-columns:1fr}
+ #main-content :is(#ratingGrid,.rating-grid,.rating-row):has(>.rating-card){display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
+ #main-content .tr-card .sello{white-space:normal;max-width:100%}
+ #main-content .av-res :is(th,td){padding-left:6px;padding-right:6px}
+}
+
+/* 22 · tarjetas de gráfico: a veces conservaban el alto previo al dibujo y cortaban el gráfico en el celular */
+#main-content :is(.viz-card,.sv-chart-card,.ficha-card){min-height:min-content}
+#main-content #cgChart .cg-h-month[style*="span 2"]{font-size:0}
+#main-content #cgChart .cg-h-month[style*="span 2"]::before{content:"Ago.";font-size:13px}
+#main-content #cgChart .cg-h-month .cg-h-year{font-size:13px}
+#main-content .tr-card .sello{white-space:normal;max-width:100%}
+#main-content :is(#diagramas,#graficos-proceso,#cartografias).sec-header{margin-top:64px}
+@media(min-width:1000px){#main-content .ict-hall-grid:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 23 · tercera revisión */
+#main-content .tr-ico.xlsx{background:#1B6E3C;color:#fff}
+#main-content .tr-ico.pdf{background:#B4392B}
+@media(min-width:1000px){#main-content .tr-grid:has(>:nth-child(3):last-child)>.tr-soon{grid-column:span 2}}
+@media(max-width:700px){
+ #main-content #eel-marco{height:300px;min-height:0}
+ #main-content #eel-marco:has(iframe){height:min(78vh,720px)}
+ #main-content #eel-marco>img:not(.icon){height:100%;max-height:none}
+ #main-content .vg-fila{padding-right:52px}
+ #main-content .gestion-kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #main-content .gestion-kpi .gk-card{padding:14px 6px}
+}
+@media(min-width:380px) and (max-width:560px){#topnav .tn-brand .tn-logo-turistica{height:26px}#topnav .tn-brand .tn-logo-placa{padding:2px 4px}}
+@media(min-width:761px){#main-content .mbs .mit-fila{grid-template-columns:86px minmax(0,1fr)}}
+/* en el celular el encabezado y el cuerpo de «Resumen» se medían por separado y las columnas no coincidían */
+@media(max-width:1000px){
+ #main-content .av-grupos .av-t.av-t{display:table;width:100%;min-width:640px;overflow:visible}
+ #main-content .av-grupos .av-t.av-t thead{display:table-header-group;width:auto}
+ #main-content .av-grupos .av-t.av-t tbody{display:table-row-group;width:auto}
+ #main-content .av-grupos .av-t.av-t tr{display:table-row;width:auto}
+ #main-content .av-grupos .av-scroll{overflow-x:auto}
+}
+/* tablas que en el celular se leen como fichas: el cuerpo ocupa todo el ancho */
+@media(max-width:768px){#main-content :is(.tc-tabla,.ci-matriz,.ci-tabla-info,.is-tabla) tbody{display:block;width:100%}}
+@media(max-width:768px){#main-content .stop-tabla.stop-tabla{display:table;overflow:visible}}
+#main-content .sv-tag.plazo{color:#1F635E}

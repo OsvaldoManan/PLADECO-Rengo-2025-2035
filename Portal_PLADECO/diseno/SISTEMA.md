@@ -96,3 +96,5 @@ Se hicieron en el computador del equipo, con Chrome.
 ## Archivos intervenidos
 
 `index.html`, `nucleo/menu.js`, `sw.js`, `CHANGELOG.md` y la carpeta `diseno/`. Las comparaciones están en `diseno/capturas/`.
+
+La segunda y la tercera revisión (v45.473) están en `SEGUNDA_REVISION.md`.
