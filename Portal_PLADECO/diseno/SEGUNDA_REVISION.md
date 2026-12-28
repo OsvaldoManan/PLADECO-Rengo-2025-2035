@@ -21,10 +21,10 @@ Se revisaron las 43 vistas del portal a 1366 y 390 px con capturas. Se corrigió
 |---|---|---|
 | 1, 3, 13 | Composición, prioridad y contenido temprano | Encabezados más cortos. En Documentos, las descargas van primero y el registro de versiones al final |
 | 2, 5 | Elementos improvisados e identidad territorial | Fotos y relieve de Rengo sin cambios. Quedan franjas grises en algunas fotos de la galería |
-| 4, 16 | Gráficos e información técnica | Un color cuando el nombre ya está en el eje, y datos en tabla. Quedan escalas de varios colores en niñez |
+| 4, 16 | Gráficos e información técnica | Un color cuando el nombre ya está en el eje, y datos en tabla. Las escalas de niñez se unificaron en v45.474 |
 | 6, 11, 23 | Exceso de tarjetas y ruido | Tarjetas dentro de tarjetas: de 135 a 98. Bordes decorativos neutros |
 | 7, 8, 18 | Espacios, títulos y alineación | Filas sin tarjetas sueltas en las grillas de cifras. Títulos de tarjeta a 18 px |
-| 9, 24 | Color y coherencia entre capítulos | Mismo encabezado, tarjeta y nota en todas las secciones. Quedan avisos de color en diagnóstico institucional |
+| 9, 24 | Color y coherencia entre capítulos | Mismo encabezado, tarjeta y nota en todas las secciones. Los avisos de diagnóstico institucional se unificaron en v45.474 |
 | 10, 19, 25 | Aspecto profesional | Criterio de diseño aplicado. Falta el juicio de personas externas |
 | 12 | Elementos interactivos | Enlaces en color y subrayados, botones de descarga con borde |
 | 14, 20 | Celular y equipos de gama media | Revisado a 390 px y con red lenta simulada. No se probó en teléfonos físicos |
@@ -62,6 +62,14 @@ Nada se borró del archivo.
 
 - Probar en teléfonos físicos, Safari, Firefox y lectores de pantalla.
 - Bajar la carga en celular exige separar el código de `index.html`.
-- Unificar los avisos de color de diagnóstico institucional y las escalas de niñez.
 
 Comparaciones: `capturas/segunda-revision-escritorio.webp` y `capturas/segunda-revision-celular.webp`. Reglas nuevas: `fuente/6-segunda-revision.css`.
+
+## Cierre de pendientes (v45.474, 28-12-2026)
+
+- «Qué es el PLADECO»: artículos de la ley en tres columnas, metodología en una fila y las cuatro orientaciones junto al párrafo que las explica. El aro del diagrama quedó completo en el celular.
+- Diagnóstico institucional y niñez: tarjetas neutras y un solo color de barra. El rojo queda en los dos avisos principales y en la cifra del 100 %.
+- Citas de funcionarios: íconos del portal en vez de emojis y un solo estilo de filtro.
+- Quedan con color propio los temas de la red de direcciones, porque ahí el color identifica cada tema.
+
+Reglas: `fuente/7-que-es.css`.

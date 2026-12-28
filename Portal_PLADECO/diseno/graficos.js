@@ -25,13 +25,17 @@
   var LETRA="'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif";
   var P=['backgroundColor','borderColor','pointBackgroundColor','pointBorderColor','hoverBackgroundColor'];
   /* un color por barra no significaba nada en estos gráficos (el nombre ya está en el eje): van de un solo color */
-  var UNO=/^(fichaChartVacantes|fichaChartLaboral|chartInfra|chartSalud|chartFunnel|chartCensoMigra|chartAccEje|isChEje|chartPrioridadesInt|visitDailyChart|chartInstVolumen|chartInstDirecciones)$/;
+  var UNO=/^(fichaChartVacantes|fichaChartLaboral|chartInfra|chartSalud|chartFunnel|chartCensoMigra|chartAccEje|isChEje|chartPrioridadesInt|visitDailyChart|chartInstVolumen|chartInstDirecciones|chartNNA|chartNNAPartic|chartInstPersonas)$/;
   function parte(t){t=String(t);if(t.length<=16)return t;var r=[],l='';t.split(' ').forEach(function(w){if(l&&(l+' '+w).length>16){r.push(l);l=w;}else l=l?l+' '+w:w;});r.push(l);return r;}
   window.DS_GRAF=function(cfg,cv){
     try{
       if(!cfg||!cfg.data)return;var cel=window.innerWidth<700;var tipo=cfg.type,ods=cv&&/ods/i.test(cv.id||''),tx=tinta('--tx')||'#14243A',t2=tinta('--tx-2')||'#475569',rj=tinta('--chart-grid')||'rgba(20,36,58,.08)',sup=tinta('--superficie')||'#fff';
       (cfg.data.datasets||[]).forEach(function(d){
         var t=d.type||tipo;if(!ods)P.forEach(function(p){if(d[p]!=null&&typeof d[p]!=='function')d[p]=col(d[p]);});
+        /* los tramos de edad tienen orden: van de claro a oscuro en un solo tono */
+        if(cv&&cv.id==='chartNNAAge'){d.backgroundColor=osc()?['#DCE8F7','#A9C8EC','#5B8FC7']:['#A9C4E4','#5B8FC7','#1E4976'];}
+        /* categorías del diagnóstico institucional que todavía usaban azules y negros fuera del sistema */
+        if(cv&&/^chartInst/.test(cv.id)&&d.backgroundColor){var az=function(v){var m={'#2563eb':'az','#6087c7':'ce','#1e293b':'gr'}[String(v).toLowerCase().slice(0,7)];return m?C[m][osc()?1:0]:v;};d.backgroundColor=Array.isArray(d.backgroundColor)?d.backgroundColor.map(az):az(d.backgroundColor);}
         if(t==='bar'){if(cv&&UNO.test(cv.id)&&Array.isArray(d.backgroundColor))d.backgroundColor=C.az[osc()?1:0];if(typeof d.borderWidth!=='object')d.borderWidth=0;d.borderRadius=3;if(d.maxBarThickness==null)d.maxBarThickness=36;}
         if(t==='doughnut'||t==='pie'){d.borderColor=sup;d.borderWidth=2;d.hoverOffset=4;}
         if(t==='line'){if(d.borderWidth==null||d.borderWidth>2.5)d.borderWidth=2.5;d.borderCapStyle='round';d.borderJoinStyle='round';if(d.pointRadius==null||d.pointRadius>3)d.pointRadius=3;d.pointHoverRadius=6;}
