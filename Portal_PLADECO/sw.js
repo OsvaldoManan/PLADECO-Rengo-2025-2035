@@ -1,20 +1,20 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.82
+// PLADECO Rengo 2025-2035 · Service Worker v70.83
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.83: v45.475 - Tercera etapa del portal: inteligencia territorial. Fichas de 61 territorios con 43 indicadores, atlas de 58 mapas con comparador y línea de tiempo, brechas con su método, simulador de prioridades, informes en PDF, Excel y CSV, infografías, presentaciones para reuniones y para el Concejo, observatorio de gobernanza, calidad de los datos, modo para investigar y Mi Rengo. El buscador explica por qué aparece cada resultado. La portada suma «Rengo en una mirada» y «Descubre tu territorio». Las fichas guardadas se leen sin conexión. No cambia ninguna cifra, texto oficial ni enlace anterior.
 // v70.82: v45.474 - **«Qué es el PLADECO» rediseñado y colores unificados (28-12-2026).** Los artículos de la ley van en tres columnas, la metodología en una fila y las cuatro orientaciones junto al párrafo que las explica; el aro del diagrama ya se ve completo en el celular. En diagnóstico institucional y niñez, los avisos usan tarjetas neutras y las barras un solo color; el rojo queda para los avisos principales. Se corrigieron dos nombres mal escritos en la red de direcciones («Seguridad Pública» y «Of. Niñez») y las palabras «prioritarias» y «etarios». Cifras y fuentes no cambian.
 // v70.81: v45.473 - Segunda revisión visual de las 43 secciones, sin cambiar cifras, textos ni enlaces. En el celular, los encabezados de las tablas ahora coinciden con sus columnas y los gráficos ya no se cortan. El calendario se ve completo a lo ancho, el FODA muestra sus 80 elementos y en Documentos las descargas van primero. El registro de versiones pasa al final de esa página.
 // v70.80: v45.472 - El diagrama «Fuentes de Información del PLADECO» ahora es interactivo: al elegir cada uno de los cuatro insumos se ve qué contiene, qué aportó y dónde consultarlo. Las descripciones salen de los documentos del proceso. El diagrama original sigue disponible.
 // v70.79: v45.471 - El portal va siempre en modo claro. Se quitan las menciones al tema oscuro que quedaban en el pie, la ayuda de atajos, el buscador, el asistente y el recorrido guiado, y la tecla D, que ya no hacía nada.
-// v70.78: v45.470 - Rediseño visual de todo el portal, sin cambiar cifras, textos, mapas ni enlaces. La portada muestra el buscador, los tres accesos y las cifras del plan en una sola pantalla. Todas las secciones comparten el mismo encabezado, con el relieve real de Rengo. Gráficos, tablas, tarjetas, pestañas, menú, buscador, asistente y pie usan una sola paleta y un solo juego de íconos. En el celular, las tablas del plan pasan a fichas legibles. Se corrige un error: el bloque «Qué más puedes revisar» aparecía arriba de las secciones interiores. Detalle en diseno/SISTEMA.md.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.82';
-const RELEASE='v45.474'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.83';
+const RELEASE='v45.475'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
-const CACHE_RUNTIME='pladeco-runtime-v52';
+const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
 const MAX_IMG_CACHE=200;
 const MAX_TILE_CACHE=500;
 const MAX_RUNTIME_CACHE=80;
@@ -66,7 +66,10 @@ const STATIC_ASSETS=[
   './lf-mode.js',
   './institucional.css',
   './diseno/sistema.css','./diseno/interfaz.js','./diseno/graficos.js','./diseno/relieve-rengo.svg','./Logo-Pladeco-Color-420.webp',
-  './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./texto/index.html','./nucleo/estado-pladeco.json',
+  './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./nucleo/portada.js','./nucleo/unidades-vecinales.geojson','./texto/index.html','./nucleo/estado-pladeco.json',
+  /* v45.475 · consulta sin conexión: fichas, comparación, Mi Rengo y presentaciones (sin cartografía de terceros) */
+  './inteligencia/base.js','./inteligencia/ficha.js','./inteligencia/porque.js','./inteligencia/comparar.js','./inteligencia/modos.js','./inteligencia/archivos.js',
+  './inteligencia/perfiles.json','./inteligencia/censos.json','./inteligencia/unidades.json','./vecinos/obras.json','./diseno/impresion-inteligencia.css',
   './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',
   './graficos/sg-graficos.js',

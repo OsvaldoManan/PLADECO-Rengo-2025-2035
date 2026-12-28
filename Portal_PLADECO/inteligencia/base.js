@@ -132,7 +132,7 @@
   var ACC={guardar:['Guardar','star'],compartir:['Compartir','send'],copiar:['Copiar enlace','link'],descargar:['Descargar','download'],imprimir:['Imprimir','printer'],fuentes:['Fuentes','books'],pantalla:['Pantalla completa','laptop']};
   function pintaHer(){
     var mg=D.getElementById('miga');if(!mg||mg.hidden)return;
-    var id=panel(),f=window.getFavs?getFavs().some(function(x){return x.id===id;}):false,l=['guardar','compartir','copiar'];
+    var id=panel(),f=window.getFavs?getFavs().some(function(x){return x.id===(id==='accion'&&/^#accion\/\d+/.test(location.hash)?location.hash.slice(1).split('/').slice(0,2).join('/'):id);}):false,l=['guardar','compartir','copiar'];
     if(descargas().length)l.push('descargar');l.push('imprimir');if(fuente())l.push('fuentes');if(grande()&&D.fullscreenEnabled)l.push('pantalla');
     var firma=l.join()+f+act+id;if(her&&her.isConnected&&her.dataset.f===firma)return;if(her)her.remove();
     her=el('<div class="it-her"><button type="button" class="it-her-m" aria-expanded="false" aria-controls="itHerL">'+ico('menu')+'<span>Herramientas</span></button><div class="it-her-l" id="itHerL" role="group" aria-label="Herramientas de esta sección">'+(act?'':'<button type="button" data-a="territorio" class="it-her-t">'+ico('pin')+'<span>Elegir mi territorio</span></button>')
@@ -157,7 +157,7 @@
     if(a==='descargar'){menuDescargas(b);return;}
     abreMenu(false);
     if(a==='territorio')elegir();
-    else if(a==='guardar'&&window.toggleFav){var s=D.querySelector('#'+CSS.escape(id)+' h2');toggleFav(id,s?s.textContent.replace(/\s+/g,' ').trim():nombre());pintaHer();her.querySelector('[data-a="guardar"]').focus();}
+    else if(a==='guardar'&&window.toggleFav){var s=D.querySelector('#'+CSS.escape(id)+' h2');var ac=id==='accion'&&/^#accion\/(\d+)/.exec(location.hash),ti=ac&&window.Avances&&Avances.acciones().find(function(q){return q.id===+ac[1];});toggleFav(ac?'accion/'+ac[1]:id,ti?'Acción '+ti.id+'. '+ti.titulo:s?s.textContent.replace(/\s+/g,' ').trim():nombre());pintaHer();her.querySelector('[data-a="guardar"]').focus();}
     else if(a==='compartir')compartir();else if(a==='copiar')copiar();else if(a==='imprimir')window.print();
     else if(a==='fuentes'&&(x=fuente())){x.tabIndex=-1;x.scrollIntoView({block:'center'});x.focus({preventScroll:true});}
     else if(a==='pantalla'&&(x=grande()))x.requestFullscreen().catch(function(){aviso('Este navegador no permite la pantalla completa.','warning');});
