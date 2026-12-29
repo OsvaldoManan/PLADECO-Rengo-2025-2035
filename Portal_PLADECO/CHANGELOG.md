@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v70.87: v45.479 (2026-12-29) - «Rengo en 3D»: los créditos indican el nombre completo y el cargo de su autor, a pedido suyo.
 - v70.86: v45.478 (2026-12-29) - «Rengo en 3D»: los créditos quedan solo con el nombre, el correo de contacto y la formación; se retiran los dos párrafos sobre la motivación, a pedido de su autor.
 - v70.85: v45.477 (2026-12-29) - Maqueta 3D: Esmeralda ya tiene su vista, su nombre en el mapa comunal, su ficha y su parada en el recorrido aéreo. Las fichas de Rengo, Rosario y Esmeralda muestran población, colegios, salud, espacios públicos, proyectos y patrimonio. Corrección: el colegio de Apalta y dos proyectos de Apalta y Naicura figuraban en la ficha de Esmeralda.
 - v70.84: v45.476 (2026-12-29) - «Rengo en 3D»: los créditos del creador pasan a una franja horizontal al final de la sección, con su correo de contacto, y los posibles usos de la maqueta quedan en un bloque aparte.
