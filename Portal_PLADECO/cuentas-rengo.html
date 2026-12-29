@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentas públicas de Rengo · 2010–2025</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#132e46;font:16px/1.5 system-ui,sans-serif}main{max-width:1220px;margin:auto;padding:clamp(12px,3vw,32px)}header{background:#0c2a44;color:white;border-radius:16px;padding:clamp(18px,4vw,38px);border-top:5px solid #8bca93}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.04em;line-height:1.15}h2{font-size:21px}header small{color:#b4e9bb;letter-spacing:.12em;font-weight:750}header p{color:#e2eff4}a{color:#006450;text-underline-offset:3px}header a{color:#c8f1bc}button,input,select{color:inherit;font:inherit;background:white;padding:10px;border:1px solid #a8bdc8;border-radius:8px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#087458}button[aria-pressed=true],.primary{background:#07634d;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e59118;outline-offset:2px}section,article{background:white;border:1px solid #d4e0e5;padding:clamp(14px,2.4vw,24px);border-radius:14px;margin-top:16px;min-width:0}.row{overflow-wrap:anywhere;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}.years{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:16px 0}.years button{font-weight:700;padding:9px 1px}.years span{display:block;font-size:12px;font-weight:500}.empty{border-style:dashed;color:#526479}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article{border-top:4px solid #17785e}article+article{border-top-color:#477397}article b{font-size:30px}article a{display:inline-block;margin:4px 14px 4px 0}small,.muted{font-size:14px;color:#496277}.metric{font-weight:680;color:#0a584b}.bar{display:grid;grid-template-columns:65px 1fr 103px;align-items:center;gap:10px;margin:12px 0}.bar i{background:#d4eee5;border-radius:5px;display:block}.bar em{display:block;height:14px;background:#128466;border-radius:4px}.bar strong{text-align:right;font-variant-numeric:tabular-nums}.bar a{font-weight:700}summary{cursor:pointer;font-weight:650}.doc{display:grid;grid-template-columns:66px 1fr;gap:6px;border-bottom:1px solid #dde6ea;padding:12px 0}.doc a{display:inline-block;margin:0 18px 3px 0}label{min-width:0;font-size:14px;font-weight:650}footer{margin:18px 0;font-size:14px}#years button[aria-pressed=true] span{color:white}
+@media(max-width:680px){.years{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1fr;gap:0}.row{gap:8px}article b{font-size:24px}.bar{font-size:14px;gap:5px;grid-template-columns:55px 1fr 82px}}
+@media print{button,#years,.controls,footer{display:none}body,header,header p,header small,header a{background:white;color:black}section,article,.doc{break-inside:avoid}}
+</style>
+<main>
+<header><small>RENGO &nbsp; / &nbsp; MEMORIA MUNICIPAL</small>
+<h1>Cuentas públicas 2010–2025</h1>
+<p>Explora 15 años de gestión en 24 documentos. Elige un año para ver su ficha y contrastarla con otra gestión.</p>
+<a href="https://municipalidadrengo.cl/municipalidad/cuenta-publica" target="_blank" rel="noopener">Archivo oficial de la Municipalidad de Rengo ↗</a></header>
+<section><div class="row"><h2>Año de gestión</h2><label>Comparar con <select id="other"></select></label></div>
+<div class="years" id="years"></div>
+<div class="muted">El año corresponde a la gestión que identifica el municipio. En 2012 el índice no incluye documentos.</div></section>
+<div id="cards" class="pair" aria-live="polite"></div>
+<section><div class="row"><h2>Cifras de las cuentas</h2><label>Indicador <select id="metric"><option>Superávit municipal</option><option>Deuda exigible</option></select></label></div>
+<p class="muted">Millones de pesos nominales de cada año. Selecciona un año del gráfico para consultar la página del PDF.</p>
+<div id="chart"></div><p id="diff" class="metric" aria-live="polite"></p>
+<small>Solo se grafican montos identificados en los resúmenes. Los años sin dato se omiten, sin interpolar. Las cifras tienen distinta precisión y no están ajustadas por inflación. El superávit que informa cada cuenta puede diferir del resultado contable auditado.</small></section>
+<section><div class="row"><h2>Biblioteca municipal</h2><button class="primary" id="csv">Descargar catálogo CSV</button></div>
+<div class="row controls"><label>Buscar en años e hitos <input type="search" id="q" placeholder="Ej. 2010, permisos"></label><label>Documento <select id="kind"><option>Todos</option><option>Informe completo</option><option>Resumen</option><option>Histórico</option></select></label></div>
+<p id="count" role="status" class="muted"></p><div id="list"></div></section>
+<footer><b>Alcance al 29 de diciembre de 2026.</b> El índice municipal reúne 11 informes completos, 11 resúmenes y 2 documentos históricos. Faltan los informes completos de 2023 y 2024 y el resumen de 2020. Los hitos recogen una selección de ocho documentos. El CSV asigna cada cifra solo al documento de respaldo. El buscador consulta las fichas, no el texto íntegro de los PDF. Si un enlace cambia, consulta el archivo oficial.</footer>
+</main>
+<script>
+const docs=[
+ [
+  2025,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/zcvXpIJYzrkeJ0vvMW9rSPS97gh44ttIaoUGjPRd.pdf"
+ ],
+ [
+  2024,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/cdJ6MNlxDGU9y9997PPeA2RyN3c8GgWfyqqENTo4.pdf"
+ ],
+ [
+  2023,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/uZ0srE6IMjwsZwGG6BjsTLGJNzzJ8qDFjz2yWM6K.pdf"
+ ],
+ [
+  2022,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/t8hlfpVfgmB1ujSm3IgA7Bl8ccLy62gong8WaUYT.pdf"
+ ],
+ [
+  2021,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/fCL97CM0QYRtM4RtES4zwsebIrsnOhy5s6FWmaQP.pdf"
+ ],
+ [
+  2020,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/6ULpYdAZQCtkElEShld3FFuiBHyaZuTbR9snXwUb.pdf"
+ ],
+ [
+  2019,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/TmaAcuYiliYSD1PGgzvDhuLefGAoCzKaNntiXh5e.pdf"
+ ],
+ [
+  2018,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/jsLREet911DyuAtnvyLQpArno0xq9Kd5tSGeE0EJ.pdf"
+ ],
+ [
+  2017,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/xNlq1mYPY9nmxN6HCYOcTog7pbkBUyrjeY9qc1Vj.pdf"
+ ],
+ [
+  2016,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/x8GKfmu03g7AntL41PHmbYxBQbSUTKsphfk6us1V.pdf"
+ ],
+ [
+  2015,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/eQd8LJ3J5UEk1Xjy6UcylSo536P1Hr7JoDqj0jMG.pdf"
+ ],
+ [
+  2014,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/ikmAkuql6BmhnnzuhK3KzuVmvx8PZqLWIfB46w5U.pdf"
+ ],
+ [
+  2013,
+  "Informe completo",
+  "https://municipalidadrengo.cl/storage/media/2026/09/F1YAoNvgK9KwzNm06CG0PPSIMsXZrOjM1fjSuBRr.pdf"
+ ],
+ [
+  2022,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/JSeaHKPh5zk8eqN0UArxyIAMs5DgzW4wXJbHRAzX.pdf"
+ ],
+ [
+  2021,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/ja1epLjTOpvuM0c6smhQP2vfGcdlTppfkR0tRRHa.pdf"
+ ],
+ [
+  2019,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/9u1CBBRgHdF8tapDSZfeB87Zq736pUa5qZUV2Wc4.pdf"
+ ],
+ [
+  2018,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/v6GblRc57cQMANb1KZIPSYshowS63GSObs5AzGvF.pdf"
+ ],
+ [
+  2017,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/LNQNRV9hMOhWcQwqSpUstfrcVvwfBZR6bU7ZGmTS.pdf"
+ ],
+ [
+  2016,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/QOeTyRNM0xd4IQRKWi3VDSwwLi5LZU2YqL8eaiUg.pdf"
+ ],
+ [
+  2015,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/HEi0if3ICoK2ArWhgFfkRjzW8zb0ZSf5LoSrRvDN.pdf"
+ ],
+ [
+  2014,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/HcHX5ejoRR05v6VlDAtpnO8EOtwpK7YHzwYc55b3.pdf"
+ ],
+ [
+  2013,
+  "Resumen",
+  "https://municipalidadrengo.cl/storage/media/2026/09/RO8Slao3Ae6SRsukcriaqJKhVnnkKbH8ySVYx5PM.pdf"
+ ],
+ [
+  2011,
+  "Histórico",
+  "https://municipalidadrengo.cl/storage/media/2026/10/BrJWsEovBybmnmj6f7IgIdGmto1B0Jfx4Eo8CrLb.pdf"
+ ],
+ [
+  2010,
+  "Histórico",
+  "https://municipalidadrengo.cl/storage/media/2026/10/8LQ2JhwNMkfrW4hWDFACewlAndYlqSEhkr3kk0TC.pdf"
+ ]
+];
+const facts={
+2010:[2,'Tras el terremoto del 27 de febrero, el municipio registró 3.488 personas damnificadas y más de 300 albergadas.'],
+2013:[11,'Se habilitó el pago electrónico de permisos de circulación. La cuenta informa una recaudación de $390 millones por permisos.'],
+2014:[17,'El cierre del ejercicio presupuestario municipal registró un superávit de $85 millones.',85],
+2017:[9,'La recaudación por permisos de circulación superó los $780 millones durante el año.'],
+2018:[9,'La deuda exigible informada fue de $233.870 miles de pesos. El resumen también registra un superávit de $368 millones.',368,233.87],
+2019:[10,'El municipio informó un superávit de $649 millones y una deuda exigible de $249 millones.',649,249],
+2021:[8,'El resumen registra un superávit de $2.085 millones y una deuda exigible de $196 millones.',2085,196],
+2022:[10,'El resumen distingue el superávit municipal de los resultados de Salud y Educación. El municipal fue de $1.642.809.624.',1642.809624]
+};
+const el=id=>document.getElementById(id), years=Array.from({length:16},(_,i)=>2025-i);
+const byYear=y=>docs.filter(d=>d[0]===y), source=y=>byYear(y).find(d=>d[1]!=='Informe completo');
+const fmt=n=>n.toLocaleString('es-CL',{maximumFractionDigits:2}), link=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+t+' ↗</a>';
+const note=y=>y===2012?'Sin documento en el índice municipal.':y===2023||y===2024?'El municipio publica un resumen. El informe completo está pendiente de recuperación.':y===2020?'El resumen está pendiente de recuperación.':'';
+let year=2022;
+el('other').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');
+el('other').value=2021;
+function card(y,title){
+ const f=facts[y];
+ return '<article><small>'+title+'</small><br><b>'+y+'</b><p>'+(f?f[1]:(note(y)||'Documento disponible para consulta. Sin hito transcrito en esta edición.'))+'</p>'+
+ (f?'<p>'+link(source(y)[2]+'#page='+f[0],'Ver respaldo · pág. '+f[0]+' del PDF')+'</p>':'')+
+ byYear(y).map(d=>link(d[2],d[1]+' PDF')).join('')+'</article>';
+}
+function render(){
+ const b=+el('other').value,k=el('metric').selectedIndex+2;
+ el('years').innerHTML=years.map(y=>'<button type="button" class="'+(y===2012?'empty':'')+'" data-y="'+y+'" aria-pressed="'+(y===year)+'">'+y+'<span>'+(['Sin PDF','1 PDF','2 PDF'][byYear(y).length])+'</span></button>').join('');
+ el('cards').innerHTML=card(year,'Gestión seleccionada')+card(b,'Año de comparación');
+ const points=years.filter(y=>facts[y]?.[k]!=null).reverse(),max=Math.max(...points.map(y=>facts[y][k]));
+ el('chart').innerHTML=points.map(y=>'<div class="bar">'+link(source(y)[2]+'#page='+facts[y][0],y)+'<i><em style="width:'+100*facts[y][k]/max+'%"></em></i><strong>'+fmt(facts[y][k])+'</strong></div>').join('');
+ let a=facts[year]?.[k],base=facts[b]?.[k];
+ el('diff').textContent=year===b?'Elige dos años distintos para comparar.':a==null||base==null?'Sin cifras verificadas para ambos años en este indicador.':year+' respecto de '+b+' · '+(a>base?'+':'')+fmt(a-base)+' millones de pesos.';
+}
+el('years').onclick=e=>{const btn=e.target.closest('button');if(!btn)return;let y=+btn.dataset.y;if(y===+el('other').value)el('other').value=year;year=y;render();el('years').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+el('other').onchange=el('metric').onchange=render;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function matches(){return docs.filter(([y,t])=>(!el('kind').selectedIndex||el('kind').value===t)&&norm(y+' '+t+' '+(facts[y]?.[1]||'')).includes(norm(el('q').value.trim())))}
+function library(){
+ const rows=matches();el('count').textContent=rows.length+' de 24 documentos · Enlaces a los PDF municipales';el('csv').disabled=!rows.length;
+ el('list').innerHTML=years.map(y=>{let group=rows.filter(d=>d[0]===y);return group.length?'<div class="doc"><b>'+y+'</b><div>'+group.map(d=>link(d[2],d[1])).join('')+(note(y)?'<br><small>'+note(y)+'</small>':'')+'</div></div>':''}).join('')||'Sin resultados. Prueba con otro año o cambia el tipo de documento.';
+}
+el('kind').onchange=el('q').oninput=library;
+el('csv').onclick=()=>{
+ const rows=[['Gestion','Tipo','PDF','Hito documentado','Fuente del hito','Superavit CLP','Deuda exigible CLP'],...matches().map(([y,t,u])=>{let f=source(y)?.[2]===u?facts[y]:null;return [y,t,u,f?.[1]||'',f?source(y)[2]+'#page='+f[0]:'',...[2,3].map(k=>f?.[k]!=null?Math.round(f[k]*1e6):'')]})];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='Cuentas_Rengo_por_documento.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+render();library();
+if(parent!==window&&location.protocol!=='file:')new ResizeObserver(()=>parent.postMessage({tipo:'rengo-cuentas',alto:document.querySelector('main').offsetHeight},location.origin)).observe(document.querySelector('main'));
+</script></html>
