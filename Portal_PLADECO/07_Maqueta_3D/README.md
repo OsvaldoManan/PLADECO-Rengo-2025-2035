@@ -5,7 +5,7 @@ Creador: Osvaldo Mañán.
 Prototipo del 25-12-2026. `maqueta_3d_rengo.html` funciona sin internet: lleva dentro three.js r147, las tipografías y los datos.
 
 - Se regenera con `python3 scripts/armar.py`. Lee `../06_Mapa_3D/datos` y `../censo2024-manzanas.json`; también lee `datos/`, que se baja con `python3 scripts/descargar.py edificios` y `calles`.
-- Parámetros en la dirección: `#vista=comuna|rengo|rosario|valle|cordillera|arriba`, `exag=1` a `3`, `gente=1`, `curvas=1`, `ui=0`.
+- Parámetros en la dirección: `#vista=comuna|rengo|centro|rosario|esmeralda|valle|cordillera|arriba`, `exag=1` a `3`, `gente=1`, `curvas=1`, `ui=0`.
 - Para sumar una capa: agregar sus datos en `armar.py`, su grupo en `GR` y una fila en `CAP` dentro de `scripts/plantilla.html`.
 
 Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas y edificios es de referencia; las casas son 36.308 contornos de Google Open Buildings v3 (CC BY 4.0; confianza mínima 0,75, elegida porque encuentra 722 de los 797 edificios de OpenStreetMap), con posibles errores y omisiones; el límite comunal es de referencia y no tiene valor legal.
@@ -34,7 +34,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - **Dónde falta invertir** (`#invertir=1`): los espacios deficientes o críticos del catastro, con la población y los proyectos SUBDERE a menos de 400 m en línea recta. La distancia (`RAD`) y las palabras que definen un proyecto de espacio público (`PUBL`) están en `scripts/armar.py`. Veredas y redes se informan aparte. No se usan proyectos ubicados solo por localidad.
 - **Registros repetidos** (`DUP` en `armar.py`): la Medialuna figura dos veces en el catastro (registros 56 y 63) y se cuenta una sola vez, por confirmación del equipo el 25-12-2026. Por eso hay 64 espacios en 65 registros.
 - **Población a 400 m**: suma las manzanas y aldeas cuyo centro queda dentro del radio. No se debe sumar entre espacios.
-- **Ficha por sector** (`#sector=Rosario`): localidades del Censo 2024 con 100 personas o más. Colegios, salud, espacios y proyectos se asignan por el polígono censal que los contiene o, si caen en una calle, por el más cercano.
+- **Ficha por sector** (`#sector=Rosario`): localidades del Censo 2024 con 100 personas o más. Colegios, salud, espacios y proyectos se asignan por el polígono censal que los contiene o, si caen en una calle, por el más cercano. Los que nombran otra localidad se corrigen en `OTRA` (`scripts/armar.py`): el colegio de Apalta y dos proyectos de Apalta y Naicura figuraban en Esmeralda.
 - Los porcentajes usan las mismas definiciones que «¿Dónde invertir primero?» del portal.
 - Las hojas se imprimen en tamaño carta con el botón «Imprimir o guardar PDF».
 
@@ -96,7 +96,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - Enlaces: `#hora=manana|mediodia|atardecer|noche`, `#recorrido=1`, `#nubes=0` y `#calidad=0|1|2` (fija la calidad; sin él se ajusta sola). Se combinan con los demás, por ejemplo `#vista=centro&hora=noche`.
 - En planes, riesgos, accidentes, cercanía, inversión, proyectos y altura por población la luz vuelve siempre a la neutra, aunque se haya elegido otro momento. Lo mismo en las hojas para imprimir. La regla está en `esDato()`: una capa nueva de datos con colores propios debe agregarse ahí, y en `pieImagen()` para que la imagen guardada lleve su leyenda y su fuente.
 - **De referencia, no medido:** colores del cielo, nubes, brillo y movimiento del agua, luna, ventanas encendidas y luces de calle (una cada 42 m de calle urbana). No es el catastro de luminarias. La posición del sol sí se calcula, con la fecha elegida en «Sombras según la hora» (por defecto, 21 de diciembre).
-- Recorrido aéreo: nueve paradas en `PAR`, de unos 75 segundos. Si el equipo pide menos movimiento, cambia de vista sin animar.
+- Recorrido aéreo: diez paradas en `PAR`, de unos 83 segundos. Si el equipo pide menos movimiento, cambia de vista sin animar.
 - La calidad baja sola si el equipo no llega a 40 cuadros por segundo. El agua y las nubes se detienen tras 45 segundos sin uso (15 en celular).
 
 ## Mapas públicos de la comuna (26-12-2026)
