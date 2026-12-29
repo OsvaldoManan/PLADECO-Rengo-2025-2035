@@ -12272,10 +12272,18 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
 <section id="cuenta-publica" class="reveal">
   <div class="sec-header">
     <div class="badge" style="background:#e0e7ff;color:#3730a3"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-clipboard"></use></svg> Rendici&oacute;n de cuentas</div>
-    <h2>Cuenta P&uacute;blica &middot; Una d&eacute;cada de rendici&oacute;n (2013&ndash;2025)</h2>
-    <p>El espejo del PLADECO: lo que el plan proyecta, la Cuenta P&uacute;blica lo rinde cada abril. Doce informes 2013&ndash;2025 que muestran qu&eacute; se hizo, con qu&eacute; recursos y con qu&eacute; resultados.</p>
+    <h2>Histórico de cuentas públicas · 2010–2025</h2>
+    <p>Consulta la gestión por año, compara cifras documentadas y descarga el catálogo. <a href="cuentas-rengo.html" target="_blank" rel="noopener">Abrir el histórico en otra pestaña</a></p>
   </div>
-
+  <iframe id="archivoCuentasRengo" title="Histórico interactivo de cuentas públicas de Rengo" src="cuentas-rengo.html" loading="lazy" style="width:100%;height:900px;border:0;display:block"></iframe>
+  <script>
+  window.addEventListener('message',function(event){
+    const visor=document.getElementById('archivoCuentasRengo');
+    if(!visor||event.origin!==location.origin||event.source!==visor.contentWindow||event.data?.tipo!=='rengo-cuentas')return;
+    const alto=event.data.alto;
+    if(Number.isFinite(alto)&&alto>0)visor.style.height=Math.min(15000,alto+6)+'px';
+  });
+  </script>
   <!-- Marco legal -->
   <div class="cp-legal">
     <div class="cp-legal-h"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-institution"></use></svg> Marco legal &middot; Art. 67, Ley N&deg; 18.695 (Org&aacute;nica de Municipalidades)</div>
@@ -12289,6 +12297,11 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
     <div class="cp-legal-foot">Perfeccionado por la Ley N&deg; 20.742 (2014, materias de seguridad municipal) y circulares SUBDERE (resumen accesible a la comunidad). <em>Fuente: Cuenta P&uacute;blica Gesti&oacute;n 2024 (abril 2025).</em></div>
   </div>
 
+  <h3 class="cp-h"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-link"></use></svg> El lazo: Plan &harr; Cuenta P&uacute;blica</h3>
+  <div id="cpLazo"></div>
+
+  <details><summary>Diagnóstico decenal anterior · incluye estimaciones sin validar</summary>
+  <p>Estas series históricas conservan el análisis previo. Incluyen interpolaciones y emplean otra convención anual. Para citar una cifra de gestión, consulta el documento municipal del año correspondiente en el histórico superior.</p>
   <!-- KPIs de la década -->
   <div id="cpKpis"></div>
 
@@ -12311,13 +12324,7 @@ body.dark #situacion-financiera .fin-alerta b{color:#fca5a5}
     <div class="viz-card viz-full"><h3>Inversi&oacute;n SECPLA</h3><div class="viz-sub">Cartera de inversi&oacute;n municipal por a&ntilde;o (millones de pesos)</div><canvas id="cpInversion"></canvas></div>
   </div>
 
-  <h3 class="cp-h"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-link"></use></svg> El lazo: Plan &harr; Cuenta P&uacute;blica</h3>
-  <div id="cpLazo"></div>
-
-  <h3 class="cp-h"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg> Repositorio documental</h3>
-  <div id="cpRepo"></div>
-
-  <div class="sec-fuente"><span class="sf-icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#ico-books"></use></svg></span> <strong>Fuente:</strong> 12 Cuentas P&uacute;blicas de la I. Municipalidad de Rengo 2013&ndash;2025 (Art. 67, Ley N&deg; 18.695) &middot; Diagn&oacute;stico decenal SECPLAC &middot; Series de referencia, por validar contra cada cuenta (ver nota metodol&oacute;gica).</div>
+  </details>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════
@@ -45392,7 +45399,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     'situacion-financiera':{eje:6,fuente:'EEFF auditados (CGR) · SINIM · Informe Ley Miscelánea',borrador:false,
       explicacion:'Salud financiera del municipio: un patrimonio saneado pero una estructura rígida — 75,2% de dependencia de transferencias, 74% del gasto en personal y 32,2% de ejecución de inversiones.',
       recomendacion:'La rigidez del gasto y la dependencia del FCM (55,8% del ingreso municipal) obligan a fortalecer ingresos propios y capacidad de ejecución antes de comprometer nueva inversión.'},
-    'cuenta-publica':{eje:6,fuente:'12 Cuentas Públicas 2013-2025 (Art. 67, Ley 18.695)',borrador:false,
+    'cuenta-publica':{eje:6,fuente:'Archivo municipal de cuentas públicas 2010–2025',borrador:false,
       explicacion:'Una década de rendición de cuentas: la trayectoria del saneamiento patrimonial, la transparencia y la inversión, leída desde las propias cuentas públicas.',
       recomendacion:'Convierte la rendición anual en serie comparable: el PLADECO debe reportar su avance en este mismo formato para hacer verificable el cumplimiento.'},
     'territorios-prioritarios':{eje:3,fuente:'ICP (Censo 2024) · ICT · siniestralidad',borrador:false,
@@ -47259,7 +47266,7 @@ body.dark .sna-theme-chip:not(.active){background:#152844!important}
       {d:'Deber c)', t:'Seguridad pública', p:'La gestión del Plan Comunal de Seguridad y del Consejo Comunal de Seguridad.', go:'seguridad-publica', gl:'Seguridad pública'},
       {d:'Deber d)', t:'Inversiones y proyectos', p:'Las inversiones efectuadas y sus fuentes (FNDR, sectorial, recursos propios).', go:'financiamiento', gl:'Financiamiento'}
     ],
-    prov:'<b>Nota metodológica.</b> Las series de trayectoria provienen del <b>diagnóstico decenal SECPLAC</b> construido sobre las 12 Cuentas Públicas. Hay <b>puntos-ancla confirmados</b> en cuentas específicas (transparencia 97,89% en la cuenta 2025; prestaciones de salud 325.058 en 2017; matrícula 9.844 en 2018; CPLT 94,97% en 2016); <b>varios años intermedios son estimaciones/interpolaciones</b> del análisis, <b>por validar</b> contra cada cuenta. No se dispone de Cuenta Pública 2024 (la cuenta 2025 rinde la gestión 2024). Editable en <code>window.cuentasPublicas</code>.'
+    prov:'<b>Nota metodológica.</b> Las series de trayectoria provienen del <b>diagnóstico decenal SECPLAC</b> construido sobre las 12 Cuentas Públicas. Hay <b>puntos-ancla confirmados</b> en cuentas específicas (transparencia 97,89% en la cuenta 2025; prestaciones de salud 325.058 en 2017; matrícula 9.844 en 2018; CPLT 94,97% en 2016); <b>varios años intermedios son estimaciones/interpolaciones</b> del análisis, <b>por validar</b> contra cada cuenta. La referencia temporal de este diagnóstico previo no sustituye al año de gestión publicado en el archivo municipal. Editable en <code>window.cuentasPublicas</code>.'
   };
   function renderCPStatic(){
     var C=window.cuentasPublicas; if(!C) return;
@@ -51298,14 +51305,13 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
     },
     'cuenta-publica': {
       corto: 'Cuenta Pública',
-      pregunta: '¿Qué rindió el municipio en la última década?',
+      pregunta: '¿Qué informó el municipio en cada año de gestión?',
       cifras: [
-        { cifra: '12', texto: 'cuentas públicas revisadas, 2013–2025', fuente: 'Municipalidad de Rengo' },
-        { cifra: '+$9.400M', texto: 'de patrimonio neto, desde −$1.460M (saneamiento)', fuente: 'Diagnóstico decenal SECPLAC' },
-        { cifra: '+900%', texto: 'de inversión en la cartera SECPLA', fuente: 'Diagnóstico decenal SECPLAC' }
+        { cifra: '15', texto: 'años con documentación', fuente: 'Archivo municipal 2010–2025' },
+        { cifra: '24', texto: 'documentos enlazados', fuente: 'Municipalidad de Rengo' }
       ],
-      fuentes: '12 Cuentas Públicas 2013–2025 (Art. 67, Ley N° 18.695) · Diagnóstico decenal SECPLAC',
-      nota: 'Series de referencia, por validar contra cada cuenta.'
+      fuentes: 'Archivo de cuentas públicas de la Municipalidad de Rengo',
+      nota: '2012 no figura. Para 2023 y 2024 solo hay resúmenes en el índice municipal.'
     },
     'etnografia': {
       corto: 'Voces de terreno',
