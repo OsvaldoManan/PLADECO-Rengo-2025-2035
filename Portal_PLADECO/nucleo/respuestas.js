@@ -21,7 +21,13 @@
       lista:l.map(acc).concat(ob.map(function(o){return [o.n+' ('+({preparacion:'en preparación',confirmar:'por confirmar',terminada:'terminada',marcha:'en marcha',recursos:'con recursos asignados'}[o.e]||'')+')','#que-se-esta-haciendo'];})).slice(0,6),
       fuente:MATRIZ+'; '+OBRAS,fecha:corte(),ir:['#mapa/'+t.id,'Ver la ficha de '+nom],aviso:SIN_LUGAR,rel:['¿Cuántas personas viven en '+nom+'?','¿Cuál es el avance del PLADECO?','¿Cómo puedo participar?']};
   }
+  /* v45.480 · preguntas sobre años pasados: primero el histórico de cuentas públicas */
   window.Respuestas=function(txt,breve){
+    var q=String(txt||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    if(!window.Intel||!/\b20(1\d|2[0-5])\b|\bcuentas? publicas?\b|\bhistoric[oa]s?\b|matricula municipal|ingresos? (del|de la|que tuvo el) municip|fondo comun/.test(q)||/censo|habitantes?|viven|pladeco|\baccion|2035|2028/.test(q))return directas(txt,breve);
+    return Intel.modulo('historico').then(function(M){return M.responde(txt);}).catch(function(){return null;}).then(function(h){return h||directas(txt,breve);});
+  };
+  function directas(txt,breve){
     return Promise.resolve(window.Buscador&&window.Avances?Buscador.listo():Promise.reject()).then(function(){
       var r=Buscador.analiza(txt),q=r.q,C=typeof CENSO_2024!=='undefined'?CENSO_2024:null,R=Avances.resumen(),A=Avances.acciones(),t=r.terr[0];
       function es(x){return x.test(q);}
@@ -49,5 +55,5 @@
         if(ac.length||ob.length)return {tipo:'Datos del portal',corto:'Encontré '+[ac.length?pl(ac.length,'acción del plan','acciones del plan'):'',ob.length?pl(ob.length,'obra o inversión registrada','obras o inversiones registradas'):''].filter(Boolean).join(' y ')+' sobre este tema.',explica:'',lista:ac.slice(0,5).map(function(i){return [i.e.s.split(' · ')[0]+'. '+i.e.t,i.e.ir];}),fuente:MATRIZ+(ob.length?'; '+OBRAS:''),fecha:corte(),busca:txt,aviso:'La cuenta sale de las palabras del título, del tema y del objetivo de cada acción. Una acción planificada no es una obra en ejecución.',rel:['¿Cuál es el avance del PLADECO?','¿Qué proyectos existen para mi sector?']};}
       return null;
     }).catch(function(){return null;});
-  };
+  }
 })();

@@ -1,0 +1,36 @@
+# Manual de actualización anual
+
+Este manual explica cómo incorporar la cuenta pública de un año nuevo.
+
+## Qué se necesita
+
+- Un computador Mac con Python 3 y las bibliotecas `PyMuPDF`, `openpyxl`, `matplotlib` y `Pillow`.
+- La carpeta `Historico_Gestion_Rengo` completa.
+- El PDF de la cuenta pública o su dirección en el sitio municipal.
+
+## Pasos
+
+1. **Descargar.** Abra `12_Scripts/descargar_cuentas.py`, agregue el documento a la lista y ejecute `python3 descargar_cuentas.py`. El programa guarda el PDF, su fecha y su huella digital. No reemplaza originales.
+2. **Comprobar los archivos.** Ejecute `python3 verificar_documentos.py`. Todos deben decir «correcto».
+3. **Leer el texto.** Ejecute `procesar_ocr.py`, `extraer_tablas.py` y `preparar_lectura.py`, en ese orden.
+4. **Anotar las cifras.** Es el único paso que hace una persona o un asistente. Siga `09_Metodologia/INSTRUCCIONES_EXTRACCION.md` y guarde los registros en `04_Tablas_Extraidas/registros/`. Cada cifra lleva página y texto de respaldo.
+5. **Validar.** Ejecute `python3 validar_registros.py --todos`. Corrija lo que rechace.
+6. **Revisar los balances a la vista.** Compare los totales con la imagen de la página. Anote las páginas revisadas en `paginas_verificadas.tsv`.
+7. **Elegir el dato de cada serie.** Abra `12_Scripts/elegir_series.py` y agregue el valor del año nuevo. Si un documento posterior corrige un cierre, use el valor corregido y escriba una nota.
+8. **Anotar contradicciones.** Agréguelas en `contradicciones_lectura.tsv`, con sus páginas.
+9. **Actualizar el IPC.** Agregue el año en `07_Bases_de_Datos/ipc.json`. Si cambia el año base, cambie también los textos que dicen «pesos de 2025».
+10. **Generar todo.** Ejecute `python3 actualizar.py --sin-descarga`. El programa se detiene si una prueba falla.
+11. **Revisar el portal** en un computador y en un teléfono antes de pedir autorización para publicar.
+
+## Si algo falla
+
+El programa indica el paso en que se detuvo y la orden para continuar desde ahí. No borre los registros anteriores para resolver un error.
+
+## Qué no se debe hacer
+
+- Completar un dato faltante con una estimación.
+- Escribir cero cuando no hay dato.
+- Leer un valor por la altura de una barra. Solo sirve el número escrito.
+- Sumar montos de un proyecto entre años.
+- Registrar nombres, RUT, domicilios o datos de salud de personas.
+- Subir los PDF originales al portal. Se enlaza la versión municipal.

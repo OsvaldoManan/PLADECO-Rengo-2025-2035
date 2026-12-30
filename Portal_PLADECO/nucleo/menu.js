@@ -21,9 +21,9 @@ window.MENU=[
     ['Participa',[['participa','Cómo participar'],['encuesta','Encuesta'],['presupuesto-participativo','Presupuesto participativo']]]]},
   {n:'Avances',id:'avances-menu',d:'Qué se ha informado y con qué recursos.',g:[
     ['Seguimiento',[['poa','Tablero de seguimiento'],['accion','Ficha de cada acción'],['semaforo','Semáforo de metas'],['metas-trayectoria','Metas año a año'],['compromisos','Compromisos y riesgos'],['visualizaciones-avanzadas','Horizontes del plan']]],
-    ['Recursos y obras',[['financiamiento','Financiamiento del plan'],['inversion-bip-sni','Proyectos de inversión (BIP)'],['inversion-subdere','Cartera SUBDERE'],['situacion-financiera','Finanzas del municipio'],['cuenta-publica','Cuenta pública'],['compras-publicas','Compras públicas']]]]},
+    ['Recursos y obras',[['financiamiento','Financiamiento del plan'],['inversion-bip-sni','Proyectos de inversión (BIP)'],['inversion-subdere','Cartera SUBDERE'],['situacion-financiera','Finanzas del municipio'],['cuenta-publica','Cuenta pública'],['historico-gestion','Histórico 2010-2025'],['compras-publicas','Compras públicas']]]]},
   {n:'Datos abiertos',id:'datos',d:'Documentos, bases de datos y ayuda.',g:[
-    ['Documentos y datos',[['documentos','Documentos'],['datos-abiertos','Bases de datos y cartografía'],['calidad-datos','Calidad de la información'],['para-investigar','Para investigar'],['bienestar-fuente','Cómo citar la matriz de bienestar']]],
+    ['Documentos y datos',[['documentos','Documentos'],['datos-abiertos','Bases de datos y cartografía'],['historico-gestion','Histórico de la gestión municipal'],['calidad-datos','Calidad de la información'],['para-investigar','Para investigar'],['bienestar-fuente','Cómo citar la matriz de bienestar']]],
     ['Informes',[['construye-informe','Construye tu informe'],['una-pagina','Rengo en una página'],['infografias','Infografías'],['presentar','Presentar en una reunión']]],
     ['Ayuda y portal',[['mi-rengo','Mi Rengo'],['faq','Preguntas frecuentes'],['glosario','Glosario'],['educacion','Aprende'],['bitacora','Historial de actualizaciones'],['institucional','Información del portal'],['visitas','Visitas al portal']]]]}
 ];
@@ -38,7 +38,7 @@ window.MENU=[
     mapa:'pin','consulta-direccion':'search',territorio:'map','comparador-uv':'scale','rengo-3d':'mountain','ict-espacios-publicos':'tree','como-moverse':'bike',desigualdad:'target','territorios-prioritarios':'flag','bienestar-mapa':'home','que-se-esta-haciendo':'buildings','calculadora-uv':'calculator',cuadernillo:'printer',
     'que-es-pladeco':'book','estado-plan':'info',resumen:'eye',mvv:'star','por-que-este-plan':'bulb',matriz:'target',decisiones:'scale',accion:'check','foda-escenarios':'puzzle','region-ods':'globe','trazabilidad-coherencia':'link','cronograma-gantt':'calendar',comisiones:'people',gestion:'gear',concejo:'institution',metodologia:'clipboard',
     voz:'megaphone',nna:'child','sociedad-civil':'people','voz-institucional':'briefcase',suenos:'star',etnografia:'note',propuestas:'cycle','tejer-comunes':'link','participacion-electoral':'vote',galeria:'image',participa:'chat',encuesta:'clipboard','presupuesto-participativo':'money',
-    poa:'chart',semaforo:'traffic','metas-trayectoria':'trend',compromisos:'check','visualizaciones-avanzadas':'clock',financiamiento:'money','inversion-bip-sni':'folder','inversion-subdere':'institution','situacion-financiera':'chart','cuenta-publica':'scroll','compras-publicas':'store',
+    poa:'chart',semaforo:'traffic','metas-trayectoria':'trend',compromisos:'check','visualizaciones-avanzadas':'clock',financiamiento:'money','inversion-bip-sni':'folder','inversion-subdere':'institution','situacion-financiera':'chart','cuenta-publica':'scroll','historico-gestion':'clock','compras-publicas':'store',
     documentos:'books','datos-abiertos':'download','bienestar-fuente':'quote',faq:'info',glosario:'book',educacion:'education',bitacora:'clock',institucional:'institution',visitas:'eye'};
   window.MENU_ICO=IC;
   window.MENU_HTML=function(){

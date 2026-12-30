@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v70.88: v45.480 (2026-12-29) - Portal: nueva sección «Histórico de la gestión municipal», con 33 cuentas públicas y documentos de gestión leídos completos. Reúne 75 series por año entre 2010 y 2025, 1.732 proyectos, línea de tiempo, comparador, mapa por localidad, buscador en el texto, informe a pedido y descargas. Cada dato lleva a su documento y página. Se enlaza desde Avances, Finanzas, Cuenta pública, Documentos, Datos abiertos, la ficha de cada localidad, el buscador y el asistente. En «Cuenta pública», las series antiguas que incluyen años estimados quedan aparte y con aviso.
 - v70.87: v45.479 (2026-12-29) - «Rengo en 3D»: los créditos indican el nombre completo y el cargo de su autor, a pedido suyo.
 - v70.86: v45.478 (2026-12-29) - «Rengo en 3D»: los créditos quedan solo con el nombre, el correo de contacto y la formación; se retiran los dos párrafos sobre la motivación, a pedido de su autor.
 - v70.85: v45.477 (2026-12-29) - Maqueta 3D: Esmeralda ya tiene su vista, su nombre en el mapa comunal, su ficha y su parada en el recorrido aéreo. Las fichas de Rengo, Rosario y Esmeralda muestran población, colegios, salud, espacios públicos, proyectos y patrimonio. Corrección: el colegio de Apalta y dos proyectos de Apalta y Naicura figuraban en la ficha de Esmeralda.

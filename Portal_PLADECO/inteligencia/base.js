@@ -166,7 +166,7 @@
   D.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var v=D.getElementById('itDes');if(v){v.remove();return;}if(her&&her.classList.contains('abierta')){abreMenu(false);her.querySelector('.it-her-m').focus();}});
 
   /* ── encabezado operativo: las vistas de trabajo llegan antes al contenido ── */
-  var OP=/^(mapa|territorio|comparador-uv|territorios-prioritarios|calculadora-uv|cuadernillo|consulta-direccion|como-moverse|rengo-3d|que-se-esta-haciendo|poa|accion|semaforo|metas-trayectoria|bienestar-mapa|datos-abiertos|documentos|bienestar-sectores|comparador|ficha-territorio|atlas.*|brechas-oportunidades|simulador-prioridad|calidad-datos|construye-informe|una-pagina|infografias|presentar|planificacion-integrada|gobernanza-institucional|para-investigar|mi-rengo|ict-espacios-publicos|seguridad-vial|movilidad-vial|gestion|visualizaciones-avanzadas|inversion-subdere)$/;
+  var OP=/^(mapa|territorio|comparador-uv|territorios-prioritarios|calculadora-uv|cuadernillo|consulta-direccion|como-moverse|rengo-3d|historico-gestion|que-se-esta-haciendo|poa|accion|semaforo|metas-trayectoria|bienestar-mapa|datos-abiertos|documentos|bienestar-sectores|comparador|ficha-territorio|atlas.*|brechas-oportunidades|simulador-prioridad|calidad-datos|construye-informe|una-pagina|infografias|presentar|planificacion-integrada|gobernanza-institucional|para-investigar|mi-rengo|ict-espacios-publicos|seguridad-vial|movilidad-vial|gestion|visualizaciones-avanzadas|inversion-subdere)$/;
   function montar(){
     var id=panel(),s=D.getElementById(id);D.body.classList.toggle('ve-op',OP.test(id));
     pintaBarra();pintaHer();clearTimeout(montar.t);montar.t=setTimeout(pintaHer,900);
