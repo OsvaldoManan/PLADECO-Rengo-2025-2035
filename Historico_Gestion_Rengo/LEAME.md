@@ -13,6 +13,7 @@
 | 12_Scripts | Programas. La orden general es `actualizar.py` |
 | 13_Documentos_Pendientes | Documentos no recuperados |
 | 14_Exportaciones_Portal | Copia de los datos que usa el portal |
+| 19_Cruce_Territorial | Tablas que unen proyectos, lugares, años y ejes; cobertura, pruebas y guía |
 | 15_Observatorio | Documentación, pruebas y capturas de «Rengo en el tiempo» |
 
 Las carpetas 02, 05 y 06 están vacías. El reconocimiento de caracteres se guardó junto al texto, y las imágenes y gráficos se consultan en el PDF original.

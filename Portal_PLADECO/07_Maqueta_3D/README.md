@@ -191,4 +191,12 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Evolución histórica de Rengo
 
-El mapa `historico` muestra los proyectos que nombró cada cuenta pública, por lugar, año y estado. Lo arma `scripts/mapas_historico.py` con los archivos de `../inteligencia/historico/`, que genera `Historico_Gestion_Rengo/12_Scripts/exportar_portal.py`. Las cuentas no informan coordenadas: cada punto está en un recinto con ubicación oficial o en el centro de la localidad, y la ficha lo dice. No se dibujan edificios supuestos. Se abre con `#mapa=historico&anio=2019`. Después de actualizar los datos hay que ejecutar `python3 scripts/armar.py`.
+El mapa `historico` muestra los proyectos que nombró cada cuenta pública, de 2007 a 2025, por lugar, año y estado. Los datos los ordena `scripts/mapas_historico.py`, que usa las reglas de `Historico_Gestion_Rengo/12_Scripts/cruce_territorial.py`. La interfaz está en `scripts/historico3d.js`; `armar.py` la inserta en `plantilla.html`. Las cuentas no informan coordenadas: cada punto es un recinto, una calle, un sector o el centro de la localidad, y la ficha lo dice. No se dibujan edificios supuestos.
+
+- Tareas: `tab=loc|cmp|rev|fue`. Sin `tab` abre «Explorar mi localidad».
+- Lugar y tiempo: `lugar=loc-rosario` o `lugar=uv-u05`; `modo=hasta|anio|entre`, `anio=2019`, `desde=2015`.
+- Comparar: `comparar=anio&a=2016&b=2025`, `comparar=per&a=2010-2017&b=2018-2025`, `comparar=loc&a=loc-rosario&b=loc-esmeralda`.
+- Filtros: `dir`, `eje`, `estado`, `tipo`, `fondo`, `alcance`, `precision`, `plan`, `q`, `agrupar`.
+- `ids=` lleva los códigos exactos que elige el mapa plano. `ids` vacío muestra cero proyectos.
+- `obra=CODIGO` abre la ficha de un proyecto.
+- Sin WebGL la página muestra la misma selección en una lista.
