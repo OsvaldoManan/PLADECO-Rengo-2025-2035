@@ -101,7 +101,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Mapas públicos de la comuna (26-12-2026)
 
-- Pestaña «Mapas»: 58 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Pestaña «Mapas»: 59 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
 - Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
 - Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los catorce siguientes, también del 27-12-2026 (seis del Censo 2024 por manzana y ocho de MINVU, MIDESO, MINSAL, CNR, SERNAGEOMIN y SERNATUR), los arma `scripts/mapas_nuevos.py` y los depura `preparar2.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
 - **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
@@ -188,3 +188,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - Minería: solo las faenas, sin titulares, polvorines ni campamentos.
 - Unidades vecinales: la «R» del código se interpreta como «rural»; falta confirmarlo.
 - No se incluyen campamentos, usuarios de programas sociales o agrícolas, denuncias ni daños con datos de contacto de personas.
+
+## Evolución histórica de Rengo
+
+El mapa `historico` muestra los proyectos que nombró cada cuenta pública, por lugar, año y estado. Lo arma `scripts/mapas_historico.py` con los archivos de `../inteligencia/historico/`, que genera `Historico_Gestion_Rengo/12_Scripts/exportar_portal.py`. Las cuentas no informan coordenadas: cada punto está en un recinto con ubicación oficial o en el centro de la localidad, y la ficha lo dice. No se dibujan edificios supuestos. Se abre con `#mapa=historico&anio=2019`. Después de actualizar los datos hay que ejecutar `python3 scripts/armar.py`.

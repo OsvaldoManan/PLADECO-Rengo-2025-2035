@@ -20,7 +20,10 @@ Este manual explica cómo incorporar la cuenta pública de un año nuevo.
 8. **Anotar contradicciones.** Agréguelas en `contradicciones_lectura.tsv`, con sus páginas.
 9. **Actualizar el IPC.** Agregue el año en `07_Bases_de_Datos/ipc.json`. Si cambia el año base, cambie también los textos que dicen «pesos de 2025».
 10. **Generar todo.** Ejecute `python3 actualizar.py --sin-descarga`. El programa se detiene si una prueba falla.
-11. **Revisar el portal** en un computador y en un teléfono antes de pedir autorización para publicar.
+11. **Ampliar el rango de años.** En `Portal_PLADECO/inteligencia/historico.js`, cambie el último año (`A1`) y agregue el año a la lista `AF`. En `12_Scripts/clasificar.py`, agregue las localidades, escuelas o centros de salud nuevos.
+12. **Actualizar la maqueta 3D.** En `Portal_PLADECO/07_Maqueta_3D/scripts/mapas_historico.py`, cambie 2025 por el año nuevo y ejecute `python3 armar.py`. Tarda cerca de un minuto.
+13. **Subir la versión** en `sw.js` y `CHANGELOG.md`, y agregar la novedad en `novedades.json`.
+14. **Revisar el portal** en un computador y en un teléfono antes de pedir autorización para publicar.
 
 ## Si algo falla
 

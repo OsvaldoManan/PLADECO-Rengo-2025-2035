@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.88
+// PLADECO Rengo 2025-2035 · Service Worker v70.89
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.89: v45.481 - El «Histórico de la gestión municipal» se renueva como «Rengo en el tiempo». Trae portada con preguntas, filtros que siguen en todas las vistas y en el enlace, máquina del tiempo por año, ficha permanente de cada proyecto, comparador de años, períodos, direcciones, localidades y documentos, finanzas en pesos de hoy y por habitante, relatos, calidad de la información y guardados en el propio equipo. La maqueta 3D suma el mapa «Evolución histórica de Rengo». Corrección: la lista y el mapa ahora dan el mismo número de proyectos por localidad y dicen cómo se ubicó cada uno; en Rosario son 115.
 // v70.88: v45.480 - Portal: nueva sección «Histórico de la gestión municipal», con 33 cuentas públicas y documentos de gestión leídos completos. Reúne 75 series por año entre 2010 y 2025, 1.732 proyectos, línea de tiempo, comparador, mapa por localidad, buscador en el texto, informe a pedido y descargas. Cada dato lleva a su documento y página. Se enlaza desde Avances, Finanzas, Cuenta pública, Documentos, Datos abiertos, la ficha de cada localidad, el buscador y el asistente. En «Cuenta pública», las series antiguas que incluyen años estimados quedan aparte y con aviso.
 // v70.87: v45.479 - «Rengo en 3D»: los créditos indican el nombre completo y el cargo de su autor, a pedido suyo.
 // v70.86: v45.478 - «Rengo en 3D»: los créditos quedan solo con el nombre, el correo de contacto y la formación; se retiran los dos párrafos sobre la motivación, a pedido de su autor.
 // v70.85: v45.477 - Maqueta 3D: Esmeralda ya tiene su vista, su nombre en el mapa comunal, su ficha y su parada en el recorrido aéreo. Las fichas de Rengo, Rosario y Esmeralda muestran población, colegios, salud, espacios públicos, proyectos y patrimonio. Corrección: el colegio de Apalta y dos proyectos de Apalta y Naicura figuraban en la ficha de Esmeralda.
-// v70.84: v45.476 - «Rengo en 3D»: los créditos del creador pasan a una franja horizontal al final de la sección, con su correo de contacto, y los posibles usos de la maqueta quedan en un bloque aparte.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.88';
-const RELEASE='v45.480'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.89';
+const RELEASE='v45.481'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
@@ -68,7 +68,7 @@ const STATIC_ASSETS=[
   './diseno/sistema.css','./diseno/interfaz.js','./diseno/graficos.js','./diseno/relieve-rengo.svg','./Logo-Pladeco-Color-420.webp',
   './nucleo/territorios.js','./nucleo/territorio.js','./nucleo/avances.js','./nucleo/menu.js','./nucleo/buscador.js','./nucleo/respuestas.js','./nucleo/extras.js','./nucleo/portada.js','./nucleo/unidades-vecinales.geojson','./texto/index.html','./nucleo/estado-pladeco.json',
   /* v45.475 · consulta sin conexión: fichas, comparación, Mi Rengo y presentaciones (sin cartografía de terceros) */
-  './inteligencia/base.js','./inteligencia/ficha.js','./inteligencia/porque.js','./inteligencia/comparar.js','./inteligencia/modos.js','./inteligencia/archivos.js','./inteligencia/informes.js','./inteligencia/mapas.js','./inteligencia/atlas.json','./inteligencia/historico.js',
+  './inteligencia/base.js','./inteligencia/ficha.js','./inteligencia/porque.js','./inteligencia/comparar.js','./inteligencia/modos.js','./inteligencia/archivos.js','./inteligencia/informes.js','./inteligencia/mapas.js','./inteligencia/atlas.json','./inteligencia/historico.js','./inteligencia/historico-consulta.js','./inteligencia/historico-territorio.js','./inteligencia/historico-analisis.js',
   './inteligencia/perfiles.json','./inteligencia/censos.json','./inteligencia/unidades.json','./vecinos/obras.json','./diseno/impresion-inteligencia.css',
   './portada-rengo-1800.webp','./portada-rengo-900.webp',
   './graficos/sistema-grafico.css',
