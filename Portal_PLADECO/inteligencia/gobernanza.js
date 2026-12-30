@@ -1,7 +1,7 @@
 /* inteligencia/gobernanza.js · planificación integrada y red de responsables. Todo se calcula desde la Matriz Estratégica (accionesPOA). */
 (()=>{
 'use strict';
-const I=window.Intel,{esc,num}=I,AC=()=>window.accionesPOA||[],EJ=i=>Avances.ejeCorto(i),EC=['','#087F5B','#B45309','#2563EB','#356B3C','#B42338','#5946A8'];
+const I=window.Intel,{esc,num}=I,AC=()=>window.accionesPOA||[],EJ=i=>Avances.ejeCorto(i),EC=['','#087F68','#B56508','#245AC7','#447A32','#B83838','#7042A5'];
 const enl=a=>'<a href="#accion/'+a.id+'">Acción '+a.id+'</a>';
 /* ══ planificación integrada ══ */
 /* estado y vigencia tal como los declara el portal o la fuente citada; d/h: años de inicio y término cuando constan */

@@ -10,7 +10,7 @@ const barras=(l,mx)=>{mx=mx||Math.max(...l.map(x=>x[1]||0))||1;return '<div clas
 const lista=(l,mas,den)=>'<ul'+(den?' class="den"':'')+'>'+l.map(x=>'<li><span>'+(x[2]?'<strong>'+esc(x[0])+'</strong>':esc(x[0]))+'</span>'+(x[1]?'<span>'+esc(x[1])+'</span>':'')+'</li>').join('')+'</ul>'+(mas>0?'<p style="margin-top:.8em">Y '+mas+' más.</p>':'');
 const portada=(t,s)=>'<div class="po"><img class="fo" src="portada-rengo-1800.webp" alt="Vista aérea de la ciudad de Rengo">'+LOGOS+'<div class="ba2"><h2>'+esc(t)+'</h2><p>'+esc(s)+'</p></div></div>';
 const lam=(x,i,n)=>'<section class="lam" aria-label="'+esc(x.t)+'">'+(x.cruda||'<div><h2>'+esc(x.t)+'</h2><div class="cu">'+x.h+'</div><div class="pi"><span>'+(x.f?'Fuente: '+esc(x.f.replace(/\.$/,''))+'.':'')+'</span><span>'+(i+1)+' de '+n+'</span></div></div>')+'</section>';
-const EST={preparacion:'En preparación',confirmar:'Por confirmar',terminada:'Terminada',marcha:'En marcha',recursos:'Con recursos asignados'},EC=['','#087F5B','#B45309','#2563EB','#356B3C','#B42338','#5946A8'];
+const EST={preparacion:'En preparación',confirmar:'Por confirmar',terminada:'Terminada',marcha:'En marcha',recursos:'Con recursos asignados'},EC=['','#087F68','#B56508','#245AC7','#447A32','#B83838','#7042A5'];
 const HOY=()=>new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
 const FO='Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (junio de 2026) y Cuenta Pública 2025';
 /* ══ reunión vecinal: solo datos del territorio elegido ══ */
