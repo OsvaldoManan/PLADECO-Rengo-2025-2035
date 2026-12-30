@@ -24,7 +24,7 @@
   /* v45.480 · preguntas sobre años pasados: primero el histórico de cuentas públicas */
   window.Respuestas=function(txt,breve){
     var q=String(txt||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    if(!window.Intel||!/\b20(1\d|2[0-5])\b|\bcuentas? publicas?\b|\bhistoric[oa]s?\b|matricula municipal|ingresos? (del|de la|que tuvo el) municip|fondo comun/.test(q)||/censo|habitantes?|viven|pladeco|\baccion|2035|2028/.test(q))return directas(txt,breve);
+    if(!window.Intel||!/\b20(1\d|2[0-5])\b|\bcuentas? publicas?\b|\bhistoric[oa]s?\b|matricula municipal|ingresos? (del|de la|que tuvo el) municip|fondo comun|\baparecen?\b|se inform(o|aron)|evoluciona|aumentaron|han? (desarrollado|recibido|financiado)|(financiamiento|fondo|gobierno) regional|falta validar|se relacionan con/.test(q)||/censo|habitantes?|viven|pladeco|\baccion|2035|2028/.test(q))return directas(txt,breve);
     return Intel.modulo('historico').then(function(M){return M.responde(txt);}).catch(function(){return null;}).then(function(h){return h||directas(txt,breve);});
   };
   function directas(txt,breve){

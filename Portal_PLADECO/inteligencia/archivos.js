@@ -60,5 +60,5 @@ async function imprime(html,o={}){
 const ver=()=>{const v=/v\d+\.\d+/.exec((document.getElementById('swVerTxt')||{}).textContent||'');return v?'versión '+v[0]:'versión en línea';};
 const cabeza=(t,s)=>'<header class="im-cab"><img src="escudo-rengo.svg" alt="Municipalidad de Rengo" height="56"><img src="Logo-Pladeco-Color-420.webp" alt="PLADECO Rengo" height="44"><div><h1>'+I.esc(t)+'</h1>'+(s?'<p>'+I.esc(s)+'</p>':'')+'</div></header>';
 const cola=(u,extra)=>'<footer class="im-pie"><div>'+(extra||'')+'<p>Documento generado el '+new Date().toLocaleString('es-CL',{dateStyle:'long',timeStyle:'short'})+' desde el Portal PLADECO, '+ver()+'. No tiene firma ni aprobación municipal. Verifica las cifras en sus fuentes antes de usarlas en un trámite.</p><p>'+I.esc(u)+'</p></div>'+qrSVG(u,96)+'</footer>';
-I.registra('archivos',{baja,slug,csv,xlsx,qr,qrSVG,imprime,estilo,cabeza,cola,ver});
+I.registra('archivos',{zip,baja,slug,csv,xlsx,qr,qrSVG,imprime,estilo,cabeza,cola,ver});
 })();
