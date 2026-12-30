@@ -61,6 +61,7 @@ Cambiar un filtro toma entre 1 y 2 milisegundos, sin contar el dibujo.
 - El mapa plano no usa los filtros de estado, tipo ni precisión. La maqueta lo avisa.
 - No se agregaron capas de servicios dentro de este mapa. La maqueta ya las tiene como mapas separados.
 - El celular se probó simulado, no en un teléfono.
+- Una regla antigua de `.gitignore` deja fuera del repositorio varios programas de la maqueta, como `mapas.py`. En este equipo se puede rehacer todo; desde una copia del repositorio, todavía no. `armar.py` ya quedó guardado.
 - No se usaron láminas de Claude Design. Se siguió el diseño que ya tiene la maqueta.
 
 ## Lo que necesita validación municipal
