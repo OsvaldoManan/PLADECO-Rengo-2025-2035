@@ -81,14 +81,35 @@ def causa(x):
     if da==db and x['codigo']:return g(4,'El mismo documento usa dos formas de contar el dato en páginas distintas.')
     return g(10,'Los documentos no permiten saber por qué difieren.')
 UNI={'CLP':'pesos'}
+# valores ya normalizados de cada serie, para saber cuántos documentos respaldan cada cifra
+VS=collections.defaultdict(lambda:collections.defaultdict(set))
+for o in J['obs']:
+    if o['codigo'] and o['valor_numerico'] is not None and o['nivel_confianza'] in 'AB':VS[o['codigo'],o['area_financiera'] or '',o['anio_gestion']][round(o['valor_numerico'],2)].add(o['id_documento'])
+def variacion(a,b):
+    """Una tasa solo se calcula sobre una base positiva y sin cambio de signo. Devuelve (porcentaje, motivo)."""
+    if a is None or b is None:return None,'Sin dos números comparables'
+    if a*b<0:return None,'Cambia de signo'
+    if a==0:return None,'La base es cero'
+    if a<0:return None,'La base es negativa'
+    return round((b-a)/a*100,1),''
+def vecino(x,vb):
+    """¿La cifra distinta es la que la serie informa para el año anterior o siguiente? Exige más de dos cifras significativas."""
+    if vb is None or not x['codigo'] or not x['anio'] or len(dig(str(vb)))<3:return None
+    for y in(x['anio']-1,x['anio']+1):
+        if round(vb,2) in VS[x['codigo'],x['area'] or '',y] and round(vb,2)!=0:return y
+PORC={c for c,l in CAT.items() if len(l)>2 and l[2]=='%'}
+CONF_D={0:'Media',1:'Media',2:'Alta',3:'Media',4:'Media',5:'Media',6:'Media',7:'Media',8:'Media',9:'Baja',10:'Sin causa',11:'Alta'}
 def diferencias():
     F=[]
     for x in J['dif']:
         c,j,e=causa(x);o=next(iter(IO.get((x['documento_distinto'],x['pagina_distinta'],x['valor_distinto']),[])),None);oa=next(iter(IO.get((x['documento_referencia'],x['pagina_referencia'],x['valor_referencia']),[])),None)
         cat=CAT.get(x['codigo'] or '');ad=round(o['valor_numerico']-oa['valor_numerico'],2) if o and oa and o['valor_numerico'] is not None and oa['valor_numerico'] is not None else None
+        na,nb=(oa or {}).get('valor_numerico'),(o or {}).get('valor_numerico');pc,mo=variacion(na,nb) if (x['codigo'] or '') not in PORC else (None,'Es un porcentaje: la diferencia va en puntos');k=(x['codigo'],x['area'] or '',x['anio']);ra=len(VS[k].get(round(na,2),())) if na is not None and x['codigo'] else 0;rb=len(VS[k].get(round(nb,2),())) if nb is not None and x['codigo'] else 0
+        y=vecino(x,nb) if c in(4,10) else None
+        if y:c,j,e=3,'La misma cifra aparece como dato de %d. Un documento puede haberla puesto en otro año.'%y,'P'
         d=(cat[3] if cat else (o or {}).get('direccion')) or '';u=(cat[2] if cat else (o or {}).get('unidad')) or ''
         F.append(dict(id=x['id'],tipo=x['tipo'],anio=x['anio'],codigo=x['codigo'] or '',area=x['area'] or '',indicador=cat[1] if cat else x['nombre_distinto'],direccion=d,doc_a=x['documento_referencia'],pag_a=x['pagina_referencia'],valor_a=x['valor_referencia'],doc_b=x['documento_distinto'],pag_b=x['pagina_distinta'],valor_b=x['valor_distinto'],nombre_b=x['nombre_distinto'],
-            dif_abs=ad,dif_pct=x['diferencia_pct'],unidad=UNI.get(u,u),causa=CAU[c],causa_ix=c,estado='Explicada' if e=='E' else 'Pendiente de la Municipalidad',valor_sel=x['valor_referencia'] if x['codigo'] else '',justificacion=j,evidencia=((o or {}).get('fragmento_respaldo') or '')[:200],fecha_validacion=''))
+            dif_abs=ad,dif_pct=pc,motivo_sin_pct=mo,normal_a=na,normal_b=nb,documentos_a=ra,documentos_b=rb,confianza=CONF_D[c] if e!='E' else 'Alta',unidad=UNI.get(u,u),causa=CAU[c],causa_ix=c,estado='Explicada documentalmente' if e=='E' else 'Requiere revisión municipal' if c==10 else 'Explicación propuesta',valor_sel=x['valor_referencia'] if x['codigo'] else '',justificacion=j,evidencia=((o or {}).get('fragmento_respaldo') or '')[:200],fecha_validacion=''))
     return F
 # ══ 2. proyectos parecidos ══
 TPD=['Duplicado probable','Mismo proyecto en años distintos','Etapa o versión posterior','Cambio de monto o de contrato','Mismo proyecto con otro nombre','Iniciativa relacionada','Proyectos distintos con nombre parecido']
@@ -203,11 +224,11 @@ def main():
     X.esc(S/'proyectos.json',prs);dp=json.loads((S/'proyectos.json').read_text())
     BUST={p['id_proyecto'][4:] for p in J['proy']};assert BUST=={p[0] for p in prs}
     con=dict(fecha=HOY,cau=CAU,tpd=TPD,catp=CAT_P,pob=[x[0] for x in POB],niv=GEO.NIV,
-        dif=[[x['id'],x['anio'],x['indicador'],x['direccion'],IX[x['doc_a']],x['pag_a'],x['valor_a'],IX[x['doc_b']],x['pag_b'],x['valor_b'],x['nombre_b'],x['dif_abs'],x['dif_pct'],x['unidad'],x['causa_ix'],1 if x['estado']=='Explicada' else 0,x['justificacion'],x['codigo'],x['area'],x['tipo']] for x in D],
+        dif=[[x['id'],x['anio'],x['indicador'],x['direccion'],IX[x['doc_a']],x['pag_a'],x['valor_a'],IX[x['doc_b']],x['pag_b'],x['valor_b'],x['nombre_b'],x['dif_abs'],x['dif_pct'],x['unidad'],x['causa_ix'],{'Requiere revisión municipal':0,'Explicada documentalmente':1,'Explicación propuesta':2}[x['estado']],x['justificacion'],x['codigo'],x['area'],x['tipo'],x['normal_a'],x['normal_b'],x['motivo_sin_pct'],x['documentos_a'],x['documentos_b'],x['confianza'],x['evidencia']] for x in D],
         dup=[[x['a'][4:],x['b'][4:],x['tipo_ix'],x['criterios'],x['similitud']] for x in U_],prg=PG)
     fusion=len({tuple(sorted((x['a'],x['b']))) for x in U_ if x['tipo_ix'] in(0,1,4)})
     con['nom'],con['eqp']=nombres()
-    con['k']=dict(nom=len(con['nom']),eqp=len(con['eqp']),antes_ub=antes,ub=sum(1 for p in prs if p[14]),amb=amb,reg=len(prs),ap=len(J['estados']),pares=len(U_),proy_dup=len({i for x in U_ for i in(x['a'],x['b'])}),fus=fusion,niv={k:v for k,v in sorted(c(p[23] for p in prs).items())},alc={k:v for k,v in sorted(c(p[24] for p in prs).items())},cau=c(x['causa'] for x in D),exp=sum(x['estado']=='Explicada' for x in D),tpd=c(x['tipo'] for x in U_),catp=c(CAT_P[v[0]] for v in PG.values()))
+    con['k']=dict(nom=len(con['nom']),eqp=len(con['eqp']),antes_ub=antes,ub=sum(1 for p in prs if p[14]),amb=amb,reg=len(prs),ap=len(J['estados']),pares=len(U_),proy_dup=len({i for x in U_ for i in(x['a'],x['b'])}),fus=fusion,niv={k:v for k,v in sorted(c(p[23] for p in prs).items())},alc={k:v for k,v in sorted(c(p[24] for p in prs).items())},cau=c(x['causa'] for x in D),exp=sum(x['estado']=='Explicada documentalmente' for x in D),tpd=c(x['tipo'] for x in U_),catp=c(CAT_P[v[0]] for v in PG.values()))
     v=R/'07_Bases_de_Datos/validaciones.json';val=json.loads(v.read_text())['decisiones'] if v.exists() else {}
     # medición de cada versión: la primera fila es la situación publicada antes de esta revisión
     con['ver']=[['Medida','45.481','45.482'],['Proyectos con localidad',674,con['k']['ub']],['Proyectos con un punto de recinto, calle o población',347,len(U)],['Diferencias con una causa propuesta',0,sum(x['causa']!='Causa desconocida' for x in D)],['Diferencias explicadas sin duda',0,con['k']['exp']],['Pares de proyectos parecidos con relación propuesta',0,len(U_)],['Programas con su alcance clasificado',0,len(PG)],['Programas que nombran una localidad',0,sum(bool(x[1]) for x in PG.values())],['Registros con relación al PLADECO validada por la Municipalidad',0,sum(x['decision']=='Confirmar' for x in val.values())]]
