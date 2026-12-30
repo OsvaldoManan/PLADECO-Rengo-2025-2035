@@ -14,6 +14,10 @@ def cargar(ruta=None):
         assert not(b'EXIF' in b[:64] or b'EXIF' in b[-65536:] or b'XMP ' in b),f'{f["id"]}: {k} trae metadatos; quítalos'
         assert len(b)<=tope*1024,f'{f["id"]}: {k} pesa {len(b)//1024} KB y el máximo es {tope}'
         peso+=len(b)/1024;return 'data:image/webp;base64,'+base64.b64encode(b).decode()
+    for l in A['lugares']:
+        for v in l.get('vistas_calle',[]):
+            assert v['url'].startswith(('https://www.google.com/maps/@?api=1&map_action=pano&','https://www.mapillary.com/app/?pKey=')),f'{l["id"]}: enlace de vista de calle no permitido'
+            assert re.fullmatch(r'\d{4}-\d\d(-\d\d)?',v['fecha']) and v['autor'] and v['licencia'] and v['descripcion'],f'{l["id"]}: vista de calle incompleta'
     fs=[]
     for f in A['fotos']:
         i=f['id'];assert i not in ids,f'{i}: identificador repetido';ids.add(i)
@@ -28,5 +32,5 @@ def cargar(ruta=None):
     assert peso<=TOTAL_KB,f'las imágenes suman {peso:.0f} KB y el máximo es {TOTAL_KB}'
     fs.sort(key=lambda q:q['f'],reverse=True)
     print('archivo visual:',len(L),'lugares,',len(fs),'fotografías,',sum('m' in q for q in fs),f'incluidas ({peso:.0f} KB)')
-    return {'l':[{'i':l['id'],'n':l['nombre'],'k':l['fichas'],'m':l['modelo'],'p':l['pendiente'],'v':l.get('vista')} for l in A['lugares']],'f':fs}
+    return {'l':[{'i':l['id'],'n':l['nombre'],'k':l['fichas'],'m':l['modelo'],'p':l['pendiente'],'v':l.get('vista'),'c':[{'s':v['servicio'],'u':v['url'],'f':v['fecha'],'a':v['autor'],'l':v['licencia'],'d':v['descripcion']} for v in l.get('vistas_calle',[])]} for l in A['lugares']],'f':fs}
 if __name__=='__main__': cargar()

@@ -207,6 +207,7 @@ El mapa `historico` muestra los proyectos que nombró cada cuenta pública, de 2
 - El detalle fino se dibuja a menos de 3 km de la cámara (1,2 km en calidad liviana). No se duplican volúmenes: dos construcciones de Google que ya están modeladas no se dibujan, pero siguen en los conteos (36.306 dibujadas de 36.308).
 - La altura aumentada baja hasta 1 al acercarse, para que los edificios conserven su proporción. La cámara llega a 50 m; antes, a 350 m.
 - `datos/archivo_visual.json`: catálogo de fotografías por lugar. `scripts/archivo_visual.py` lo revisa y `armar.py` lo incluye. Hoy todas están enlazadas y ninguna copiada: falta autorizar su descarga.
+- `vistas_calle` en ese archivo: enlaces a Google Street View (13 lugares) y a Mapillary (6, CC BY-SA), revisados el 30-12-2026. Solo se enlazan. Las condiciones de Google no permiten capturar Street View ni calcar formas desde ahí. Google puede cambiar la imagen y su fecha: conviene revisarlas una vez al año.
 - Modos «Explorar Rengo» y «Analizar datos» (`#modo=analizar`), y calidad liviana (`#calidad=0`).
 - Si los datos son de un año distinto de 2026, un aviso lo distingue de la imagen del suelo (16-02-2026). También sale en la imagen guardada.
 - Municipalidad: las fotos muestran cuatro niveles y OpenStreetMap registra cinco. Falta confirmarlo con la Dirección de Obras.
