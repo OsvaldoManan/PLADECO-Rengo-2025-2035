@@ -49,7 +49,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 ## Lugares conocidos y sombras (25-12-2026)
 
 - `datos/hitos_osm.json`: contorno de 15 lugares (basílica, parroquia de Rosario, estaciones, teatro, mercado, gimnasios, bomberos, estadio y medialunas), de OpenStreetMap (ODbL). `alto` es una referencia en metros, no una medición. `armar.py` quita los rectángulos de Google que caen dentro.
-- La basílica se modela en `plantilla.html` con proporciones estimadas a partir de fotografías; no es un levantamiento.
+- La basílica y los demás edificios del centro se modelan en `scripts/modelos_foto.js` con proporciones estimadas a partir de fotografías; no son un levantamiento.
 - «Sombras según la hora» calcula la posición del sol en Rengo para el 21 de junio, septiembre y diciembre, en hora de Chile. No considera nubes, y el alto de casas y árboles es de referencia: sirve para orientar, no para un estudio de sombra.
 
 ## Qué queda cerca de cada casa (25-12-2026)
@@ -87,7 +87,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 - `datos/realismo.json` reúne lo que `armar.py` suma al modelo: `S2` y `S2V` (color del suelo, comuna y valle), `VEG` (altura de vegetación), `RZ` (detalle del relieve), `VS` (superficie de cada calle), `AR` y `PT_PAR` (árboles y parques), `SD`, `EP` y `AN` (recintos, espacios del catastro y andenes). Lo generan los guiones de `scripts/realismo/`.
 - **De datos:** color del suelo (Sentinel-2, escena del 16-02-2026, 10 m; contiene datos modificados de Copernicus Sentinel 2026), altura de vegetación (Meta y World Resources Institute, CC BY 4.0), ubicación, tamaño y orientación de los edificios (Google Open Buildings v3), trazado y superficie de calles, árboles, plazas y recintos (OpenStreetMap, ODbL; `datos/recintos_osm.json`).
 - **De referencia, no medido:** tipo y color de los techos, altura de las casas, ancho de calles y veredas, líneas de la autopista, forma de los árboles, hileras de cultivos, matorral, grano del suelo y ancho del agua. La superficie de una calle es supuesta cuando OpenStreetMap no la registra.
-- Los senderos y la pileta de la Plaza de Rengo no aparecen: no están en las fuentes abiertas. Falta el plano municipal.
+- La pileta, la glorieta y el mobiliario de la Plaza de Armas están donde los registra OpenStreetMap (`datos/mobiliario_osm.json`, 30-12-2026). Los senderos no aparecen: no están en las fuentes abiertas. Falta el plano municipal.
 - No se usan imágenes de Google Earth, Google Maps, Esri ni Bing: sus condiciones no permiten copiarlas.
 - `datos/sentinel2_rengo_10m.png` y `datos/altura_vegetacion_x8.png` quedan fuera del repositorio por tamaño.
 
@@ -200,3 +200,15 @@ El mapa `historico` muestra los proyectos que nombró cada cuenta pública, de 2
 - `ids=` lleva los códigos exactos que elige el mapa plano. `ids` vacío muestra cero proyectos.
 - `obra=CODIGO` abre la ficha de un proyecto.
 - Sin WebGL la página muestra la misma selección en una lista.
+
+## Centro según fotografías y archivo visual (30-12-2026)
+
+- `scripts/modelos_foto.js`: basílica, municipalidad, salón parroquial, teatro, estación y mobiliario de la plaza. La planta es de OpenStreetMap; las alturas y proporciones se estimaron mirando fotografías de Wikimedia Commons, sin copiarlas. Los lados sin foto quedan simples.
+- El detalle fino se dibuja a menos de 3 km de la cámara (1,2 km en calidad liviana). No se duplican volúmenes: dos construcciones de Google que ya están modeladas no se dibujan, pero siguen en los conteos (36.306 dibujadas de 36.308).
+- La altura aumentada baja hasta 1 al acercarse, para que los edificios conserven su proporción. La cámara llega a 50 m; antes, a 350 m.
+- `datos/archivo_visual.json`: catálogo de fotografías por lugar. `scripts/archivo_visual.py` lo revisa y `armar.py` lo incluye. Hoy todas están enlazadas y ninguna copiada: falta autorizar su descarga.
+- Modos «Explorar Rengo» y «Analizar datos» (`#modo=analizar`), y calidad liviana (`#calidad=0`).
+- Si los datos son de un año distinto de 2026, un aviso lo distingue de la imagen del suelo (16-02-2026). También sale en la imagen guardada.
+- Municipalidad: las fotos muestran cuatro niveles y OpenStreetMap registra cinco. Falta confirmarlo con la Dirección de Obras.
+- Para pedir fotos o agregar un edificio: `GUIA_FOTOS.md`.
+- Medición del 30-12-2026 (Mac con chip M5, Chrome sin ventana, 1280×800 y tamaño de celular simulado 390×844): 60 cuadros por segundo en comunal, centro, basílica y plaza, y menos de 1 s de carga desde el disco, igual que la versión anterior. Falta medir en un teléfono real.

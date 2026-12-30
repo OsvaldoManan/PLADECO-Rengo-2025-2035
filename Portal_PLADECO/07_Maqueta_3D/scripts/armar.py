@@ -194,9 +194,10 @@ ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),mu_['plan
 HJ=json.load(open(A+'/../datos/hitos_osm.json'))['hitos'];HI=[]
 for q_ in HJ:
     r_=q_['planta'][0];cx_,cy_=sum(p_[0] for p_ in r_[:-1])/(len(r_)-1),sum(p_[1] for p_ in r_[:-1])/(len(r_)-1);assert dentro(cx_,cy_),q_['n']
-    if q_['alto'] or q_['clase']=='medialuna': ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),r_)]
+    if (q_['alto'] or q_['clase']=='medialuna') and q_['clase']!='parroquial': ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),r_)]
     k_=next((k+1 for k,m_ in enumerate(MZ) if par(cx_,cy_,[(W+a_[0]*(E-W),N-a_[1]*(N-S)) for a_ in (np.array(m_[6]).reshape(-1,2).cumsum(0)/Q)])),0)
     HI.append([q_['n'],q_['clase'],q_['alto'],k_,[[round(w_,7) for x,y in p_ for w_ in((x-W)/(E-W),(N-y)/(N-S))] for p_ in q_['planta']]])
+MO=[[q_['tipo'],round((q_['lon']-W)/(E-W),7),round((N-q_['lat'])/(N-S),7),q_['rumbo'] or 0,q_.get('radio_m',0)] for q_ in json.load(open(A+'/../datos/mobiliario_osm.json'))['elementos']]
 print('reconocibles',len(HI),'edificios restantes',len(ED))
 gx,gy=np.meshgrid(np.linspace(W,E,NC),np.linspace(N,S,NR));mj=(mk.ravel()!=0);gp=np.c_[gx.ravel(),gy.ravel()][mj];cel=58410/len(gp)
 eP=np.array([(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S)) for e_ in ED])
@@ -612,7 +613,12 @@ CA_={'li':[[q_['n'],q_['t'],q_['les'],q_['gra'],round(u(q_['pt'][0]),6),round(v(
  'ob':[[q_['n'],q_['e'],q_['d'],q_['m'],q_['c'],q_['f']] for q_ in ca_['obras']],'ol':[[q_['e'],e_(l),next((i_ for i_,z_ in enumerate(ca_['lista']) if z_['c']==q_['calles'][min(j_,len(q_['calles'])-1)]),-1)] for q_ in ca_['obras'] for j_,l in enumerate(q_['lin']) if e_(l)],
  'sc':[[q_['n'],q_['m'],q_['c'],q_['f']] for q_ in ca_['sin_calle']],'k':[ca_[k_] for k_ in('total','con_punto','repetidos','usados','en_calle')]}
 print('calles con accidentes u obras',len(CA_['li']),'tramos',len(CA_['tr']),'obras',len(CA_['ob']))
-O={'CA':CA_,'m':meta,'h':b(np.rint(H*10).astype('<u2')),'k':base64.b64encode(np.packbits(mk.ravel()).tobytes()).decode(),'lim':[enc(r,6) for r in lim],'C':C,'L':L,'MZ':MZ,'ED':b(np.array(ED,'<u2')),'CN':CN,'PR':PR,'PZ':PZ,'IZ':IZ,'PA':PA,'ES':ES,'LU':LU,'MUN':MUN,'HI':HI,'PG':PG,'RI':[rem,inu],'IV':IV,'NREG':NREG,'SE':SE,'CT':CT,'PC':PC,'RG':RG,'IFP':IFP,'CE':[CR,MZC,[len(SV[0]),len(SV[1]),len(plz),len(ct_)],[i for i,q_ in enumerate([x for x in ed_['est'] if x.get('la')]) if q_ in esc_],PV,CT['n013']],'EE':EE,'SA':SA,'AR':AR,'PT':PT}
+# construcciones de Google que ya están modeladas (salón parroquial y glorieta): no se dibujan, pero siguen en los conteos
+gl_=next(q_ for q_ in json.load(open(A+'/../datos/mobiliario_osm.json'))['elementos'] if q_['tipo']=='glorieta');pa_=next(q_ for q_ in HJ if q_['clase']=='parroquial')['planta'][0];pa_=[pa_[i_] for i_ in (1,2,3,5,10,1)]
+def modelada(e_):
+    x_,y_=W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S);return par(x_,y_,pa_) or math.hypot((x_-gl_['lon'])*KX,(y_-gl_['lat'])*KY)<.009
+EDV=[e_ for e_ in ED if not modelada(e_)];print('dibujadas',len(EDV),'de',len(ED))
+O={'CA':CA_,'m':meta,'h':b(np.rint(H*10).astype('<u2')),'k':base64.b64encode(np.packbits(mk.ravel()).tobytes()).decode(),'lim':[enc(r,6) for r in lim],'C':C,'L':L,'MZ':MZ,'ED':b(np.array(EDV,'<u2')),'CN':CN,'PR':PR,'PZ':PZ,'IZ':IZ,'PA':PA,'ES':ES,'LU':LU,'MUN':MUN,'HI':HI,'MO':MO,'PG':PG,'RI':[rem,inu],'IV':IV,'NREG':NREG,'SE':SE,'CT':CT,'PC':PC,'RG':RG,'IFP':IFP,'CE':[CR,MZC,[len(SV[0]),len(SV[1]),len(plz),len(ct_)],[i for i,q_ in enumerate([x for x in ed_['est'] if x.get('la')]) if q_ in esc_],PV,CT['n013']],'EE':EE,'SA':SA,'AR':AR,'PT':PT}
 # suelo satelital, árboles, recintos y superficie de calles (scripts/realismo/); accidentes por año, tipo y colegio
 O.update(json.load(open(A+'/../datos/realismo.json')));assert len(O['VS'])==len(L['cal']),'cambiaron las calles: volver a correr realismo/extra.py'
 O['CL']=[[l['y'],l['ti'],l['col']] for l in ca_['lista']];O['CC']=[[q_['t'],q_['atr'],q_['les'],q_['gra'],q_['o']] for q_ in ca_['colegios']];assert [q_['n'] for q_ in ca_['colegios']]==[x['n'] for x in ed_['est'] if x.get('la')],'cambió la lista de colegios: volver a correr calles_accidentes.py'
@@ -625,8 +631,9 @@ def mascara_(lo,la):
         if k_.any(): m_[i_]=(lo[:,None]<((x2-x1)[k_]*(y-y1[k_])/(y2-y1)[k_]+x1[k_])).sum(1)%2>0
     return m_
 O['MP']=MT.mapas(dict(u=u,v=v,enc=enc,dentro=dentro,partes=partes,toca=toca,mascara=mascara_));print('mapas',len(O['MP']['m']),{m_['k']:len(json.dumps(m_))//1024 for m_ in O['MP']['m']})
+import archivo_visual;O['AV']=archivo_visual.cargar()
 V=D+'/crudos/vendor';sg=lambda s:s.replace('</script','<\\/script');rd=lambda f:open(f,encoding='utf-8').read()
-h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
+h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js')).replace('/*__MODELOS__*/',rd(A+'/modelos_foto.js')).replace('/*__ARCHIVO__*/',rd(A+'/archivo_visual.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
 for a,w in (('/*__THREE__*/',sg(rd(V+'/three.min.js'))),('/*__ORBIT__*/',sg(rd(V+'/OrbitControls.js'))),('/*__DATOS__*/',sg(json.dumps(O,ensure_ascii=False,separators=(',',':')))),('__POP__',fo('Poppins-SemiBold')),('__INS__',fo('InstrumentSans-Regular')),('__INB__',fo('InstrumentSans-Bold')),('__LOGO__',base64.b64encode(open(P+'/logo-pladeco.webp','rb').read()).decode())):
     assert h.count(a)==1,a;h=h.replace(a,w)
 open(A+'/../maqueta_3d_rengo.html','w',encoding='utf-8').write(h)
