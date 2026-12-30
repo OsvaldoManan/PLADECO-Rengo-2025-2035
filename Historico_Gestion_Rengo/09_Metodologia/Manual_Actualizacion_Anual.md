@@ -19,9 +19,9 @@ Este manual explica cómo incorporar la cuenta pública de un año nuevo.
 7. **Elegir el dato de cada serie.** Abra `12_Scripts/elegir_series.py` y agregue el valor del año nuevo. Si un documento posterior corrige un cierre, use el valor corregido y escriba una nota.
 8. **Anotar contradicciones.** Agréguelas en `contradicciones_lectura.tsv`, con sus páginas.
 9. **Actualizar el IPC.** Agregue el año en `07_Bases_de_Datos/ipc.json`. Si cambia el año base, cambie también los textos que dicen «pesos de 2025».
-10. **Generar todo.** Ejecute `python3 actualizar.py --sin-descarga`. El programa se detiene si una prueba falla.
+10. **Generar todo.** Ejecute `python3 actualizar.py --sin-descarga`. El programa se detiene si una prueba falla. También rehace el control de consistencia, las planillas de validación por dirección, el registro de búsqueda y las descargas. Se puede repetir sin duplicar datos. Si se buscaron documentos, anote antes el resultado en `busqueda_documentos.py`.
 11. **Ampliar el rango de años.** En `Portal_PLADECO/inteligencia/historico.js`, cambie el último año (`A1`) y agregue el año a la lista `AF`. En `12_Scripts/clasificar.py`, agregue las localidades, escuelas o centros de salud nuevos.
-12. **Actualizar la maqueta 3D.** En `Portal_PLADECO/07_Maqueta_3D/scripts/mapas_historico.py`, cambie 2025 por el año nuevo y ejecute `python3 armar.py`. Tarda cerca de un minuto.
+12. **Actualizar la maqueta 3D.** En `Portal_PLADECO/07_Maqueta_3D/scripts/mapas_historico.py`, cambie 2025 por el año nuevo (rango, barras y texto de la fuente) y ejecute `python3 armar.py`. Tarda cerca de un minuto.
 13. **Subir la versión** en `sw.js` y `CHANGELOG.md`, y agregar la novedad en `novedades.json`.
 14. **Revisar el portal** en un computador y en un teléfono antes de pedir autorización para publicar.
 

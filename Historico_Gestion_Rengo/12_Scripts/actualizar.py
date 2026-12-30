@@ -3,7 +3,7 @@
 Se detiene en el primer error. No publica nada: el portal se publica aparte y con autorización."""
 import subprocess,sys,time
 from pathlib import Path
-P=['descargar_cuentas.py','verificar_documentos.py','procesar_ocr.py','extraer_tablas.py','preparar_lectura.py','validar_registros.py --todos','generar_base_maestra.py','elegir_series.py','generar_base_maestra.py','validar_datos.py','exportar_excel.py','generar_informe_calidad.py','exportar_portal.py']
+P=['descargar_cuentas.py','verificar_documentos.py','procesar_ocr.py','extraer_tablas.py','preparar_lectura.py','validar_registros.py --todos','generar_base_maestra.py','elegir_series.py','generar_base_maestra.py','validar_datos.py','exportar_excel.py','generar_informe_calidad.py','exportar_portal.py','consistencia.py','validacion.py exportar','busqueda_documentos.py','paquetes.py']
 a=sys.argv[1:];d=a[a.index('--desde')+1] if '--desde' in a else None
 if d:P=P[next(i for i,x in enumerate(P) if x.startswith(d)):]
 elif '--sin-descarga' in a:P=P[1:]

@@ -8,7 +8,7 @@ from difflib import SequenceMatcher
 import clasificar as K, geografia as GEO
 import exportar_portal as X
 R=K.R;P=K.P;S=P/'inteligencia/historico';nor=K.nor
-J=json.loads((R/'07_Bases_de_Datos/intermedio.json').read_text());HOY='2026-12-30'
+J=json.loads((R/'07_Bases_de_Datos/intermedio.json').read_text());HOY=datetime.date.today().isoformat()
 IX={d['id_documento']:i for i,d in enumerate(J['inv'])};DOC={d['id_documento']:d for d in J['inv']}
 # ══ 1. diferencias entre documentos ══
 CAU=['Lectura de imagen (OCR)','Error de digitación','Diferencia de unidades','Diferencia de período','Diferencia metodológica','Actualización presupuestaria','Resumen y cuenta completa','Pesos de cada año y pesos sin inflación','Presupuesto y ejecución','Duplicidad','Causa desconocida','Cifra redondeada']
