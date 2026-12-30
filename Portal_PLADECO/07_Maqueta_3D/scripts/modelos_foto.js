@@ -92,3 +92,35 @@
   else if(t==='banco'){m.cubo(F,0,.42,0,1.9,.07,.5,'#6A4630');m.cubo(F,0,.55,-.27,1.9,.42,.07,'#6A4630');[-.8,.8].forEach(function(x){m.cubo(F,x,0,0,.08,.42,.5,'#26292A');});}
   else if(t==='farol'){cy(F,.05,.08,4.2,'#2B2E30',0,6);m.pon(F,new T.CylinderGeometry(.24,.14,.4,6),'#2B2E30',0,4.35,0);m.pon(F,new T.CylinderGeometry(.18,.18,.08,6),'#F4EBCB',0,4.12,0);}
   else if(t==='asta')cy(F,.05,.08,9,'#E3E3DF',0,6);});}
+
+ /* ── parroquia de Rosario y mercado: adaptados de fotografías de Kaart_Local en Mapillary (CC BY-SA 4.0); estos dos modelos se comparten con la misma licencia ── */
+ /* parroquia de Rosario: templo a dos aguas, casa a la calle y cobertizo de madera. El fondo no se ve desde la calle */
+ function rosarioF(rs,s){var q=rs[0],co=q.slice(7,11),qq=q.slice(0,8).concat(q.slice(10)),r2=[qq].concat(rs.slice(1)),te='#A4553F',os='#8E4735',ma='#A9743A',vi='#39424A',re='#2F3231',TJ='#8D6350',i;
+  r2.forEach(function(r){B.muro(r,s,s+3.5*M,te);});var al=mete(qq,-.5*M);faldon(al?[al].concat(rs.slice(1)):r2,s+3.5*M,TJ);
+  var A=q[5],C=q[6],dx=C[0]-A[0],dz=C[1]-A[1],l=Math.hypot(dx,dz),an=l*500,nx=-dz/l,nz=dx/l;if(nz<0){nx=-nx;nz=-nz;}
+  var m=marco((A[0]+C[0])/2,s,(A[1]+C[1])/2,nx,nz),P=.6,y1=4.7,y2=y1+an*P;
+  m.ex(B,[[-an,0],[an,0],[an,y1],[0,y2],[-an,y1]],-28,0,te);m.aguas(B,an+.85,y2+.42,P,.24,-28.3,1,TJ);
+  [-1.75,1.75].forEach(function(x){m.cubo(F,x,0,.12,.36,y2-1.45,.34,os);});for(i=-4;i<=4;i++)if(i)m.cubo(F,i*1.2,y2-Math.abs(i)*1.2*P-.1,.5,.13,.18,.95,ma);
+  m.ex(F,arco(1.25,2).getPoints(10).map(function(t){return [t.x,t.y+.3];}),0,.12,ma);m.cubo(F,0,.3,.13,.06,3.1,.05,'#6B4522');m.cubo(F,0,0,.9,4.2,.3,1.8,'#8A4A3A');
+  m.pon(F,new T.CircleGeometry(.62,20),'#D9C6A4',0,5.7,.04);m.pon(F,new T.CircleGeometry(.48,20),vi,0,5.7,.08);m.cubo(F,0,4.15,.45,.3,.7,.3,'#5B5341');
+  for(i=-4.6;i<=4.6;i+=.4)m.cubo(F,i,0,5.4,.05,2.1,.05,re);[.3,1.8].forEach(function(y){m.cubo(F,0,y,5.4,9.3,.06,.06,re);});
+  /* linterna octogonal con cruz; su lugar se estimó cruzando dos fotografías */
+  m.cubo(B,-7.3,0,-30.2,3,7.6,3,'#9A5540');m.pon(B,new T.CylinderGeometry(1.25,1.25,2.6,8),'#A65C45',-7.3,8.9,-30.2);m.pon(B,new T.ConeGeometry(1.6,1.3,8),'#7E4334',-7.3,10.85,-30.2);cruz(m,-7.3,11.4,-30.2,1.2,'#4A4A44');
+  /* casa parroquial: tres ventanas con reja y una puerta */
+  var c=fachada(q[3],q[4],q,s);[.16,.42,.67].forEach(function(t){var x=c.L*t;c.cubo(F,x,1,.05,1.35,1.75,.1,ma);c.cubo(F,x,1.12,.1,1.05,1.5,.06,'#C9A26A');for(i=-3;i<=3;i++)c.cubo(F,x+i*.24,.9,.24,.035,1.95,.035,re);});c.cubo(F,c.L*.89,.1,.05,1.25,2.5,.1,'#6B4B32');c.cubo(F,c.L/2,0,.03,c.L,.35,.08,os);
+  /* cobertizo abierto: pilares de madera y techo de teja */
+  var o=mete(co,-.5*M)||co,cx=0,cz=0;o.forEach(function(p){cx+=p[0]/4;cz+=p[1]/4;});B.muro(o,s+2.95*M,s+3.75*M,TJ,o.map(function(p){return [cx+(p[0]-cx)*.35,cz+(p[1]-cz)*.35];}));B.plano(o.map(function(p){return [cx+(p[0]-cx)*.35,cz+(p[1]-cz)*.35];}),s+3.75*M,TJ);
+  [[0,1],[3,2]].forEach(function(e){for(i=0;i<4;i++){var a=co[e[0]],b=co[e[1]],t=i/3;B.geo(new T.BoxGeometry(.2*M,3*M,.2*M),ma,new T.Matrix4().makeTranslation(a[0]+(b[0]-a[0])*t,s+1.5*M,a[1]+(b[1]-a[1])*t));}});}
+
+ /* mercado: nave alta con ventanas corridas y corredor con pilares hacia calle Colo Colo; el lado oriente no se ve en las fotos */
+ function mercadoF(q,s){var ve='#46B98A',os='#2F8F6C',gr='#8B9A9B',vi='#3E4F52',a=q[2],b=q[3],w=mete(q,-.8*M)||q,n=mete(q,4.4*M),i,x;
+  B.muro(q,s+2.9*M,s+3.3*M,os);if(!n)return;B.muro(w,s+3.2*M,s+4.75*M,'#8F7D6B',n);B.muro(n,s+4.6*M,s+6.6*M,ve);
+  var m=fachada(a,b,q,s),L=m.L;
+  /* a es la esquina sur: ahí el muro llega a la calle; el resto es corredor */
+  var W=fachada(q[1],q[2],q,s).L;m.cubo(B,L/2,0,-W/2-1.15,L,3.2,W-2.3,'#3FAE80');m.cubo(B,3.9,0,-1.15,7.8,3.2,2.3,gr);
+  for(i=0;i<=7;i++)m.cubo(F,8+(L-8.2)*i/7,0,-.15,.32,3.2,.32,os);for(i=0;i<7;i++)m.cubo(F,8+(L-8.2)*(i+.5)/7,.1,-2.25,i%2?1.7:2.7,2.3,.1,i%2?'#2A3336':'#C9B98C');
+  /* ventanas corridas de la nave alta */
+  var A=n[2],C=n[3],k=fachada(A,C,n,s),kL=k.L,N=Math.round(kL/3);for(i=0;i<N;i++){k.cubo(V,(i+.5)*kL/N,5.35,.05,kL/N-.45,.95,.08,vi);k.cubo(F,i*kL/N+.05,4.7,.06,.22,1.9,.14,'#D8E4DC');}k.cubo(F,kL/2,6.3,.1,kL,.28,.2,'#D8E4DC');
+  /* techo a dos aguas de la nave alta */
+  var ex=(A[0]+n[1][0])/2,ez=(A[1]+n[1][1])/2,ux=A[0]-C[0],uz=A[1]-C[1],g=marco(ex,s,ez,ux,uz),h=Math.hypot(A[0]-n[1][0],A[1]-n[1][1])*500;
+  g.ex(B,[[-h,6.5],[h,6.5],[0,6.5+h*.3]],-kL,0,ve);g.aguas(B,h+.6,6.85+h*.3,.3,.2,-kL-.6,.6,'#B08F74');}

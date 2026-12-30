@@ -38,4 +38,6 @@ function avisoA(){var a=ON.map&&MAN?+MAN:ON.pro?+ANIO:0;return a&&a!==2026?'Los 
 function ponAviso(){var t=avisoA(),e=$('ava');if(e.textContent!==t){e.textContent=t;e.hidden=!t;}}
 function miraF(q,d,a,e){var v=AVL[q[1]]&&AVL[q[1]].v;if(!v)return mira(q,d,a,e);var c=mira(q,v[0],v[1],v[2]);
  /* en pantalla angosta la ficha ocupa la mitad de abajo: el lugar se encuadra en la mitad de arriba */
- if(innerWidth<=760){var g=v[1]*Math.PI/180,k=.15*1.95*v[0]/Math.sin(v[2]*Math.PI/180);[c.o,c.p].forEach(function(p){p.x+=Math.sin(g)*k;p.z+=Math.cos(g)*k;});}return c;}
+ if(innerWidth<=760){var g=v[1]*Math.PI/180,k=.15*1.95*v[0]/Math.sin(v[2]*Math.PI/180);[c.o,c.p].forEach(function(p){p.x+=Math.sin(g)*k;p.z+=Math.cos(g)*k;});}
+ /* en pantalla ancha se corre hacia un lado, para que la ficha no tape el lugar */
+ else if(innerWidth>1000&&v[3]!==0){var h=v[1]*Math.PI/180,j=178*2*v[0]*Math.tan(cam.fov*Math.PI/360)/innerHeight;[c.o,c.p].forEach(function(p){p.x-=Math.cos(h)*j;p.z+=Math.sin(h)*j;});}return c;}
