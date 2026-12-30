@@ -36,16 +36,18 @@ Generado el 30-12-2026 con `12_Scripts/informe_cambios.py`. Las cifras se cuenta
 
 ## Archivos
 
-20 nuevos, 73 modificados y 0 retirados.
+65 nuevos, 77 modificados y 0 retirados.
 
 | Estado | Archivo |
 |---|---|
 | Modificado | Historico_Gestion_Rengo/07_Bases_de_Datos/control.json |
+| Modificado | Historico_Gestion_Rengo/09_Metodologia/Manual_Actualizacion_Anual.md |
 | Modificado | Historico_Gestion_Rengo/12_Scripts/actualizar.py |
 | Nuevo | Historico_Gestion_Rengo/12_Scripts/comunas.py |
 | Modificado | Historico_Gestion_Rengo/12_Scripts/consistencia.py |
 | Nuevo | Historico_Gestion_Rengo/12_Scripts/convenios.py |
 | Modificado | Historico_Gestion_Rengo/12_Scripts/geografia.py |
+| Nuevo | Historico_Gestion_Rengo/12_Scripts/informe_cambios.py |
 | Nuevo | Historico_Gestion_Rengo/12_Scripts/panel.py |
 | Modificado | Historico_Gestion_Rengo/12_Scripts/paquetes.py |
 | Modificado | Historico_Gestion_Rengo/12_Scripts/validacion.py |
@@ -78,6 +80,51 @@ Generado el 30-12-2026 con `12_Scripts/informe_cambios.py`. Las cifras se cuenta
 | Modificado | Historico_Gestion_Rengo/17_Validacion_PLADECO/para_revisar/Revision_PLADECO_SEGURIDAD.xlsx |
 | Modificado | Historico_Gestion_Rengo/17_Validacion_PLADECO/para_revisar/Revision_PLADECO_SIN.xlsx |
 | Modificado | Historico_Gestion_Rengo/17_Validacion_PLADECO/para_revisar/Revision_PLADECO_TRANSITO.xlsx |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/Cambios_entre_versiones.md |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/INFORME.md |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/cambios_entre_versiones.json |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/01_portada_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/01_portada_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/02_cifras_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/02_cifras_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/03_localidad_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/03_localidad_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/04_atlas_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/04_atlas_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/05_mapa_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/05_mapa_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/06_comunas_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/06_comunas_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/07_convenios_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/07_convenios_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/08_planifica_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/08_planifica_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/09_presentar_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/09_presentar_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/10_pares_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/10_pares_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/11_continuidad_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/11_continuidad_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/12_validacion_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/12_validacion_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/13_investigar_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/13_investigar_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/14_informe_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/14_informe_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/15_laboratorio_1440.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/capturas/15_laboratorio_390.jpg |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/a11.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/anchos.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/cdp.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/desc.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/efe.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/infs.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/inp.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/perf.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/quince_casos.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/reg.py |
+| Nuevo | Historico_Gestion_Rengo/18_Inteligencia_Municipal/pruebas/resultados_quince_casos.json |
+| Modificado | Portal_PLADECO/CHANGELOG.md |
 | Modificado | Portal_PLADECO/datos-abiertos/historico/Base_Historica_CSV_JSON.zip |
 | Modificado | Portal_PLADECO/datos-abiertos/historico/Base_Historica_SQLite.zip |
 | Modificado | Portal_PLADECO/datos-abiertos/historico/Control_Consistencia.xlsx |
@@ -133,3 +180,5 @@ Generado el 30-12-2026 con `12_Scripts/informe_cambios.py`. Las cifras se cuenta
 | Modificado | Portal_PLADECO/inteligencia/historico/revision.json |
 | Modificado | Portal_PLADECO/inteligencia/historico/ubicacion.json |
 | Nuevo | Portal_PLADECO/inteligencia/historico/versiones.json |
+| Modificado | Portal_PLADECO/novedades.json |
+| Modificado | Portal_PLADECO/sw.js |
