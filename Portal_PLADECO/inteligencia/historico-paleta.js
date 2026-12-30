@@ -3,7 +3,7 @@
 'use strict';
 const I=window.Intel,H=I.hg,{$,$$,num,esc,norm,hr,pl,nd,lug,EJE,MENU,busca,montoP,rangos,val}=H,B=H.B;
 let d=null,vuelta=null;const TI={py:'Proyectos',pr:'Programas',ob:'Datos en las cuentas',se:'Indicadores por año',cv:'Convenios',hi:'Hitos',dc:'Documentos',di:'Direcciones',lo:'Localidades',ej:'Ejes del PLADECO',pg:'Páginas de las cuentas'};
-const dir=k=>k&&B.d[k]?B.d[k].n:'',rec=()=>(H.lee1().busq||[]).slice(0,5),guarda=t=>{const o=H.lee1();o.busq=[t,...(o.busq||[]).filter(x=>x!==t)].slice(0,8);try{localStorage.setItem(H.LK,JSON.stringify(o));}catch(e){}};
+const dir=k=>k&&B.d[k]?B.d[k].n:'',rec=()=>(H.lee1().busquedas||[]).slice(0,5),guarda=t=>{const o=H.lee1();o.busquedas=[t,...(o.busquedas||[]).filter(x=>x!==t)].slice(0,8);try{localStorage.setItem(H.LK,JSON.stringify(o));}catch(e){}};
 const li=(u,t,s)=>'<li><a href="'+u+'"'+(/^https/.test(u)?' target="_blank" rel="noopener"':'')+'><span>'+esc(t)+'</span>'+(s?'<em>'+esc(s)+'</em>':'')+'</a></li>',sec=(t,l,mas)=>l.length?'<section><h3>'+t+'</h3><ul>'+l.join('')+(mas||'')+'</ul></section>':'';
 const inicio=()=>{const r=rec();$(d,'[data-r]').innerHTML=(r.length?'<section><h3>Tus búsquedas recientes</h3><ul>'+r.map(t=>'<li><button type="button" data-t="'+esc(t)+'"><span>'+esc(t)+'</span></button></li>').join('')+'</ul></section>':'')+'<section><h3>Prueba con</h3><ul>'+['pavimentación en Esmeralda desde 2019','proyectos en Rosario','matrícula municipal','programas adulto mayor','cuenta pública 2015'].map(t=>'<li><button type="button" data-t="'+t+'"><span>'+t+'</span></button></li>').join('')+'</ul></section>';$(d,'[data-e]').textContent='';};
 async function pinta(t){
@@ -13,7 +13,7 @@ async function pinta(t){
   $(d,'[data-e]').textContent='Buscando…';let x;try{x=await busca(t);}catch(e){$(d,'[data-e]').textContent='No se pudo buscar. Revisa tu conexión.';return;}if(d._n!==m||!d.open)return;
   /* un código BIP se busca tal cual */
   const nb=t.replace(/\D/g,'');if(/^[\d\s-]{7,12}$/.test(t.trim()))x.py=(await H.proy()).filter(p=>p[2]&&p[2].replace(/\D/g,'').startsWith(nb.slice(0,8)));
-  const e=x.e,ch=[...(e.ti.length?[['Buscas',e.ti.map(k=>({py:'proyectos',pr:'programas',do:'documentos',se:'indicadores'}[k])).join(', ')]]:[]),...(x.ws.length?[['Tema',x.ws.join(' ')]]:[]),...(x.loc?[['Lugar',I.corto(x.loc)]]:[]),...(e.r?[['Años',e.r[0]===e.r[1]?e.r[0]:e.r[0]+' a '+e.r[1]]]:[]),...(e.fo!=null?[['Recursos',B.fon[e.fo]]]:[]),...(e.sig?[['Dirección',dir((x.di[0]||{}).k)]]:[])],T=e.ti,G={
+  const e=x.e,ch=[...(e.ti.length?[['Buscas',e.ti.map(k=>({py:'proyectos',pr:'programas',do:'documentos',se:'indicadores'}[k])).join(', ')]]:[]),...(x.ws.length?[['Tema',x.ws.join(' ')]]:[]),...(x.loc?[['Lugar',I.corto(x.loc)]]:[]),...(e.r?[['Años',e.r[0]===e.r[1]?e.r[0]:e.r[0]+' a '+e.r[1]]]:[]),...(e.eje?[['Eje',e.eje+'. '+H.EJE[e.eje]]]:[]),...(e.fo!=null?[['Recursos',B.fon[e.fo]]]:[]),...(e.sig?[['Dirección',dir((x.di[0]||{}).k)]]:[])],T=e.ti,G={
     lo:x.lo.map(l=>li(hr('localidad',l.id),I.corto(l),'Ver lo informado allí')),di:x.di.slice(0,2).map(q=>li(hr('direccion',q.k),q.n,'Dirección')),ej:x.ej.map(k=>li(hr('eje',k),'Eje '+k+'. '+EJE[k])),
     se:x.se.slice(0,4).map(s=>{const p=s.p[s.p.length-1];return li(hr('comparar','series/'+encodeURIComponent(s.k)),s.nom,p?val(s,p[1])+' en '+p[0]:'');}),
     py:x.py.slice(0,5).map(p=>li(hr('proyecto',p[0]),p[1],[p[3]===p[4]?p[3]:p[3]+' a '+p[4],p[5],montoP(p)].filter(Boolean).join('. '))),pr:x.pr.slice(0,4).map(p=>li(hr('programa',p[7]),p[0],dir(p[1])+', '+rangos(p[3]))),

@@ -149,7 +149,7 @@ def geo(prs):
     U={};LIN={};amb=0
     for p in prs:
         p[14]=[z for z in p[14] if z[1]!='G'];del p[23:]
-        if SEG.search(p[1]) or re.search(r'(?i)alarma|c[aá]mara',p[1]):niv=6 if p[14] else 7 if p[16] else 8;p.append(niv);p.append(alc(p));continue
+        if SEG.search(p[1]) or re.search(r'(?i)alarma|c[aá]mara',p[1]):niv=7 if p[14] else 8 if p[16] else 9;p.append(niv);p.append(alc(p));continue
         loc=[i for i,b in p[14] if i.startswith('loc')];x=nor(p[1]+' '+p[11]);u=None
         if p[2].split('-')[0] in OB:
             o=OB[p[2].split('-')[0]];u=dict(n=o['n'],niv=4 if o.get('k') else 3,y=o['p'][0][1],x=o['p'][0][0],t='Obra con código BIP',f='Banco Integrado de Proyectos y '+GEO.OSM,fe='2026-12-25',m='Código BIP',c='Alta')
@@ -166,12 +166,13 @@ def geo(prs):
             r=GEO.calle(x,loc)
             if r and 'amb' in r:amb+=1
             elif r:LIN[r['n']+'|'+r['l']]=r['g'];u=dict(n=r['n'],niv=4,y=r['y'],x=r['x'],t='Calle',f=r['f'],fe=r['fe'],m='Nombre de la calle',c='Media',g=r['n']+'|'+r['l'])
+        if u and u['t']=='Barrio':u['niv']=6;u['m']='Nombre del barrio o sector'
         if u:
             uv=GEO.uv(u['y'],u['x']);l=GEO.locd(u['y'],u['x'],uv) if uv else ''
             if l and not any(i.startswith('loc') for i,b in p[14]):p[14].append([l,'G'])
             if uv and not any(i==uv for i,b in p[14]) and not any(i.startswith('uv') for i,b in p[14]):p[14].append([uv,'G'])
             U[p[0]]=[u['niv'],round(u['y'],5),round(u['x'],5),u['n'],u['t'],u['f'],u['fe'],u['m'],u['c'],1 if u['c']!='Alta' else 0]+([u['g']] if 'g' in u else [])
-        p.append(u['niv'] if u else 6 if any(i.startswith('loc') for i,b in p[14]) else 5 if p[14] else 7 if p[16] else 8);p.append(alc(p))
+        p.append(u['niv'] if u else 7 if any(i.startswith('loc') for i,b in p[14]) else 6 if p[14] else 8 if p[16] else 9);p.append(alc(p))
     return U,LIN,amb
 REG=re.compile(r'(?i)\b(provincia|provincial|cachapoal|intercomunal|universidad regional|dirigentes sociales regionales)\b')
 def alc(p):
@@ -223,15 +224,22 @@ def main():
     D=diferencias();U_=duplicados();prs=json.loads((S/'proyectos.json').read_text());antes=sum(1 for p in prs if any(b!='G' for i,b in p[14]));U,LIN,amb=geo(prs);PG=programas();c=collections.Counter
     X.esc(S/'proyectos.json',prs);dp=json.loads((S/'proyectos.json').read_text())
     BUST={p['id_proyecto'][4:] for p in J['proy']};assert BUST=={p[0] for p in prs}
+    v=R/'07_Bases_de_Datos/validaciones.json';RV=json.loads(v.read_text()) if v.exists() else {};HV=RV.get('hojas',{})
+    for x in D:
+        q=HV.get('Discrepancias',{}).get(x['id'])
+        if q:x['estado']={'Confirmar':'Validada institucionalmente','Corregir':'Validada institucionalmente','Rechazar asociación':'Descartada justificadamente','Requiere antecedentes':'En análisis'}[q['decision']];x['fecha_validacion']=q['fecha']
+    for x in U_:
+        q=HV.get('Duplicados',{}).get('DUP-%s-%s'%(x['a'][4:],x['b'][4:]))
+        if q:x['decision'],x['fecha'],x['estado']=q['decision'],q['fecha'],'Revisado por la dirección'
     con=dict(fecha=HOY,cau=CAU,tpd=TPD,catp=CAT_P,pob=[x[0] for x in POB],niv=GEO.NIV,
-        dif=[[x['id'],x['anio'],x['indicador'],x['direccion'],IX[x['doc_a']],x['pag_a'],x['valor_a'],IX[x['doc_b']],x['pag_b'],x['valor_b'],x['nombre_b'],x['dif_abs'],x['dif_pct'],x['unidad'],x['causa_ix'],{'Requiere revisión municipal':0,'Explicada documentalmente':1,'Explicación propuesta':2}[x['estado']],x['justificacion'],x['codigo'],x['area'],x['tipo'],x['normal_a'],x['normal_b'],x['motivo_sin_pct'],x['documentos_a'],x['documentos_b'],x['confianza'],x['evidencia']] for x in D],
+        dif=[[x['id'],x['anio'],x['indicador'],x['direccion'],IX[x['doc_a']],x['pag_a'],x['valor_a'],IX[x['doc_b']],x['pag_b'],x['valor_b'],x['nombre_b'],x['dif_abs'],x['dif_pct'],x['unidad'],x['causa_ix'],{'Requiere revisión municipal':0,'Explicada documentalmente':1,'Explicación propuesta':2,'En análisis':3,'Validada institucionalmente':4,'Descartada justificadamente':5}[x['estado']],x['justificacion'],x['codigo'],x['area'],x['tipo'],x['normal_a'],x['normal_b'],x['motivo_sin_pct'],x['documentos_a'],x['documentos_b'],x['confianza'],x['evidencia']] for x in D],
         dup=[[x['a'][4:],x['b'][4:],x['tipo_ix'],x['criterios'],x['similitud']] for x in U_],prg=PG)
     fusion=len({tuple(sorted((x['a'],x['b']))) for x in U_ if x['tipo_ix'] in(0,1,4)})
     con['nom'],con['eqp']=nombres()
     con['k']=dict(nom=len(con['nom']),eqp=len(con['eqp']),antes_ub=antes,ub=sum(1 for p in prs if p[14]),amb=amb,reg=len(prs),ap=len(J['estados']),pares=len(U_),proy_dup=len({i for x in U_ for i in(x['a'],x['b'])}),fus=fusion,niv={k:v for k,v in sorted(c(p[23] for p in prs).items())},alc={k:v for k,v in sorted(c(p[24] for p in prs).items())},cau=c(x['causa'] for x in D),exp=sum(x['estado']=='Explicada documentalmente' for x in D),tpd=c(x['tipo'] for x in U_),catp=c(CAT_P[v[0]] for v in PG.values()))
-    v=R/'07_Bases_de_Datos/validaciones.json';val=json.loads(v.read_text())['decisiones'] if v.exists() else {}
+    val=RV.get('decisiones',{})
     # medición de cada versión: la primera fila es la situación publicada antes de esta revisión
-    con['ver']=[['Medida','45.481','45.482'],['Proyectos con localidad',674,con['k']['ub']],['Proyectos con un punto de recinto, calle o población',347,len(U)],['Diferencias con una causa propuesta',0,sum(x['causa']!='Causa desconocida' for x in D)],['Diferencias explicadas sin duda',0,con['k']['exp']],['Pares de proyectos parecidos con relación propuesta',0,len(U_)],['Programas con su alcance clasificado',0,len(PG)],['Programas que nombran una localidad',0,sum(bool(x[1]) for x in PG.values())],['Registros con relación al PLADECO validada por la Municipalidad',0,sum(x['decision']=='Confirmar' for x in val.values())]]
+    con['ver']=[['Medida','45.481','45.482','45.483'],['Proyectos con localidad',674,952,con['k']['ub']],['Proyectos con un punto de recinto, calle o población',347,712,len(U)],['Diferencias con una causa propuesta',0,202,sum(x['causa']!='Causa desconocida' for x in D)],['Diferencias explicadas sin duda',0,18,con['k']['exp']],['Pares de proyectos parecidos con relación propuesta',0,42,len(U_)],['Programas con su alcance clasificado',0,623,len(PG)],['Programas que nombran una localidad',0,41,sum(bool(x[1]) for x in PG.values())],['Registros con relación al PLADECO validada por la Municipalidad',0,0,sum(x['decision']=='Confirmar' for x in val.values())]]
     X.esc(S/'control.json',con);X.esc(S/'ubicacion.json',dict(fecha=HOY,campos=['nivel','latitud','longitud','nombre en la fuente','tipo','fuente','fecha de la fuente','método','confianza','necesita revisión','calle'],p=U,calles=LIN,dic=[[g['n'],g['v'],g['t'],g['niv'],g['y'],g['x'],g['u'],g['l'],g['f'],g['fe']] for g in GEO.G]))
     b=json.loads((S/'base.json').read_text());b['k']['ub']=con['k']['ub'];b['k']['ub0']=antes;X.esc(S/'base.json',b)
     sql(D,U_,prs,U,PG);json.dump(dict(D=D,U=U_),open(R/'07_Bases_de_Datos/control.json','w'),ensure_ascii=False)
@@ -247,5 +255,5 @@ def sql(D,U_,prs,U,PG):
     tab('22_ubicacion_proyectos',['id_proyecto','nivel','precision','alcance','latitud','longitud','nombre_en_la_fuente','tipo','fuente','fecha_fuente','metodo','confianza','necesita_revision','territorios'],[['PRY-'+p[0],p[23],GEO.NIV[p[23]],AL[p[24]],*(U.get(p[0]) and [U[p[0]][1],U[p[0]][2],*U[p[0]][3:10]] or [None]*9),' '.join(i+':'+b for i,b in p[14])] for p in prs])
     tab('23_diccionario_geografico',['nombre','variantes','tipo','nivel','latitud','longitud','unidad_vecinal','localidad','fuente','fecha'],[[g['n'],'; '.join(g['v']),g['t'],g['niv'],g['y'],g['x'],g['u'],g['l'],g['f'],g['fe']] for g in GEO.G])
     tab('24_alcance_programas',['id_programa','categoria','localidades','poblacion_objetivo','evidencia'],[['PRG-'+k,CAT_P[v[0]],' '.join(v[1]),'; '.join(POB[i][0] for i in v[2]),json.dumps(v[3],ensure_ascii=False)] for k,v in PG.items()])
-    tab('25_codigos_ausencia',['codigo','significado'],[['0','Valor cero confirmado'],['SD','Sin dato'],['SDOC','Sin documento localizado'],['NA','No aplica'],['R','Recuperado desde otra cuenta'],['P','Pendiente de validación'],['OCR','Lectura de documento dudosa'],['NC','No comparable']]);q.commit();q.close()
+    tab('25_codigos_ausencia',['codigo','significado'],[['0','Valor cero confirmado'],['SD','Sin dato'],['SDOC','Sin documento localizado'],['NA','No aplica'],['REC','Recuperado desde otra cuenta'],['PV','Pendiente de validación'],['OCR','Lectura de documento dudosa'],['NC','No comparable']]);q.commit();q.close()
 if __name__=='__main__':main()

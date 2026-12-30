@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Diccionario geográfico comunal y ubicación de proyectos. No inventa coordenadas: cada punto viene de una fuente abierta con nombre.
 Niveles: 1 punto exacto verificado de la obra · 2 polígono o tramo verificado · 3 recinto identificado · 4 calle identificada ·
-5 sector identificado · 6 localidad identificada · 7 alcance comunal · 8 sin ubicación.
+5 población o villa · 6 sector · 7 localidad · 8 alcance comunal · 9 ubicación desconocida.
 Los niveles 1 y 2 quedan en cero: ninguna cuenta pública informa coordenadas y nadie ha verificado una obra en terreno."""
 import json,re,math,collections
 from pathlib import Path
 import clasificar as K
 P=K.P;nor=K.nor
 J=lambda f:json.loads((P/f).read_text())
-NIV={1:'Coordenada exacta verificada de la obra',2:'Polígono o tramo verificado',3:'Recinto identificado',4:'Calle identificada',5:'Sector identificado',6:'Localidad identificada',7:'Alcance comunal',8:'Sin ubicación'}
+NIV={1:'Coordenada exacta verificada de la obra',2:'Polígono o tramo verificado',3:'Recinto identificado',4:'Calle identificada',5:'Población o villa',6:'Sector',7:'Localidad',8:'Alcance comunal',9:'Ubicación desconocida'}
 UVG=[(f['properties']['id'],f['geometry']['coordinates'] if f['geometry']['type']=='MultiPolygon' else [f['geometry']['coordinates']]) for f in J('nucleo/unidades-vecinales.geojson')['features']]
 def dentro(x,y,an):
     d=False;j=len(an)-1
