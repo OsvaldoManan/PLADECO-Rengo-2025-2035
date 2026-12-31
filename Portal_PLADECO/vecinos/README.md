@@ -6,7 +6,7 @@ Dos vistas del portal que usan los mismos datos. Versión v45.456, 26 de diciemb
 | --- | --- |
 | `vecinos.js` | Código de ambas vistas |
 | `direccion.json` | Calles, esquinas, zonas, áreas de riesgo y distancias a pie. Lo escribe `direccion.py` |
-| `obras.json` | 113 obras, estudios y compras. Lo escribe `obras.py` |
+| `obras.json` | 120 obras, estudios y compras. Lo escribe `obras.py` |
 
 ## Consulta tu dirección
 
@@ -28,7 +28,7 @@ Comprobación del 26 de diciembre de 2026: en 197 esquinas se comparó el result
 | Con recursos | Tiene dinero asignado, convenio decretado o está en licitación |
 | En preparación | Está en diseño, en evaluación o postula a fondos |
 | Por confirmar | Su plazo venció sin cierre informado, o las fuentes no coinciden |
-| Terminadas en 2025 | La Cuenta Pública 2025 la informa como ejecutada o realizada |
+| Terminadas | La Cuenta Pública 2025 la informa como ejecutada o realizada, o la SUBDERE la cerró en 2026 |
 
 Los montos del Banco Integrado de Proyectos y de SUBDERE se leen de los datos del portal. Los de la Cuenta Pública 2025 se copiaron de las páginas citadas (207 a 223). `obras.py` falla si queda fuera un proyecto del BIP 2026 o uno abierto de SUBDERE. Las iniciativas que aparecen en más de una fuente se cuentan una vez.
 
@@ -44,7 +44,7 @@ Los montos del Banco Integrado de Proyectos y de SUBDERE se leen de los datos de
 - Plan Regulador Comunal de Rengo y Plan Regulador Intercomunal Río Claro: MINVU.
 - Calles y plazas: © OpenStreetMap contributors (ODbL). Plazas: también el catastro de espacios públicos de 2026.
 - Colegios: Mineduc. Centros de salud: DEIS, Ministerio de Salud. Localidades: INE, Censo 2024.
-- Obras: Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (12 de junio de 2026) y Cuenta Pública 2025.
+- Obras: Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (30 de diciembre de 2026) y Cuenta Pública 2025.
 
 - Transporte: OpenStreetMap contributors (ODbL), Galbus (tarifario 2025), EFE Trenes de Chile y Ministerio de Transportes (junio de 2026).
 

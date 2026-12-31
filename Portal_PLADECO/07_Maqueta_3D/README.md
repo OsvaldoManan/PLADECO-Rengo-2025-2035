@@ -101,7 +101,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Mapas públicos de la comuna (26-12-2026)
 
-- Pestaña «Mapas»: 63 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Pestaña «Mapas»: 64 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
 - Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
 - Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los catorce siguientes, también del 27-12-2026 (seis del Censo 2024 por manzana y ocho de MINVU, MIDESO, MINSAL, CNR, SERNAGEOMIN y SERNATUR), los arma `scripts/mapas_nuevos.py` y los depura `preparar2.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
 - **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
@@ -147,6 +147,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 | Invierno, riesgos y obras | Sismos bajo la comuna | `sismos` | Servicio Geológico de Estados Unidos (USGS), catálogo ComCat |
 | Invierno, riesgos y obras | Fallas geológicas en estudio | `fallas` | Maldonado y otros (2021), Scientific Data 8:20; Melnick, Maldonado y Contreras (2020), PANGAEA (CC BY 4.0) |
 | Invierno, riesgos y obras | Obras y emergencias del MOP | `obras_mop` | Ministerio de Obras Públicas, contratos de obra y emergencias en infraestructura. Consultado el 27-12-2026 |
+| Invierno, riesgos y obras | Proyectos SUBDERE | `subdere` | SUBDERE en Línea, Portal Ciudadano de Inversión Local, y banco de asignaciones 2009-2013 |
 | Invierno, riesgos y obras | Proyectos del Banco Integrado de Proyectos | `bip` | Ministerio de Desarrollo Social y Familia, Banco Integrado de Proyectos y Registro de proyectos de inversión 2019-2027 (CC Atribución) |
 | Agua y riego | Canales de riego | `canales` | Comisión Nacional de Riego, 2020. Servido por la Superintendencia del Medio Ambiente |
 | Agua y riego | Bocatomas de los canales | `bocatomas` | Comisión Nacional de Riego, bocatomas, servidas por el Ministerio de Obras Públicas, 2022 |
@@ -223,6 +224,7 @@ El mapa `historico` muestra los proyectos que nombró cada cuenta pública, de 2
   - La cobertura por manzana incluye 8 m alrededor, por los árboles de la vereda.
   - Se suman al suelo verde 56 áreas del catastro del Minvu que no estaban en OpenStreetMap.
 - Dónde plantar primero (v45.490): `scripts/plantar.py` reúne los datos y `scripts/plantar.js` calcula el orden en la página. Se abre desde «Decidir» o con `#plantar=1`.
+- Proyectos SUBDERE (v45.492): `scripts/sub_oficial.py` depura las descargas y escribe `datos/subdere_oficial.json`, sin RUT, contratistas ni observaciones internas. `scripts/sub_lugares.txt` es una tabla revisada a mano con el nombre legible y los lugares de cada proyecto; `scripts/sub_lugares.py` la convierte en `subdere-data.js`, `subdere-geo.json` y `subdere-fichas.json` del portal. Las coordenadas de las fichas se usan solo si caen en el lugar que el proyecto nombra. `scripts/sub.py` arma la capa y `scripts/sub.js` la muestra. Enlaces: `#subdere=1` y `#subdere=<código>`. Los datos anteriores quedan en `datos/subdere_cartera_2026-06-12.js` y `datos/subdere_ubicacion_previa.json`.
 - Proyectos del Banco Integrado de Proyectos (v45.491): `scripts/bip_lugares.py` ubica cada iniciativa con reglas escritas y deja el motivo en `datos/bip_lugares.json`; `datos/bip_oficial.json` trae lo tomado de los datos abiertos; `scripts/bip.py` arma la capa y `scripts/bip.js` la muestra. Para corregir un lugar se edita la regla de ese código, nunca el punto. La cárcel y los cuarteles se ubican solo a nivel de ciudad. Se abre desde «Decidir», con `#mapa=bip` o con `#bip=<código>`.
   - Entran las manzanas con menos de 10 % bajo copas (529 de 668) y las plazas con menos de 15 % (97 de 136).
   - El puntaje va de 0 a 100 y promedia tres partes: falta de sombra, temperatura media del suelo en verano, y niños de 0 a 13 años más personas de 60 o más a menos de 300 m en línea recta. En calor y población se recorta el 5 % más bajo y el 5 % más alto.

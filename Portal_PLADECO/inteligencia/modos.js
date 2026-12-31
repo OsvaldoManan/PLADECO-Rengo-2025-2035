@@ -12,7 +12,7 @@ const portada=(t,s)=>'<div class="po"><img class="fo" src="portada-rengo-1800.we
 const lam=(x,i,n)=>'<section class="lam" aria-label="'+esc(x.t)+'">'+(x.cruda||'<div><h2>'+esc(x.t)+'</h2><div class="cu">'+x.h+'</div><div class="pi"><span>'+(x.f?'Fuente: '+esc(x.f.replace(/\.$/,''))+'.':'')+'</span><span>'+(i+1)+' de '+n+'</span></div></div>')+'</section>';
 const EST={preparacion:'En preparación',confirmar:'Por confirmar',terminada:'Terminada',marcha:'En marcha',recursos:'Con recursos asignados'},EC=['','#087F68','#B56508','#245AC7','#447A32','#B83838','#7042A5'];
 const HOY=()=>new Date().toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});
-const FO='Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (junio de 2026) y Cuenta Pública 2025';
+const FO='Banco Integrado de Proyectos (noviembre de 2026), SUBDERE (diciembre de 2026) y Cuenta Pública 2025';
 /* ══ reunión vecinal: solo datos del territorio elegido ══ */
 async function vecinal(id){
   const [P,F]=await Promise.all([I.perfiles(),I.modulo('informes'),Territorio.traerObras(),Territorio.geo()]),t=I.porId(id),q=P.t[id]||{},N=I.corto(t),uv=I.esUV(t),L=[],no=[],V=k=>I.valor(P.ind,q,k),ok=l=>l.filter(k=>q[k]!=null),fu=l=>[...new Set(l.map(k=>I.fte(P.ind[k])))].join('; '),mapa=await F.mapaDe([id],900,966,1);

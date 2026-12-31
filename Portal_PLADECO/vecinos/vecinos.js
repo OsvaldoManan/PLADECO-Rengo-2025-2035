@@ -6,8 +6,8 @@ var ET=[['marcha','En marcha','La fuente registra gasto reciente o la declara en
  ['recursos','Con recursos','Tiene dinero asignado, un convenio decretado o está en licitación. Todavía no consta que haya comenzado.'],
  ['preparacion','En preparación','Está en diseño, en evaluación o postula a fondos. Aparecer aquí no asegura que se construya.'],
  ['confirmar','Por confirmar','Su plazo ya venció sin que la fuente informe el cierre, o las fuentes no coinciden. Falta confirmarlo con el municipio.'],
- ['terminada','Terminadas en 2025','La Cuenta Pública 2025 las informa como ejecutadas o realizadas ese año.']];
-var FU={bip:['Banco Integrado de Proyectos, 2026','dato de noviembre de 2026'],bip25:['Banco Integrado de Proyectos, 2025','dato de noviembre de 2026'],sub:['SUBDERE','dato del 12 de junio de 2026'],cp:['Cuenta Pública 2025','dato al cierre de 2025']};
+ ['terminada','Terminadas','La Cuenta Pública 2025 las informa como ejecutadas o realizadas ese año, o la SUBDERE las cerró en 2026.']];
+var FU={bip:['Banco Integrado de Proyectos, 2026','dato de noviembre de 2026'],bip25:['Banco Integrado de Proyectos, 2025','dato de noviembre de 2026'],sub:['SUBDERE','dato del 30 de diciembre de 2026'],cp:['Cuenta Pública 2025','dato al cierre de 2025']};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)if(arguments[i])e.appendChild(arguments[i]);return e;}
 function sa(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function $(i){return document.getElementById(i);}

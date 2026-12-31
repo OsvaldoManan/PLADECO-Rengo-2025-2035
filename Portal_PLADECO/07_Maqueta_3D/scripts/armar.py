@@ -166,7 +166,7 @@ for nm,cs in rl.items():
 sd=open(P+'/subdere-data.js',encoding='utf-8').read();sd=json.JSONDecoder().raw_decode(sd[sd.index('{'):])[0];ge_={q_['id']:q_ for q_ in json.load(open(P+'/subdere-geo.json'))['proyectos']}
 PR=[]
 for q_ in sd['proyectos']:
-    if q_['id'] in ge_ and ge_[q_['id']]['puntos']:
+    if q_['id'] in ge_ and 0<len(ge_[q_['id']]['puntos'])<4: # los que abarcan más lugares van solo en la capa «Proyectos SUBDERE»
         t=ge_[q_['id']]['puntos'][0];PR.append([re.sub(r'\s+',' ',q_['nombre']).strip(),q_['programa'],q_['estado'],int(q_['anio']),q_['monto'],round(u(t['lon']),6),round(v(t['lat']),6),t['prec'],len(ge_[q_['id']]['puntos']),q_['id']])
 PR.sort(key=lambda q_:(q_[3],q_[0]));print('proyectos',len(PR),'de',len(sd['proyectos']),'monto máx',max(q_[4] or 0 for q_ in PR),'sin monto',sum(1 for q_ in PR if not q_[4]))
 ed_=json.load(open(P+'/educacion-rengo.json'));EE=[[q_['n'],ed_['dep'][q_['d']],q_['m'][-1],round(u(q_['lo']),6),round(v(q_['la']),6)] for q_ in ed_['est'] if q_.get('la')];AE=ed_['anios'][-1]
@@ -464,7 +464,7 @@ rE=[np.any([enp(eP,f['geometry']) for f in ri_ if f['properties']['ZONA'].endswi
 for f in fi_: zG[enp(gp,f['geometry'])]=f['properties']['_i']
 aE=[locde(*ll(q_[3],q_[4])) for q_ in EE];aS=[locde(*ll(q_[3],q_[4])) for q_ in SA];aO=[locde(*ll(q_[4],q_[5])) for q_ in ES];aP=[sorted({locde(t['lon'],t['lat']) for t in ge_[p_[9]]['puntos']}) for p_ in PR]
 # el colegio o proyecto que nombra otra localidad no se atribuye a la localidad censal que lo contiene o queda más cerca
-OTRA={'Colegio Municipal de Apalta':'Apalta','Extensión Red Apr El Abra, Sector Naicura':'Naicura','Extensión De Red De Agua Potable Loteo Villa El Sol Sector Apalta, Comuna De Rengo':'Apalta'}
+OTRA={'Colegio Municipal de Apalta':'Apalta','Extensión del agua potable rural El Abra, sector Naicura':'Naicura','Extensión de agua potable del loteo Villa El Sol, sector Apalta':'Apalta'}
 assert set(OTRA)<={q_[0] for q_ in EE}|{q_[0] for q_ in PR},'cambió un nombre de OTRA'
 print('OTRA antes',[(EE[i][0],l_) for i,l_ in enumerate(aE) if EE[i][0] in OTRA],[(PR[i][0],l_) for i,l_ in enumerate(aP) if PR[i][0] in OTRA])
 aE=[OTRA.get(EE[i][0],l_) for i,l_ in enumerate(aE)];aP=[[OTRA[PR[i][0]]] if PR[i][0] in OTRA else l_ for i,l_ in enumerate(aP)]
@@ -641,10 +641,10 @@ def mascara_(lo,la):
         k_=(y1>y)!=(y2>y)
         if k_.any(): m_[i_]=(lo[:,None]<((x2-x1)[k_]*(y-y1[k_])/(y2-y1)[k_]+x1[k_])).sum(1)%2>0
     return m_
-hm_=dict(u=u,v=v,enc=enc,dentro=dentro,partes=partes,toca=toca,mascara=mascara_);O['MP']=MT.mapas(hm_);O['PLT']=hm_['plantar'];O['BIP']=hm_['bip'];print('mapas',len(O['MP']['m']),{m_['k']:len(json.dumps(m_))//1024 for m_ in O['MP']['m']})
+hm_=dict(u=u,v=v,enc=enc,dentro=dentro,partes=partes,toca=toca,mascara=mascara_);O['MP']=MT.mapas(hm_);O['PLT']=hm_['plantar'];O['BIP']=hm_['bip'];O['SUB']=hm_['subdere'];print('mapas',len(O['MP']['m']),{m_['k']:len(json.dumps(m_))//1024 for m_ in O['MP']['m']})
 import archivo_visual;O['AV']=archivo_visual.cargar()
 V=D+'/crudos/vendor';sg=lambda s:s.replace('</script','<\\/script');rd=lambda f:open(f,encoding='utf-8').read()
-h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js')).replace('/*__PLANTAR__*/',rd(A+'/plantar.js')).replace('/*__BIP__*/',rd(A+'/bip.js')).replace('/*__ARBOLADO__*/',rd(A+'/arbolado.js')).replace('/*__MODELOS__*/',rd(A+'/modelos_foto.js')).replace('/*__ARCHIVO__*/',rd(A+'/archivo_visual.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
+h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js')).replace('/*__PLANTAR__*/',rd(A+'/plantar.js')).replace('/*__BIP__*/',rd(A+'/bip.js')).replace('/*__SUB__*/',rd(A+'/sub.js')).replace('/*__ARBOLADO__*/',rd(A+'/arbolado.js')).replace('/*__MODELOS__*/',rd(A+'/modelos_foto.js')).replace('/*__ARCHIVO__*/',rd(A+'/archivo_visual.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
 for a,w in (('/*__THREE__*/',sg(rd(V+'/three.min.js'))),('/*__ORBIT__*/',sg(rd(V+'/OrbitControls.js'))),('/*__DATOS__*/',sg(json.dumps(O,ensure_ascii=False,separators=(',',':')))),('__POP__',fo('Poppins-SemiBold')),('__INS__',fo('InstrumentSans-Regular')),('__INB__',fo('InstrumentSans-Bold')),('__LOGO__',base64.b64encode(open(P+'/logo-pladeco.webp','rb').read()).decode())):
     assert h.count(a)==1,a;h=h.replace(a,w)
 open(A+'/../maqueta_3d_rengo.html','w',encoding='utf-8').write(h)
