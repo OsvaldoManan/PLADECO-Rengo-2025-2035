@@ -201,18 +201,26 @@ def sivust():
             pkg = ckan('package_show', id=f'bases-de-datos-{MESES[m]}-{a}')
         except Exception:  # noqa: BLE001
             continue
-        r = next((x for x in pkg['resources'] if x.get('url', '').endswith('comunal_cuartil.xlsx')), None)
+        r = next((x for x in pkg['resources'] if re.search(r'igvust_comunal(_cuartil)?\.xlsx$', x.get('url', ''), re.I)), None)
         if not r:
             continue
-        # desde noviembre de 2026 la planilla viene en quintiles y con otro nombre: no se retrocede a un mes anterior
+        # si el mes más nuevo no se puede leer, no se retrocede: se conserva el último dato bueno
+        periodo = f'{a}{m + 1:02d}'
         antes = str((PREVIO.get('sivust') or {}).get('periodo') or '')
-        if antes > f'{a}{m + 1:02d}':
-            raise RuntimeError(f'la planilla en cuartiles más nueva es de {a}{m + 1:02d}; se conserva la de {antes}')
+        if antes > periodo:
+            raise RuntimeError(f'la planilla más nueva que se pudo leer es de {periodo}; se conserva la de {antes}')
         f = fila_rengo(filas_excel(get(r['url'])))
-        return {'fuente': fuente(pkg, r), 'periodo': f'{a}{m + 1:02d}',
-                'ranking_nacional': f.get('rank_nac'), 'cuartil_nacional': f.get('c_ig_nac'), 'cuartil_regional': f.get('c_ig_reg'),
-                'poblacion_rsh': f.get('pob_rsh_com'), 'hogares_rsh': f.get('hog_com'), 'clasificacion': f.get('Clasificación'),
-                'nota': 'IGVUST, Índice de vulnerabilidad socioterritorial. Revisar el diccionario de variables del mes para interpretar el ranking y los cuartiles.'}
+        # v45.496: hasta octubre de 2026 la fuente publicaba cuartiles (c_ig_*); desde noviembre, quintiles (qn_ig y qr_ig)
+        if f.get('qn_ig') is not None:
+            grupos = {'escala': 'quintil', 'grupos': 5, 'grupo_nacional': f.get('qn_ig'), 'grupo_regional': f.get('qr_ig')}
+        else:
+            grupos = {'escala': 'cuartil', 'grupos': 4, 'grupo_nacional': f.get('c_ig_nac'), 'grupo_regional': f.get('c_ig_reg')}
+        if f.get('rank_nac') is None or grupos['grupo_nacional'] is None:
+            raise RuntimeError('la planilla IGVUST cambió de formato: faltan el lugar o el grupo de Rengo')
+        return {'fuente': fuente(pkg, r), 'periodo': periodo, 'ranking_nacional': f.get('rank_nac'), **grupos,
+                'poblacion_rsh': f.get('pob_rsh_com', f.get('pobrsh_com')), 'hogares_rsh': f.get('hog_com'),
+                'clasificacion': f.get('Clasificación', f.get('tipo_com')),
+                'nota': 'IGVUST, Índice de vulnerabilidad socioterritorial. El lugar 1 y el grupo 1 corresponden a la mayor vulnerabilidad.'}
     raise RuntimeError('no se encontró una base IGVUST de los últimos cuatro meses')
 
 

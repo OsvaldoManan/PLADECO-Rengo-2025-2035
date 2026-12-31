@@ -10343,7 +10343,7 @@ window.visB=(function(){
 /* Rengo en fuentes públicas */
 #main-content #datos-vivo .fp-lista li{font-size:14px!important;line-height:1.4!important}
 #main-content #datos-vivo .graf-int-card::before{display:none!important}
-#main-content #datos-vivo #datosNocturnos p{font-size:14px!important;line-height:1.5!important}
+#main-content #datos-vivo #datosNocturnos p:not(.fp-cifra){font-size:14px!important;line-height:1.5!important}
 /* rangos de riesgo: los cuatro puntos salían en verde aunque dijeran «Rojo» */
 #main-content #analisis-estrategico-censo .anest-stat-foot[style*="c49b0a"]{color:#8A6A00!important}
 #main-content #analisis-estrategico-censo .anest-stat-foot[style*="warning-txt"]{color:#B45309!important}
@@ -16642,10 +16642,13 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
       }
       function pintarSiv(d){
         if(!d||d.ranking_nacional==null){ fallo('dnSiv',d); return; }
+        /* v45.496: la fuente pasó de cuartiles a quintiles; se leen las dos formas, por si la copia guardada es anterior */
+        var gr=d.grupos||4, gn=d.grupo_nacional!=null?d.grupo_nacional:d.cuartil_nacional, gg=d.grupo_regional!=null?d.grupo_regional:d.cuartil_regional;
+        var per=String(d.periodo||''), mes=per.length===6?new Date(+per.slice(0,4),+per.slice(4)-1,1).toLocaleDateString('es-CL',{month:'long',year:'numeric'}):per;
         document.getElementById('dnSiv').innerHTML=aviso(d)+
-          '<div class="dn-cifras"><div><p class="fp-cifra">'+esc(d.ranking_nacional)+'</p><p class="dn-et">lugar de Rengo en el ranking nacional del índice</p></div>'+
-          '<div><p class="fp-cifra">'+esc(d.cuartil_nacional)+'<small>/ 4</small></p><p class="dn-et">cuartil nacional (regional: '+esc(d.cuartil_regional)+')</p></div></div>'+
-          '<p class="dn-et">Comuna clasificada como «'+esc(d.clasificacion)+'». '+esc(d.nota||'')+'</p>';
+          '<div class="dn-cifras"><div><p class="fp-cifra">'+esc(d.ranking_nacional)+'</p><p class="dn-et">lugar de Rengo entre las comunas del país'+(mes?', '+esc(mes):'')+'. El lugar 1 es la más vulnerable</p></div>'+
+          (gn!=null?'<div><p class="fp-cifra">'+esc(gn)+'<small> de '+gr+'</small></p><p class="dn-et">grupo de Rengo en el país'+(gg!=null?'; en la región, '+esc(gg)+' de '+gr:'')+'. El grupo 1 reúne a las más vulnerables</p></div>':'')+'</div>'+
+          '<p class="dn-et">Comuna clasificada como «'+esc(d.clasificacion)+'». Es el Índice Global de Vulnerabilidad Socioterritorial, que compara a las comunas entre sí.</p>';
         fuente('dnSivF',d.fuente);
       }
       function pintar(j,origen){
