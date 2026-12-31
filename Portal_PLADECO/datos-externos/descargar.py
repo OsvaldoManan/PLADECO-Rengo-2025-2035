@@ -31,7 +31,7 @@ import argparse, csv, io, json, re, sys, time, urllib.parse, urllib.request, dat
 
 CKAN = 'https://bid-ckan.ministeriodesarrollosocial.gob.cl'
 COMUNA = 6115  # código único territorial de Rengo
-UA = {'User-Agent': 'portal-pladeco-rengo/1.0 (datos abiertos; descarga nocturna)'}
+UA = {'User-Agent': 'datos-abiertos/1.0'}
 csv.field_size_limit(10**9)
 
 
@@ -204,6 +204,10 @@ def sivust():
         r = next((x for x in pkg['resources'] if x.get('url', '').endswith('comunal_cuartil.xlsx')), None)
         if not r:
             continue
+        # desde noviembre de 2026 la planilla viene en quintiles y con otro nombre: no se retrocede a un mes anterior
+        antes = str((PREVIO.get('sivust') or {}).get('periodo') or '')
+        if antes > f'{a}{m + 1:02d}':
+            raise RuntimeError(f'la planilla en cuartiles más nueva es de {a}{m + 1:02d}; se conserva la de {antes}')
         f = fila_rengo(filas_excel(get(r['url'])))
         return {'fuente': fuente(pkg, r), 'periodo': f'{a}{m + 1:02d}',
                 'ranking_nacional': f.get('rank_nac'), 'cuartil_nacional': f.get('c_ig_nac'), 'cuartil_regional': f.get('c_ig_reg'),
