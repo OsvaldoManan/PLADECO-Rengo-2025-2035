@@ -86,6 +86,7 @@ def veg(p):
 par=lambda p:0 if p.get('leisure') in('park','garden','playground') or (veg(p) is None and p.get('landuse') in('grass','recreation_ground')) else None
 C={'veg':capa(av,veg,20),'cult':capa(ag,es('landuse','farmland')),'huer':capa(ag,es('landuse','orchard')),'vina':capa(ag,es('landuse','vineyard')),
  'urb':capa(g('zona_urbana_landuse'),ix('landuse',['residential','commercial','industrial','retail'])),'par':capa(av,par,5),'agua':capa(g('cuerpos_agua'),lambda p:0,8)}
+pp_=[r_ for f in av if par(f['properties'])==0 for r_ in partes(f['geometry'])[:1]] # contornos de áreas verdes de OpenStreetMap
 L={'hid':corta(g('hidrografia_lineas'),ix('waterway',['river','stream','canal','ditch']),8),
  'via':corta(vf,ix('highway',['motorway','trunk','primary','secondary','tertiary']),5),'fer':corta(vf,es('railway','rail'),5)}
 # manzanas y aldeas del Censo 2024: [tipo, personas, hectáreas, localidad, anillos…]
@@ -621,7 +622,16 @@ def modelada(e_):
 EDV=[e_ for e_ in ED if not modelada(e_)];print('dibujadas',len(EDV),'de',len(ED))
 O={'CA':CA_,'m':meta,'h':b(np.rint(H*10).astype('<u2')),'k':base64.b64encode(np.packbits(mk.ravel()).tobytes()).decode(),'lim':[enc(r,6) for r in lim],'C':C,'L':L,'MZ':MZ,'ED':b(np.array(EDV,'<u2')),'CN':CN,'PR':PR,'PZ':PZ,'IZ':IZ,'PA':PA,'ES':ES,'LU':LU,'MUN':MUN,'HI':HI,'MO':MO,'PG':PG,'RI':[rem,inu],'IV':IV,'NREG':NREG,'SE':SE,'CT':CT,'PC':PC,'RG':RG,'IFP':IFP,'CE':[CR,MZC,[len(SV[0]),len(SV[1]),len(plz),len(ct_)],[i for i,q_ in enumerate([x for x in ed_['est'] if x.get('la')]) if q_ in esc_],PV,CT['n013']],'EE':EE,'SA':SA,'AR':AR,'PT':PT}
 # suelo satelital, árboles, recintos y superficie de calles (scripts/realismo/); accidentes por año, tipo y colegio
-O.update(json.load(open(A+'/../datos/realismo.json')));assert len(O['VS'])==len(L['cal']),'cambiaron las calles: volver a correr realismo/extra.py'
+O.update(json.load(open(A+'/../datos/realismo.json')));assert len(O['PT_PAR'])==len(C['par']);AD_=json.load(open(A+'/../datos/arbolado.json'));O['AD']={k_:AD_[k_] for k_ in('U','V','n','control')};assert len(O['VS'])==len(L['cal']),'cambiaron las calles: volver a correr realismo/extra.py'
+# áreas verdes del catastro del Minvu que no están en OpenStreetMap: se agregan al suelo verde
+nv_=0
+for f in json.load(open(A+'/../datos/nuevas/instituciones/areas_verdes.geojson'))['features']:
+    r_=max(partes(f['geometry']),key=len);xs,ys=[q_[0] for q_ in r_],[q_[1] for q_ in r_];pt_=[(min(xs)+(max(xs)-min(xs))*(i_+.5)/9,min(ys)+(max(ys)-min(ys))*(j_+.5)/9) for i_ in range(9) for j_ in range(9)]
+    pt_=[q_ for q_ in pt_ if dentro_v(np.array([q_[0]]),np.array([q_[1]]),np.array(r_)[:,:2])[0]];ce_=[z_ for z_ in pp_ if not(max(a_[0] for a_ in z_)<min(xs) or min(a_[0] for a_ in z_)>max(xs) or max(a_[1] for a_ in z_)<min(ys) or min(a_[1] for a_ in z_)>max(ys))]
+    if not pt_ or sum(any(dentro_v(np.array([q_[0]]),np.array([q_[1]]),np.array(z_)[:,:2])[0] for z_ in ce_) for q_ in pt_)/len(pt_)>.25: continue
+    e_=enc([q_[:2] for q_ in r_],1)
+    if e_: C['par'].append([0,e_]);O['PT_PAR']+='2' if f['properties']['tipo']=='Plaza' else '1' if f['properties']['tipo']=='Parque' else '0';nv_+=1
+print('áreas verdes agregadas del catastro',nv_,'de',len(C['par']))
 O['CL']=[[l['y'],l['ti'],l['col']] for l in ca_['lista']];O['CC']=[[q_['t'],q_['atr'],q_['les'],q_['gra'],q_['o']] for q_ in ca_['colegios']];assert [q_['n'] for q_ in ca_['colegios']]==[x['n'] for x in ed_['est'] if x.get('la')],'cambió la lista de colegios: volver a correr calles_accidentes.py'
 # mapas temáticos de la pestaña «Mapas» (mapas.py y mapas_tiempo.py; datos en ../datos/nuevas)
 import mapas as MT
@@ -634,7 +644,7 @@ def mascara_(lo,la):
 O['MP']=MT.mapas(dict(u=u,v=v,enc=enc,dentro=dentro,partes=partes,toca=toca,mascara=mascara_));print('mapas',len(O['MP']['m']),{m_['k']:len(json.dumps(m_))//1024 for m_ in O['MP']['m']})
 import archivo_visual;O['AV']=archivo_visual.cargar()
 V=D+'/crudos/vendor';sg=lambda s:s.replace('</script','<\\/script');rd=lambda f:open(f,encoding='utf-8').read()
-h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js')).replace('/*__MODELOS__*/',rd(A+'/modelos_foto.js')).replace('/*__ARCHIVO__*/',rd(A+'/archivo_visual.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
+h=rd(A+'/plantilla.html').replace('/*__HISTORICO__*/',rd(A+'/historico3d.js')).replace('/*__ARBOLADO__*/',rd(A+'/arbolado.js')).replace('/*__MODELOS__*/',rd(A+'/modelos_foto.js')).replace('/*__ARCHIVO__*/',rd(A+'/archivo_visual.js'));fo=lambda f:base64.b64encode(open(f'{P}/fonts/{f}-latin.woff','rb').read()).decode()
 for a,w in (('/*__THREE__*/',sg(rd(V+'/three.min.js'))),('/*__ORBIT__*/',sg(rd(V+'/OrbitControls.js'))),('/*__DATOS__*/',sg(json.dumps(O,ensure_ascii=False,separators=(',',':')))),('__POP__',fo('Poppins-SemiBold')),('__INS__',fo('InstrumentSans-Regular')),('__INB__',fo('InstrumentSans-Bold')),('__LOGO__',base64.b64encode(open(P+'/logo-pladeco.webp','rb').read()).decode())):
     assert h.count(a)==1,a;h=h.replace(a,w)
 open(A+'/../maqueta_3d_rengo.html','w',encoding='utf-8').write(h)
