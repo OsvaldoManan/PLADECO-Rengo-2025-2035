@@ -231,7 +231,7 @@ window.__CHATBOT_QA_BASE=[
 
   {keys:['actas','firma','pdf participacion','cuadernillos','472 firmas','documentos firmados','registro formal','descargar acta'],sec:'galeria',cat:'recursos',
    follow:['Galería','Sociedad civil','Documentos','Cartografías'],
-   ans:'**Actas de Participación · 8 cuadernillos PDF descargables (19 MB):**\n\nUbicados en la sección Galería del Proceso PLADECO, sub-sección «Actas de Participación»:\n\n**8 actas formales con 472 firmas verificadas:**\n• Autoridades · Concejales (1.08 MB)\n• Directores Municipalidad (0.82 MB)\n• Funcionarios Municipales (8.21 MB)\n• JJVV Rengo Urbano (1.54 MB)\n• JJVV Rosario Urbano (1.19 MB)\n• JJVV Rurales (2.65 MB)\n• Organizaciones Funcionales (3.04 MB)\n• Clubes Deportivos (0.52 MB)\n\nPeriodo: Septiembre 2024 – Abril 2025\nCada acta tiene su propio botón «↓ Descargar acta» con color por categoría'},
+   ans:'**Actas de participación:**\n\nEl proceso reunió 8 cuadernillos de actas entre septiembre de 2024 y abril de 2025. Los originales no se publican porque contienen nombres y firmas de personas.\n\nEn la Galería hay un resumen con las 89 organizaciones registradas, sus fechas y los 472 asistentes.'},
 
   {keys:['cartografia','mapa tematico','57 mapas','atlas','mapas pladeco'],sec:'cartografias',cat:'recursos',
    follow:['Gráficos del proceso','Documentos','Galería','Mapa interactivo'],
