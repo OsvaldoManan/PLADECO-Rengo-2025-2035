@@ -52,7 +52,7 @@ var SBD=(function(){var B=D.SUB,I=MP.findIndex(function(m){return m.k==='subdere
   [0,1].forEach(function(i){$('sb_b'+i).onclick=function(){lis=i;n=15;lista();};});$('sbcs').onclick=function(){var x=document.createElement('a');x.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));x.download='proyectos-subdere-rengo.csv';x.click();setTimeout(function(){URL.revokeObjectURL(x.href);},4000);};
   $('sbl').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mas')){var i=n;n+=15;lista();var x=$('sbl').querySelectorAll('.hpr')[i];if(x)x.focus();}else{proyecto(busca_(b.dataset.bp),-1,1);if(innerWidth<=760)pan(0);}};
   lista();$('sbx').hidden=JSON.stringify(F)===JSON.stringify(F0);}
- function ver(f){verMapa(I);pes(2);$('s-sub').scrollIntoView({block:'start'});if(f&&$(f))$(f).focus();}
+ function ver(f){verMapa(I);pes(2);herPon('sub');$('cu').scrollTop=0;if(f&&$(f))$(f).focus();}
  B.p.forEach(function(p){m.l[p[4]][2]=nf(+m.l[p[4]][2].replace(/\D/g,'')+1);});
  $('c-sub').onchange=function(){if(this.checked)ver('c-sub');else{cierra();mapa(-1);cuenta();pide();}};
  $('a-map').addEventListener('click',function(e){if(e.target.id==='spv')ver('sbq');});

@@ -46,7 +46,7 @@ var BIP=(function(){var B=D.BIP,I=MP.findIndex(function(m){return m.k==='bip';})
   [0,1].forEach(function(i){$('bi_b'+i).onclick=function(){lis=i;n=15;lista();};});$('bcs').onclick=function(){var x=document.createElement('a');x.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv;charset=utf-8'}));x.download='proyectos-bip-rengo.csv';x.click();setTimeout(function(){URL.revokeObjectURL(x.href);},4000);};
   $('bil').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-mas')){var i=n;n+=15;lista();var x=$('bil').querySelectorAll('.hpr')[i];if(x)x.focus();}else{proyecto(buscaB(b.dataset.bp),-1,1);if(innerWidth<=760)pan(0);}};
   lista();$('bix').hidden=JSON.stringify(F)===JSON.stringify(F0);}
- function ver(f){verMapa(I);pes(2);$('s-bip').scrollIntoView({block:'start'});if(f&&$(f))$(f).focus();}
+ function ver(f){verMapa(I);pes(2);herPon('bip');$('cu').scrollTop=0;if(f&&$(f))$(f).focus();}
  B.r.forEach(function(r){if(r[9]>=0)m.l[cla(r)][2]=nf(+String(m.l[cla(r)][2]).replace(/\D/g,'')+1);});
  $('c-bip').onchange=function(){if(this.checked)ver('c-bip');else{cierra();mapa(-1);cuenta();pide();}};
  $('a-map').addEventListener('click',function(e){if(e.target.id==='bpv')ver('bq');});
