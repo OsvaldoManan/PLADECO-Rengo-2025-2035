@@ -194,9 +194,9 @@ ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),mu_['plan
 HJ=json.load(open(A+'/../datos/hitos_osm.json'))['hitos'];HI=[]
 for q_ in HJ:
     r_=q_['planta'][0];cx_,cy_=sum(p_[0] for p_ in r_[:-1])/(len(r_)-1),sum(p_[1] for p_ in r_[:-1])/(len(r_)-1);assert dentro(cx_,cy_),q_['n']
-    if (q_['alto'] or q_['clase']=='medialuna') and q_['clase']!='parroquial': ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),r_)]
+    if (q_['alto'] or q_['clase']=='medialuna') and q_['clase']!='parroquial' and 'quita' not in q_: ED=[e_ for e_ in ED if not par(W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S),r_)]
     k_=next((k+1 for k,m_ in enumerate(MZ) if par(cx_,cy_,[(W+a_[0]*(E-W),N-a_[1]*(N-S)) for a_ in (np.array(m_[6]).reshape(-1,2).cumsum(0)/Q)])),0)
-    HI.append([q_['n'],q_['clase'],q_['alto'],k_,[[round(w_,7) for x,y in p_ for w_ in((x-W)/(E-W),(N-y)/(N-S))] for p_ in q_['planta']]])
+    HI.append([q_['n'],q_['clase'],q_['alto'],k_,[[round(w_,7) for x,y in p_ for w_ in((x-W)/(E-W),(N-y)/(N-S))] for p_ in q_['planta']]]+([[round((q_['frente'][0]-W)/(E-W),7),round((N-q_['frente'][1])/(N-S),7)]] if 'frente' in q_ else []))
 MO=[[q_['tipo'],round((q_['lon']-W)/(E-W),7),round((N-q_['lat'])/(N-S),7),q_['rumbo'] or 0,q_.get('radio_m',0)] for q_ in json.load(open(A+'/../datos/mobiliario_osm.json'))['elementos']]
 print('reconocibles',len(HI),'edificios restantes',len(ED))
 gx,gy=np.meshgrid(np.linspace(W,E,NC),np.linspace(N,S,NR));mj=(mk.ravel()!=0);gp=np.c_[gx.ravel(),gy.ravel()][mj];cel=58410/len(gp)
@@ -613,10 +613,11 @@ CA_={'li':[[q_['n'],q_['t'],q_['les'],q_['gra'],round(u(q_['pt'][0]),6),round(v(
  'ob':[[q_['n'],q_['e'],q_['d'],q_['m'],q_['c'],q_['f']] for q_ in ca_['obras']],'ol':[[q_['e'],e_(l),next((i_ for i_,z_ in enumerate(ca_['lista']) if z_['c']==q_['calles'][min(j_,len(q_['calles'])-1)]),-1)] for q_ in ca_['obras'] for j_,l in enumerate(q_['lin']) if e_(l)],
  'sc':[[q_['n'],q_['m'],q_['c'],q_['f']] for q_ in ca_['sin_calle']],'k':[ca_[k_] for k_ in('total','con_punto','repetidos','usados','en_calle')]}
 print('calles con accidentes u obras',len(CA_['li']),'tramos',len(CA_['tr']),'obras',len(CA_['ob']))
-# construcciones de Google que ya están modeladas (salón parroquial y glorieta): no se dibujan, pero siguen en los conteos
+# construcciones de Google que ya están modeladas (salón parroquial, glorieta y las que «quita» de hitos_osm.json señala): no se dibujan, pero siguen en los conteos
 gl_=next(q_ for q_ in json.load(open(A+'/../datos/mobiliario_osm.json'))['elementos'] if q_['tipo']=='glorieta');pa_=next(q_ for q_ in HJ if q_['clase']=='parroquial')['planta'][0];pa_=[pa_[i_] for i_ in (1,2,3,5,10,1)]
+qt_=np.array([t_ for q_ in HJ for t_ in q_.get('quita',[])])
 def modelada(e_):
-    x_,y_=W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S);return par(x_,y_,pa_) or math.hypot((x_-gl_['lon'])*KX,(y_-gl_['lat'])*KY)<.009
+    x_,y_=W+e_[0]/65535*(E-W),N-e_[1]/65535*(N-S);return par(x_,y_,pa_) or math.hypot((x_-gl_['lon'])*KX,(y_-gl_['lat'])*KY)<.009 or bool((np.hypot((qt_[:,0]-x_)*KX,(qt_[:,1]-y_)*KY)<.002).any())
 EDV=[e_ for e_ in ED if not modelada(e_)];print('dibujadas',len(EDV),'de',len(ED))
 O={'CA':CA_,'m':meta,'h':b(np.rint(H*10).astype('<u2')),'k':base64.b64encode(np.packbits(mk.ravel()).tobytes()).decode(),'lim':[enc(r,6) for r in lim],'C':C,'L':L,'MZ':MZ,'ED':b(np.array(EDV,'<u2')),'CN':CN,'PR':PR,'PZ':PZ,'IZ':IZ,'PA':PA,'ES':ES,'LU':LU,'MUN':MUN,'HI':HI,'MO':MO,'PG':PG,'RI':[rem,inu],'IV':IV,'NREG':NREG,'SE':SE,'CT':CT,'PC':PC,'RG':RG,'IFP':IFP,'CE':[CR,MZC,[len(SV[0]),len(SV[1]),len(plz),len(ct_)],[i for i,q_ in enumerate([x for x in ed_['est'] if x.get('la')]) if q_ in esc_],PV,CT['n013']],'EE':EE,'SA':SA,'AR':AR,'PT':PT}
 # suelo satelital, árboles, recintos y superficie de calles (scripts/realismo/); accidentes por año, tipo y colegio

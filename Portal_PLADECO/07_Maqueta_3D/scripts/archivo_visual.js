@@ -36,7 +36,9 @@ $('c-liv').onchange=function(){CALF=this.checked?1:0;calidad(this.checked?0:movi
 /* el dato puede ser de un año y el terreno de fondo de otro: se avisa siempre que ocurra */
 function avisoA(){var a=ON.map&&MAN?+MAN:ON.pro?+ANIO:0;return a&&a!==2026?'Los datos son de '+a+'. El suelo de fondo es una imagen del 16 de febrero de 2026.':'';}
 function ponAviso(){var t=avisoA(),e=$('ava');if(e.textContent!==t){e.textContent=t;e.hidden=!t;}}
-function miraF(q,d,a,e){var v=AVL[q[1]]&&AVL[q[1]].v;if(!v)return mira(q,d,a,e);var c=mira(q,v[0],v[1],v[2]);
+function miraF(q,d,a,e){var v=AVL[q[1]]&&AVL[q[1]].v;if(!v)return mira(q,d,a,e);
+ /* el punto del Mineduc o del DEIS puede caer lejos del edificio: se encuadra el edificio */
+ var o=AVL[q[1]].q;if(o)q=[q[0],q[1],(o[0]-M.w)/(M.e-M.w),(M.n-o[1])/(M.n-M.s)];var c=mira(q,v[0],v[1],v[2]);
  /* en pantalla angosta la ficha ocupa la mitad de abajo: el lugar se encuadra en la mitad de arriba */
  if(innerWidth<=760){var g=v[1]*Math.PI/180,k=.15*1.95*v[0]/Math.sin(v[2]*Math.PI/180);[c.o,c.p].forEach(function(p){p.x+=Math.sin(g)*k;p.z+=Math.cos(g)*k;});}
  /* en pantalla ancha se corre hacia un lado, para que la ficha no tape el lugar */

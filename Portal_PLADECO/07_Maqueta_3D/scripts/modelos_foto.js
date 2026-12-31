@@ -124,3 +124,61 @@
   /* techo a dos aguas de la nave alta */
   var ex=(A[0]+n[1][0])/2,ez=(A[1]+n[1][1])/2,ux=A[0]-C[0],uz=A[1]-C[1],g=marco(ex,s,ez,ux,uz),h=Math.hypot(A[0]-n[1][0],A[1]-n[1][1])*500;
   g.ex(B,[[-h,6.5],[h,6.5],[0,6.5+h*.3]],-kL,0,ve);g.aguas(B,h+.6,6.85+h*.3,.3,.2,-kL-.6,.6,'#B08F74');}
+
+ /* ── escuelas, salud y gimnasios municipales: adaptados de fotografías de Mapillary y Wikimedia Commons (CC BY-SA); se comparten con la misma licencia ──
+    Planta: OpenStreetMap o Google Open Buildings. Frente: el lado que mira al punto desde donde se tomó la foto. Lo que no sale en las fotos lleva ventanas de ritmo neutro */
+ /* lado que da a la foto; x corre de izquierda a derecha para quien lo mira. cerca=1: el lado más próximo */
+ function ladoF(q,f,y,cerca){var fx=X(f[0]),fz=Z(f[1]),mj=-1,k=0;q.forEach(function(a,i){var b=q[(i+1)%q.length],m=fachada(a,b,q,y),dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,ux=fx-(a[0]+b[0])/2,uz=fz-(a[1]+b[1])/2,d=Math.hypot(ux,uz)||1,nx=-dz/l*m.s,nz=dx/l*m.s,c=Math.max(0,(nx*ux+nz*uz)/d),v=cerca?c/d:c*l;if(v>mj){mj=v;k=i;}});return {i:k,m:derecho(q[k],q[(k+1)%q.length],q,y)};}
+ function derecho(a,b,q,y){var m=fachada(a,b,q,y);return m.s<0?fachada(b,a,q,y):m;}
+ /* fila de ventanas entre x0 y x1: ancho w, alto h, paso p, marco c, nx por ny paños, vidrio g */
+ function vanos(m,x0,x1,y,w,h,p,c,nx,ny,g){var n=Math.floor((x1-x0)/p+.01),i,j,x,e;for(i=0;i<n;i++){x=x0+(i+.5)*(x1-x0)/n;m.cubo(F,x,y-.1,.02,w+.2,h+.2,.1,c);m.cubo(V,x,y,.06,w,h,.08,g||'#50646F');for(j=1;j<nx;j++)m.cubo(F,x-w/2+w*j/nx,y,.1,.06,h,.06,c);for(j=1;j<ny;j++){e=y+h*j/ny;m.cubo(F,x,e-.03,.1,w,.06,.06,c);}}}
+ function lados(q,y,fn){q.forEach(function(a,i){var m=derecho(a,q[(i+1)%q.length],q,y);fn(m,m.L,i);});}
+ function asta(m,x,z){m.pon(F,new T.CylinderGeometry(.05,.08,8,6),'#E3E3DF',x,4,z);}
+ function muniF(k,rs,s,H,f){var q=rs[0],o=ladoF(q,f,s,k==='isla'),m=o.m,l=m.L,P=H/2,y=s+H*M,i,x,BL='#F1EFE8',GR_='#9BA0A0',
+   PA={urbina:'#2F62AE',galdames:'#EFEDE6',marin:'#D9D7D0',marinc:'#DFDDD6',industrial:'#DCDCD7',oriente:'#DD7630',alemania:'#EDB620',condell:'#ECE8DF',condella:'#A9452F',avaria:'#EFAE22',nicoletti:'#2C86CC',isla:'#B78A2C',naretto:'#D3DFB6',correa:'#B0684C',esmeralda:'#A4604C',esmeraldao:'#A4604C',cesfamr:'#DDBE9C',cesfamo:'#D8C7A6',gimnasio:'#C9C6BE',polideportivo:'#E2E3E0',apalta:'#E8A32E',apaltaa:'#E07A33'}[k];
+  B.muro(q,s,y,PA);
+  /* ventanas de los lados sin fotografía */
+  function resto(w,h,p,c,pisos){lados(q,s,function(n,L,i){if(i===o.i||L<5)return;for(var j=0;j<pisos;j++)vanos(n,.8,L-.8,(pisos>1?j*P:0)+1,w,h,p,c,2,1);});}
+  function faja(a,h,c,e){lados(q,s,function(n,L){n.cubo(F,L/2,a,.05,L+.1,h,e||.14,c);});}
+  if(k==='urbina'){azotea(rs,y,GR_,PA);resto(2.6,1.7,3.6,BL,2);for(i=0;i<2;i++)vanos(m,.6,l-.6,i*P+.95,3,2,3.6,BL,4,3,'#6B7F8A');m.cubo(F,l/2,0,.16,2.2,2.7,.2,'#26303A');m.cubo(B,l/2,0,5,l+4,.9,.2,PA);for(i=-1;i<2;i++)asta(m,l/2+i*1.6,3.4);}
+  else if(k==='galdames'){faldon(rs,y,GR_);resto(1.5,1.6,2.8,'#6E7376',2);faja(H-.28,.3,'#C58B33',.3);for(i=0;i<2;i++)vanos(m,9.5,l-.6,i*P+1,1.5,1.7,2.3,'#4A5054',2,3,'#39444B');
+   /* volumen de acceso más alto, a la izquierda, con ventanas verticales */
+   m.cubo(B,4.4,0,.2,8.4,H+2.4,2,PA);m.cubo(F,4.4,H+2.2,.25,8.7,.35,2.2,'#D8D4C8');for(i=-1;i<2;i++){m.cubo(V,4.4+i*2,3.4,1.2,.95,5,.08,'#39444B');for(x=0;x<5;x++)m.cubo(F,4.4+i*2,4.2+x,1.26,.95,.06,.05,'#4A5054');}m.cubo(F,4.4,0,1.22,3,2.7,.1,'#33424F');
+   m.cubo(B,l/2,0,4.6,l,.8,.2,'#2F62AE');for(x=.2;x<l;x+=.6)m.cubo(F,x,.8,4.6,.05,.95,.05,BL);m.cubo(F,l/2,1.7,4.6,l,.07,.07,BL);}
+  else if(k==='marin'||k==='marinc'){azotea(rs,y,GR_,'#A3402F');faja(H-.75,.75,'#A3402F');faja(P-.3,.5,'#A3402F');resto(2.4,1.7,3.2,BL,2);
+   if(k==='marin')for(i=0;i<2;i++)vanos(m,.5,l-.5,i*P+1,2.6,1.75,3.1,BL,3,1,'#B9C2C0');
+   else{vanos(m,.5,l-.5,P+1,2.4,1.9,3,BL,3,1,'#B9C2C0');m.cubo(B,l/2,0,.35,8,4.4,.9,'#A3402F');[-1.75,1.75].forEach(function(a){m.ex(F,arco(1.05,2.5).getPoints(10).map(function(t){return [t.x+l/2+a,t.y+.45];}),.8,.92,'#3B2A24');});m.cubo(F,l/2,0,1.7,9,.18,2.6,'#BDB9AF');m.cubo(F,l/2,.18,1.5,8.4,.18,1.9,'#C9C5BB');asta(m,l/2+6,4);}}
+  else if(k==='industrial'){azotea(rs,y,'#B4B8B8',PA);lados(q,s,function(n,L,i){if(L<3)return;for(var j=0;j<2;j++)vanos(n,.4,L-.4,j*P+.8,1.15,2.1,2.1,BL,1,2,'#4F626C');
+    /* patio de acceso, hacia avenida República de Hungría: paneles verdes */
+    if(i>6&&i<14)for(var a=0;a<L-1;a+=4.2)n.cubo(F,a+.7,P-.1,.09,1.1,P-.3,.16,'#93BF3F');});
+   /* acceso vidriado con marquesina, al centro del patio de paneles verdes; su lugar exacto es estimado */
+   m=derecho(q[10],q[11],q,s);l=m.L;m.cubo(V,l/2,.1,.3,6,P+1.6,.3,'#5F7F8C');m.cubo(B,l/2,P+1.7,1.7,8,.3,3.6,BL);[-1,1].forEach(function(a){m.cubo(F,l/2+a*3.6,0,3.1,.3,P+1.7,.3,'#8F9699');});
+   var cx=(q[3][0]+q[17][0])/2,cz=(q[3][1]+q[17][1])/2,c=marco(cx,s,cz,0,1);[-9,0,9].forEach(function(a){c.cubo(B,a,H,0,4,1.7,3,'#D9772F');});}
+  else if(k==='oriente'){azotea(rs,y,GR_,PA);resto(2.2,1.4,3.4,BL,2);for(i=0;i<2;i++){m.cubo(F,l/2-1.5,i*P+1.05,.03,l-4.6,1.8,.1,BL);vanos(m,.8,l-3.8,i*P+1.2,2.5,1.5,2.75,BL,2,2,'#5C7079');}
+   /* antepecho que sube hacia un costado y volumen ciego más claro */
+   m.ex(B,[[0,H],[l,H],[l,H+2.4],[0,H+.7]],-.35,.1,PA);m.cubo(B,l-1.6,0,.3,3.2,H+1.6,.8,'#EC9A5C');[-2.4,2.4].forEach(function(a){m.cubo(B,l/2+a,0,6,.6,3,.6,PA);});}
+  else if(k==='alemania'){var al=mete(q,-.8*M);if(al){B.muro(al,y,y+.25*M,'#E9E4D6');B.plano([al],y,'#CFC9BA');B.plano([al],y+.25*M,GR_);}else B.plano(rs,y,GR_);resto(2.2,1.4,3.4,BL,2);
+   vanos(m,.6,l-.6,P+.9,2.8,2,3.4,BL,3,2,'#C3CBC9');vanos(m,.6,l-.6,1,2.6,1.4,3.4,BL,2,1,'#4A565D');for(x=.9;x<l-.8;x+=.34)m.cubo(F,x,.95,.2,.035,1.5,.035,'#33393C');m.cubo(B,l/2,0,3.2,l+6,2.1,.2,PA);}
+  else if(k==='condell'){faldon(rs,y,'#A9ABA7');faja(0,1.05,'#A9452F');resto(1.3,1.2,3,BL,1);vanos(m,.6,l-.6,1.2,1.4,1.3,2.8,BL,2,2);}
+  else if(k==='condella'){azotea(rs,y,GR_,PA);m.cubo(B,l/2,H-.55,1.5,l,.65,3,PA);x=Math.max(2,Math.round(l/3));for(i=0;i<=x;i++)m.cubo(B,.3+(l-.6)*i/x,0,2.7,.5,H-.5,.5,'#BD5239');m.cubo(V,l/2,.1,.06,l-1.6,2.5,.1,'#3B3331');m.cubo(B,l*.2,0,7,l*.9,1.7,.25,PA);}
+  else if(k==='avaria'){faldon(rs,y,'#8CA391');lados(q,s,function(n,L){if(L<4)return;n.cubo(V,L/2,1.15,.04,L-.3,1.3,.1,'#5F88A6');for(var a=.2;a<L;a+=2.6)n.cubo(F,a,0,.08,.5,H,.2,PA);n.cubo(F,L/2,H-.3,.45,L,.12,1,'#7B927F');});}
+  else if(k==='nicoletti'){azotea(rs,y,GR_,PA);resto(1.5,1.2,2.9,'#1F6199',1);vanos(m,.6,l-.6,1,1.7,1.4,2.7,'#1F6199',2,2,'#3C4B57');}
+  else if(k==='isla'){azotea(rs,y,GR_,PA);resto(1.6,1.2,3.4,'#6B5A2E',1);x=Math.min(5.4,l*.55);m.cubo(V,l*.4,.05,.05,x,2.8,.12,'#2E2C28');for(i=0;i<=4;i++)m.cubo(F,l*.4-x/2+x*i/4,.05,.13,.08,2.8,.06,'#B9BDBB');m.cubo(F,l*.4,2.05,.13,x,.07,.06,'#B9BDBB');m.cubo(F,l/2,H+.75,0,l+.2,.12,.3,'#5A4A24');m.cubo(B,l*.92,0,4,l*.3,1.9,.2,PA);for(x=0;x<l*.75;x+=.35)m.cubo(F,x,.1,4,.05,1.9,.05,'#33302A');}
+  else if(k==='apaltaa'){azotea(rs,y,GR_,BL);m.cubo(B,l/2,H*.5,.06,l+.1,H*.5+.8,.3,BL);for(i=0;i<4;i++)m.cubo(F,l*(.2+i*.2),H*.52,.23,.5,1.7,.06,'#4A565D');m.cubo(F,l/2,0,.05,2,2.4,.14,'#3B3331');resto(1.2,1.2,3,BL,1);}
+  else if(k==='apalta'){faldon(rs,y,'#7C5A3E');faja(H-.35,.4,'#5E4531',.3);resto(1.6,1.3,3,BL,1);vanos(m,.6,l-.6,1.1,1.9,1.4,3,BL,2,2);}
+  else if(k==='naretto'){faldon(rs,y,'#8C8478');faja(0,.5,'#9A7A5E');resto(1.8,1,3,'#7A7F74',1);vanos(m,.5,l-.5,1.45,2.3,.95,2.8,'#7A7F74',3,1,'#3F4A4C');
+   /* pórtico de acceso con pilares de ladrillo y cubierta inclinada a franjas, a la derecha */
+   [1,3.8,8.2,11].forEach(function(a){m.cubo(B,l+a,0,4,.9,3.1,.7,'#AE6849');});for(i=0;i<16;i++)m.cubo(B,l+.2+i*.75,3.15+i*.05,3.4,.75,.14,4.6,i%2?'#26292B':'#EDEDE8');}
+  else if(k==='correa'){azotea(rs,y,'#A9ACA9','#DFA63A');lados(q,s,function(n,L){if(L<2.5)return;var c=Math.max(1,Math.round(L/3.5)),a,j;for(a=0;a<=c;a++)n.cubo(F,a*L/c,0,.1,.38,H,.26,'#DFA63A');for(j=0;j<3;j++)n.cubo(F,L/2,Math.max(0,j*P-.35),.09,L,.38,.24,'#DFA63A');if(L>5)for(j=0;j<2;j++)vanos(n,0,L,j*P+1.05,2.3,1.6,L/c,BL,3,2,'#53676F');});}
+  else if(k==='esmeralda'||k==='esmeraldao'){azotea(rs,y,'#9A9C98',PA);resto(2.3,1.3,2.7,BL,2);for(i=0;i<2;i++)vanos(m,k==='esmeraldao'?6.6:.4,l-.4,i*P+1.15,2.45,1.4,2.6,BL,3,1,'#5A6A70');
+   /* paño de celosía ocre del acceso */
+   if(k==='esmeraldao'){m.cubo(B,3.2,0,.3,5.6,H+.5,.8,'#8A7340');for(x=.7;x<6;x+=.55)m.cubo(F,x,P*.8,.76,.16,H-P*.8,.14,'#C6A65A');m.cubo(V,3.2,.1,.74,3,2.4,.08,'#3E4A50');}}
+  else if(k==='cesfamr'){faldon(rs,y,'#9A5C45');resto(1.4,1.2,3,BL,1);vanos(m,.5,l-.5,1,1.5,1.3,3,BL,2,1);
+   var v=marcoC(m,l/2);v.aguas(B,3.4,H+1.9,.5,.22,-1,4.2,'#9A5C45');v.ex(F,[[-2.7,H-.1],[2.7,H-.1],[0,H+1.4]],3.5,3.6,'#A9743A');[-2.6,2.6].forEach(function(a){[.6,3.6].forEach(function(z){v.cubo(B,a,0,z,.28,H,.28,'#8A5A30');});});v.cubo(F,0,H-.35,3.6,5.4,.28,.24,'#8A5A30');v.cubo(F,0,H-1,3.65,3.4,.6,.08,BL);v.cubo(F,0,0,.1,2.4,2.4,.12,'#6B4B32');asta(m,l/2+5,4);}
+  else if(k==='cesfamo'){azotea(rs,y,'#C5C7C4',BL);resto(1.8,1.3,3.4,BL,2);m.cubo(B,l/2,H-.55,.5,l+.6,.9,1.4,BL);m.cubo(B,l/2,P-.3,.4,l+.6,.4,1.1,BL);[0,l].forEach(function(a){m.cubo(B,a,0,.5,.5,H,1.4,BL);});m.cubo(V,l/2,P+.55,.1,l-1.4,2.1,.12,'#5F7E8B');for(x=1;x<l-.6;x+=1.5)m.cubo(F,x,P+.55,.18,.08,2.1,.08,'#39444B');vanos(m,1,l-1,1.3,.9,.9,2.6,'#39444B',1,1);}
+  else if(k==='gimnasio'){faldon(rs,y,'#B7BBBC');lados(q,s,function(n,L){var c=Math.max(1,Math.round(L/1.6)),C=['#B93A32','#E0B63A','#DAD9D3'],a;for(a=0;a<c;a++)n.cubo(B,(a+.5)*L/c,3,.03,L/c,H-3,.2,C[a%3]);n.cubo(F,L/2,H-.3,.2,L,.35,.4,'#B93A32');});}
+  else if(k==='polideportivo'){faldon(rs,y,'#B7BBBC');lados(q,s,function(n,L){var c=Math.max(1,Math.round(L/4)),C=['#C9CCCB','#F0F0EC','#C9CCCB','#D3532F'],a;for(a=0;a<c;a++)n.cubo(B,(a+.5)*L/c,.6,.03,L/c-.06,H-3,.2,C[a%4]);n.cubo(V,L/2,H-2.1,.06,L-1,1.5,.14,'#A9C2C9');for(a=0;a<=c;a++)n.cubo(F,a*L/c,H-2.1,.12,.12,1.5,.12,'#7F8789');});}
+ }
+ /* mismo marco, con el origen corrido a x=a */
+ function marcoC(m,a){var c={};['pon','cubo'].forEach(function(n){c[n]=n==='pon'?function(W,g,k,x,y,z,r){m.pon(W,g,k,(x||0)+a,y,z,r);}:function(W,x,y,z,w,h,e,k){m.cubo(W,x+a,y,z,w,h,e,k);};});
+  c.ex=function(W,pt,z0,z1,k){m.ex(W,pt.map(function(p){return [p[0]+a,p[1]];}),z0,z1,k);};c.aguas=function(W,w,yc,p,e,z0,z1,k){c.ex(W,[[-w,yc-w*p],[0,yc],[w,yc-w*p],[w,yc-w*p-e],[0,yc-e],[-w,yc-w*p-e]],z0,z1,k);};return c;}
