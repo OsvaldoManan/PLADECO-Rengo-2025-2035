@@ -101,7 +101,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 
 ## Mapas públicos de la comuna (26-12-2026)
 
-- Pestaña «Mapas»: 61 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
+- Pestaña «Mapas»: 62 mapas en nueve temas, que se ordenan en `TEMAS` (`scripts/mapas.py`): primero las personas, después la ciudad, el territorio y los cambios. Se enciende uno a la vez, con su leyenda, sus límites y su fuente. Al tocar el terreno se ve qué hay en ese punto.
 - Enlaces: `#mapa=<clave>`, `#mapa=<clave>&anio=<año>` en los que cambian con el tiempo y `#presentar=1` para exponerlos uno por uno.
 - Los arman `scripts/mapas.py` y `scripts/mapas_tiempo.py`, que llama `armar.py`. Los ocho del 27-12-2026 (MINSAL, MINVU y MOP) los arma `scripts/mapas_instituciones.py` y los depura `scripts/nuevas/instituciones/preparar.py`. Los catorce siguientes, también del 27-12-2026 (seis del Censo 2024 por manzana y ocho de MINVU, MIDESO, MINSAL, CNR, SERNAGEOMIN y SERNATUR), los arma `scripts/mapas_nuevos.py` y los depura `preparar2.py`. Los datos están en `datos/nuevas/` (`naturaleza`, `ciudad`, `tiempo` e `instituciones`); el `ficha.json` de cada carpeta registra fuente, fecha, método, licencia y limitaciones de cada capa.
 - **Cálculos propios:** porcentajes, hectáreas y kilómetros dentro de la comuna; pendiente a partir de Copernicus DEM; y «Personas mayores y calor», que cruza el Censo 2024 con la temperatura del suelo. Los cortes de color de calor, pendiente y luces los elegimos nosotros.
@@ -125,6 +125,7 @@ Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas
 | Vivienda y barrios | Unidades vecinales | `unidades_vecinales` | Ministerio de Desarrollo Social y Familia, unidades vecinales, servidas por el Ministerio de Vivienda y Urbanismo |
 | Vivienda y barrios | Árboles en plazas y áreas verdes | `arbolado_plazas` | Cálculo propio: altura de copas de Meta y World Resources Institute (CC BY 4.0), verdor de Sentinel-2 y catastro de áreas verdes del Minvu |
 | Vivienda y barrios | Sombra de árboles por manzana | `sombra_arboles` | Cálculo propio: las mismas fuentes, con manzanas del INE, Censo 2024 (CC BY-SA 4.0) |
+| Vivienda y barrios | Dónde plantar primero | `plantar` | Cálculo propio: copas, calor de Landsat 8 y 9, INE, Censo 2024, y catastro del Minvu |
 | Vivienda y barrios | Plazas y áreas verdes | `areas_verdes` | Ministerio de Vivienda y Urbanismo, SEREMI, catastro de áreas verdes, cargado en 2020 |
 | Salud, educación y servicios | Red de salud y emergencia | `salud` | Ministerio de Salud, establecimientos vigentes a junio de 2026, cuarteles de Bomberos y bases SAMU |
 | Salud, educación y servicios | Tiempo al hospital más cercano | `hospital` | Ministerio de Salud, análisis de distancia a hospitales, 2025 |
@@ -220,6 +221,12 @@ El mapa `historico` muestra los proyectos que nombró cada cuenta pública, de 2
   - Para que la maqueta siga fluida, de lejos se dibuja solo una parte de los árboles de cada sector y sin sombra; al acercarse aparecen todos los del archivo.
   - La cobertura por manzana incluye 8 m alrededor, por los árboles de la vereda.
   - Se suman al suelo verde 56 áreas del catastro del Minvu que no estaban en OpenStreetMap.
+- Dónde plantar primero (v45.490): `scripts/plantar.py` reúne los datos y `scripts/plantar.js` calcula el orden en la página. Se abre desde «Decidir» o con `#plantar=1`.
+  - Entran las manzanas con menos de 10 % bajo copas (529 de 668) y las plazas con menos de 15 % (97 de 136).
+  - El puntaje va de 0 a 100 y promedia tres partes: falta de sombra, temperatura media del suelo en verano, y niños de 0 a 13 años más personas de 60 o más a menos de 300 m en línea recta. En calor y población se recorta el 5 % más bajo y el 5 % más alto.
+  - Por defecto los tres pesan igual; el criterio elegido pesa el doble. Primera prioridad es el 10 % de las manzanas con más puntaje y segunda, el 20 % siguiente. Los tramos se recalculan al elegir una localidad.
+  - «Se mantiene» indica que la plaza sigue entre las diez primeras con cualquiera de los cuatro criterios.
+  - Los cortes, los pesos y la distancia son una propuesta. Hay que acordarlos con la Municipalidad.
 - Sin modelo por falta de una foto que muestre el edificio: escuelas Vicente Huidobro, La Paz, El Naranjal, Fernanda Aedo, Gustavo Bisquertt, Lo de Lobo, El Cerrillo, Lo Cartagena, Los Choapinos, Villa del Cobil, F-187, Santa Teresa de Ávila y Liceo Elisa Escobedo; CESFAM Rengo y SAR Rienzi Valencia, SAPU Rosario, postas rurales, Dirección de Salud, Departamento de Educación, bibliotecas, Centro Cultural y Gimnasio de Rosario, piscina y Estadio Municipal. El Centro de Cuidados Nororiente todavía era un terreno sin construir en la foto de 2024. El Juzgado de Policía Local comparte un edificio con servicios del Estado y no consta que sea municipal.
 - Modos «Explorar Rengo» y «Analizar datos» (`#modo=analizar`), y calidad liviana (`#calidad=0`).
 - Si los datos son de un año distinto de 2026, un aviso lo distingue de la imagen del suelo (16-02-2026). También sale en la imagen guardada.

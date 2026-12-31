@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v70.97
+// PLADECO Rengo 2025-2035 · Service Worker v70.98
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v70.98: v45.490 - Maqueta 3D: «Dónde plantar primero», en la pestaña «Decidir». Ordena 668 manzanas y 136 plazas de Rengo, Rosario y Esmeralda según tres criterios: poca sombra, suelo caliente en verano y muchos niños y personas mayores cerca. Se puede elegir la localidad y qué criterio pesa más, ver diez plazas para estudiar primero e imprimir la ficha. Es una propuesta de trabajo: los criterios todavía no están acordados con la Municipalidad. Las cifras anteriores no cambiaron.
 // v70.97: v45.489 - Maqueta 3D: aparecen los árboles y más áreas verdes. Se dibujan 15.513 árboles ubicados en Rengo, Rosario y Esmeralda, y 41.892 en el valle, donde se reconocen las alamedas y cortinas de árboles, además de los 219 registrados en OpenStreetMap. Se suman 56 plazas y áreas verdes del catastro del Minvu y dos mapas: sombra de árboles por manzana y árboles en plazas. La ubicación es automática, con altura de copas de 2019 y verdor de 2026, y no reemplaza una revisión en terreno. Los árboles se pueden apagar en la lista de capas. Las cifras anteriores no cambiaron.
 // v70.96: v45.488 - Maqueta 3D: 18 edificios municipales más se reconocen al acercarse: 14 escuelas y liceos, los CESFAM de Rosario y Oriente, y los gimnasios Municipal y Polideportivo Oriente. Se modelaron adaptando fotografías con licencia abierta de Mapillary y Wikimedia Commons. Cada ficha indica autoría, fecha, licencia y qué partes son supuestas. Al elegir una de estas escuelas o CESFAM, la cámara muestra su frente. Ninguna cifra cambió.
 // v70.95: v45.487 - Maqueta 3D: la parroquia de Rosario y el Mercado Municipal ya se reconocen. Se modelaron adaptando fotografías de Mapillary con licencia abierta, y cada ficha indica su autoría, la fecha, la licencia y qué partes son supuestas. En el computador, la ficha ya no tapa el lugar elegido. Ninguna cifra cambió.
 // v70.94: v45.486 - Maqueta 3D: 13 lugares enlazan la vista de su calle en Google Street View, con la fecha de la imagen, y seis de ellos también en Mapillary, con autoría y licencia abierta. Son solo enlaces: las condiciones de Google no permiten copiar esas imágenes ni usarlas para dibujar. Ninguna cifra cambió.
-// v70.93: v45.485 - Maqueta 3D: el centro de Rengo se reconoce al acercarse. La basílica, la Municipalidad, el salón parroquial, el Teatro Municipal y la estación se modelaron mirando fotografías con licencia abierta, y la Plaza de Armas suma la pileta, la glorieta y su mobiliario. Las medidas son estimadas y cada ficha explica qué falta confirmar. Las fichas de 11 lugares enlazan 35 fotografías con fecha, autoría y licencia. Hay dos modos, «Explorar Rengo» y «Analizar datos», y un aviso cuando los datos son de un año distinto al de la imagen del suelo. Ninguna cifra cambió.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v70.97';
-const RELEASE='v45.489'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v70.98';
+const RELEASE='v45.490'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
