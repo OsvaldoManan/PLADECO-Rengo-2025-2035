@@ -1,0 +1,80 @@
+# v45.407 · [datos-nocturnos] · Descarga nocturna de datos oficiales para el portal PLADECO Rengo.
+#
+# Cada noche (04:30 en Chile continental, horario de verano; 03:30 en invierno) consulta fuentes abiertas del
+# Estado sin clave (BIP, pobreza comunal SAE, Registro Social de Hogares agregado e IGVUST, del Ministerio de
+# Desarrollo Social y Familia; desde v45.420 también empresas por comuna del SII y sociedades constituidas del
+# Registro de Empresas y Sociedades) y guarda el resultado en la rama «datos-externos», archivo rengo.json.
+# El portal lo lee desde raw.githubusercontent.com y, si no lo alcanza, usa la copia incluida en
+# Portal_PLADECO/datos-externos/rengo.json. Escribir en una rama aparte evita que estos commits automáticos
+# se mezclen con la rama main y no dispara una nueva publicación del sitio.
+# Se puede correr a mano desde la pestaña Actions de GitHub («Run workflow»).
+name: Datos externos (descarga nocturna)
+
+on:
+  schedule:
+    - cron: '30 7 * * *'
+  workflow_dispatch:
+  # al cambiar esta tarea o su programa corre una vez, para comprobar que funciona
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/datos-externos.yml
+      - Portal_PLADECO/datos-externos/descargar.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-externos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Traer solo el script de descarga
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+          sparse-checkout: |
+            Portal_PLADECO/datos-externos
+          sparse-checkout-cone-mode: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar lectores de Excel
+        run: pip install --quiet openpyxl==3.1.5 pyxlsb==1.0.10
+
+      - name: Preparar la rama de datos
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          URL="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$URL" datos-externos >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch datos-externos --single-branch "$URL" pub
+          else
+            mkdir pub && cd pub && git init --quiet -b datos-externos && git remote add origin "$URL"
+            printf '# Datos externos del portal PLADECO Rengo\n\nRama generada cada noche por el flujo «Datos externos (descarga nocturna)». No editar a mano.\n' > README.md
+          fi
+
+      - name: Descargar
+        run: |
+          # si una fuente falla se conserva su último dato: el de la rama o, la primera vez, la copia incluida en el portal
+          PREV="--previo Portal_PLADECO/datos-externos/rengo.json"
+          if [ -f pub/rengo.json ]; then PREV="--previo pub/rengo.json"; fi
+          python Portal_PLADECO/datos-externos/descargar.py $PREV --salida pub/rengo.json
+
+      - name: Guardar en la rama datos-externos
+        run: |
+          cd pub
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit --quiet -m "Datos externos $(date -u +%Y-%m-%d)"
+          git push --quiet origin datos-externos
