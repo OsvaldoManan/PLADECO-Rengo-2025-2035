@@ -7784,7 +7784,7 @@ body.dark .tn-drop a:hover,body.dark .tn-mlinks a:hover{color:#4ade80}
     /* Macro 03 · Planificación */
     'comparador-instrumentos':navIco('scale'),'prospectiva':navIco('trend'),'matriz':navIco('target'),'coherencia':navIco('link'),'erd':navIco('globe'),'ods-sec':navIco('tree'),'gestion':navIco('gear'),'argumentario':navIco('bulb'),'decisiones':navIco('scale'),'trazabilidad':navIco('cycle'),
     'resumen':navIco('doc'),'diagnostico-institucional':navIco('institution'),'situacion-financiera':navIco('money'),'cuenta-publica':navIco('clipboard'),'historico-gestion':navIco('clock'),'metodologia':navIco('clipboard'),'voz-institucional':navIco('people'),'tejer-comunes':navIco('cycle'),'equipo':navIco('people'),'sna':navIco('cycle'),'sna-gobernanza':navIco('globe'),
-    'etnografia':navIco('search'),'comisiones':navIco('briefcase'),'viz':navIco('chart'),'semaforo':navIco('traffic'),'poa':navIco('clipboard'),'metas-trayectoria':navIco('trend'),'compromisos':navIco('check'),'financiamiento':navIco('money'),'inversion-subdere':navIco('money'),'inversion-bip-sni':navIco('chart'),
+    'etnografia':navIco('search'),'comisiones':navIco('briefcase'),'viz':navIco('chart'),'semaforo':navIco('traffic'),'poa':navIco('clipboard'),'metas-trayectoria':navIco('trend'),'compromisos':navIco('check'),'financiamiento':navIco('money'),'inversion-subdere':navIco('money'),'inversion-bip-sni':navIco('chart'),'historia-proyecto':navIco('clock'),
     'cronograma-gantt':navIco('calendar'),'validacion-concejo':navIco('check'),'faq-concejo':navIco('info'),
     /* Macro 04 · Cierre */
     'faq':navIco('info'),'glosario':navIco('book'),'institucional':navIco('institution'),'galeria':navIco('image'),'antes-despues':navIco('cycle'),
@@ -24175,7 +24175,7 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
       d('Aporte de la SUBDERE',pesos(p.monto)||'Sin monto informado')+d('Contratado',pesos(f.co))+d('Transferido',pesos(f.tr))+d('Rendido',pesos(f.re))+d('Reintegrado',pesos(f.rg))+d('Modalidad',esc(f.mo||''))+
       d('Código BIP',f.bip?'<a href="07_Maqueta_3D/maqueta_3d_rengo.html#bip='+esc((''+f.bip).split('-')[0])+'">'+esc(f.bip)+'</a>':'')+d('Nombre en la fuente',esc(f.of||''))+'</dl>'+
       '<p class="is-fi-n">'+(p.reg?'El registro 2009-2013 informa el nombre, el año y el monto asignado. No dice si la obra se hizo.':(f.fi?'':'La SUBDERE todavía no publica una ficha de este proyecto. ')+(f.tr?'«Transferido» es el dinero entregado al municipio, no el avance de la obra.':''))+
-      (l.length?' <a href="07_Maqueta_3D/maqueta_3d_rengo.html#subdere='+encodeURIComponent(p.cod)+'">Ver en la maqueta 3D</a>':'')+'</p>'; }
+      ' <a href="#historia-proyecto/'+encodeURIComponent(p.cod)+'">Ver su historia completa</a>.'+(l.length?' <a href="07_Maqueta_3D/maqueta_3d_rengo.html#subdere='+encodeURIComponent(p.cod)+'">Ver en la maqueta 3D</a>.':'')+'</p>'; }
   function abreFicha(P,id,ir){ var tr=document.getElementById('isf-'+id); if(!tr)return; var b=tr.querySelector('.is-ver'), n=tr.nextElementSibling, p=P.filter(function(x){return x.id===+id;})[0];
     if(n&&n.classList.contains('is-fila')){ if(!ir){ n.remove(); b.setAttribute('aria-expanded','false'); b.textContent='Ver ficha'; return; } }
     else { n=document.createElement('tr'); n.className='is-fila'; n.innerHTML='<td colspan="9"><p class="is-fi-n">Cargando la ficha…</p></td>'; tr.parentNode.insertBefore(n,tr.nextSibling); b.setAttribute('aria-expanded','true'); b.textContent='Cerrar ficha';
@@ -24472,6 +24472,38 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
   g('bipQ').oninput=ver;g('bipC').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');ver();};g('bipM').onclick=function(){todo=true;ver();};ver();
 })();
 </script>
+</section>
+<!-- ═══ HISTORIA DE CADA PROYECTO (v45.494): une Banco Integrado, SUBDERE y cuentas públicas. Datos: ficha-proyecto/fichas.json, armado por ficha-proyecto/fichas.py ═══ -->
+<section id="historia-proyecto" class="reveal" aria-labelledby="hpH">
+<style>
+#historia-proyecto .hp-tx,#historia-proyecto .hp-met p,#historia-proyecto .hp-met li{font-size:15px;line-height:1.6;color:var(--text);max-width:75ch}
+#historia-proyecto .hp-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+#historia-proyecto .hp-bar input[type=search]{flex:1 1 260px}
+#historia-proyecto .hp-bar input[type=search],#historia-proyecto .hp-bar select{min-height:44px;padding:8px 12px;font:inherit;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px}
+#historia-proyecto .hp-bar label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--text)}#historia-proyecto .hp-bar label input{width:20px;height:20px;accent-color:#1F3864}
+#historia-proyecto .hp-bt{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;font:inherit;font-size:15px!important;color:#1F3864;background:var(--card);border:1px solid #94A3B8;border-radius:8px;cursor:pointer;text-decoration:none}
+#historia-proyecto .hp-no{font-size:14px;line-height:1.5;color:var(--text2);margin:6px 0}
+#hpG{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:28px;align-items:start}
+#hpLi{list-style:none;margin:0;padding:0}#hpLi button{display:block;width:100%;min-height:52px;padding:10px 12px;text-align:left;font:inherit;color:var(--text);background:none;border:0;border-bottom:1px solid var(--border);cursor:pointer}#hpLi button:hover{background:#F5F7FA}#hpLi button[aria-current]{background:#E8EEF6}#hpLi b{display:block;font-size:15px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}#hpLi small{display:block;margin-top:2px;font-size:14px;color:var(--text2)}#hpMas{margin-top:12px}
+#hpFi{min-width:0;padding-left:28px;border-left:1px solid var(--border)}#hpFi h3{margin:0;font-size:22px;line-height:1.3;color:#1F3864;overflow-wrap:anywhere}#historia-proyecto #hpFi #hpT:focus,#historia-proyecto #hpFi #hpT:focus-visible{outline:0!important;box-shadow:none!important}#hpFi h4{margin:24px 0 8px;font-size:17px;color:#1F3864}#hpFi .hp-cod{margin:4px 0 14px;font-size:14px;color:var(--text2)}#hpFi .hp-vol{display:none}
+#hpFi .hp-ult,#hpFi .hp-av{padding:12px 14px;border-radius:8px;background:#F1F5FA;max-width:75ch}#hpFi .hp-av{margin-top:10px;background:#FFF8E6}#hpFi .hp-ult strong,#hpFi .hp-av strong{font-size:14px}#hpFi .hp-ult p,#hpFi .hp-av p{margin:2px 0;font-size:16px;line-height:1.5;color:var(--text)}#hpFi .hp-av p{font-size:15px}#hpFi small{display:block;font-size:14px;line-height:1.45;color:var(--text2)}
+#hpFi .hp-li{list-style:none;margin:0;padding:0;max-width:80ch}#hpFi .hp-li li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 12px;padding:6px 0}#hpFi .hp-li li>div{grid-column:2}#hpFi .hp-li li.hp-an{border-top:1px solid var(--border);padding-top:10px}#hpFi .hp-li b{font-size:16px;color:#1F3864}#hpFi .hp-li p{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
+#hpFi .hp-f{display:inline-block;padding-left:8px;border-left:4px solid;font-size:14px;font-weight:600;line-height:1.2;color:var(--text)}#hpFi .hp-b{border-color:#2F74B0}#hpFi .hp-s{border-color:#1E7B34}#hpFi .hp-m{border-color:#B45309}
+#hpFi .hp-mo{list-style:none;margin:0;padding:0;max-width:80ch;border-top:1px solid var(--border)}#hpFi .hp-mo li{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0;padding:9px 0;border-bottom:1px solid var(--border);font-size:15px;line-height:1.4;color:var(--text)}#hpFi .hp-mo b{flex:none;max-width:50%;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#hpFi .hp-dl{margin:0;max-width:80ch}#hpFi .hp-dl>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}#hpFi dt{font-size:14px;color:var(--text2)}#hpFi dd{margin:0;font-size:15px;color:var(--text);overflow-wrap:anywhere}
+#hpFi .hp-rel,#hpFi .hp-un{margin:0;padding-left:18px;max-width:75ch}#hpFi .hp-rel li,#hpFi .hp-un li{margin:6px 0;font-size:15px;line-height:1.45;color:var(--text)}#hpFi .hp-ac{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 0}
+#historia-proyecto details{margin-top:28px;border-top:1px solid var(--border)}#historia-proyecto summary{min-height:44px;padding:12px 0;font-size:16px;font-weight:600;color:#1F3864;cursor:pointer}
+@media(max-width:899px){#hpG{grid-template-columns:minmax(0,1fr)}#hpFi{padding-left:0;border-left:0}#hpG:not(.hp-ab) #hpFi{display:none}#hpG.hp-ab #hpIz{display:none}#hpFi{scroll-margin-top:80px}#hpFi .hp-vol{display:inline-flex;margin-bottom:14px}#hpFi .hp-dl>div{grid-template-columns:minmax(0,1fr);gap:2px}#hpFi .hp-li li{grid-template-columns:48px minmax(0,1fr)}}
+</style>
+<div class="sec-header">
+  <h2 id="hpH">La historia de cada proyecto</h2>
+  <p>Busca un proyecto y revisa, año por año, qué dicen de él el Banco Integrado de Proyectos, la SUBDERE y las cuentas públicas.</p>
+</div>
+<p class="hp-tx" id="hpRe"></p>
+<div class="hp-bar"><input type="search" id="hpQ" autocomplete="off" placeholder="Nombre, lugar, año o código" aria-label="Buscar un proyecto por nombre, lugar, año o código"><select id="hpF" aria-label="En qué fuente aparece"><option value="">Todas las fuentes</option><option value="2">En más de una fuente</option><option value="3">En las tres fuentes</option><option value="b">Banco Integrado</option><option value="s">SUBDERE</option><option value="m">Cuentas públicas</option></select><label><input type="checkbox" id="hpR">Con algo por confirmar</label><button type="button" class="hp-bt" id="hpCs">Descargar la lista (CSV)</button></div>
+<div id="hpG"><div id="hpIz"><p class="hp-no" id="hpN" role="status"></p><ul id="hpLi"></ul><button type="button" class="hp-bt" id="hpMas" hidden>Ver más</button></div><div id="hpFi"><p class="hp-no">Cargando los proyectos…</p></div></div>
+<details class="hp-met"><summary>Cómo se armó y qué falta validar</summary><div id="hpMe"></div></details>
+<script src="ficha-proyecto/ficha.js" defer></script>
 </section>
 
 <!-- ═══ HOJA DE VALIDACIÓN DEL CONCEJO MUNICIPAL (v45.97) ═══ -->
@@ -33744,7 +33776,7 @@ function initBreadcrumb(){
   const bcText=document.getElementById('sbText');
   /* v45.356 · [cifras] crítico 12 · rótulos 'Dashboard' y 'Argumentario' pasan a los términos de v45.332 (hoy la
      miga de pan y la navegación por puntos están ocultas, display:none, pero los nodos existen en el DOM) */
-  const sectionNames={'historico-gestion':'Histórico de la gestión municipal','atlas-mapas':'Mapas de Rengo','atlas-comparar':'Compara el territorio','atlas-tiempo':'Rengo a través del tiempo','atlas-recorridos':'Recorridos guiados','ficha-territorio':'Ficha de tu territorio','brechas-oportunidades':'Brechas y oportunidades territoriales','simulador-prioridad':'Simulador de priorización territorial','construye-informe':'Construye tu informe','una-pagina':'Rengo en una página','infografias':'Crea una infografía','presentar':'Presentar en una reunión','planificacion-integrada':'Planificación integrada de Rengo','gobernanza-institucional':'Gobernanza y coordinación institucional','para-investigar':'Para investigar','calidad-datos':'Calidad de la información','mi-rengo':'Mi Rengo',hero:'Inicio',contexto:'Contexto PLADECO',dashboard:'Panel de indicadores',mapa:'Mapa Territorial',territorio:'Diagnóstico Territorial','comparador-uv':'Comparador UV','territorial-adv':'Brechas Urbano-Rural',censo:'Censo 2024','analisis-estrategico-censo':'Análisis Estratégico Censal','ict-espacios-publicos':'ICT Espacios Públicos',desigualdad:'Desigualdad',nna:'Infancia y Adolescencia',voz:'Voz Ciudadana',suenos:'Visión 2035',foda:'FODA',ejes:'Ejes Estratégicos','ods-sec':'ODS',gestion:'Gestión PLADECO',sna:'Red SNA',etnografia:'Etnografía',comisiones:'Comisiones',timeline:'Línea de Tiempo',equipo:'Equipo Técnico',testimonios:'Testimonios',compromisos:'Compromisos','antes-despues':'Antes / Después',resumen:'Resumen Ejecutivo',semaforo:'Semáforo','cronograma-gantt':'Cronograma Gantt PLADECO',financiamiento:'Financiamiento',graficos:'Gráficos',argumentario:'Fundamentos de las decisiones',galeria:'Galería',documentos:'Documentos','portal-cta':'PLADECO Rengo'};
+  const sectionNames={'historia-proyecto':'La historia de cada proyecto','historico-gestion':'Histórico de la gestión municipal','atlas-mapas':'Mapas de Rengo','atlas-comparar':'Compara el territorio','atlas-tiempo':'Rengo a través del tiempo','atlas-recorridos':'Recorridos guiados','ficha-territorio':'Ficha de tu territorio','brechas-oportunidades':'Brechas y oportunidades territoriales','simulador-prioridad':'Simulador de priorización territorial','construye-informe':'Construye tu informe','una-pagina':'Rengo en una página','infografias':'Crea una infografía','presentar':'Presentar en una reunión','planificacion-integrada':'Planificación integrada de Rengo','gobernanza-institucional':'Gobernanza y coordinación institucional','para-investigar':'Para investigar','calidad-datos':'Calidad de la información','mi-rengo':'Mi Rengo',hero:'Inicio',contexto:'Contexto PLADECO',dashboard:'Panel de indicadores',mapa:'Mapa Territorial',territorio:'Diagnóstico Territorial','comparador-uv':'Comparador UV','territorial-adv':'Brechas Urbano-Rural',censo:'Censo 2024','analisis-estrategico-censo':'Análisis Estratégico Censal','ict-espacios-publicos':'ICT Espacios Públicos',desigualdad:'Desigualdad',nna:'Infancia y Adolescencia',voz:'Voz Ciudadana',suenos:'Visión 2035',foda:'FODA',ejes:'Ejes Estratégicos','ods-sec':'ODS',gestion:'Gestión PLADECO',sna:'Red SNA',etnografia:'Etnografía',comisiones:'Comisiones',timeline:'Línea de Tiempo',equipo:'Equipo Técnico',testimonios:'Testimonios',compromisos:'Compromisos','antes-despues':'Antes / Después',resumen:'Resumen Ejecutivo',semaforo:'Semáforo','cronograma-gantt':'Cronograma Gantt PLADECO',financiamiento:'Financiamiento',graficos:'Gráficos',argumentario:'Fundamentos de las decisiones',galeria:'Galería',documentos:'Documentos','portal-cta':'PLADECO Rengo'};
   _onScroll(function(){
     const scrollY=window.scrollY;
     if(scrollY<200){bc.classList.remove('visible');return;}
@@ -35511,6 +35543,7 @@ const CMD_SECTIONS=[
   {id:'resumen',name:'Resumen Ejecutivo',svg:'doc',cat:'Resumen',desc:'Síntesis ejecutiva del PLADECO'},
   {id:'semaforo',name:'Semáforo de metas',svg:'traffic',cat:'Seguimiento',desc:'Estado de avance de las metas'},
   {id:'financiamiento',name:'Financiamiento',svg:'money',cat:'Gestión',desc:'Fuentes de recursos y presupuesto'},
+  {id:'historia-proyecto',name:'La historia de cada proyecto',svg:'clock',cat:'Gestión',desc:'Trazabilidad por proyecto: código BIP, SUBDERE y cuentas públicas, año por año, con montos y fuentes'},
   {id:'inversion-subdere',name:'Inversión Municipal SUBDERE',svg:'money',cat:'Gestión',desc:'Proyectos de inversión de Rengo ante SUBDERE: estados, montos, años, línea de tiempo y relación con el PLADECO (PMB, PMU, FRIL)'},
   {id:'comisiones',name:'Comisiones de trabajo',svg:'people',cat:'Participación',desc:'Mesas y comisiones del proceso'},
   {id:'equipo',name:'Equipo Técnico',svg:'briefcase',cat:'Institucional',desc:'Quién elaboró el plan'},
@@ -44296,7 +44329,7 @@ html.nofx,html.nofx *,html.nofx *::before,html.nofx *::after{
     /* v45.391 · tercer lote, uniones medias (grupos A, E y F). Las cifras que no coinciden entre estas vistas quedan
        registradas en discrepanciasDatos (reorg-*); aquí no se cambia ninguna. */
     ['recursos','Con qué recursos cuenta Rengo','Las finanzas del municipio, la cuenta pública, cómo se financia el plan y los proyectos en cartera. Cada pestaña usa su propia base de medición: revisa la fuente de cada cifra.',
-      [['municipio','situacion-financiera','Finanzas del municipio'],['cuenta-publica','cuenta-publica','Cuenta pública'],['plan','financiamiento','Financiamiento del plan'],['subdere','inversion-subdere','Cartera SUBDERE'],['bip','inversion-bip-sni','Proyectos en el BIP']],'financiamiento'],
+      [['municipio','situacion-financiera','Finanzas del municipio'],['cuenta-publica','cuenta-publica','Cuenta pública'],['plan','financiamiento','Financiamiento del plan'],['subdere','inversion-subdere','Cartera SUBDERE'],['bip','inversion-bip-sni','Proyectos en el BIP'],['historia','historia-proyecto','Historia de cada proyecto']],'financiamiento'],
     ['concejo','Concejo Municipal','Lo que revisa, pregunta y exige el Concejo Municipal antes y después de votar el PLADECO.',
       [['validacion','validacion-concejo','Validación'],['preguntas','faq-concejo','Preguntas del Concejo'],['compromisos','compromisos','Compromisos y riesgos'],['despues','despues-aprobar','Después de aprobar']],'validacion-concejo'],
     /* v45.448 · [instituciones] · pedido del encargado (25-12-2026): pasa del capítulo VI al Diagnóstico (capítulo IV) para
@@ -45436,6 +45469,9 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     'inversion-subdere':{eje:4,fuente:'SUBDERE En Línea',borrador:false,
       explicacion:'Los 113 proyectos de Rengo en la SUBDERE, con su lugar, estado, año y monto, y 26 más del registro 2009-2013.',
       recomendacion:'La concentración de los proyectos 2025 en adelante en servicios e infraestructura confirma el foco del Eje 4.'},
+    'historia-proyecto':{eje:4,fuente:'Banco Integrado de Proyectos, SUBDERE y cuentas públicas',borrador:false,
+      explicacion:'La historia de cada proyecto con código: qué informó cada fuente, en qué año y con qué monto, sin sumar dos veces el mismo proyecto.',
+      recomendacion:'Antes de citar un monto o un estado, revisa de qué fuente y de qué año es.'},
     'inversion-bip-sni':{eje:4,fuente:'Banco Integrado de Proyectos (MDSF), 2026',borrador:false,
       explicacion:'Las 49 iniciativas de la comuna en el Banco Integrado de Proyectos para 2026, con su costo total y la etapa que postulan (datos al 30 de noviembre de 2026).',
       recomendacion:'Cruzar esta lista con las calles donde se registran más accidentes ayuda a revisar qué obras faltan y dónde.'},
@@ -51762,6 +51798,14 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
         { cifra: '$12.420,8 MM', texto: 'de monto total de esos proyectos; 5 aún no tienen monto', fuente: 'SUBDERE en Línea, 30-12-2026' }
       ],
       fuentes: 'Portal Ciudadano de Inversión Local, SUBDERE en Línea, al 30 de diciembre de 2026'
+    },
+    'historia-proyecto': {
+      corto: 'Historia de proyectos',
+      pregunta: '¿Qué ha pasado con cada proyecto de inversión de Rengo?',
+      cifras: [],
+      fuentes: 'Banco Integrado de Proyectos, Ministerio de Desarrollo Social y Familia; Portal Ciudadano de Inversión Local, SUBDERE; cuentas públicas de la Municipalidad de Rengo, 2007 a 2025',
+      corte: 'Banco al 30 de noviembre de 2026, SUBDERE al 30 de diciembre de 2026 y cuentas públicas hasta 2025',
+      nota: 'Figurar en el Banco no indica que la obra esté aprobada o construida.'
     },
     'inversion-bip-sni': {
       corto: 'Cartera BIP-SNI',
