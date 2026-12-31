@@ -11,7 +11,7 @@ TEMAS=[('Personas y hogares',['mayores','ninez','escolaridad','internet','agua_r
  ('Vivienda y barrios',['deficit','vivienda_social','barrios','unidades_vecinales','areas_verdes','arbolado_plazas','sombra_arboles','plantar']),
  ('Salud, educación y servicios',['salud','hospital','farmacias','jardines','agua_potable','reciclaje']),
  ('Caminos y transporte',['caminos','pavimento','transito','transporte','ciclovias','bencineras','siniestros']),
- ('Invierno, riesgos y obras',['puntos_criticos','aguas_lluvias','inundacion_2023','quemas','sismos','fallas','obras_mop']),
+ ('Invierno, riesgos y obras',['puntos_criticos','aguas_lluvias','inundacion_2023','quemas','sismos','fallas','obras_mop','bip']),
  ('Agua y riego',['canales','bocatomas','estaciones','subcuencas','aguas','humedales','glaciares']),
  ('Naturaleza, suelo y clima',['cobertura','pendiente','biodiversidad','ecosistemas','calor','aire','otono','invierno','primavera']),
  ('Economía, energía y turismo',['atractivos','mineria','electrica','solares','ambiental']),
@@ -180,6 +180,7 @@ def mapas(h):
     Z=[];ids=[];import mapas_nuevos;o+=mapas_nuevos.mapas(dict(h,num=num,N_=N_,po=po,li=li,pt=pt,Z=Z,ids=ids))
     import mapas_verde;o+=mapas_verde.mapas(dict(num=num,N_=N_,po=po,Z=Z,ids=ids,NA=mapas_instituciones.nombre_plaza))
     import plantar;h['plantar']=plantar.datos(ids,u,v);o.append(plantar.mapa(h['plantar'],num))
+    import bip;h['bip']=bip.datos();o.append(bip.mapa(h['bip']))
     import mapas_historico;o+=mapas_historico.mapas(h)
     D={q['k']:q for q in o};ks=[k for _,l in TEMAS for k in l];assert len(ks)==len(set(ks))==len(o)==len(D) and set(ks)==set(D),set(ks)^set(D)
     for g,(_,l) in enumerate(TEMAS):
