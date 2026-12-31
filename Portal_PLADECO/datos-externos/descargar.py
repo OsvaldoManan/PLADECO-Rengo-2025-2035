@@ -7,7 +7,8 @@ Corre cada noche en GitHub Actions (.github/workflows/datos-externos.yml) y tamb
 
 Fuentes (todas abiertas, sin clave, del Banco Integrado de Datos del Ministerio de Desarrollo Social y
 Familia, catálogo CKAN bid-ckan.ministeriodesarrollosocial.gob.cl):
-  - bip       Iniciativas de inversión del Banco Integrado de Proyectos (BIP) del año en curso, comuna 6115.
+  - bip       Iniciativas de inversión del Banco Integrado de Proyectos (BIP), comuna 6115: año anterior, actual y siguiente.
+              Se revisa solo los viernes y guarda qué cambió respecto de la revisión anterior (v45.497).
   - pobreza   Estimaciones comunales de pobreza por ingresos y multidimensional (SAE, Casen).
   - rsh       Hogares en el Registro Social de Hogares por tramo de calificación socioeconómica, último mes.
   - sivust    Índice de vulnerabilidad socioterritorial (IGVUST), último mes publicado.
@@ -33,6 +34,10 @@ CKAN = 'https://bid-ckan.ministeriodesarrollosocial.gob.cl'
 COMUNA = 6115  # código único territorial de Rengo
 UA = {'User-Agent': 'datos-abiertos/1.0'}
 csv.field_size_limit(10**9)
+
+
+def hoy_chile():
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
 
 
 def get(url, tries=3, timeout=180):
@@ -79,18 +84,24 @@ def fuente(pkg, res):
 
 
 # ── BIP ──────────────────────────────────────────────────────────────────────────────────────────────
-def bip():
-    pkg = ckan('package_show', id='registro-de-proyectos-de-inversion')
-    anio = datetime.date.today().year
-    res = [r for r in pkg['resources'] if re.search(rf'\b{anio}$', r.get('name', ''))]
-    if not res:  # a comienzo de año puede no estar aún: se toma el último año publicado
-        anios = sorted(int(m.group(1)) for r in pkg['resources'] if (m := re.search(r'\b(20\d\d)$', r.get('name', ''))))
-        anio = anios[-1]
-        res = [r for r in pkg['resources'] if r.get('name', '').endswith(str(anio))]
-    r = res[0]
-    raw = get(r['url'], timeout=600).decode('utf-8-sig', errors='replace')
+# v45.497 · [proyectos-viernes] · se revisa una vez por semana, los viernes. El catálogo se consulta por la API; las
+# iniciativas se leen de la planilla completa de cada año, porque el buscador de la API (datastore_search) está cargado
+# a medias: el 31-12-2026 devolvía 5 de las 49 de Rengo. Si la planilla no cambió, no se vuelve a bajar.
+BIP_CAMPOS = (('etapa', 'etapa'), ('costo_total_mm', 'costo'), ('gasto_vigente_mm', 'gasto'))
+
+
+def bip_toca(previo, hoy):
+    """Toca revisar si la última revisión buena es anterior al último viernes (así un viernes fallido se recupera al día siguiente)."""
+    viernes = hoy - datetime.timedelta(days=(hoy.weekday() - 4) % 7)
+    return str((previo or {}).get('revisado') or '') < viernes.isoformat()
+
+
+def bip_filas(r):
+    raw = get(r['url'], timeout=600)
+    if r.get('size') and len(raw) < int(r['size']):
+        raise RuntimeError(f'descarga incompleta de {r["name"]} ({len(raw)} de {r["size"]} bytes)')
     filas = []
-    for row in csv.DictReader(io.StringIO(raw, newline=''), delimiter=';'):
+    for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig', errors='replace'), newline=''), delimiter=';'):
         if (row.get('CMN_CLAVE') or '').split('.')[0] != str(COMUNA):
             continue
         filas.append({
@@ -106,9 +117,69 @@ def bip():
             'gasto_vigente_mm': num(row.get('EBI_GASTO_VIGENTE')),
         })
     filas.sort(key=lambda x: -(x['costo_total_mm'] if isinstance(x['costo_total_mm'], (int, float)) else 0))
-    return {'fuente': fuente(pkg, r), 'anio': anio, 'unidad_montos': 'miles de pesos (M$), según el diccionario del BIP',
+    return filas
+
+
+def bip_cambios(antes, ahora):
+    """Compara dos revisiones. antes y ahora: {año: [iniciativas]}. Devuelve solo diferencias que están en la fuente."""
+    vistos = {x['codigo'] for L in antes.values() for x in L}
+    out, ya = [], set()
+    for anio in sorted(ahora):
+        previas = {x['codigo']: x for x in antes.get(anio, [])}
+        for x in ahora[anio]:
+            c = x['codigo']
+            if c not in vistos:
+                if c not in ya:
+                    ya.add(c)
+                    out.append({'tipo': 'nuevo', 'anio': int(anio), 'codigo': c, 'nombre': x['nombre']})
+                continue
+            for campo, tipo in BIP_CAMPOS:
+                if c in previas and previas[c].get(campo) != x.get(campo):
+                    out.append({'tipo': tipo, 'anio': int(anio), 'codigo': c, 'nombre': x['nombre'],
+                                'antes': previas[c].get(campo), 'ahora': x.get(campo)})
+        actuales = {x['codigo'] for x in ahora[anio]}
+        out += [{'tipo': 'sale', 'anio': int(anio), 'codigo': c, 'nombre': x['nombre']} for c, x in previas.items() if c not in actuales]
+    return out
+
+
+def bip():
+    pkg = ckan('package_show', id='registro-de-proyectos-de-inversion')
+    previo = PREVIO.get('bip') or {}
+    hoy = hoy_chile()
+    res = {}
+    for r in pkg['resources']:
+        m = re.search(r'\b(20\d\d)$', r.get('name', ''))
+        if m and hoy.year - 1 <= int(m.group(1)) <= hoy.year + 1:
+            res[m.group(1)] = r
+    if not res:
+        raise RuntimeError('el catálogo del BIP no trae planillas de los años recientes')
+    anios = {}
+    for a, r in sorted(res.items()):
+        mod = r.get('last_modified') or r.get('created') or ''
+        p = (previo.get('anios') or {}).get(a)
+        if p and mod and p.get('version') == mod:
+            anios[a] = p
+        else:
+            anios[a] = {'version': mod, 'fuente': fuente(pkg, r), 'iniciativas': bip_filas(r)}
+    # año que se muestra primero: el más nuevo que ya tenga al menos la mitad de las iniciativas del anterior. En enero la
+    # planilla del año nuevo recién comienza a llenarse (el 31-12-2026 la de 2027 tenía una).
+    orden = sorted(anios)
+    anio = orden[0]
+    for a in orden[1:]:
+        if anios[a]['iniciativas'] and len(anios[a]['iniciativas']) * 2 >= len(anios[anio]['iniciativas']):
+            anio = a
+    if not anios[anio]['iniciativas']:
+        raise RuntimeError('la planilla del BIP no trae iniciativas de Rengo')
+    historial = list(previo.get('cambios') or [])
+    if previo.get('anios'):
+        dif = bip_cambios({a: x['iniciativas'] for a, x in previo['anios'].items()}, {a: x['iniciativas'] for a, x in anios.items()})
+        if dif:
+            historial = [{'fecha': hoy.isoformat(), 'cambios': dif}] + [h for h in historial if h.get('fecha') != hoy.isoformat()]
+    corte = re.search(r'al (\d\d)-(\d\d)-(\d{4})', pkg.get('title') or '')
+    return {'fuente': anios[anio]['fuente'], 'anio': int(anio), 'unidad_montos': 'miles de pesos (M$), según el diccionario del BIP',
             'nota': 'Iniciativas postuladas al año con comuna Rengo (CMN_CLAVE 6115). Las intercomunales sin comuna asignada no se incluyen.',
-            'iniciativas': filas}
+            'revisado': hoy.isoformat(), 'corte': '-'.join(corte.groups()[::-1]) if corte else None,
+            'iniciativas': anios[anio]['iniciativas'], 'anios': anios, 'cambios': historial[:52]}
 
 
 # ── Excel helpers ────────────────────────────────────────────────────────────────────────────────────
@@ -385,6 +456,10 @@ def main():
         if a.solo and k not in a.solo:
             if k in previo:
                 out['fuentes'][k] = previo[k]
+            continue
+        if k == 'bip' and not a.solo and k in previo and not bip_toca(previo[k], hoy_chile()):
+            out['fuentes'][k] = previo[k]
+            print('--  bip: se revisa los viernes', file=sys.stderr)
             continue
         try:
             d = fn()

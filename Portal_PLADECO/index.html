@@ -8280,13 +8280,16 @@ window.__sincronizarEstadoHero=function(){
   <div class="nv-in">
     <p class="nv-h" id="nvH">Novedades del portal</p>
     <ul class="nv-lista">
+      <li class="nv-item" data-fija><time class="nv-fecha" datetime="2026-12-31">31 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#inversion-bip-sni">Proyectos: 49 de Rengo en el Banco Integrado</a><p class="nv-obj">Revisado el jueves 31 de diciembre de 2026. Se revisa todos los viernes.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-31">31 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historia-proyecto">La historia de cada proyecto, año por año</a><p class="nv-obj">Buscar una obra y ver qué dicen de ella el Banco Integrado, la SUBDERE y las cuentas públicas, con sus montos y fuentes.</p></div></li>
+      <li class="nv-item"><time class="nv-fecha" datetime="2026-12-31">31 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#inversion-subdere">Dónde se hizo cada proyecto SUBDERE</a><p class="nv-obj">Ver en el mapa y en la maqueta 3D los proyectos de Rengo desde 2006, con su lugar, estado, monto y ficha.</p></div></li>
+    </ul>
+    <details class="nv-mas">
+      <summary>Ver las 46 novedades anteriores</summary>
+      <ul class="nv-lista">
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-30">30 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#rengo-3d">El centro de Rengo se reconoce en la maqueta 3D</a><p class="nv-obj">La basílica, la Municipalidad y la Plaza de Armas, modeladas según fotografías, con fichas que muestran fecha y autoría.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-30">30 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historico-gestion/atlas">Los proyectos de tu localidad en la maqueta 3D</a><p class="nv-obj">Elegir un lugar, comparar dos años o dos localidades y abrir la página de la cuenta pública que respalda cada obra.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-30">30 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historico-gestion/localidad">La historia de tu localidad en una sola ficha</a><p class="nv-obj">Ver población, servicios, proyectos y programas de cada lugar, comparar Rengo con otras 36 comunas y preparar una presentación.</p></div></li>
-    </ul>
-    <details class="nv-mas">
-      <summary>Ver las 43 novedades anteriores</summary>
-      <ul class="nv-lista">
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-30">30 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historico-gestion/tablero">Rengo en cifras, relatos e informes a tu medida</a><p class="nv-obj">Seguir un programa por año, leer 12 relatos, armar un informe y descargar solo los datos que necesitas, cada uno con su página.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-30">30 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historico-gestion">Rengo en el tiempo, con más formas de mirar</a><p class="nv-obj">Recorrer la gestión municipal año por año, ver los proyectos de tu localidad en el mapa y comparar dos años o dos períodos.</p></div></li>
       <li class="nv-item"><time class="nv-fecha" datetime="2026-12-29">29 dic 2026</time><div class="nv-cuerpo"><a class="nv-tit" href="#historico-gestion">Quince años de cuentas públicas en un solo lugar</a><p class="nv-obj">Ver cómo cambió la gestión municipal desde 2010, buscar un proyecto y abrir la página exacta de cada cifra.</p></div></li>
@@ -8343,7 +8346,9 @@ window.__sincronizarEstadoHero=function(){
    como estaba. Se dibuja con textContent: el archivo no puede meter HTML en la portada. */
 (function(){
   var raiz=document.getElementById('novedades');if(!raiz||!window.fetch)return;
-  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ultima='',pedida=0;
+  var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],ultima='',pedida=0,ultimas=null;
+  /* el aviso semanal de proyectos está escrito primero en la lista: si sus datos no llegan, se conserva esa copia */
+  var f0=raiz.querySelector('.nv-item[data-fija]');if(f0&&!window.__nvFija)window.__nvFija={fecha:f0.querySelector('time').dateTime,titulo:f0.querySelector('.nv-tit').textContent,texto:f0.querySelector('.nv-obj').textContent,enlace:f0.querySelector('.nv-tit').getAttribute('href')};
   function fecha(f){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||'');return m?(+m[3])+' '+MES[+m[2]-1]+' '+m[1]:'';}
   function item(n){
     var li=document.createElement('li');li.className='nv-item';
@@ -8357,6 +8362,7 @@ window.__sincronizarEstadoHero=function(){
     var L=(j&&j.novedades||[]).filter(function(n){return n&&n.titulo&&fecha(n.fecha);});
     if(!L.length)return;
     L.sort(function(x,y){return x.fecha<y.fecha?1:x.fecha>y.fecha?-1:0;});  /* orden estable: el mismo día conserva el orden del archivo */
+    ultimas=j;if(window.__nvFija)L.unshift(window.__nvFija);  /* v45.497: el aviso semanal de proyectos va siempre primero (proyectos-semana.js) */
     var firma=JSON.stringify(L);if(firma===ultima)return;ultima=firma;
     var v=Math.max(1,Math.min(+j.visibles||3,L.length)),listas=raiz.querySelectorAll('ul.nv-lista'),det=raiz.querySelector('details.nv-mas');
     if(!listas[0])return;
@@ -8373,6 +8379,7 @@ window.__sincronizarEstadoHero=function(){
     fetch('./novedades.json?t='+ahora,{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(dibujar).catch(function(){});
   }
   window.novedadesActualizar=function(){pedir(true);};
+  window.novedadesFija=function(){if(ultimas)dibujar(ultimas);};
   pedir(true);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)pedir();});
   window.addEventListener('focus',function(){pedir();});
@@ -16546,8 +16553,8 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
          responde, usa la copia local datos-externos/rengo.json. Valores copiados tal cual de cada fuente; las sumas y
          porcentajes que calcula el portal se rotulan como tales. -->
     <div class="dn-wrap" id="datosNocturnos" aria-labelledby="dnH">
-      <h3 id="dnH">Actualizado cada noche desde el Ministerio de Desarrollo Social y Familia</h3>
-      <p class="dn-intro">Estas cifras se descargan automáticamente todas las noches desde el Banco Integrado de Datos del Ministerio. No reemplazan las cifras del diagnóstico del PLADECO: muestran el último dato publicado por cada fuente.</p>
+      <h3 id="dnH">Datos que se actualizan solos desde el Ministerio de Desarrollo Social y Familia</h3>
+      <p class="dn-intro">Estas cifras se descargan automáticamente desde el Banco Integrado de Datos del Ministerio: las iniciativas de inversión, todos los viernes; las demás, cada noche. No reemplazan las cifras del diagnóstico del PLADECO: muestran el último dato publicado por cada fuente.</p>
       <p class="fp-estado" id="dnEstado" role="status" aria-live="polite">Cargando los datos de la última descarga&hellip;</p>
       <article class="fp-panel fp-panel--ancho" aria-labelledby="dnBipH">
         <h4 id="dnBipH">Iniciativas de inversión postuladas con destino Rengo</h4>
@@ -16603,7 +16610,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
       function fuente(id,f,extra){ var el=document.getElementById(id); if(!el||!f) return;
         el.innerHTML='Fuente: <a href="'+esc(f.url_conjunto)+'" target="_blank" rel="noopener">'+esc(f.conjunto)+'</a>'+(f.actualizado_en_fuente?' · publicado el '+fecha(f.actualizado_en_fuente):'')+(extra||''); }
       function fallo(id,d){ var el=document.getElementById(id); if(el) el.innerHTML='<p class="fp-error">Esta fuente no se pudo descargar en la última actualización'+(d&&d.ultimo_error?'':'')+'.</p>'; }
-      function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="dn-et">Se muestra el último dato descargado con éxito: la descarga de anoche falló.</p>':''; }
+      function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="dn-et">Se muestra el último dato descargado con éxito: la última descarga falló.</p>':''; }
 
       function pintarBip(d){
         if(!d||!d.iniciativas){ fallo('dnBip',d); return; }
@@ -16618,7 +16625,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
           '<div><p class="fp-cifra">'+mm(sol)+'</p><p class="dn-et">suma de lo solicitado para '+d.anio+' (calculada por el portal)</p></div></div>'+
           '<div class="dn-scroll"><table class="dn-tabla"><caption class="dn-et" style="text-align:left">Las 8 de mayor costo</caption>'+cab+'<tbody>'+filas(it.slice(0,8))+'</tbody></table></div>'+
           (it.length>8?'<details><summary>Ver las '+it.length+' iniciativas</summary><div class="dn-scroll"><table class="dn-tabla">'+cab+'<tbody>'+filas(it)+'</tbody></table></div></details>':'');
-        fuente('dnBipF',d.fuente,'. Montos en miles de pesos en la fuente. '+esc(d.nota||''));
+        fuente('dnBipF',d.fuente,(d.revisado?' · revisado el '+fecha(d.revisado):'')+'. Montos en miles de pesos en la fuente. '+esc(d.nota||''));
       }
       function pintarPob(d){
         if(!d||!d.indicadores){ fallo('dnPob',d); return; }
@@ -17638,6 +17645,7 @@ html body #main-content .vz .cm-t thead th{font-weight:600;color:#3d4f66;vertica
   </div>
 </section>
 <script src="vecinos/vecinos.js" defer></script>
+<script src="proyectos-semana.js?v=45497" defer></script>
 <!-- ═══ v45.453 · [rengo-3d] · RENGO EN 3D: maqueta de la comuna (07_Maqueta_3D/maqueta_3d_rengo.html, 2,7 MB, autocontenida). Solo se carga
      cuando la persona la abre. En celular se abre a pantalla completa. Método y límites en 07_Maqueta_3D/README.md. ═══ -->
 <style id="r3d-css">
@@ -25651,20 +25659,27 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
 #inversion-bip-sni th{font-weight:600;font-size:14px}
 #inversion-bip-sni th:last-child,#inversion-bip-sni td:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
 #inversion-bip-sni td small{display:block;font-size:14px;color:var(--text2)}
+#inversion-bip-sni .bip-rev{margin:0 0 18px;padding:14px 16px;border:1px solid var(--border);border-left:4px solid #1F3864;border-radius:8px;background:var(--card)}
+#inversion-bip-sni .bip-rev h3{margin:0 0 4px;font-size:17px;line-height:1.3;color:var(--text)}
+#inversion-bip-sni .bip-rev p,#inversion-bip-sni .bip-rev li{font-size:15px;line-height:1.55;color:var(--text);max-width:75ch;margin:0 0 6px}
+#inversion-bip-sni .bip-rev ul{margin:0 0 8px;padding-left:20px}#inversion-bip-sni .bip-rev li small{font-size:14px;color:var(--text2)}
+#inversion-bip-sni .bip-rev summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--text)}
 #inversion-bip-sni .bip-n{font-size:14px;color:var(--text2);margin:0 0 6px}
 #inversion-bip-sni .bip-mas{margin:12px 0 0}
 @media(max-width:600px){#inversion-bip-sni th:nth-child(2),#inversion-bip-sni td:nth-child(2){display:none}#inversion-bip-sni th,#inversion-bip-sni td{padding-right:10px}}
 </style>
 <div class="sec-header">
   <h2 id="bipH">Proyectos en el Banco Integrado de Proyectos</h2>
-  <p>Las 49 iniciativas de la comuna que postulan a financiamiento en 2026, con su costo y la etapa que piden financiar.</p>
+  <p id="bipIntro">Las 49 iniciativas de la comuna que postulan a financiamiento en 2026, con su costo y la etapa que piden financiar.</p>
 </div>
-<p class="bip-tx">Suman 114.161 millones de pesos de costo total; casi la mitad es una sola obra, los colectores de aguas lluvias de Rengo centro sur. Estar en el Banco no significa que un proyecto esté aprobado o en obra: la etapa indica para qué se piden los recursos.</p>
+<div class="bip-rev" id="bipRev" hidden></div>
+<p class="bip-tx" id="bipSuma">Suman 114.161 millones de pesos de costo total; casi la mitad es una sola obra, los colectores de aguas lluvias de Rengo centro sur. Estar en el Banco no significa que un proyecto esté aprobado o en obra: la etapa indica para qué se piden los recursos.</p>
 <p class="bip-tx"><a href="07_Maqueta_3D/maqueta_3d_rengo.html#accidentes=1" target="_blank" rel="noopener">Ver en 3D las obras por calle y dónde hay más accidentes de tránsito</a></p>
+<div class="bip-bar" id="bipA" role="group" aria-label="Año de postulación" hidden></div>
 <div class="bip-bar"><input type="search" id="bipQ" placeholder="Busca por nombre o código" aria-label="Buscar una iniciativa por nombre o código"><button type="button" id="bipC" aria-pressed="false">Solo calles y vías (17)</button></div>
 <p class="bip-n" id="bipN" role="status"></p>
 <table>
-<caption class="sr-only">Iniciativas de inversión de la comuna de Rengo en el Banco Integrado de Proyectos, 2026</caption>
+<caption class="sr-only" id="bipCap">Iniciativas de inversión de la comuna de Rengo en el Banco Integrado de Proyectos, 2026</caption>
 <thead><tr><th scope="col">Iniciativa</th><th scope="col">Postula desde</th><th scope="col">Etapa que postula</th><th scope="col">Millones de pesos</th></tr></thead>
 <tbody id="bipT">
 <tr data-calle><td>Construcción de colectores de aguas lluvias primarios, Rengo centro sur<small>Código 40031561</small></td><td>2021</td><td>Ejecución</td><td>53.759</td></tr>
@@ -25718,17 +25733,18 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
 <tr><td>Reposición de la Posta de Salud Rural de Esmeralda<small>Código 40030986</small></td><td>2026</td><td>Diseño</td><td>32</td></tr>
 </tbody></table>
 <button type="button" class="bip-mas" id="bipM" hidden>Ver las 49 iniciativas</button>
-<p class="sec-fuente"><strong>Fuente:</strong> Ministerio de Desarrollo Social y Familia, <a href="https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/registro-de-proyectos-de-inversion" target="_blank" rel="noopener noreferrer">Banco Integrado de Proyectos, iniciativas de inversión 2026</a>, datos al 30 de noviembre de 2026. El costo es el total de la iniciativa y puede cubrir varios años. Los nombres se abreviaron para facilitar la lectura; el código permite buscar la ficha oficial en <a href="https://bip.ministeriodesarrollosocial.gob.cl" target="_blank" rel="noopener noreferrer">bip.ministeriodesarrollosocial.gob.cl</a>.</p>
+<p class="sec-fuente"><strong>Fuente:</strong> Ministerio de Desarrollo Social y Familia, <a href="https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/registro-de-proyectos-de-inversion" target="_blank" rel="noopener noreferrer">Banco Integrado de Proyectos, iniciativas de inversión</a>, datos al <span id="bipCorte">30 de noviembre de 2026</span>. El costo es el total de la iniciativa y puede cubrir varios años. Los nombres se abreviaron para facilitar la lectura; el código permite buscar la ficha oficial en <a href="https://bip.ministeriodesarrollosocial.gob.cl" target="_blank" rel="noopener noreferrer">bip.ministeriodesarrollosocial.gob.cl</a>.</p>
 <script>
 (function(){
-  var g=function(i){return document.getElementById(i);},T=[].slice.call(g('bipT').rows),todo=false,L=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
+  var g=function(i){return document.getElementById(i);},todo=false,L=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   function ver(){
     var q=L(g('bipQ').value.trim()),c=g('bipC').getAttribute('aria-pressed')==='true',n=0,libre=!q&&!c;
-    T.forEach(function(r){var s=(!q||L(r.textContent).indexOf(q)>=0)&&(!c||r.hasAttribute('data-calle'));if(s)n++;r.hidden=!s||(libre&&!todo&&n>10);});
+    [].forEach.call(g('bipT').rows,function(r){var s=(!q||L(r.textContent).indexOf(q)>=0)&&(!c||r.hasAttribute('data-calle'));if(s)n++;r.hidden=!s||(libre&&!todo&&n>10);});
     g('bipM').hidden=!libre||todo;
     g('bipN').textContent=!n?'Ninguna iniciativa coincide. Prueba con otra palabra.':libre&&!todo?'Las 10 de mayor costo':n+(n===1?' iniciativa':' iniciativas');
   }
   g('bipQ').oninput=ver;g('bipC').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');ver();};g('bipM').onclick=function(){todo=true;ver();};ver();
+  window.bipVer=function(nuevo){if(nuevo)todo=false;ver();};
 })();
 </script>
 </section>
@@ -47021,8 +47037,8 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
     'historia-proyecto':{eje:4,fuente:'Banco Integrado de Proyectos, SUBDERE y cuentas públicas',borrador:false,
       explicacion:'La historia de cada proyecto con código: qué informó cada fuente, en qué año y con qué monto, sin sumar dos veces el mismo proyecto.',
       recomendacion:'Antes de citar un monto o un estado, revisa de qué fuente y de qué año es.'},
-    'inversion-bip-sni':{eje:4,fuente:'Banco Integrado de Proyectos (MDSF), 2026',borrador:false,
-      explicacion:'Las 49 iniciativas de la comuna en el Banco Integrado de Proyectos para 2026, con su costo total y la etapa que postulan (datos al 30 de noviembre de 2026).',
+    'inversion-bip-sni':{eje:4,fuente:'Banco Integrado de Proyectos (MDSF)',borrador:false,
+      explicacion:'Las iniciativas de la comuna en el Banco Integrado de Proyectos, con su costo total y la etapa que postulan. Se revisan todos los viernes.',
       recomendacion:'Cruzar esta lista con las calles donde se registran más accidentes ayuda a revisar qué obras faltan y dónde.'},
     'comparador-instrumentos':{eje:6,fuente:'Comparador de Instrumentos (SECPLAC)',borrador:false,
       explicacion:'Comparación trazable entre el PLADECO 2019-2031 y el 2025-2035 sobre 39 variables en 3 dimensiones.',
@@ -53363,7 +53379,7 @@ window.MOLDE_SECCIONES = (window.MOLDE_SECCIONES && !window.MOLDE_SECCIONES.node
       pregunta: '¿Qué iniciativas tiene la comuna en el Sistema Nacional de Inversiones?',
       cifras: [],
       fuentes: 'Banco Integrado de Proyectos (BIP), Ministerio de Desarrollo Social y Familia',
-      corte: '30 de noviembre de 2026',
+      corte: 'se revisan todos los viernes',
       nota: 'La etapa es la que se postula; no indica que la obra esté aprobada o iniciada.'
     },
     'validacion-concejo': {
