@@ -14,6 +14,11 @@ on:
   schedule:
     - cron: '30 7 * * *'
   workflow_dispatch:
+    inputs:
+      aceptar_bajas:
+        description: Aceptar una baja de más de la mitad de los registros (solo después de revisarla en la fuente)
+        type: boolean
+        default: false
   # al cambiar esta tarea o su programa corre una vez, para comprobar que funciona
   push:
     branches: [main]
@@ -62,19 +67,32 @@ jobs:
             printf '# Datos externos del portal PLADECO Rengo\n\nRama generada cada noche por el flujo «Datos externos (descarga nocturna)». No editar a mano.\n' > README.md
           fi
 
+      # v45.499: si falla alguna fuente el programa termina con error, pero antes se guarda lo que sí llegó. El último paso
+      # deja la ejecución en rojo, que es lo que hace que GitHub envíe el correo de aviso.
       - name: Descargar
+        id: descarga
+        continue-on-error: true
+        env:
+          BAJAS: ${{ inputs.aceptar_bajas && '--aceptar-bajas' || '' }}
         run: |
           # si una fuente falla se conserva su último dato: el de la rama o, la primera vez, la copia incluida en el portal
           PREV="--previo Portal_PLADECO/datos-externos/rengo.json"
           if [ -f pub/rengo.json ]; then PREV="--previo pub/rengo.json"; fi
-          python Portal_PLADECO/datos-externos/descargar.py $PREV --salida pub/rengo.json
+          python Portal_PLADECO/datos-externos/descargar.py $PREV --salida pub/rengo.json --avisar $BAJAS
 
       - name: Guardar en la rama datos-externos
         run: |
           cd pub
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add rengo.json
+          if [ -f README.md ]; then git add README.md; fi
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git commit --quiet -m "Datos externos $(date -u +%Y-%m-%d)"
           git push --quiet origin datos-externos
+
+      - name: Avisar si alguna fuente falló
+        if: steps.descarga.outcome == 'failure'
+        run: |
+          echo "Al menos una fuente falló. El detalle está en el paso «Descargar»; el portal muestra el último dato bueno y lo advierte."
+          exit 1
