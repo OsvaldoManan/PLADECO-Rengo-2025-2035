@@ -29,10 +29,21 @@
 
   /* ── avances informados en 2026 (boletines/boletines.json) · v45.504 · muestran actividad: no son reporte ni cambian estado o avance ── */
   var INF=null,INFJ=null,IE={hecho:'Realizado o entregado',marcha:'En marcha',gestion:'En gestión'};
-  function inf(a){return (INF&&INF[a.id])||[];}
+  function infT(a){return (INF&&INF[a.id])||[];}
+  /* v45.507 · fechas: cuenta la publicación de cada fuente. Un avance entra si alguna de sus fuentes se publicó en el período */
+  function conFecha(){return !!(INF&&(F.desde||F.hasta));}
+  function enRango(d){return (!F.desde||d>=F.desde)&&(!F.hasta||d<=F.hasta);}
+  function fechaDe(h){var v=h.fuentes.map(function(f){return f.fecha;}).filter(enRango).sort();return v[v.length-1]||'';}
+  function inf(a){var h=infT(a);return conFecha()?h.filter(fechaDe).sort(function(x,y){return fechaDe(y).localeCompare(fechaDe(x));}):h;}
+  function ultima(a){return inf(a).map(fechaDe).sort().pop()||'';}
+  function dia(s){return s?(+s.slice(8))+'-'+s.slice(5,7)+'-'+s.slice(0,4):'';}
+  function periodo(){return F.desde&&F.hasta?'entre el '+dia(F.desde)+' y el '+dia(F.hasta):F.desde?'desde el '+dia(F.desde):F.hasta?'hasta el '+dia(F.hasta):'en 2026';}
+  var TRI=[['Enero a marzo','2026-01-01','2026-03-31'],['Abril a junio','2026-04-01','2026-06-30'],['Julio a septiembre','2026-07-01','2026-09-30'],['Octubre a diciembre','2026-10-01','2026-12-31'],['Todo 2026','','']];
+  function fechaOk(v){return v===''||/^20(2[6-9]|3[0-5])-\d\d-\d\d$/.test(v);}
+  function marcaTri(){[].forEach.call(document.querySelectorAll('#avTablero [data-tri]'),function(b){var t=TRI[+b.getAttribute('data-tri')];b.setAttribute('aria-pressed',String(t[1]===F.desde&&t[2]===F.hasta));});}
   function conE(l,e){return l.filter(function(a){return inf(a).some(function(h){return h.estado===e;});}).length;}
   function conInf(l){return l.filter(function(a){return inf(a).length;}).length;}
-  function pasaInf(a){var h=inf(a);return !INF||!F.inf||(F.inf==='no'?!h.length:F.inf==='si'?h.length>0:h.some(function(x){return x.estado===F.inf;}));}
+  function pasaInf(a){var h=inf(a);if(conFecha()&&F.inf!=='no'&&!h.length)return false;return !INF||!F.inf||(F.inf==='no'?!h.length:F.inf==='si'?h.length>0:h.some(function(x){return x.estado===F.inf;}));}
   function celInf(a){var h=inf(a);return h.length?'<span class="av-i" data-e="'+h[0].estado+'">'+IE[h[0].estado]+'</span><small>'+esc(h[0].titulo)+(h.length>1?'. <a href="#accion/'+a.id+'">Y '+(h.length-1)+' más</a>':'')+'</small>':'Por informar';}
   function mesT(s){var p=String(s).split('-');return ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][p[1]-1]+' de '+p[0];}
   function avisoInf(){
@@ -44,21 +55,22 @@
   }
   function informar(j){
     if(INF)return;INFJ=j;INF={};j.hechos.forEach(function(h){if(h.accion)(INF[h.accion]=INF[h.accion]||[]).push(h);});
-    avisoInf();var e=document.activeElement,k=e&&e.matches&&e.matches('#avTablero [data-f]')?e.getAttribute('data-f'):'';if(k==='q')F.q=e.value;pinta(k);
+    avisoInf();var o=document.getElementById('avOrdC');if(o)o.hidden=false;var e=document.activeElement,k=e&&e.matches&&e.matches('#avTablero [data-f]')?e.getAttribute('data-f'):'';if(k==='q')F.q=e.value;pinta(k);
     var b=document.getElementById('avFicha');if(b&&b.getAttribute('data-id')){var ab=document.activeElement&&b.contains(document.activeElement);fichaAccion(b.getAttribute('data-id'));var h=ab&&b.querySelector('h3');if(h)h.focus({preventScroll:true});}
   }
 
   /* ── tablero ── */
-  var F0={eje:'',oe:'',dir:'',inf:'',estado:'',fin:'',plazo:'',anio:'',terr:'',q:''},F=Object.assign({},F0),AGR='eje',TODAS=false;
+  var F0={eje:'',oe:'',dir:'',inf:'',desde:'',hasta:'',estado:'',fin:'',plazo:'',anio:'',terr:'',q:''},F=Object.assign({},F0),AGR='eje',ORD='plan',TODAS=false;
   function terrIds(){var t=F.terr&&window.Territorio&&Territorio.porId(F.terr);if(!t)return null;return (Territorio.acciones(t)||[]).map(function(p){return p[0];});}
   function lista(){
     var q=norm(F.q),ids=terrIds();
-    return D.filter(function(a){
+    var z=D.filter(function(a){
       if(F.eje&&a.eje!==+F.eje||F.oe&&a.oe!==F.oe||F.dir&&a.dirs.indexOf(F.dir)<0||!pasaInf(a)||F.estado&&a.estado!==F.estado||F.fin&&a.fuentes.indexOf(F.fin)<0||F.plazo&&a.plazo!==F.plazo)return false;
       if(F.anio){var r=a.anio?[a.anio,a.anio]:RANGO[a.plazo];if(!r||+F.anio<r[0]||+F.anio>r[1])return false;}
       if(ids&&ids.indexOf(a.id)<0)return false;
       return !q||q===String(a.id)||q.split(' ').every(function(w){return norm(a.id+' '+a.titulo+' '+a.area+' '+a.oe+' '+a.oeNom+' '+a.resp+' '+a.ods).indexOf(w)>=0;});
     });
+    return INF&&ORD==='fecha'?z.slice().sort(function(a,b){return ultima(b).localeCompare(ultima(a));}):z;
   }
   function cuenta(k){var c={};D.forEach(function(a){(Array.isArray(a[k])?a[k]:[a[k]]).forEach(function(v){c[v]=(c[v]||0)+1;});});return c;}
   function op(v,t,s){return '<option value="'+esc(v)+'"'+(String(s)===String(v)?' selected':'')+'>'+esc(t)+'</option>';}
@@ -70,7 +82,9 @@
       +campo('eje','Eje',[1,2,3,4,5,6].map(function(i){return op(i,i+'. '+ejeCorto(i),F.eje);}).join(''))
       +campo('oe','Objetivo',Object.keys(oes).sort(function(a,b){return a.localeCompare(b,'es',{numeric:true});}).map(function(k){return op(k,k+' '+oes[k].slice(0,60),F.oe);}).join(''))
       +campo('dir','Dirección o unidad',Object.keys(cd).sort(al).map(function(k){return op(k,k+' ('+cd[k]+')',F.dir);}).join(''))
-      +(INF?campo('inf','Avances informados en 2026',[['si','Con avances'],['hecho','Realizado o entregado'],['marcha','En marcha'],['gestion','En gestión'],['no','Por informar']].map(function(x){return op(x[0],x[1],F.inf);}).join('')):'')
+      +(INF?campo('inf','Avances informados en 2026',[['si','Con avances'],['hecho','Realizado o entregado'],['marcha','En marcha'],['gestion','En gestión'],['no','Por informar']].map(function(x){return op(x[0],x[1],F.inf);}).join(''))
+        +'<div class="av-tri" role="group" aria-label="Elegir un período de 2026">'+['desde','hasta'].map(function(k){return '<label class="av-c"><span>Publicado '+k+'</span><input type="date" data-f="'+k+'" min="2026-01-01" value="'+esc(F[k])+'"></label>';}).join('')
+        +TRI.map(function(t,i){return '<button type="button" class="av-btn" data-av="tri" data-tri="'+i+'" aria-pressed="false">'+t[0]+'</button>';}).join('')+'<div class="av-tn">Se usa la fecha en que se publicó cada avance, que puede ser posterior a cuando ocurrió.</div></div>':'')
       +(D.some(rep)||F.estado?campo('estado','Estado según SECPLAC',Object.keys(EST).map(function(k){return op(k,EST[k]+' ('+(ce[k]||0)+')',F.estado);}).join('')):'')
       +'<details class="av-mas"'+(F.fin||F.plazo||F.anio||F.terr?' open':'')+'><summary>Más filtros</summary><div class="av-filtros">'
       +campo('plazo','Horizonte',Object.keys(PLAZO).map(function(k){return op(k,PLAZO[k],F.plazo);}).join(''))
@@ -85,7 +99,7 @@
     l.forEach(function(a){(Array.isArray(a[AGR])?a[AGR]:[a[AGR]]).forEach(function(k){(g[k]=g[k]||[]).push(a);});});
     var ks=Object.keys(g);ks.sort(AGR==='eje'||AGR==='oe'?function(a,b){return a.localeCompare(b,'es',{numeric:true});}:AGR==='plazo'?function(a,b){return 'CML'.indexOf(a)-'CML'.indexOf(b);}:function(a,b){return g[b].length-g[a].length;});
     var hay=l.some(rep),mx=Math.max.apply(null,ks.map(function(k){return g[k].length;}).concat(1));
-    return '<div class="av-scroll" tabindex="0" role="region" aria-label="Resumen por grupo"><table class="av-t"><thead><tr><th scope="col">Grupo</th><th scope="col">Acciones planificadas</th>'+(INF?'<th scope="col">Con avances en 2026</th><th scope="col">Realizado o entregado</th><th scope="col">En marcha</th><th scope="col">En gestión</th>':'')+(hay?'<th scope="col">Con reporte de SECPLAC</th><th scope="col">Avance físico</th>':'')+'</tr></thead><tbody>'
+    return '<div class="av-scroll" tabindex="0" role="region" aria-label="Resumen por grupo"><table class="av-t"><thead><tr><th scope="col">Grupo</th><th scope="col">Acciones planificadas</th>'+(INF?'<th scope="col">Con avances'+(conFecha()?' en el período':' en 2026')+'</th><th scope="col">Realizado o entregado</th><th scope="col">En marcha</th><th scope="col">En gestión</th>':'')+(hay?'<th scope="col">Con reporte de SECPLAC</th><th scope="col">Avance físico</th>':'')+'</tr></thead><tbody>'
       +ks.map(function(k){var r=g[k].filter(rep).length;return '<tr><th scope="row">'+esc(nom(k))+'</th><td><span class="av-b"><i style="width:'+(100*g[k].length/mx)+'%"></i></span>'+g[k].length+'</td>'+(INF?'<td><strong>'+conInf(g[k])+'</strong></td><td>'+conE(g[k],'hecho')+'</td><td>'+conE(g[k],'marcha')+'</td><td>'+conE(g[k],'gestion')+'</td>':'')+(hay?'<td>'+r+'</td><td>'+(prom(g[k],'avance')?pct(prom(g[k],'avance')):'')+'</td>':'')+'</tr>';}).join('')+'</tbody></table></div>'
       +(INF?'<p class="nt-nota">La tabla cuenta acciones. Una acción puede tener a la vez algo realizado, algo en marcha y algo en gestión.</p>':'')
       +(AGR==='dirs'||AGR==='fuentes'?'<p class="nt-nota">Una acción puede tener varias '+(AGR==='dirs'?'unidades':'fuentes')+', así que la suma supera el total de acciones.'+(AGR==='fuentes'?' Son fuentes posibles que indica el plan. No significan que el dinero esté asignado.':'')+'</p>':'');
@@ -93,10 +107,11 @@
   function pinta(foco){
     var box=document.getElementById('avTablero');if(!box)return;
     var l=lista(),r=l.filter(rep),filtrado=l.length!==D.length,S=window.seguimientoPlanilla&&seguimientoPlanilla.acciones,c={};l.forEach(function(a){c[a.estado]=(c[a.estado]||0)+1;});
-    box.querySelector('.av-filtros').innerHTML=filtros();
+    /* al escribir una fecha no se vuelven a dibujar los filtros: se perdería lo que se está escribiendo */
+    if(foco!=='desde'&&foco!=='hasta')box.querySelector('.av-filtros').innerHTML=filtros();marcaTri();
     /* v45.505 · sin cobertura ni recuadros vacíos: lo que informa SECPLAC aparece solo cuando existe */
     box.querySelector('.av-res').innerHTML='<dl class="av-ks">'+kpi(l.length,'Acciones planificadas',filtrado?'de '+D.length+' en todo el plan':'')
-      +(INF?kpi(conInf(l),'Con avances informados en 2026','')+kpi(conE(l,'hecho'),'Con algo realizado o entregado','')+kpi(conE(l,'marcha'),'Con algo en marcha','')+kpi(conE(l,'gestion'),'Con algo en gestión',''):'')
+      +(INF?kpi(conInf(l),'Con avances informados '+periodo(),'')+kpi(conE(l,'hecho'),'Con algo realizado o entregado','')+kpi(conE(l,'marcha'),'Con algo en marcha','')+kpi(conE(l,'gestion'),'Con algo en gestión',''):'')
       +(r.length?kpi(r.length,'Con reporte de SECPLAC',S&&S.corte?'Último reporte: '+S.corte.toLocaleDateString('es-CL'):''):'')
       +(prom(l,'avance')?kpi(pct(prom(l,'avance')),'Avance físico','Promedio simple de '+prom(l,'avance').n+' acciones que informan avance'):'')
       +(prom(l,'avFin')?kpi(pct(prom(l,'avFin')),'Avance financiero','Promedio simple de '+prom(l,'avFin').n+' acciones'):'')+'</dl>'
@@ -105,16 +120,16 @@
     box.querySelector('.av-grupos').innerHTML=l.length?grupos(l):'';
     var v=TODAS?l:l.slice(0,25);
     box.querySelector('.av-n').textContent=l.length===1?'1 acción':l.length+' acciones';
-    box.querySelector('.av-lista').innerHTML=l.length?'<table class="av-t av-acc"><thead><tr><th scope="col">N.º</th><th scope="col">Acción</th><th scope="col">Eje</th><th scope="col">Unidad responsable</th><th scope="col">Horizonte</th>'+(INF?'<th scope="col">Informado en 2026</th>':'')+''+(r.length?'<th scope="col">Estado según SECPLAC</th><th scope="col">Avance físico</th>':'')+'</tr></thead><tbody>'
-      +v.map(function(a){return '<tr><td data-l="N.º">'+a.id+'</td><th scope="row"><a href="#accion/'+a.id+'">'+esc(a.titulo)+'</a></th><td data-l="Eje">'+esc(ejeCorto(a.eje))+'</td><td data-l="Unidad">'+esc(a.dirs.join(', '))+'</td><td data-l="Horizonte">'+esc((PLAZO[a.plazo]||'Sin plazo').replace(/ \(.*/,''))+'</td>'+(INF?'<td data-l="Informado en 2026">'+celInf(a)+'</td>':'')+(r.length?'<td data-l="Estado según SECPLAC">'+estadoTag(a)+'</td><td data-l="Avance físico">'+(a.avance===null?'Por informar':n1(a.avance)+' %')+'</td>':'')+'</tr>';}).join('')+'</tbody></table>'
-      +(l.length>v.length?'<button type="button" class="av-btn" data-av="todas">Mostrar las '+l.length+' acciones</button>':''):'<p class="av-vacio">Ninguna acción cumple con estos filtros. <button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button></p>';
-    if(foco){var e=box.querySelector('[data-f="'+foco+'"]');if(e){e.focus();if(foco==='q')e.setSelectionRange(e.value.length,e.value.length);}}
+    box.querySelector('.av-lista').innerHTML=l.length?'<table class="av-t av-acc"><thead><tr><th scope="col">N.º</th><th scope="col">Acción</th><th scope="col">Eje</th><th scope="col">Unidad responsable</th><th scope="col">Horizonte</th>'+(INF?'<th scope="col">Informado en 2026</th><th scope="col">Fecha de publicación</th>':'')+''+(r.length?'<th scope="col">Estado según SECPLAC</th><th scope="col">Avance físico</th>':'')+'</tr></thead><tbody>'
+      +v.map(function(a){return '<tr><td data-l="N.º">'+a.id+'</td><th scope="row"><a href="#accion/'+a.id+'">'+esc(a.titulo)+'</a></th><td data-l="Eje">'+esc(ejeCorto(a.eje))+'</td><td data-l="Unidad">'+esc(a.dirs.join(', '))+'</td><td data-l="Horizonte">'+esc((PLAZO[a.plazo]||'Sin plazo').replace(/ \(.*/,''))+'</td>'+(INF?'<td data-l="Informado en 2026">'+celInf(a)+'</td><td data-l="Fecha de publicación">'+dia(ultima(a))+'</td>':'')+(r.length?'<td data-l="Estado según SECPLAC">'+estadoTag(a)+'</td><td data-l="Avance físico">'+(a.avance===null?'Por informar':n1(a.avance)+' %')+'</td>':'')+'</tr>';}).join('')+'</tbody></table>'
+      +(l.length>v.length?'<button type="button" class="av-btn" data-av="todas">Mostrar las '+l.length+' acciones</button>':''):'<p class="av-vacio">'+(F.desde&&F.hasta&&F.desde>F.hasta?'La fecha «desde» es posterior a la fecha «hasta». Cambia una de las dos. ':'Ninguna acción cumple con estos filtros. ')+'<button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button></p>';
+    if(foco&&foco!=='desde'&&foco!=='hasta'){var e=box.querySelector('[data-f="'+foco+'"]');if(e){e.focus();if(foco==='q')e.setSelectionRange(e.value.length,e.value.length);}}
   }
   function consulta(){return Object.keys(F).filter(function(k){return F[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(F[k]);}).join('&');}
   function url(){try{var c=consulta();history.replaceState(null,'','#poa'+(c?'/'+c:''));}catch(e){}}
-  function csv(l){
+  function csv(l,todo){
     var f=[['numero','accion','eje','objetivo','unidad_responsable','horizonte','fuentes_posibles','ods','avances_informados_2026','estado','avance_fisico','avance_financiero','fecha_corte','nota']];
-    l.forEach(function(a){f.push([a.id,a.titulo,a.eje+'. '+ejeNom(a.eje),a.oe+' '+a.oeNom,a.resp,PLAZO[a.plazo]||'',a.fin,a.ods,inf(a).map(function(h){return IE[h.estado]+': '+h.titulo+' ('+h.fecha+')';}).join(' | '),EST[a.estado],a.avance===null?'':n1(a.avance),a.avFin===null?'':n1(a.avFin),a.rep.corte||'',a.rep.nota||(rep(a)?'':'Sin reporte de seguimiento: no equivale a 0 %')]);});
+    l.forEach(function(a){f.push([a.id,a.titulo,a.eje+'. '+ejeNom(a.eje),a.oe+' '+a.oeNom,a.resp,PLAZO[a.plazo]||'',a.fin,a.ods,(todo?infT(a):inf(a)).map(function(h){return IE[h.estado]+': '+h.titulo+' ('+(todo?h.fecha:fechaDe(h))+')';}).join(' | '),EST[a.estado],a.avance===null?'':n1(a.avance),a.avFin===null?'':n1(a.avFin),a.rep.corte||'',a.rep.nota||(rep(a)?'':'Sin reporte de seguimiento: no equivale a 0 %')]);});
     if(window.Territorio)Territorio.bajar('acciones-pladeco-rengo.csv',f);
   }
   function avisa(b,t){var x=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=x;},2500);}
@@ -131,7 +146,7 @@
     var fi=FIN.indexOf(r.estadoFin),i=D.indexOf(a);
     var rel=D.filter(function(x){return x!==a&&x.oe===a.oe;}).slice(0,5),par=origenes(a);
     box.innerHTML='<article class="av-ficha"><header><p class="av-num">Acción '+a.id+' de '+D.length+'</p><h3 tabindex="-1">'+esc(a.titulo)+'</h3><p>'+estadoTag(a)+'</p></header>'
-      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de SECPLAC.</strong> '+(inf(a).length?'Hay avances informados en 2026, pero no se sabe qué parte de la acción está cumplida.':'No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.')+'</p>')
+      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de SECPLAC.</strong> '+(infT(a).length?'Hay avances informados en 2026, pero no se sabe qué parte de la acción está cumplida.':'No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.')+'</p>')
       +'<section data-bol="'+a.id+'" hidden></section>'   /* lo llena nucleo/boletines.js si hay algún avance informado en 2026 sobre esta acción */
       +'<section><h4>Qué se propone</h4><p>'+esc(a.desc)+'</p></section><section><h4>Qué problema aborda</h4><p>'+esc(a.diag)+'</p><p class="nt-nota">Texto de la matriz del plan. Algunas de sus cifras no indican la fuente.</p></section>'
       +'<section><h4>Ubicación en el plan</h4>'+dl([['Eje',a.eje+'. '+esc(ejeNom(a.eje))],['Objetivo',esc(a.oe+' '+a.oeNom)],['Área',esc(a.area)],['Objetivos de Desarrollo Sostenible',esc(a.ods)]])+'</section>'
@@ -184,9 +199,11 @@
 
   /* ── eventos ── */
   var tq;
-  document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('#avTablero input[data-f]')){clearTimeout(tq);var v=e.target.value;tq=setTimeout(function(){F.q=v;TODAS=false;pinta('q');url();},250);}});
+  document.addEventListener('input',function(e){if(e.target.matches&&e.target.matches('#avTablero input[data-f="q"]')){clearTimeout(tq);var v=e.target.value;tq=setTimeout(function(){F.q=v;TODAS=false;pinta('q');url();},250);}});
   document.addEventListener('change',function(e){
     var x=e.target;if(!x.matches)return;
+    if(x.matches('#avTablero input[type=date]')){if(!x.validity.badInput&&fechaOk(x.value)){F[x.getAttribute('data-f')]=x.value;TODAS=false;pinta(x.getAttribute('data-f'));url();}return;}
+    if(x.id==='avOrd'){ORD=x.value;pinta();return;}
     if(x.matches('#avTablero select[data-f]')){var k=x.getAttribute('data-f');F[k]=x.value;if(k==='eje')F.oe='';TODAS=false;pinta(k);url();}
     else if(x.id==='avAgr'){AGR=x.value;pinta();}
     else if(x.matches('[data-g]')){var g=x.getAttribute('data-g');G[g]=x.value;propuestas(g);}
@@ -195,13 +212,14 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-av]');if(!b)return;var k=b.getAttribute('data-av'),id=(document.getElementById('avFicha')||{getAttribute:function(){}}).getAttribute('data-id');
     if(k==='limpiar'){F=Object.assign({},F0);TODAS=false;pinta();url();}else if(k==='todas'){TODAS=true;pinta();}
+    else if(k==='tri'){var t=TRI[+b.getAttribute('data-tri')],i=b.getAttribute('data-tri');F.desde=t[1];F.hasta=t[2];TODAS=false;pinta();url();var nb=document.querySelector('#avTablero [data-tri="'+i+'"]');if(nb)nb.focus({preventScroll:true});}
     else if(k==='ver-inf'){F=Object.assign({},F0,{inf:'si'});TODAS=true;pinta();url();var z=document.querySelector('#avTablero .av-n');if(z){z.tabIndex=-1;z.focus({preventScroll:true});z.parentNode.scrollIntoView({block:'center'});}}
-    else if(k==='csv')csv(lista());else if(k==='csv-accion')csv(D.filter(function(a){return a.id===+id;}));
+    else if(k==='csv')csv(lista());else if(k==='csv-accion')csv(D.filter(function(a){return a.id===+id;}),true);
     else if(k==='copiar'){var c=consulta();copiar(b,RAIZ+'#poa'+(c?'/'+c:''));}else if(k==='copiar-accion')copiar(b,RAIZ+'#accion/'+id);
     else if(k==='imprimir')window.print();else if(k==='prop-todas')propuestas('todas');
   });
   window.__pvSub=window.__pvSub||{};
-  window.__pvSub.poa={aplicar:function(s){F=Object.assign({},F0);String(s||'').split('&').forEach(function(p){var i=p.indexOf('='),k=p.slice(0,i);if(k in F0)try{F[k]=decodeURIComponent(p.slice(i+1));}catch(e){}});TODAS=false;pinta();setTimeout(url,0);},estado:function(){return '';}};
+  window.__pvSub.poa={aplicar:function(s){F=Object.assign({},F0);String(s||'').split('&').forEach(function(p){var i=p.indexOf('='),k=p.slice(0,i);if(k in F0)try{F[k]=decodeURIComponent(p.slice(i+1));}catch(e){}});if(!fechaOk(F.desde))F.desde='';if(!fechaOk(F.hasta))F.hasta='';TODAS=false;pinta();setTimeout(url,0);},estado:function(){return '';}};
   window.__pvSub.accion={aplicar:function(s){fichaAccion(parseInt(s,10));setTimeout(function(){try{history.replaceState(null,'','#accion/'+parseInt(s,10));}catch(e){}var h=document.querySelector('#avFicha h3');if(h)h.focus({preventScroll:true});},120);},estado:function(){return '';}};
   window.__poaRecargar=function(){D=armar();window.accionesPOA=D;pinta();propuestas();var b=document.getElementById('avFicha');if(b&&b.getAttribute('data-id'))fichaAccion(b.getAttribute('data-id'));};
   window.__poaReset=function(){F=Object.assign({},F0);pinta();};
