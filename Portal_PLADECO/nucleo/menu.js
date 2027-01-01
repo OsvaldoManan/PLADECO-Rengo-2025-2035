@@ -20,7 +20,7 @@ window.MENU=[
     ['Qué pasó después',[['propuestas','Qué pasó con las propuestas'],['tejer-comunes','Redes entre organizaciones'],['participacion-electoral','Participación electoral'],['galeria','Fotografías del proceso']]],
     ['Participa',[['participa','Cómo participar'],['encuesta','Encuesta'],['presupuesto-participativo','Presupuesto participativo']]]]},
   {n:'Avances',id:'avances-menu',d:'Qué se ha informado y con qué recursos.',g:[
-    ['Seguimiento',[['poa','Tablero de seguimiento'],['accion','Ficha de cada acción'],['semaforo','Semáforo de metas'],['metas-trayectoria','Metas año a año'],['boletines-municipales','Boletines municipales'],['compromisos','Compromisos y riesgos'],['visualizaciones-avanzadas','Horizontes del plan']]],
+    ['Seguimiento',[['poa','Tablero de seguimiento'],['accion','Ficha de cada acción'],['semaforo','Semáforo de metas'],['metas-trayectoria','Metas año a año'],['boletines-municipales','Avances 2026'],['compromisos','Compromisos y riesgos'],['visualizaciones-avanzadas','Horizontes del plan']]],
     ['Recursos y obras',[['financiamiento','Financiamiento del plan'],['inversion-bip-sni','Proyectos de inversión (BIP)'],['inversion-subdere','Cartera SUBDERE'],['situacion-financiera','Finanzas del municipio'],['cuenta-publica','Cuenta pública'],['historico-gestion','Histórico 2010-2025'],['compras-publicas','Compras públicas']]]]},
   {n:'Datos abiertos',id:'datos',d:'Documentos, bases de datos y ayuda.',g:[
     ['Documentos y datos',[['documentos','Documentos'],['datos-abiertos','Bases de datos y cartografía'],['historico-gestion','Histórico de la gestión municipal'],['calidad-datos','Calidad de la información'],['para-investigar','Para investigar'],['bienestar-fuente','Cómo citar la matriz de bienestar']]],
