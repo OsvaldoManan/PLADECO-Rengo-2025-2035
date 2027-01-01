@@ -236,7 +236,7 @@
       tabla: function (d) { return [['Área', 'Índice', 'Habitantes'], ['Rural', F(d.r.ipsb, 3), F(d.r.pob)], ['Urbana', F(d.u.ipsb, 3), F(d.u.pob)]]; }
     },
     {
-      id: 'lamina-meta-psicologico', seccion: 'semaforo', tema: 'Metas del plan',
+      id: 'lamina-meta-psicologico', seccion: 'metas-trayectoria', tema: 'Metas del plan',
       datos: function () {
         if (typeof METAS_SEG === 'undefined') return null;
         var m = null; METAS_SEG.forEach(function (x) { if (x.id === 2) m = x; });
@@ -253,13 +253,13 @@
         } };
       },
       lectura: function (d) {
-        return 'Según la encuesta a 4.036 niñas, niños y adolescentes de 27 establecimientos, ' + pct(d.m.lb) + ' tiene acceso a apoyo psicológico. El Semáforo de Metas fija ' +
+        return 'Según la encuesta a 4.036 niñas, niños y adolescentes de 27 establecimientos, ' + pct(d.m.lb) + ' tiene acceso a apoyo psicológico. El plan fija ' +
           pct(d.m.m28) + ' para 2028 y ' + pct(d.m.m35) + ' para 2035; aún no hay una medición posterior.';
       },
       leyenda: [['obs', 'Dato observado'], ['meta', 'Meta del plan'], ['pend', 'Sin medición']],
       ficha: [
-        ['Fuente', 'Diagnóstico Comunal Infancia 2025: encuesta en 27 establecimientos, 4.036 respuestas. Metas: Semáforo de Metas del PLADECO.'],
-        ['Unidad', 'Porcentaje de estudiantes encuestados'], ['Período', 'Línea base 2025 (el Semáforo la rotula «2024»: diferencia registrada); metas 2028 y 2035'],
+        ['Fuente', 'Diagnóstico Comunal Infancia 2025: encuesta en 27 establecimientos, 4.036 respuestas. Metas: PLADECO Rengo 2025-2035.'],
+        ['Unidad', 'Porcentaje de estudiantes encuestados'], ['Período', 'Línea base 2025 (las metas del plan la rotulan «2024»: diferencia registrada); metas 2028 y 2035'],
         ['Territorio', 'Comuna de Rengo'], ['Tipo de dato', 'Observado y meta. Las metas no son avances.']
       ],
       tabla: function (d) { return [['Momento', 'Valor', 'Tipo'], ['Línea base', pct(d.m.lb), 'Observado'], ['Medición posterior', 'Sin dato', 'Pendiente'], ['2028', pct(d.m.m28), 'Meta'], ['2035', pct(d.m.m35), 'Meta']]; }

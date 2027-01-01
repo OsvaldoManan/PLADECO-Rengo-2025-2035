@@ -54,10 +54,10 @@ window.__CHATBOT_QA_BASE=[
    follow:['Ejes estratégicos','ODS','Red de Actores','Dashboard'],
    ans:'La **Matriz estratégica integrada** muestra toda la estructura del PLADECO en una tabla:\n\n**Contenido:**\n• 6 Ejes Estratégicos\n• 27 OE Internos PLADECO (Matriz 2025-2035)\n• 32 OE Imagen Municipal (arquitectura institucional)\n• 225 Acciones con % de distribución\n• Alineación con 17 ODS\n\n**Red SNA:** visualización interactiva de las conexiones entre objetivos (27 vínculos estructurales + 21 transversales). Puedes filtrar por eje y arrastrar nodos.\n\nEncuéntrala justo debajo de "¿Qué es el PLADECO?"'},
   {keys:['eje','estrateg','eje 1','eje 2','eje 3','eje 4','eje 5','eje 6'],sec:'matriz',cat:'pladeco',
-   follow:['Metas 2035','ODS','Financiamiento','Semáforo'],
+   follow:['Metas 2035','ODS','Financiamiento'],
    ans:null},
   {keys:['seguridad','delito','droga','crimen','insegur','narco','robo','seguridad publica','delincuencia'],sec:'seguridad-publica',cat:'pladeco',
-   follow:['Seguridad vial','Metas del semáforo','Encuesta ciudadana','NNA'],
+   follow:['Seguridad vial','Metas 2035','Encuesta ciudadana','NNA'],
    ans:'**Seguridad ciudadana en Rengo:**\n\n**Prioridad N°1** para el 70% de los ciudadanos encuestados.\n\n**Diagnóstico reciente (2023-2026):**\n• **14.765 hechos** registrados (≈81 por semana)\n• Crecimiento **moderado y sostenido** (+2,9% y +3,2% en años completos)\n• Alta concentración: **5 categorías explican el 65,4%**\n• Perfil casi en partes iguales: violencia de convivencia (42,8%) y delitos contra la propiedad (43,3%)\n• Focos emergentes: control de armas, robos con fuerza y Ley de Drogas\n\n**Tendencias 20 años (2005-2024):**\n• Delitos contra la vida: +126% (599 → 1.351 casos)\n• Delitos de drogas: **+440%** (15 → 81 casos)\n• Adultos mayores víctimas: **+554%** (13 → 85)\n• Adolescentes infractores (14-17): +464% (14 → 79)\n• VIF: 608 casos anuales (+27%); 77,9% víctimas mujeres\n\nCámaras: 80 instaladas (de 8 en 2012 = +900%)\nTasa delictual regional: 52/100.000 (2° más baja del país).'},
   {keys:['salud','hospital','consultorio','cesfam','posta'],sec:'matriz',cat:'pladeco',
    follow:['Composición etaria','Discapacidad','Metas 2035','Servicios básicos'],
@@ -69,7 +69,7 @@ window.__CHATBOT_QA_BASE=[
    follow:['¿Qué es el PLADECO?','Compromisos','Línea de tiempo','Comisiones'],
    ans:'Equipo técnico PLADECO 2025-2035:\n\n**Alcalde**: Conducción política del proceso\n**Director SECPLAC**: Coordinación estratégica general\n**Encargado PLADECO**: Gestión operativa y sistematización\n**SECPLAC**: Planificación territorial y datos\n**DIDECO**: Articulación comunitaria y participación\n**DOM**: Desarrollo urbano y obras\n**Consultores Externos**: Metodología y análisis técnico\n**COSOC**: Representación ciudadana\n\nEl equipo trabaja de forma interdepartamental desde enero 2025.'},
   {keys:['compromiso','cumplido','pendiente','avance','logro'],sec:'compromisos',cat:'pladeco',
-   follow:['Línea de tiempo','Metas 2035','Semáforo','Equipo técnico'],
+   follow:['Línea de tiempo','Metas 2035','Equipo técnico'],
    /* v45.356 · [compromisos] · decía «Cumplidos (4)» (con un «Documento base aprobado por COSOC» sin constancia,
       cuando la acción 205 de la Matriz parte de «Sin COSOC activo») y «En curso (4)», sin fuente. Ahora la
       respuesta se calcula al preguntar, con los mismos datos que dibuja #compromisos (compromisosResumenQA). */
@@ -106,9 +106,9 @@ window.__CHATBOT_QA_BASE=[
    follow:['Equipo técnico','Línea de tiempo','Compromisos','Ejes estratégicos'],
    ans:null},
   {keys:['financiamiento','presupuesto','recurso','dinero','plata','inversion','fndr','fondos'],sec:'financiamiento',cat:'pladeco',
-   follow:['Semáforo','Ejes estratégicos','Metas 2035','Comisiones'],
+   follow:['Metas 2035','Ejes estratégicos','Comisiones'],
    ans:null},
-  {keys:['semaforo','cumplimiento','indicador','transparencia','gestion'],sec:'semaforo',cat:'pladeco',
+  {keys:['semaforo','cumplimiento','indicador','transparencia','gestion'],sec:'metas-trayectoria',cat:'pladeco',
    follow:['Financiamiento','Metas 2035','Compromisos','Ejes estratégicos'],
    /* v45.356 · [cifras] §1.4 · decía «N°1 a nivel nacional». Lo documentado en #dashboard («+15,85 pp sobre media
       nacional · 1° de O'Higgins») y en #comparador («1° de la Región de O'Higgins») es un primer lugar
@@ -123,8 +123,8 @@ window.__CHATBOT_QA_BASE=[
   {keys:['comparar','comparador','versus','vs','diferencia entre'],sec:'comparador-uv',cat:'territorial',
    follow:['Localidades','Vulnerabilidad','Brecha urbano-rural','Mapa territorial'],
    ans:'El **Comparador de unidades vecinales** permite contrastar 2 UV de Rengo en 6 dimensiones de vulnerabilidad:\n\n• IVSH (Socioeconómica)\n• IDDC (Dependencia Cuidados)\n• IBDT (Brecha Digital)\n• IVFT (Vulnerabilidad Funcional)\n• ICHT (Capital Humano)\n• IPSB (Servicios Básicos)\n\nSelecciona dos UV para ver un radar comparativo con datos del Censo 2024.'},
-  {keys:['meta','meta 2035','indicador','medidor','gauge','progreso','avance'],sec:'semaforo',cat:'pladeco',
-   follow:['Ejes estratégicos','Financiamiento','Semáforo','Antes y después'],
+  {keys:['meta','meta 2035','indicador','medidor','gauge','progreso','avance'],sec:'metas-trayectoria',cat:'pladeco',
+   follow:['Ejes estratégicos','Financiamiento','Metas 2035','Antes y después'],
    ans:null},
   {keys:['encuesta','participacion','consulta','opinion ciudadana','que piensa la gente'],sec:'voz',cat:'participacion',
    follow:['Testimonios','Seguridad','Metodología','Ejes estratégicos'],
@@ -172,8 +172,8 @@ window.__CHATBOT_QA_BASE=[
   {keys:['deporte','club deportivo','futbol','natacion','esgrima','piscina','cancha','gimnasio'],sec:'matriz',cat:'participacion',
    follow:['NNA','Áreas verdes','Infraestructura','FODA'],
    ans:'**Diagnóstico Clubes Deportivos (2025):**\n\n**4 clubes diagnosticados:**\n• Club Natación (21 años, 60 atletas) — viaja a Rancagua por falta de piscina\n• Nacional de Rosario (114 años, ~500 activos) — sin sede propia\n• Real Juventud (fútbol) — déficit de iluminación y seguridad\n• Club de Esgrima (<1 año, 11 NNA) — Gimnasio Municipal\n\n**Brechas:**\n• 3 de 4 clubes sin sede propia\n• 0 piscinas temperadas comunales\n• Solo 1 de 4 tiene planificación anual\n• 0,9 espacios deportivos por 1.000 hab (meta: 2,2)\n\nDemanda N°1: piscina temperada comunal.\nActividades preferidas NNA: deportes 53,8%.'},
-  {keys:['finanza','gestion financiera','patrimonio','transparencia','cplt','sinim','autonomia','deuda'],sec:'semaforo',cat:'pladeco',
-   follow:['Financiamiento','Semáforo','ICVU','FODA'],
+  {keys:['finanza','gestion financiera','patrimonio','transparencia','cplt','sinim','autonomia','deuda'],sec:'situacion-financiera',cat:'pladeco',
+   follow:['Financiamiento','Metas 2035','ICVU','FODA'],
    ans:'**Gestión Financiera Municipal (SINIM 2024):**\n\n**Transformación 2012-2023:**\n• Patrimonio: -$1.460M → +$9.400M (+744%)\n• Transparencia CPLT: 16,41% → **97,89%** (1° regional)\n• Inversión SECPLAC: $2.000M → $20.000M (+900%)\n• Permisos circulación: +292%\n• Superávit 2023: +$1.500M | Deuda exigible: -64%\n\n**Estructura presupuestaria:**\n• Ingresos totales: $17.779M\n• IPP (ingresos propios): 34,16%\n• FCM: 55,8% (dependencia crítica >50%)\n• Gasto corriente: 82,1% (rigidez >75%)\n• Personal: 74% del gasto\n• Programas sociales: 4,91% (vs 8,15% regional)\n\nFondos externos: 6,28% vs 13,89% regional = ~$1.200M/año no captados.'},
   {keys:['desigualdad territorial','gini','bip','inversion territorial','equidad','concentracion'],sec:'desigualdad',cat:'territorial',
    follow:['Brecha urbano-rural','Localidad más vulnerable','Gestión financiera','Metas 2035'],
@@ -193,7 +193,7 @@ window.__CHATBOT_QA_BASE=[
   {keys:['transporte','metrotren','ruta 5','bus','micro','movilidad','camino rural'],sec:'matriz',cat:'territorial',
    follow:['Infraestructura','Brecha urbano-rural','ICVU','Metas 2035'],
    ans:'**Transporte y Movilidad en Rengo:**\n\n**Conectividad estratégica:**\n• Metrotren: conexión con Rancagua y Santiago\n• Ruta 5 Sur: acceso directo\n• ICVU Conectividad: **Nivel Medio Alto**\n\n**Brechas:**\n• Transporte rural deficitario\n• 0 ciclovías en toda la comuna\n• Caminos rurales pavimentados: 45 km\n\n**Inversión BIP en transporte:**\n• 20,7% de proyectos BIP = 1° sector\n• Sector rural ejecuta más rápido: 54,2% vs 38,3% urbano\n\n**Metas 2035:**\n• Caminos rurales: 45 → 120 km\n• Trámites digitales: 22% → 85%\n• Electromovilidad en agenda PACCC.'},
-  {keys:['institucional','ley karin','integridad','codigo etica','protocolo','cosoc','contraloria','cgr'],sec:'semaforo',cat:'pladeco',
+  {keys:['institucional','ley karin','integridad','codigo etica','protocolo','cosoc','contraloria','cgr'],sec:'metas-trayectoria',cat:'pladeco',
    follow:['Gestión financiera','Transparencia','FODA','Metas 2035'],
    ans:'**Diagnóstico Institucional Municipal:**\n\n**Madurez de instrumentos:**\n• Nivel 1 (Ausente): 37,5%\n• Nivel 2 (Formalizado): **50%**\n• Nivel 3 (Implementado): 6,25%\n• Nivel 4 (Optimizado): 0%\n\n**Brechas críticas:**\n• Ley Karin: 6 de 9 obligaciones incumplidas (multas 5-100 UTM)\n• Código de Ética: inexistente\n• COSOC: inoperativo\n• Sin sistema de monitoreo y evaluación\n• 12 instrumentos operan aislados\n• Reglamento capacitación: 14 años sin actualizar\n\n**Fortalezas:**\n• Política de Integridad formalizada\n• Convenio CGR ejecutado (8 etapas)\n• PACCC aprobado (top 6,4%)\n• Transparencia 97,89% (1° regional)\n\nGobernanza: **Medio-Alto** en Cachapoal.'},
   {keys:['trabajo infantil','menor trabaja','nna trabaja','trabajo nna'],sec:'nna',cat:'censo',
@@ -395,7 +395,7 @@ window.__CHATBOT_QA_BASE=[
 
   /* ── v45.259 · Secciones incorporadas 2025-2026: inversión SUBDERE, comparador de instrumentos, prospectiva y diagnósticos territoriales de seguridad/movilidad. Datos reales de cada sección; sin cifras inventadas. ── */
   {keys:['subdere','inversion municipal','proyectos subdere','cartera de inversion','pmb','pmu','fril','prc','sni','sistema nacional de inversiones','iniciativas de inversion','inversion local'],sec:'inversion-subdere',cat:'pladeco',
-   follow:['Financiamiento','Comparador de instrumentos','Desigualdad territorial','Metas del semáforo'],
+   follow:['Financiamiento','Comparador de instrumentos','Desigualdad territorial','Metas 2035'],
    ans:'**Inversión municipal SUBDERE en Rengo** (datos al 30 de diciembre de 2026):\n\n• **113 proyectos** en el Portal Ciudadano de Inversión Local, por **$12.420,8 MM**. Cinco aún no tienen monto.\n• **82 cerrados** y **6 dejados sin efecto**\n• En creación: 5 · En evaluación técnica: 6 · Elegibles: 2 · Recursos asignados: 4 · En ejecución: 8\n• **15 proyectos** desde 2025\n• Además, **26 proyectos** que solo aparecen en el registro de asignaciones 2009-2013. Ese registro no dice en qué quedaron.\n\n**Dónde:** 118 de los 139 proyectos tienen lugar en el mapa de la sección y en la maqueta 3D. La ficha de cada uno explica de dónde sale su ubicación.\n\n**Programas:** PMU, PMB, Recuperación de Ciudades y Tenencia Responsable de Animales.\n\nSe puede descargar en CSV, Excel y PDF.\n\nFuente: Portal Ciudadano de Inversión Local, SUBDERE en Línea. Clasificación por eje del PLADECO: elaboración SECPLAC.'},
 
   {keys:['pladeco anterior','2019-2031','pladeco 2019','instrumento anterior','comparador de instrumentos','que cambia','por que un nuevo pladeco','plan anterior','version anterior','actualizacion del pladeco','comparacion de planes'],sec:'comparador-instrumentos',cat:'pladeco',
@@ -403,14 +403,14 @@ window.__CHATBOT_QA_BASE=[
    ans:'**Del PLADECO 2019-2031 al 2025-2035: qué cambia y por qué**\n\nComparación trazable entre el instrumento anterior (aprobado el 21-08-2019, Cert. N°1074) y el nuevo Plan, sobre **39 variables** en **3 dimensiones**.\n\n**PLADECO 2019-2031:** 228 págs · horizonte 13 años · Censo 2017 comunal · manual SUBDERE 2009 · «Árbol de los Sueños» (21 encuentros, 500+ asistentes) · sin KPIs, sin fuentes de financiamiento, sin articulación ERD/ODS.\n\n**PLADECO 2025-2035:** horizonte 10 años · **Censo 2024 por manzana (826)** · Manual SUBDERE-IDER UFRO 2021 · participación multi-actor (4.036 NNA + 119 ciudadanos + 116 funcionarios + 21 educadoras) · KPIs con línea base censal + seguimiento MRV (medici&oacute;n, reporte y verificaci&oacute;n) + este portal.\n\n**Por qué un nuevo Plan:** nueva evidencia (Censo 2024, auditorías CGR, cartera BIP), nuevo marco normativo (Leyes 21.430, 21.364, 21.180, 20.500), nuevo estándar metodológico (UFRO 2021, MBHT, CEPAL-ILPES) y nueva escala de articulación (ERD O\'Higgins 2024-2036 + Agenda 2030).\n\nComparar no es juzgar: es aprendizaje organizacional.'},
 
   {keys:['prospectiva','escenario','escenarios 2035','tendencial','proyeccion','que pasaria','como sera rengo','rengo en 2035','variables ancla','simulacion'],sec:'prospectiva',cat:'pladeco',
-   follow:['Metas del semáforo','Imagen Objetivo 2035','¿Qué es el PLADECO?','Financiamiento'],
+   follow:['Metas 2035','Imagen Objetivo 2035','¿Qué es el PLADECO?','Financiamiento'],
    ans:'**Prospectiva 2035 · Escenarios**\n\nCómo podrían evolucionar **cuatro variables-ancla** de Rengo hasta 2035, según las decisiones que tomemos hoy.\n\n**Tres caminos por variable:**\n• **Tendencial** — si todo sigue igual\n• **Intervención PLADECO** — si aplicamos el Plan\n• **Crítico** — si ocurre un shock\n\nLa distancia entre las líneas es, justamente, lo que el Plan puede cambiar.\n\n**Importante:** las cifras de 2030 y 2035 son **estimaciones metodológicas** construidas por extrapolación, no valores oficiales comprometidos.\n\nUn escenario es un futuro posible, no una predicción.'},
 
   {keys:['seguridad vial','siniestro','siniestralidad','accidente de transito','accidente','atropello','choque','victima de transito','siniestros viales','transito'],sec:'seguridad-vial',cat:'territorial',
-   follow:['Sistema vial y movilidad','Seguridad pública','Áreas verdes','Metas del semáforo'],
+   follow:['Sistema vial y movilidad','Seguridad pública','Áreas verdes','Metas 2035'],
    ans:'**Seguridad vial y siniestralidad de tránsito (2020-2024):**\n\nEntre 2020 y 2024 se registraron **905 siniestros** en la comuna.\n\n**Patrón:**\n• Predominantemente **urbana** (96,1%), concentrada en un **corredor central**\n• Causalidad mayoritariamente **conductual** (imprudencia y alcohol)\n• Atropellos: 5% del total, pero los **más letales**\n\n**Buena noticia:** tendencia a la baja (**−21,2%** entre 2020 y 2024).\n\nLos 905 siniestros están georreferenciados y orientan la cartera de inversión en movilidad del PLADECO.'},
 
   {keys:['sistema vial','flujo vehicular','tmda','transito vehicular','aforo','red vial','congestion','camiones','trafico','volumen de transito'],sec:'movilidad-vial',cat:'territorial',
-   follow:['Seguridad vial','Transporte y movilidad','Cambio climático','Metas del semáforo'],
+   follow:['Seguridad vial','Transporte y movilidad','Cambio climático','Metas 2035'],
    ans:'**Sistema vial y movilidad de la comuna (2015-2023):**\n\n**Demanda de tránsito (TMDA):**\n• Eje Rosario-Rengo: **8.119 veh/día** (2023) — el más cargado\n• Crecimiento del eje principal: **+47%** (2015-2023)\n• Mayor alza: Lo de Lobos (San Martín) con **+75%**\n\n**Cobertura del análisis:** 5 ejes · 14 estaciones de control.\n\n**Vehículos pesados:** son solo el 6-10% del flujo, pero generan el **19-38% de las emisiones** — dato clave para la agenda de electromovilidad del PACCC.'}
 ];
