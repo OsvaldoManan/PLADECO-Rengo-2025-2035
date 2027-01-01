@@ -9,7 +9,7 @@ window.MENU=[
   {n:'Mi territorio',id:'territorio',d:'Tu barrio, tu localidad y lo que hay cerca.',g:[
     ['Busca tu lugar',[['mapa','Mi barrio o localidad'],['ficha-territorio','Ficha de tu territorio'],['consulta-direccion','Buscar una dirección'],['territorio','Unidades vecinales'],['comparador-uv','Comparar territorios'],['rengo-3d','Rengo en 3D']]],
     ['Atlas',[['atlas-mapas','Mapas de Rengo'],['atlas-comparar','Comparar mapas'],['atlas-tiempo','A través del tiempo'],['atlas-recorridos','Recorridos guiados']]],
-    ['Qué hay y qué falta',[['brechas-oportunidades','Brechas y oportunidades'],['simulador-prioridad','Simulador de prioridades'],['ict-espacios-publicos','Espacios públicos'],['como-moverse','Cómo moverse'],['desigualdad','Vulnerabilidad por localidad'],['territorios-prioritarios','Prioridades'],['bienestar-mapa','Bienestar por manzana']]],
+    ['Qué hay y qué falta',[['brechas-oportunidades','Brechas y oportunidades'],['simulador-prioridad','Simulador de prioridades'],['ict-espacios-publicos','Espacios públicos'],['como-moverse','Cómo moverse'],['desigualdad','Diferencias entre localidades'],['territorios-prioritarios','Prioridades'],['bienestar-mapa','Bienestar por manzana']]],
     ['Proyectos',[['que-se-esta-haciendo','Obras e inversiones'],['calculadora-uv','Tu territorio con el plan'],['cuadernillo','Ficha para imprimir']]]]},
   {n:'El PLADECO',id:'pladeco',d:'Qué es el plan, qué propone y quién responde.',g:[
     ['Conoce el plan',[['que-es-pladeco','Qué es el PLADECO'],['estado-plan','Estado del plan'],['resumen','El plan en una mirada'],['mvv','Misión, visión y principios'],['por-que-este-plan','Por qué este plan']]],
