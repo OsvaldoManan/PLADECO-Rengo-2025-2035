@@ -51,7 +51,7 @@
     var x=document.querySelector('#avFicha [data-bol]');if(!x)return;var id=+x.getAttribute('data-bol');
     datos().then(function(){
       var l=J.hechos.filter(function(h){return h.accion===id;});if(!l.length||!x.isConnected)return;
-      x.innerHTML='<h4>Avances informados en 2026</h4><ul class="bo-fi">'+l.map(function(h){return '<li><strong>'+esc(h.titulo)+'.</strong> '+esc(h.texto)+' <small>'+EST[h.estado]+'. '+fuente(h)+'</small></li>';}).join('')+'</ul><p class="nt-nota">Es información de difusión. No cambia el estado de la acción, que lo informa la unidad responsable. <a href="#boletines-municipales">Ver todos los avances</a>.</p>';
+      x.innerHTML='<h4>Avances informados en 2026</h4><ul class="bo-fi">'+l.map(function(h){return '<li><strong>'+esc(h.titulo)+'.</strong> '+esc(h.texto)+' <small><span class="av-i" data-e="'+h.estado+'">'+EST[h.estado]+'</span> '+fuente(h)+'</small></li>';}).join('')+'</ul><p class="nt-nota">Es información de difusión. No cambia el estado de la acción, que lo informa la unidad responsable. <a href="#boletines-municipales">Ver todos los avances</a>.</p>';
       x.hidden=false;
     }).catch(function(){});
   }

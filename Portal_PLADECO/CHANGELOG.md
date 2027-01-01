@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.16: v45.508 (2027-01-01) - Fichas de acción más claras: sin campos «Sin información» ni avisos de falta de reporte, con los avances de 2026 primero. Los datos de SECPLAC aparecen cuando existan.
 - v71.15: v45.507 (2027-01-01) - Tablero de seguimiento: filtro por fecha de publicación, botones por trimestre, columna de fecha y orden por lo más reciente.
 - v71.14: v45.506 (2027-01-01) - Tablero de seguimiento: se retira el aviso de que aún no hay reportes. Volverá a mostrarse, con su fecha, cuando SECPLAC informe.
 - v71.13: v45.505 (2027-01-01) - Tablero de seguimiento más simple: sin cobertura ni recuadros «Sin información». Muestra lo realizado, en marcha y en gestión por eje. Los datos de SECPLAC aparecen cuando existan.

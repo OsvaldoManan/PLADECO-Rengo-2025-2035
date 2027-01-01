@@ -137,7 +137,8 @@
   var RAIZ=location.href.split('#')[0];
 
   /* ── ficha de una acción ── */
-  function dl(f){return '<dl class="av-dl">'+f.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+(x[1]||'<span class="av-nd">Sin información</span>')+'</dd></div>';}).join('')+'</dl>';}
+  /* v45.508 · un dato que nadie ha informado no se muestra; aparece cuando la planilla de SECPLAC lo trae */
+  function dl(f){return '<dl class="av-dl">'+f.filter(function(x){return x[1];}).map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join('')+'</dl>';}
   function fichaAccion(id){
     var a=D.filter(function(x){return x.id===+id;})[0],box=document.getElementById('avFicha');if(!box)return;
     var sel=document.getElementById('avSel');if(sel)sel.value=a?a.id:'';
@@ -145,8 +146,7 @@
     var r=a.rep,T=window.Territorio,ter=T?T.uv.concat(T.loc).filter(function(t){return (T.acciones(t)||[]).some(function(p){return p[0]===a.id;});}):[];
     var fi=FIN.indexOf(r.estadoFin),i=D.indexOf(a);
     var rel=D.filter(function(x){return x!==a&&x.oe===a.oe;}).slice(0,5),par=origenes(a);
-    box.innerHTML='<article class="av-ficha"><header><p class="av-num">Acción '+a.id+' de '+D.length+'</p><h3 tabindex="-1">'+esc(a.titulo)+'</h3><p>'+estadoTag(a)+'</p></header>'
-      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de SECPLAC.</strong> '+(infT(a).length?'Hay avances informados en 2026, pero no se sabe qué parte de la acción está cumplida.':'No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.')+'</p>')
+    box.innerHTML='<article class="av-ficha"><header><p class="av-num">Acción '+a.id+' de '+D.length+'</p><h3 tabindex="-1">'+esc(a.titulo)+'</h3>'+(rep(a)?'<p>'+estadoTag(a)+'</p>':INF&&!infT(a).length?'<p><span class="av-i">Avances de 2026 por informar</span></p>':'')+'</header>'
       +'<section data-bol="'+a.id+'" hidden></section>'   /* lo llena nucleo/boletines.js si hay algún avance informado en 2026 sobre esta acción */
       +'<section><h4>Qué se propone</h4><p>'+esc(a.desc)+'</p></section><section><h4>Qué problema aborda</h4><p>'+esc(a.diag)+'</p><p class="nt-nota">Texto de la matriz del plan. Algunas de sus cifras no indican la fuente.</p></section>'
       +'<section><h4>Ubicación en el plan</h4>'+dl([['Eje',a.eje+'. '+esc(ejeNom(a.eje))],['Objetivo',esc(a.oe+' '+a.oeNom)],['Área',esc(a.area)],['Objetivos de Desarrollo Sostenible',esc(a.ods)]])+'</section>'
@@ -155,11 +155,11 @@
       +'<section><h4>Financiamiento</h4>'+dl([['Fuentes posibles según el plan',esc(a.fuentes.join(', '))],['Presupuesto aprobado',esc(r.aprobado)],['Presupuesto ejecutado',esc(r.ejecutado)],['Avance financiero',a.avFin===null?'':n1(a.avFin)+' %'],['Código BIP',esc(r.bip)],['Mercado Público',esc(r.mp)]])
       +(fi>=0?'<ol class="av-fin" aria-label="Etapa del financiamiento">'+FIN.map(function(x,k){return '<li'+(k===fi?' aria-current="step"':'')+(k<fi?' class="ok"':'')+'>'+x+'</li>';}).join('')+'</ol>':'')
       +'<p class="nt-nota">Una fuente posible no es dinero asignado. La etapa de financiamiento aparece cuando la unidad responsable la informa.</p></section>'
-      +'<section><h4>Territorio</h4>'+(ter.length?'<p>El texto de la acción nombra: '+ter.map(function(t){return '<a href="#mapa/'+t.id+'">'+esc(t.n)+'</a>';}).join(', ')+'.</p>':'<p>El texto de la acción no nombra una localidad ni una unidad vecinal.</p>')+'<p class="nt-nota">La matriz no registra el lugar donde se ejecutará cada acción.</p></section>'
-      +'<section><h4>Origen participativo</h4>'+(par.length?'<p>Su justificación cita: '+par.map(function(o){return o.t.toLowerCase();}).join(', ')+'.</p>':'<p>Su justificación no cita un instrumento de participación.</p>')+'</section>'
+      +(ter.length?'<section><h4>Territorio</h4><p>El texto de la acción nombra: '+ter.map(function(t){return '<a href="#mapa/'+t.id+'">'+esc(t.n)+'</a>';}).join(', ')+'.</p><p class="nt-nota">La matriz no registra el lugar donde se ejecutará cada acción.</p></section>':'')
+      +(par.length?'<section><h4>Origen participativo</h4><p>Su justificación cita: '+par.map(function(o){return o.t.toLowerCase();}).join(', ')+'.</p></section>':'')
       +(r.nota||r.respaldo?'<section><h4>Reporte</h4><p>'+esc(r.nota)+'</p>'+(/^https:\/\//.test(r.respaldo||'')?'<p><a href="'+esc(r.respaldo)+'" target="_blank" rel="noopener">Documento de respaldo</a></p>':'')+'</section>':'')
       +(rel.length?'<section><h4>Otras acciones del mismo objetivo</h4><ul>'+rel.map(function(x){return '<li><a href="#accion/'+x.id+'">'+x.id+'. '+esc(x.titulo)+'</a></li>';}).join('')+'</ul></section>':'')
-      +'<p class="nt-nota">Fuente: matriz estratégica del PLADECO 2025-2035 y planilla de seguimiento de SECPLAC. No hay fotografías ni historial de cambios registrados para esta acción.</p>'
+      +'<p class="nt-nota">Fuente: matriz estratégica del PLADECO 2025-2035 y planilla de seguimiento de SECPLAC. Las fechas, los montos y el porcentaje de avance se agregan cuando la unidad responsable los informa.</p>'
       +'<div class="nt-acc"><button type="button" class="av-btn" data-av="copiar-accion">Copiar enlace</button><button type="button" class="av-btn" data-av="csv-accion">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir</button>'
       +(i>0?'<a class="av-btn" href="#accion/'+D[i-1].id+'">Acción anterior</a>':'')+(i<D.length-1?'<a class="av-btn" href="#accion/'+D[i+1].id+'">Acción siguiente</a>':'')+'</div></article>';
     box.setAttribute('data-id',a.id);if(window.Boletines)Boletines.ficha();
