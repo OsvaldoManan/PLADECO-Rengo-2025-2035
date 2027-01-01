@@ -65,6 +65,7 @@
   }
   /* preguntas frecuentes → la página y la frase del portal donde está el dato. Solo apunta: el texto que se muestra es el publicado */
   var FIJAS = [
+    [/^(?!.*(requinoa|rancagua|otras comunas|malloa|san )).*(pobreza|gente pobre|personas pobres)/, "#censo", "• Pobreza por ingresos: 19,7%", 4],
     [/(grande|superficie|tamano|mide).*(comuna|rengo)/, "#censo", "• Superficie: 683,7"],
     [/cuant[oa]s (ninos|ninas|menores|adolescentes)( y ninas)?( hay| viven|$)/, "#censo", "• 0-17 años: 14.827"],
     [/(kilometros|km|cuantas).*ciclovia|hay ciclovias$/, "#matriz", "• Ciclovías: 0 km", 1],
@@ -105,7 +106,7 @@
       if (b[1] !== f[1] || b[3].indexOf(f[2]) < 0) return false;
       var L = b[3].split('\n'), i = 0; while (i < L.length - 1 && L[i].indexOf(f[2]) < 0) i++;
       if (i && /^[+−\-]?[\d.,]+ ?(%|mm)?( de \d+)?$/.test(L[i - 1].trim())) i--;
-      var o = [], c = 0; while (i < L.length && o.length < (f[3] || 99) && (!o.length || c + L[i].length <= 340)) { c += L[i].length + 1; o.push(L[i].trim()); i++; }
+      var o = [], c = 0; while (i < L.length && o.length < (f[3] || 99) && (!o.length || f[3] || c + L[i].length <= 340)) { c += L[i].length + 1; o.push(L[i].trim()); i++; }
       r.push({ b: b, e: { l: o }, n: 1 }); return true; }); });
     return r;
   }

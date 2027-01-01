@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.22: v45.514 - Cifras de pobreza: el asistente y las fichas de las acciones distinguen la Casen 2022 (5,4% por ingresos y 13,6% multidimensional) de la Casen 2024 (19,7% y 17,0%), que usa otra forma de medir; se corrige el promedio regional que mostraba el asistente y una acción que llamaba multidimensional al 5,4% por ingresos
 - v71.21: v45.513 - El asistente responde con párrafos del propio portal, con su página y su fuente: busca en los textos publicados sin servicios externos ni costo; además responde bien cuántas acciones tiene el plan y cuántas personas viven en cada localidad
 - v71.20: v45.512 (2027-01-01) - El comparador de siete comunas y el diagnóstico decenal anterior de la cuenta pública, que repetían información con años estimados, se reemplazan por enlaces a «Rengo y otras comunas» y al «Histórico de la gestión municipal»
 - v71.19: v45.511 (2027-01-01) - Auditoría de todo el portal: se corrigen cifras, nombres y textos que se contradecían entre secciones (pobreza multidimensional, encuesta de seguridad, nacidos en otro país, responsables de las acciones, metas por eje, bienestar territorial, obras de 2026 y respuestas del asistente), se avisa en la página donde dos fuentes no coinciden y se actualiza el registro de datos pendientes
