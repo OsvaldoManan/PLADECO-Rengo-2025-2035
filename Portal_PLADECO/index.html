@@ -10846,7 +10846,7 @@ window.visB=(function(){
     function esN(v){return typeof v==='number'&&isFinite(v);}
     function n(v){return esN(v)?nf.format(v):(v==='protegido'?'reservado':'—');}
     function fecha(iso){ if(!iso) return ''; var d=new Date(iso.length<=10?iso+'T12:00:00':iso); return isNaN(d)?iso:d.toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'}); }
-    function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="eco-et">Se muestra el último dato descargado con éxito: la descarga de anoche falló.</p>':''; }
+    function aviso(d){ return !d?'':d.estado==='dato anterior'?'<p class="eco-et"><b>Dato anterior.</b> La última descarga falló'+(d.descargado?'; este dato es del '+fecha(d.descargado):'')+'.</p>':d.estado==='parcial'?'<p class="eco-et"><b>Actualización parcial.</b> Una parte de esta fuente no se pudo descargar y conserva su dato anterior.</p>':''; }
     function fallo(id){ var el=document.getElementById(id); if(el) el.innerHTML='<p class="fp-error">Esta fuente todavía no tiene datos descargados o falló en la última actualización.</p>'; }
     function fuente(id,f,extra){ var el=document.getElementById(id); if(!el||!f) return;
       el.innerHTML='Fuente: <a href="'+esc(f.url_conjunto)+'" target="_blank" rel="noopener">'+esc(f.conjunto)+'</a>'+(f.actualizado_en_fuente?' · actualizado en la fuente el '+fecha(f.actualizado_en_fuente):'')+(extra||''); }
@@ -10884,11 +10884,13 @@ window.visB=(function(){
         P.map(function(x){ return '<div class="eco-barra"><span>'+x.anio+'</span><i class="'+(x.corte?'parcial':'')+'" style="width:'+(max?Math.max(2,x.constituciones/max*100):0)+'%"></i><b>'+nf.format(x.constituciones)+'</b></div>'; }).join('');
       fuente('ecoResF',d.fuente,'. '+esc(d.nota||''));
     }
+    /* v45.499 · [avisos-de-falla] · la tarea corre cada noche: con más de 3 días sin correr se advierte */
+    function atraso(iso){ var h=Math.floor((Date.now()-new Date(iso).getTime())/864e5); return h>3?'Atención: la descarga automática lleva '+h+' días sin actualizarse y estos datos pueden estar atrasados. ':''; }
     function pintar(j,origen){
       var F=j.fuentes||{};
       pintarSii(F.sii_empresas); pintarRes(F.res_constituciones);
       var k=['sii_empresas','res_constituciones'], ok=k.filter(function(x){return F[x]&&F[x].estado==='ok';}).length;
-      document.getElementById('ecoEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de 2 fuentes al día.';
+      document.getElementById('ecoEstado').textContent=atraso(j.generado)+'Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de 2 fuentes se descargaron bien.';
     }
     var hecho=false;
     function cargar(){
@@ -16610,7 +16612,7 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
       function fuente(id,f,extra){ var el=document.getElementById(id); if(!el||!f) return;
         el.innerHTML='Fuente: <a href="'+esc(f.url_conjunto)+'" target="_blank" rel="noopener">'+esc(f.conjunto)+'</a>'+(f.actualizado_en_fuente?' · publicado el '+fecha(f.actualizado_en_fuente):'')+(extra||''); }
       function fallo(id,d){ var el=document.getElementById(id); if(el) el.innerHTML='<p class="fp-error">Esta fuente no se pudo descargar en la última actualización'+(d&&d.ultimo_error?'':'')+'.</p>'; }
-      function aviso(d){ return d&&d.estado==='dato anterior'?'<p class="dn-et">Se muestra el último dato descargado con éxito: la última descarga falló.</p>':''; }
+      function aviso(d){ return !d?'':d.estado==='dato anterior'?'<p class="dn-et"><b>Dato anterior.</b> La última descarga falló'+(d.descargado?'; este dato es del '+fecha(d.descargado):'')+'.</p>':d.estado==='parcial'?'<p class="dn-et"><b>Actualización parcial.</b> Una parte de esta fuente no se pudo descargar y conserva su dato anterior.</p>':''; }
 
       function pintarBip(d){
         if(!d||!d.iniciativas){ fallo('dnBip',d); return; }
@@ -16658,12 +16660,14 @@ window.VIAL_DATA={"years":[2015,2019,2021,2023],"ejes":[{"key":"rosario_rengo","
           '<p class="dn-et">Comuna clasificada como «'+esc(d.clasificacion)+'». Es el Índice Global de Vulnerabilidad Socioterritorial, que compara a las comunas entre sí.</p>';
         fuente('dnSivF',d.fuente);
       }
+      /* v45.499 · [avisos-de-falla] · la tarea corre cada noche: con más de 3 días sin correr se advierte */
+      function atraso(iso){ var h=Math.floor((Date.now()-new Date(iso).getTime())/864e5); return h>3?'Atención: la descarga automática lleva '+h+' días sin actualizarse y estos datos pueden estar atrasados. ':''; }
       function pintar(j,origen){
         var F=j.fuentes||{};
         pintarBip(F.bip); pintarPob(F.pobreza); pintarRsh(F.rsh); pintarSiv(F.sivust);
         var K=['bip','pobreza','rsh','sivust']; /* v45.420: rengo.json trae también fuentes de #ficha-comunal; aquí se cuentan solo las cuatro de este bloque */
         var ok=K.filter(function(k){return F[k]&&F[k].estado==='ok';}).length;
-        document.getElementById('dnEstado').textContent='Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de '+K.length+' fuentes al día.';
+        document.getElementById('dnEstado').textContent=atraso(j.generado)+'Última descarga: '+fecha(j.generado)+(origen==='local'?' (copia incluida en el portal)':'')+'. '+ok+' de '+K.length+' fuentes se descargaron bien.';
       }
       var hecho=false;
       function cargar(){
@@ -16740,10 +16744,12 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
     var ctl=('AbortController' in window)?new AbortController():null;
     var t=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
     return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){ clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); },
-      function(e){ clearTimeout(t); throw e; });
+      function(e){ clearTimeout(t); throw e; })
+      /* v45.499: algunos servicios responden 200 con un mensaje de error adentro; sin esto se leía como «0» */
+      .then(function(d){ if(!d||d.error||d.success===false) throw new Error('la fuente respondió con un error'); return d; });
   }
   function fallo(id,quien,url){
-    document.getElementById(id).innerHTML='<p class="fp-error">No fue posible consultar a '+esc(quien)+' en este momento. Puedes revisar el dato directamente en <a href="'+esc(url)+'" target="_blank" rel="noopener">la fuente</a>.</p>';
+    document.getElementById(id).innerHTML='<p class="fp-error">No fue posible consultar '+(/^el /.test(quien)?'al '+esc(quien.slice(3)):'a '+esc(quien))+' en este momento. Puedes revisar el dato directamente en <a href="'+esc(url)+'" target="_blank" rel="noopener">la fuente</a>.</p>';
   }
   var ok=0, total=5;
   function listo(bien){ if(bien) ok++; total--; if(total===0){
@@ -16752,13 +16758,23 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
   }}
 
   /* 1 · DIPRES: recurso más reciente "en pesos" del conjunto acumulado del año */
-  function inversion(){
-    return pedir(CKAN+'package_show?'+qs({id:PKG_DIPRES})).then(function(p){
+  function dipres(id){
+    return pedir(CKAN+'package_show?'+qs({id:id})).then(function(p){
       var rs=(p.result&&p.result.resources||[]).filter(function(r){ return /en pesos/i.test(r.name||'') && r.datastore_active; });
       if(!rs.length) throw new Error('sin recurso');
       rs.sort(function(a,b){ return String(b.last_modified||b.created).localeCompare(String(a.last_modified||a.created)); });
       var rec=rs[0];
-      return pedir(CKAN+'datastore_search?'+qs({resource_id:rec.id,filters:JSON.stringify({'Nombre Comuna Destino':'Rengo'}),limit:200})).then(function(d){ return {rec:rec,rows:d.result.records}; });
+      return pedir(CKAN+'datastore_search?'+qs({resource_id:rec.id,filters:JSON.stringify({'Nombre Comuna Destino':'Rengo'}),limit:200})).then(function(d){ if(!d.result.records.length) throw new Error('sin filas'); return {id:id,rec:rec,rows:d.result.records}; });
+    });
+  }
+  function inversion(){
+    /* v45.499: la DIPRES abre un conjunto nuevo cada año (en marzo). Se usa el del año más reciente que ya tenga filas de Rengo */
+    return pedir(CKAN+'package_search?'+qs({q:'title:acumulado',rows:100})).then(function(b){
+      var c=(b.result&&b.result.results||[]).map(function(p){ var m=/Iniciativas de Inversi[oó]n Acumulado (20\d\d)( - Total)?\s*$/i.exec(p.title||''); return m?{id:p.id,a:+m[1]}:null; })
+        .filter(Boolean).sort(function(x,y){ return y.a-x.a; }).slice(0,2).map(function(x){ return x.id; });
+      return c.length?c:[PKG_DIPRES];
+    }).catch(function(){ return [PKG_DIPRES]; }).then(function(ids){
+      return ids.reduce(function(q,id){ return q.catch(function(){ return dipres(id); }); },Promise.reject(new Error('sin conjunto')));
     }).then(function(o){
       var rows=o.rows.slice().sort(function(a,b){ return num(b['Suma de Monto Identificado Ley de Pptos.'])-num(a['Suma de Monto Identificado Ley de Pptos.']); });
       if(!rows.length) throw new Error('sin filas');
@@ -16779,6 +16795,7 @@ body.dark .fp-panel--ancho{border-left-color:#7aa2d6}
         +'<tbody>'+cuerpo+'</tbody>'
         +'<tfoot><tr><td colspan="2">Total</td><td class="num" data-l="Identificado">'+nf.format(ti)+'</td><td class="num" data-l="Devengado">'+nf.format(td)+'</td><td class="num" data-l="Avance">'+pctT+'%</td></tr></tfoot></table></div>';
       var corte=(o.rec.name||'').replace(/\s*en pesos\s*/i,'').trim();
+      var lk=document.getElementById('fpInvCorte').parentNode.querySelector('a'); if(lk) lk.href='https://datos.gob.cl/dataset/'+o.id;
       document.getElementById('fpInvCorte').textContent=corte?(' · corte: '+corte.replace(/^Inversiones a /i,'')):'';
       listo(true);
     }).catch(function(){ fallo('fpInv','la Dirección de Presupuestos','https://datos.gob.cl/dataset/'+PKG_DIPRES); listo(false); });
@@ -17645,7 +17662,7 @@ html body #main-content .vz .cm-t thead th{font-weight:600;color:#3d4f66;vertica
   </div>
 </section>
 <script src="vecinos/vecinos.js" defer></script>
-<script src="proyectos-semana.js?v=45497" defer></script>
+<script src="proyectos-semana.js?v=45499" defer></script>
 <!-- ═══ v45.453 · [rengo-3d] · RENGO EN 3D: maqueta de la comuna (07_Maqueta_3D/maqueta_3d_rengo.html, 2,7 MB, autocontenida). Solo se carga
      cuando la persona la abre. En celular se abre a pantalla completa. Método y límites en 07_Maqueta_3D/README.md. ═══ -->
 <style id="r3d-css">

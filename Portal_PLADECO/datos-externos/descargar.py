@@ -27,8 +27,13 @@ Reglas: el script no calcula ni corrige cifras; copia los valores de cada fuente
 recurso y fecha salen. Si una fuente falla, conserva el último dato bueno (--previo) y marca el error, para que
 el portal nunca quede vacío por una caída ajena. Requiere openpyxl para las fuentes en Excel y pyxlsb para la
 planilla binaria del SII.
+
+v45.499 · [avisos-de-falla] · un archivo que llega vacío, sin sus columnas o con menos de la mitad de los registros de la
+vez anterior se trata como falla: se conserva el dato bueno. Estados: «ok», «parcial» (una parte falló), «dato anterior» y
+«error». El programa guarda siempre lo que obtuvo y con --avisar termina con código 1
+si alguna fuente no quedó «ok», para que GitHub avise (sin esa opción, solo si fallan todas).
 """
-import argparse, csv, io, json, re, sys, time, urllib.parse, urllib.request, datetime
+import argparse, csv, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, datetime
 
 CKAN = 'https://bid-ckan.ministeriodesarrollosocial.gob.cl'
 COMUNA = 6115  # código único territorial de Rengo
@@ -40,16 +45,61 @@ def hoy_chile():
     return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
 
 
+# Límites de espera. La tarea de GitHub se corta a los 60 minutos y perdería todo lo descargado: el programa deja de pedir antes.
+SILENCIO = 60          # segundos sin recibir nada
+LIMITE_TOTAL = 40 * 60  # segundos para todas las fuentes juntas
+INICIO = time.monotonic()
+ACEPTAR_BAJAS = False  # --aceptar-bajas: una persona ya revisó la fuente y la baja grande es real
+CAIDOS = set()         # servidores que ya no respondieron: se les pregunta una sola vez más por archivo
+
+
 def get(url, tries=3, timeout=180):
+    """Descarga url. timeout es el máximo en segundos para el archivo completo, en cada intento."""
+    servidor = urllib.parse.urlsplit(url).netloc
+    if servidor in CAIDOS:
+        tries = 1
     err = None
     for i in range(tries):
+        t0 = time.monotonic()
+        if t0 - INICIO > LIMITE_TOTAL:
+            raise RuntimeError(f'{url}: se agotó el tiempo total de la descarga')
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-                return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20 if servidor in CAIDOS else SILENCIO) as r:
+                partes = []
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    partes.append(b)
+                    if time.monotonic() - t0 > timeout or time.monotonic() - INICIO > LIMITE_TOTAL:
+                        raise TimeoutError(f'la descarga superó el tiempo máximo ({timeout} s)')
+                largo = r.headers.get('Content-Length')
+                raw = b''.join(partes)
+                if largo and len(raw) < int(largo):
+                    raise RuntimeError(f'descarga incompleta ({len(raw)} de {largo} bytes)')
+                CAIDOS.discard(servidor)
+                return raw
+        except urllib.error.HTTPError as e:
+            err = e
+            if e.code < 500 and e.code not in (408, 429):  # el servidor respondió que no: repetir no ayuda
+                break
         except Exception as e:  # noqa: BLE001 — se informa el error, no se oculta
             err = e
+        if i + 1 < tries:
             time.sleep(5 * (i + 1))
+    if not isinstance(err, urllib.error.HTTPError):
+        CAIDOS.add(servidor)
     raise RuntimeError(f'{url}: {err}')
+
+
+def columnas(nombre, encabezado, necesarias):
+    faltan = [c for c in necesarias if c not in (encabezado or [])]
+    if faltan:
+        raise RuntimeError(f'{nombre} cambió de formato: faltan las columnas {faltan}')
+
+
+def es_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
 def ckan(action, **params):
@@ -87,6 +137,8 @@ def fuente(pkg, res):
 # v45.497 · [proyectos-viernes] · se revisa una vez por semana, los viernes. El catálogo se consulta por la API; las
 # iniciativas se leen de la planilla completa de cada año, porque el buscador de la API (datastore_search) está cargado
 # a medias: el 31-12-2026 devolvía 5 de las 49 de Rengo. Si la planilla no cambió, no se vuelve a bajar.
+BIP_COLUMNAS = ('CMN_CLAVE', 'EBI_CODIGO', 'EBI_NOMBRE', 'EBI_ETAPA_POSTULA', 'EBI_SITUACION', 'EBI_INS_RESPONSABLE',
+                'EBI_FUENTES_FINAN', 'EBI_COSTO_TOTAL', 'EBI_SOLICITADO', 'EBI_ASIGNADO_VIGENTE', 'EBI_GASTO_VIGENTE')
 BIP_CAMPOS = (('etapa', 'etapa'), ('costo_total_mm', 'costo'), ('gasto_vigente_mm', 'gasto'))
 
 
@@ -101,7 +153,9 @@ def bip_filas(r):
     if r.get('size') and len(raw) < int(r['size']):
         raise RuntimeError(f'descarga incompleta de {r["name"]} ({len(raw)} de {r["size"]} bytes)')
     filas = []
-    for row in csv.DictReader(io.StringIO(raw.decode('utf-8-sig', errors='replace'), newline=''), delimiter=';'):
+    lector = csv.DictReader(io.StringIO(raw.decode('utf-8-sig', errors='replace'), newline=''), delimiter=';')
+    columnas(f'la planilla del BIP «{r["name"]}»', lector.fieldnames, BIP_COLUMNAS)
+    for row in lector:
         if (row.get('CMN_CLAVE') or '').split('.')[0] != str(COMUNA):
             continue
         filas.append({
@@ -116,6 +170,9 @@ def bip_filas(r):
             'asignado_vigente_mm': num(row.get('EBI_ASIGNADO_VIGENTE')),
             'gasto_vigente_mm': num(row.get('EBI_GASTO_VIGENTE')),
         })
+    sin_costo = sum(1 for x in filas if not es_num(x['costo_total_mm']))
+    if sin_costo * 2 > len(filas):
+        raise RuntimeError(f'la planilla del BIP «{r["name"]}» trae {sin_costo} de {len(filas)} iniciativas sin un costo legible')
     filas.sort(key=lambda x: -(x['costo_total_mm'] if isinstance(x['costo_total_mm'], (int, float)) else 0))
     return filas
 
@@ -153,6 +210,9 @@ def bip():
             res[m.group(1)] = r
     if not res:
         raise RuntimeError('el catálogo del BIP no trae planillas de los años recientes')
+    perdidos = [a for a in (previo.get('anios') or {}) if a not in res and int(a) >= hoy.year - 1]
+    if perdidos:
+        raise RuntimeError(f'el catálogo del BIP ya no trae la planilla de {", ".join(perdidos)}')
     anios = {}
     for a, r in sorted(res.items()):
         mod = r.get('last_modified') or r.get('created') or ''
@@ -161,6 +221,9 @@ def bip():
             anios[a] = p
         else:
             anios[a] = {'version': mod, 'fuente': fuente(pkg, r), 'iniciativas': bip_filas(r)}
+            antes, ahora = len((p or {}).get('iniciativas') or []), len(anios[a]['iniciativas'])
+            if antes and not ACEPTAR_BAJAS and (not ahora or (antes >= 10 and ahora * 2 < antes)):
+                raise RuntimeError(f'la planilla del BIP {a} trae {ahora} iniciativas de Rengo y antes traía {antes}: se conserva la anterior hasta revisarla')
     # año que se muestra primero: el más nuevo que ya tenga al menos la mitad de las iniciativas del anterior. En enero la
     # planilla del año nuevo recién comienza a llenarse (el 31-12-2026 la de 2027 tenía una).
     orden = sorted(anios)
@@ -225,6 +288,9 @@ def pobreza():
         }
     if not out['indicadores']:
         raise RuntimeError('sin recursos de pobreza legibles')
+    for clave in set(out['indicadores']) | set((PREVIO.get('pobreza') or {}).get('indicadores') or {}):
+        if not es_num((out['indicadores'].get(clave) or {}).get('porcentaje')):
+            raise RuntimeError(f'la planilla de pobreza cambió de formato: falta el porcentaje de pobreza ({clave})')
     return out
 
 
@@ -246,7 +312,10 @@ def rsh():
         raise RuntimeError('Rengo no aparece en el CSV del RSH')
     col = {c: i for i, c in enumerate(enc)}
     tramos = ['0% - 40%', '41% - 50%', '51% - 60%', '61% - 70%', '71% - 80%', '81% - 90%', '91% - 100%']
+    columnas('el archivo del RSH', enc, ['total - comuna', 'total - uv'] + [f'número de hogares en tramo {t} - comuna' for t in tramos])
     x = rows[0]
+    if not es_num(num(x[col['total - comuna']])):
+        raise RuntimeError('el archivo del RSH no trae el total de hogares de Rengo')
     comuna = {t: {'total': num(x[col[f'número de hogares en tramo {t} - comuna']]),
                   'urbanos': num(x[col[f'número de hogares que residen en zonas urbanas en tramo {t} - comuna']]),
                   'rurales': num(x[col[f'número de hogares que residen en zonas rurales en tramo {t} - comuna']])} for t in tramos}
@@ -319,7 +388,7 @@ def modificado(url):
 
 
 def sii_empresas():
-    import os, tempfile
+    import tempfile
     from pyxlsb import open_workbook  # solo para esta fuente
     contenido = get(SII_URL, timeout=600)
     with tempfile.NamedTemporaryFile(suffix='.xlsb', delete=False) as t:
@@ -363,6 +432,11 @@ def sii_empresas():
     if not serie:
         raise RuntimeError('Rengo no aparece en la planilla del SII')
     ultimo = serie[-1]['anio_comercial']
+    antes = {x['anio_comercial']: x.get('empresas') for x in (PREVIO.get('sii_empresas') or {}).get('serie', [])}
+    if antes and ultimo < max(antes):
+        raise RuntimeError(f'la planilla del SII llega hasta {ultimo} y antes llegaba hasta {max(antes)}')
+    if not es_num(serie[-1]['empresas']) or not ACEPTAR_BAJAS and serie[-1]['empresas'] * 2 < (antes.get(max(antes)) if antes and es_num(antes.get(max(antes))) else 0):
+        raise RuntimeError(f'la planilla del SII trae {serie[-1]["empresas"]} empresas en {ultimo}: se conserva el dato anterior hasta revisarla')
     region = sorted(((a['empresas'], c) for (y, c), a in tot.items() if y == ultimo and isinstance(a['empresas'], (int, float)) and c != 'Sin Información'), reverse=True)
     lugar = next((i + 1 for i, (_, c) in enumerate(region) if c.lower() == 'rengo'), None)
     return {
@@ -386,7 +460,7 @@ def res_constituciones():
         raise RuntimeError('datos.gob.cl: package_show sin éxito')
     pkg = d['result']
     antes = {x.get('anio'): x for x in (PREVIO.get('res_constituciones') or {}).get('por_anio', [])}
-    por_anio, errores = [], []
+    por_anio, errores, bien = [], [], 0
     for r in pkg['resources']:
         m = re.search(r'(20\d\d)', r.get('name', ''))
         if not m or (r.get('format') or '').lower() != 'csv':
@@ -397,14 +471,17 @@ def res_constituciones():
         p = antes.get(anio)
         if p and p.get('actualizado_en_fuente') == mod and isinstance(p.get('constituciones'), int):
             por_anio.append(p)
+            bien += 1
             continue
         try:
-            raw = get(r['url'], timeout=900)
+            raw = get(r['url'], timeout=600)
             if r.get('size') and len(raw) < int(r['size']):
                 raise RuntimeError(f'descarga incompleta ({len(raw)} de {r["size"]} bytes)')
             txt = raw.decode('utf-8-sig', errors='replace')
             n, tipos = 0, {}
-            for row in csv.DictReader(io.StringIO(txt, newline=''), delimiter=';'):
+            lector = csv.DictReader(io.StringIO(txt, newline=''), delimiter=';')
+            columnas('el archivo', lector.fieldnames, ('Comuna Tributaria', 'Tipo de actuacion', 'Codigo de sociedad'))
+            for row in lector:
                 if (row.get('Comuna Tributaria') or '').strip().upper() != 'RENGO':
                     continue
                 if 'CONSTITU' not in (row.get('Tipo de actuacion') or '').upper():
@@ -412,15 +489,22 @@ def res_constituciones():
                 n += 1
                 t = (row.get('Codigo de sociedad') or 'Sin dato').strip()
                 tipos[t] = tipos.get(t, 0) + 1
+            if p and not ACEPTAR_BAJAS and es_num(p.get('constituciones')) and p['constituciones'] >= 10 and n * 2 < p['constituciones']:
+                raise RuntimeError(f'trae {n} sociedades y antes traía {p["constituciones"]}')
             por_anio.append({'anio': anio, 'constituciones': n, 'por_tipo': dict(sorted(tipos.items(), key=lambda x: -x[1])),
                              'corte': corte.group(1).strip() if corte else None, 'recurso': r.get('name'),
                              'url_recurso': r.get('url'), 'actualizado_en_fuente': mod})
+            bien += 1
         except Exception as e:  # noqa: BLE001 — un año que falla no borra los demás
             errores.append(f'{anio}: {e}')
             if p:
                 por_anio.append(p)
-    if not por_anio:
+    if not bien:
         raise RuntimeError('; '.join(errores) or 'sin recursos CSV')
+    perdidos = sorted(set(antes) - {x['anio'] for x in por_anio})
+    if perdidos:  # el catálogo dejó de traer años que ya estaban contados: se conservan
+        errores.append(f'el catálogo ya no trae {", ".join(map(str, perdidos))}')
+        por_anio += [antes[x] for x in perdidos]
     por_anio.sort(key=lambda x: x['anio'])
     out = {'fuente': {'conjunto': pkg.get('title'), 'url_conjunto': f'{DATOS}/dataset/{RES_PKG}',
                       'recurso': por_anio[-1].get('recurso'), 'url_recurso': por_anio[-1].get('url_recurso'),
@@ -441,7 +525,11 @@ def main():
     ap.add_argument('--salida', required=True)
     ap.add_argument('--previo', help='JSON anterior: si una fuente falla se conserva su último dato bueno')
     ap.add_argument('--solo', nargs='*', choices=list(FUENTES))
+    ap.add_argument('--aceptar-bajas', action='store_true', help='acepta una baja de más de la mitad de los registros, ya revisada en la fuente')
+    ap.add_argument('--avisar', action='store_true', help='termina con código 1 si falla cualquier fuente (la tarea debe guardar los datos igual)')
     a = ap.parse_args()
+    global ACEPTAR_BAJAS
+    ACEPTAR_BAJAS = a.aceptar_bajas
     previo = {}
     if a.previo:
         try:
@@ -451,7 +539,7 @@ def main():
     PREVIO.update(previo)
     ahora = datetime.datetime.now(datetime.timezone.utc).astimezone(datetime.timezone(datetime.timedelta(hours=-3)))
     out = {'generado': ahora.isoformat(timespec='minutes'), 'comuna': {'codigo': COMUNA, 'nombre': 'Rengo'}, 'fuentes': {}}
-    fallas = 0
+    fallas = []
     for k, fn in FUENTES.items():
         if a.solo and k not in a.solo:
             if k in previo:
@@ -463,19 +551,32 @@ def main():
             continue
         try:
             d = fn()
-            d['estado'] = 'ok'; d['descargado'] = out['generado']
+            d['estado'] = 'parcial' if d.get('errores_parciales') else 'ok'; d['descargado'] = out['generado']
             out['fuentes'][k] = d
-            print(f'ok  {k}', file=sys.stderr)
+            if d['estado'] == 'ok':
+                print(f'ok  {k}', file=sys.stderr)
+            else:
+                fallas.append((k, 'parcial: ' + '; '.join(d['errores_parciales'])))
+                print(f'ERR {k}: {fallas[-1][1]}', file=sys.stderr)
         except Exception as e:  # noqa: BLE001
-            fallas += 1
+            fallas.append((k, str(e)))
             print(f'ERR {k}: {e}', file=sys.stderr)
             if k in previo:
                 d = previo[k]; d['estado'] = 'dato anterior'; d['ultimo_error'] = str(e)[:300]
                 out['fuentes'][k] = d
             else:
                 out['fuentes'][k] = {'estado': 'error', 'ultimo_error': str(e)[:300]}
-    json.dump(out, open(a.salida, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    return 1 if fallas == len(FUENTES) else 0
+    with open(a.salida + '.tmp', 'w', encoding='utf-8') as f:  # se reemplaza de una vez: un corte no deja el archivo a medias
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    os.replace(a.salida + '.tmp', a.salida)
+    if fallas:
+        print(f'\n{len(fallas)} de {len(FUENTES)} fuentes fallaron. Se guardó el resto y se conservó el dato anterior:', file=sys.stderr)
+        for k, e in fallas:
+            if os.environ.get('GITHUB_ACTIONS'):  # aparece como aviso en la página de la ejecución
+                print(f'::error title=Falló {k}::' + e[:400].replace('%', '%25').replace('\n', ' '))
+            else:
+                print(f'  {k}: {e[:400]}', file=sys.stderr)
+    return 1 if (fallas if a.avisar else len(fallas) == len(FUENTES)) else 0
 
 
 if __name__ == '__main__':

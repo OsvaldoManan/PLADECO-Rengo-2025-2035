@@ -22,11 +22,14 @@
   }
   function pedir(u){return fetch(u,{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).then(function(j){var b=j&&j.fuentes&&j.fuentes.bip;return b&&b.anios&&b.revisado?b:null;}).catch(function(){return null;});}
 
+  /* v45.499 · [avisos-de-falla] · más de 9 días sin una revisión buena: falló un viernes completo y hay que decirlo */
+  function atraso(b){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(b.revisado||'');return m?Math.floor((Date.now()-new Date(+m[1],m[2]-1,+m[3]).getTime())/864e5)>9:false;}
+
   function aviso(b){
     var h=(b.cambios||[])[0],hoy=h&&h.fecha===b.revisado,p=hoy?frase(h.cambios):[],n=b.iniciativas.length,t,x;
     if(hoy){t='Proyectos: '+lista(p.slice(0,2));x='Revisado el '+dia(b.revisado,1)+'. '+(p.length>2?'Además, '+lista(p.slice(2))+'. ':'');}
     else{t='Proyectos: '+n+' de Rengo en el Banco Integrado';x='Revisado el '+dia(b.revisado,1)+(b.anios&&b.cambios&&b.cambios.length?', sin cambios. El último fue el '+dia(h.fecha)+'. ':'. ');}
-    window.__nvFija={fecha:b.revisado,titulo:t,texto:x+'Se revisa todos los viernes.',enlace:'#inversion-bip-sni'};
+    window.__nvFija={fecha:b.revisado,titulo:t,texto:x+(atraso(b)?'La revisión semanal está atrasada: puede haber cambios que no aparecen aquí.':'Se revisa todos los viernes.'),enlace:'#inversion-bip-sni'};
     if(window.novedadesFija)window.novedadesFija();
   }
 
@@ -54,7 +57,7 @@
     if(b.corte)g('bipCorte').textContent=dia(b.corte);
     var W=g('bipRev');W.replaceChildren(el('h3','','Actualización semanal'));
     W.appendChild(el('p','','Revisado el '+dia(b.revisado,1)+'. '+(b.corte?'El Ministerio publicó estos datos con corte al '+dia(b.corte)+'. ':'')+'El portal consulta la fuente todos los viernes; el Ministerio la renueva cerca de una vez al mes, así que habrá semanas sin cambios.'));
-    if(b.estado==='dato anterior')W.appendChild(el('p','','La última consulta falló. Se muestran los datos de la revisión anterior.'));
+    if(b.estado==='dato anterior'||atraso(b))W.appendChild(el('p','',(b.estado==='dato anterior'?'La última consulta falló. Se muestran los datos de la revisión anterior.':'La revisión semanal está atrasada: puede haber cambios que no aparecen aquí.')));
     var H=b.cambios||[];
     if(!H.length)W.appendChild(el('p','','Todavía no hay cambios registrados: la comparación comienza con esta revisión.'));
     H.slice(0,6).forEach(function(h,i){
