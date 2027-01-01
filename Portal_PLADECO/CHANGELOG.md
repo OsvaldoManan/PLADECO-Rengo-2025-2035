@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.11: v45.503 (2027-01-01) - Avances 2026: el Teatro Municipal se presenta como recuperado, en un solo hecho que reúne su reapertura y el proyecto para modernizarlo.
 - v71.10: v45.502 (2027-01-01) - Avances informados en 2026: la vista de boletines pasa a reunir 71 hechos de las noticias, boletines y redes de la Municipalidad y de la prensa, unidos a 55 acciones del plan, con fecha y fuente. Agrega el balance municipal de inversión y avisa que se actualiza cada tres meses. Corrige que los boletines 01 y 02 sí están en el sitio municipal.
 - v71.09: v45.501 (2027-01-01) - Boletines municipales junto al plan, en Avances. Reúne 25 hechos de los boletines 03, 04 y 05 de 2026, ordenados por eje y unidos a 22 acciones, con la página de cada boletín. Tres indicadores se comparan con su meta 2028. Aparece también en la ficha de cada acción. No cambia el estado ni el avance oficial de ninguna acción, y la relación con el plan queda pendiente de validación por SECPLAC.
 - v71.08: v45.500 (2027-01-01) - Saludo de año nuevo en la portada, con fuegos artificiales sobre la foto aérea de Rengo. Se lanzan al tocar la foto o con un botón, sin sonido, y respetan la opción de reducir movimiento. Se muestra del 1 al 7 de enero de 2027 y se puede cerrar.

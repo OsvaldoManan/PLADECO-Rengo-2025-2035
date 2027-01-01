@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v71.10
+// PLADECO Rengo 2025-2035 · Service Worker v71.11
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v71.11: v45.503 - Avances 2026: el Teatro Municipal se presenta como recuperado, en un solo hecho que reúne su reapertura y el proyecto para modernizarlo.
 // v71.10: v45.502 - Avances informados en 2026: la vista de boletines pasa a reunir 71 hechos de las noticias, boletines y redes de la Municipalidad y de la prensa, unidos a 55 acciones del plan, con fecha y fuente. Agrega el balance municipal de inversión y avisa que se actualiza cada tres meses. Corrige que los boletines 01 y 02 sí están en el sitio municipal.
 // v71.09: v45.501 - Boletines municipales junto al plan, en Avances. Reúne 25 hechos de los boletines 03, 04 y 05 de 2026, ordenados por eje y unidos a 22 acciones, con la página de cada boletín. Tres indicadores se comparan con su meta 2028. Aparece también en la ficha de cada acción. No cambia el estado ni el avance oficial de ninguna acción, y la relación con el plan queda pendiente de validación por SECPLAC.
 // v71.08: v45.500 - Saludo de año nuevo en la portada, con fuegos artificiales sobre la foto aérea de Rengo. Se lanzan al tocar la foto o con un botón, sin sonido, y respetan la opción de reducir movimiento. Se muestra del 1 al 7 de enero de 2027 y se puede cerrar.
 // v71.07: v45.499 - Avisos de falla y validación de los datos automáticos. La descarga nocturna rechaza archivos vacíos, sin columnas o con menos de la mitad de los registros, conserva el dato anterior y registra qué fuente falló. El portal advierte cuando un dato es anterior, parcial o lleva varios días sin actualizarse. El panel de la DIPRES busca solo el conjunto del año más reciente y un error del MINVU ya no aparece como cero campamentos.
-// v71.06: v45.498 - Actas de participación: por protección de datos personales se retiran los 8 PDF escaneados, que traían nombres y firmas. En la Galería queda un resumen con los ocho cuadernillos, la asistencia por tipo de organización y el detalle de 89 organizaciones con su fecha y sus asistentes. Se actualiza el recuento de documentos: 32 archivos publicados.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v71.10';
-const RELEASE='v45.502'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v71.11';
+const RELEASE='v45.503'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
