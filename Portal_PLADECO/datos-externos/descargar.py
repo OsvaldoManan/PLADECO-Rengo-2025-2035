@@ -138,12 +138,19 @@ def fuente(pkg, res):
 # iniciativas se leen de la planilla completa de cada año, porque el buscador de la API (datastore_search) está cargado
 # a medias: el 31-12-2026 devolvía 5 de las 49 de Rengo. Si la planilla no cambió, no se vuelve a bajar.
 BIP_COLUMNAS = ('CMN_CLAVE', 'EBI_CODIGO', 'EBI_NOMBRE', 'EBI_ETAPA_POSTULA', 'EBI_SITUACION', 'EBI_INS_RESPONSABLE',
-                'EBI_FUENTES_FINAN', 'EBI_COSTO_TOTAL', 'EBI_SOLICITADO', 'EBI_ASIGNADO_VIGENTE', 'EBI_GASTO_VIGENTE')
+                'EBI_INS_TECNICA', 'EBI_INS_FINANCIERAS', 'EBI_FUENTES_FINAN', 'EBI_COSTO_TOTAL', 'EBI_SOLICITADO', 'EBI_ASIGNADO_VIGENTE', 'EBI_GASTO_VIGENTE')
 BIP_CAMPOS = (('etapa', 'etapa'), ('costo_total_mm', 'costo'), ('gasto_vigente_mm', 'gasto'))
+
+
+def bip_completo(d):
+    """v45.510 · ¿los datos guardados ya traen quién ejecuta y quién financia? Si no, se vuelven a leer las planillas."""
+    return all('institucion_tecnica' in x for a in ((d or {}).get('anios') or {}).values() for x in a['iniciativas'])
 
 
 def bip_toca(previo, hoy):
     """Toca revisar si la última revisión buena es anterior al último viernes (así un viernes fallido se recupera al día siguiente)."""
+    if not bip_completo(previo):
+        return True
     viernes = hoy - datetime.timedelta(days=(hoy.weekday() - 4) % 7)
     return str((previo or {}).get('revisado') or '') < viernes.isoformat()
 
@@ -164,6 +171,8 @@ def bip_filas(r):
             'etapa': row.get('EBI_ETAPA_POSTULA'),
             'situacion': row.get('EBI_SITUACION'),
             'institucion_responsable': (row.get('EBI_INS_RESPONSABLE') or '').strip(),
+            'institucion_tecnica': (row.get('EBI_INS_TECNICA') or '').strip(),
+            'instituciones_financieras': (row.get('EBI_INS_FINANCIERAS') or '').strip(),
             'fuente_financiamiento': (row.get('EBI_FUENTES_FINAN') or '').strip(),
             'costo_total_mm': num(row.get('EBI_COSTO_TOTAL')),
             'solicitado_anio_mm': num(row.get('EBI_SOLICITADO')),
@@ -217,7 +226,7 @@ def bip():
     for a, r in sorted(res.items()):
         mod = r.get('last_modified') or r.get('created') or ''
         p = (previo.get('anios') or {}).get(a)
-        if p and mod and p.get('version') == mod:
+        if p and mod and p.get('version') == mod and bip_completo({'anios': {a: p}}):
             anios[a] = p
         else:
             anios[a] = {'version': mod, 'fuente': fuente(pkg, r), 'iniciativas': bip_filas(r)}

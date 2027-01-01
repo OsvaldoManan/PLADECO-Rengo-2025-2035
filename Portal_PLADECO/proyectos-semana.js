@@ -10,6 +10,24 @@
   var ETAPA={EJECUCION:'Ejecución','DISEÑO':'Diseño',PREFACTIBILIDAD:'Prefactibilidad',FACTIBILIDAD:'Factibilidad',PERFIL:'Perfil',OPERACION:'Operación'};
   /* nombres abreviados de iniciativas que no están en la tabla escrita; las que no aparezcan aquí llevan el nombre oficial */
   var NOMBRE={'40085006':['Reposición y reconstrucción por las lluvias de julio de 2026',0],'40080188':['Construcción y mejoramiento de la circunvalación norte y del acceso al Hospital de Rengo',1]};
+  /* v45.510 · [quien-es-quien] · nombres legibles de las instituciones. Van de la glosa más larga a la más corta; una que no esté aquí se muestra como viene */
+  var OH=" REGION DEL LIBERTADOR GENERAL BERNARDO O'HIGGINS",INST=[
+    ['GOBIERNO REGIONAL -'+OH,"Gobierno Regional de O'Higgins"],['SUBDIRECCION DE SERVICIOS SANITARIOS RURALES'+OH,"Subdirección de Servicios Sanitarios Rurales, MOP O'Higgins"],
+    ['DIRECCION DE OBRAS HIDRAULICAS MOP'+OH,"Dirección de Obras Hidráulicas, MOP O'Higgins"],['SERVICIO VIVIENDA Y URBANIZACION'+OH,"Serviu O'Higgins"],['SEREMI VIVIENDA'+OH,"Seremi de Vivienda y Urbanismo de O'Higgins"],
+    ['ARQUITECTURA MOP'+OH,"Dirección de Arquitectura, MOP O'Higgins"],['SUBSECRETARIA DESARROLLO REGIONAL Y ADMINISTRATIVO','Subdere'],['SUBDIRECCION DE SERVICIOS SANITARIOS RURALES MOP','Subdirección de Servicios Sanitarios Rurales, MOP'],
+    ['CORPORACION ADMINISTRATIVA DEL PODER JUDICIAL','Corporación Administrativa del Poder Judicial'],['DIRECCION DE OBRAS HIDRAULICAS MOP','Dirección de Obras Hidráulicas, MOP'],['JUNTA NACIONAL DE JARDINES INFANTILES','Junji'],
+    ['DIRECCION DE EDUCACION PUBLICA','Dirección de Educación Pública'],['SUBSECRETARIA DE EDUCACION','Subsecretaría de Educación'],['SERVICIO SALUD OHIGGINS',"Servicio de Salud O'Higgins"],['MUNICIPALIDAD DE RENGO','Municipalidad de Rengo'],['MUNICIPALIDAD DE MALLOA','Municipalidad de Malloa'],['SECTRA','Sectra, Ministerio de Transportes']];
+  var FONDO={SECTORIAL:'Sectorial','F.N.D.R.':'FNDR',MUNICIPAL:'Municipal'};
+  function inst(s){
+    var t=String(s||'').toUpperCase(),o=[];if(!t.trim())return 'Sin dato';
+    INST.forEach(function(i){var k=t.indexOf(i[0]);if(k>=0){o.push([k,i[1]]);t=t.replace(i[0],Array(i[0].length+1).join(' '));}});
+    if(/[^\s-]/.test(t))return s;
+    return lista(o.sort(function(a,b){return a[0]-b[0];}).map(function(x){return x[1];}));
+  }
+  function fondo(s){return s?lista(String(s).split(' - ').map(function(x){return FONDO[x]||x;})):'Sin dato';}
+  /* mientras la copia más nueva no traiga quién ejecuta y quién financia, se toma de la otra por código y año */
+  function completa(b,c){if(c)Object.keys(b.anios).forEach(function(a){var m={};((c.anios[a]||{}).iniciativas||[]).forEach(function(x){m[x.codigo]=x;});
+    b.anios[a].iniciativas.forEach(function(x){var y=m[x.codigo];if(y&&x.institucion_tecnica===undefined){x.institucion_tecnica=y.institucion_tecnica;x.instituciones_financieras=y.instituciones_financieras;}});});return b;}
   var g=function(i){return document.getElementById(i);},mil=function(n){return Math.round(n).toLocaleString('es-CL',{useGrouping:'always'});},num=function(v){return typeof v==='number'&&isFinite(v);};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
   function dia(f,sem){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||'');if(!m)return '';var d=new Date(+m[1],m[2]-1,+m[3]);return (sem?DIA[d.getDay()]+' ':'')+d.getDate()+' de '+MES[d.getMonth()]+' de '+m[1];}
@@ -43,8 +61,9 @@
       var L=b.anios[a].iniciativas,tot=L.reduce(function(s,x){return s+(num(x.costo_total_mm)?x.costo_total_mm:0);},0),m=L[0],p=num(m.costo_total_mm)&&tot?Math.round(m.costo_total_mm/tot*100):0;
       tb.replaceChildren.apply(tb,L.map(function(x){
         var q=base[x.codigo],r=el('tr'),c=el('td','',nom(x));if(q?q.v:NOMBRE[x.codigo]&&NOMBRE[x.codigo][1])r.setAttribute('data-calle','');
-        c.appendChild(el('small','','Código '+x.codigo));r.appendChild(c);r.appendChild(el('td','',q?q.d:a));r.appendChild(el('td','',ETAPA[x.etapa]||x.etapa||'Sin dato'));r.appendChild(el('td','',num(x.costo_total_mm)?mil(x.costo_total_mm/1000):'Sin dato'));return r;}));
-      g('bipIntro').textContent=(L.length===1?'La iniciativa':'Las '+L.length+' iniciativas')+' de la comuna que '+(L.length===1?'postula':'postulan')+' a financiamiento en '+a+', con su costo y la etapa que piden financiar.';
+        c.appendChild(el('small','','Código '+x.codigo));r.appendChild(c);r.appendChild(el('td','',q?q.d:a));r.appendChild(el('td','',ETAPA[x.etapa]||x.etapa||'Sin dato'));r.appendChild(el('td','',inst(x.institucion_responsable)));r.appendChild(el('td','',inst(x.institucion_tecnica)));c=el('td','',fondo(x.fuente_financiamiento));c.appendChild(el('small','',inst(x.instituciones_financieras)));r.appendChild(c);r.appendChild(el('td','',num(x.costo_total_mm)?mil(x.costo_total_mm/1000):'Sin dato'));return r;}));
+      g('bipIntro').textContent=(L.length===1?'La iniciativa':'Las '+L.length+' iniciativas')+' de la comuna que '+(L.length===1?'postula':'postulan')+' a financiamiento en '+a+', con la etapa que piden financiar, quién las formula, las ejecuta y las financia, y su costo.';
+      [].forEach.call(document.querySelectorAll('#bipEt [data-e]'),function(e){var n=L.filter(function(x){return x.etapa===e.dataset.e;}).length;e.textContent=n?n+(n===1?' iniciativa':' iniciativas')+' en '+a:'';});
       g('bipSuma').textContent='Suman '+mil(tot/1000)+' millones de pesos de costo total'+(L.length>1&&p>=20?'; el '+p+'\u00a0% corresponde a una sola: '+nom(m).charAt(0).toLowerCase()+nom(m).slice(1):'')+'. Estar en el Banco no significa que un proyecto esté aprobado o en obra: la etapa indica para qué se piden los recursos.';
       g('bipC').textContent='Solo calles y vías ('+tb.querySelectorAll('[data-calle]').length+')';g('bipM').textContent='Ver las '+L.length+' iniciativas';
       g('bipCap').textContent='Iniciativas de inversión de la comuna de Rengo en el Banco Integrado de Proyectos, '+a;
@@ -73,7 +92,7 @@
   var vista='';
   function cargar(){
     Promise.all([pedir(REMOTO),pedir(LOCAL)]).then(function(r){
-      var b=r[0]&&r[1]?(r[0].revisado>=r[1].revisado?r[0]:r[1]):r[0]||r[1];if(!b)return;
+      var b=r[0]&&r[1]?(r[0].revisado>=r[1].revisado?r[0]:r[1]):r[0]||r[1];if(!b)return;completa(b,b===r[0]?r[1]:r[0]);
       var f=b.revisado+b.estado;if(f===vista)return;vista=f;aviso(b);seccion(b);});
   }
   cargar();setInterval(function(){if(!document.hidden)cargar();},3600000);

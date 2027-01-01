@@ -25716,83 +25716,119 @@ window.SUBDERE_DATA = window.SUBDERE_DATA || {
 #inversion-bip-sni .bip-rev summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;color:var(--text)}
 #inversion-bip-sni .bip-n{font-size:14px;color:var(--text2);margin:0 0 6px}
 #inversion-bip-sni .bip-mas{margin:12px 0 0}
-@media(max-width:600px){#inversion-bip-sni th:nth-child(2),#inversion-bip-sni td:nth-child(2){display:none}#inversion-bip-sni th,#inversion-bip-sni td{padding-right:10px}}
+#inversion-bip-sni td:nth-child(1){min-width:200px}#inversion-bip-sni td small{font-size:inherit}
+#inversion-bip-sni .bip-ir{background:none;border:0;padding:0;min-height:44px;font:inherit;color:#1F4E8C;text-decoration:underline;cursor:pointer}
+#inversion-bip-sni .bip-et{margin:32px 0 0;outline:none!important;box-shadow:none!important;scroll-margin-top:90px}
+#inversion-bip-sni .bip-et h3{margin:24px 0 6px;font-size:18px;line-height:1.3;color:var(--text)}
+#inversion-bip-sni .bip-et ol,#inversion-bip-sni .bip-et dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin:14px 0;padding:0;list-style:none;counter-reset:e}
+#inversion-bip-sni .bip-et li,#inversion-bip-sni .bip-et dl>div{border-top:2px solid #1F3864;padding-top:10px;font-size:15px;line-height:1.5;color:var(--text)}
+#inversion-bip-sni .bip-et li{counter-increment:e}#inversion-bip-sni .bip-et li strong::before{content:counter(e) ". "}
+#inversion-bip-sni .bip-et li p,#inversion-bip-sni .bip-et dd{margin:4px 0;font-size:16px;line-height:1.5;color:var(--text)}
+#inversion-bip-sni .bip-et dt{font-weight:600}#inversion-bip-sni .bip-f,#inversion-bip-sni .bip-et small{font-size:14px;color:var(--text2)}
+@media(max-width:900px){#inversion-bip-sni .bip-et ol,#inversion-bip-sni .bip-et dl{grid-template-columns:1fr}
+#inversion-bip-sni table,#inversion-bip-sni tbody,#inversion-bip-sni tr,#inversion-bip-sni td{display:block;width:auto}#inversion-bip-sni thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#inversion-bip-sni tr[hidden]{display:none}#inversion-bip-sni tr{padding:12px 0;border-bottom:1px solid var(--border)}
+#inversion-bip-sni tbody td,#inversion-bip-sni tbody td:last-child{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 12px;border:0!important;padding:3px 12px!important;text-align:left;white-space:normal!important;background:none!important}
+#inversion-bip-sni tbody td:first-child{display:block;font-weight:600}#inversion-bip-sni td:first-child small{font-weight:400}#inversion-bip-sni td:nth-child(6) small{grid-column:2}
+#inversion-bip-sni td::before{color:var(--text2);font-weight:400}#inversion-bip-sni td:nth-child(2)::before{content:"Postula desde"}#inversion-bip-sni td:nth-child(3)::before{content:"Etapa"}#inversion-bip-sni td:nth-child(4)::before{content:"Formula"}#inversion-bip-sni td:nth-child(5)::before{content:"Ejecuta"}#inversion-bip-sni td:nth-child(6)::before{content:"Financia"}#inversion-bip-sni td:nth-child(7)::before{content:"Millones de $"}}
 </style>
 <div class="sec-header">
   <h2 id="bipH">Proyectos en el Banco Integrado de Proyectos</h2>
-  <p id="bipIntro">Las 49 iniciativas de la comuna que postulan a financiamiento en 2026, con su costo y la etapa que piden financiar.</p>
+  <p id="bipIntro">Las 49 iniciativas de la comuna que postulan a financiamiento en 2026, con la etapa que piden financiar, quién las formula, las ejecuta y las financia, y su costo.</p>
 </div>
 <div class="bip-rev" id="bipRev" hidden></div>
 <p class="bip-tx" id="bipSuma">Suman 114.161 millones de pesos de costo total; casi la mitad es una sola obra, los colectores de aguas lluvias de Rengo centro sur. Estar en el Banco no significa que un proyecto esté aprobado o en obra: la etapa indica para qué se piden los recursos.</p>
 <p class="bip-tx"><a href="07_Maqueta_3D/maqueta_3d_rengo.html#accidentes=1" target="_blank" rel="noopener">Ver en 3D las obras por calle y dónde hay más accidentes de tránsito</a></p>
+<p class="bip-tx"><button type="button" class="bip-ir" id="bipIr">Qué significa cada etapa y quién es quién</button></p>
 <div class="bip-bar" id="bipA" role="group" aria-label="Año de postulación" hidden></div>
-<div class="bip-bar"><input type="search" id="bipQ" placeholder="Busca por nombre o código" aria-label="Buscar una iniciativa por nombre o código"><button type="button" id="bipC" aria-pressed="false">Solo calles y vías (17)</button></div>
+<div class="bip-bar"><input type="search" id="bipQ" placeholder="Busca por nombre, código o institución" aria-label="Buscar una iniciativa por nombre, código o institución"><button type="button" id="bipC" aria-pressed="false">Solo calles y vías (17)</button></div>
 <p class="bip-n" id="bipN" role="status"></p>
 <table>
 <caption class="sr-only" id="bipCap">Iniciativas de inversión de la comuna de Rengo en el Banco Integrado de Proyectos, 2026</caption>
-<thead><tr><th scope="col">Iniciativa</th><th scope="col">Postula desde</th><th scope="col">Etapa que postula</th><th scope="col">Millones de pesos</th></tr></thead>
+<thead><tr><th scope="col">Iniciativa</th><th scope="col">Postula desde</th><th scope="col">Etapa que postula</th><th scope="col">Entidad formuladora</th><th scope="col">Entidad ejecutora</th><th scope="col">Fuente de financiamiento</th><th scope="col">Millones de pesos</th></tr></thead>
 <tbody id="bipT">
-<tr data-calle><td>Construcción de colectores de aguas lluvias primarios, Rengo centro sur<small>Código 40031561</small></td><td>2021</td><td>Ejecución</td><td>53.759</td></tr>
-<tr><td>Mejoramiento del sistema de riego del río Claro de Rengo<small>Código 30103268</small></td><td>2026</td><td>Diseño</td><td>10.987</td></tr>
-<tr><td>Construcción y mejoramiento de parque urbano, piscinas abiertas y temperada<small>Código 40065447</small></td><td>2025</td><td>Ejecución</td><td>8.833</td></tr>
-<tr data-calle><td>Mejoramiento de la avenida Alonso de Ercilla<small>Código 30091584</small></td><td>2010</td><td>Ejecución</td><td>7.157</td></tr>
-<tr><td>Reposición con relocalización del 1.er Juzgado de Letras de Rengo<small>Código 30420427</small></td><td>2015</td><td>Ejecución</td><td>6.264</td></tr>
-<tr><td>Mejoramiento del agua potable, servicio sanitario rural La Alianza<small>Código 40047771</small></td><td>2022</td><td>Ejecución</td><td>4.244</td></tr>
-<tr data-calle><td>Mejoramiento del espacio público del eje José Bisquertt<small>Código 40067236</small></td><td>2025</td><td>Ejecución</td><td>3.886</td></tr>
-<tr data-calle><td>Mejoramiento de la gestión vial y peatonal de Rengo<small>Código 30419226</small></td><td>2016</td><td>Ejecución</td><td>3.287</td></tr>
-<tr><td>Mejoramiento del agua potable, servicio sanitario rural Popeta<small>Código 40049419</small></td><td>2026</td><td>Ejecución</td><td>2.732</td></tr>
-<tr><td>Mejoramiento del agua potable, servicio sanitario rural Pueblo Hundido<small>Código 40065014</small></td><td>2026</td><td>Ejecución</td><td>2.060</td></tr>
-<tr data-calle><td>Construcción de ciclovía General Baquedano, José Ramírez y Nuevo Amanecer<small>Código 40023631</small></td><td>2021</td><td>Ejecución</td><td>1.656</td></tr>
-<tr><td>Construcción de la Facultad de Ingeniería de la Universidad de O'Higgins, campus Rengo<small>Código 30485246</small></td><td>2019</td><td>Diseño</td><td>773</td></tr>
-<tr><td>Adquisición de tomógrafo para el Hospital de Rengo<small>Código 40073509</small></td><td>2026</td><td>Ejecución</td><td>721</td></tr>
-<tr><td>Conservación del Parque Oriente de Rengo<small>Código 40059556</small></td><td>2024</td><td>Ejecución</td><td>720</td></tr>
-<tr><td>Conservación de la estación de tren de Rengo<small>Código 40060034</small></td><td>2024</td><td>Ejecución</td><td>718</td></tr>
-<tr><td>Conservación de la estación de tren de Rosario<small>Código 40053798</small></td><td>2023</td><td>Ejecución</td><td>635</td></tr>
-<tr><td>Conservación de emergencia de la Escuela La Paz<small>Código 40083574</small></td><td>2026</td><td>Ejecución</td><td>603</td></tr>
-<tr><td>Conservación de emergencia del Liceo Luis Urbina Flores<small>Código 40084116</small></td><td>2026</td><td>Ejecución</td><td>570</td></tr>
-<tr><td>Mejoramiento del Teatro Municipal<small>Código 30402081</small></td><td>2016</td><td>Ejecución</td><td>300</td></tr>
-<tr><td>Actualización del Plan Regulador Comunal<small>Código 40023881</small></td><td>2021</td><td>Ejecución</td><td>291</td></tr>
-<tr><td>Diagnóstico del plan de movilidad activa y conectividad<small>Código 40027197</small></td><td>2021</td><td>Ejecución</td><td>260</td></tr>
-<tr><td>Conservación de emergencia de la Escuela Diferencial Teresa Naretto de Nicoletti<small>Código 40083571</small></td><td>2026</td><td>Ejecución</td><td>222</td></tr>
-<tr><td>Mejoramiento del Club de Rayuela El Volcán<small>Código 40011495</small></td><td>2026</td><td>Ejecución</td><td>209</td></tr>
-<tr><td>Construcción de piscina municipal de entrenamiento y recreación<small>Código 40022722</small></td><td>2026</td><td>Ejecución</td><td>194</td></tr>
-<tr data-calle><td>Iluminación peatonal de aceras de calle Manuel Rodríguez<small>Código 40053227</small></td><td>2026</td><td>Ejecución</td><td>185</td></tr>
-<tr data-calle><td>Iluminación de avenida Bisquertt entre San Martín y la línea férrea<small>Código 40062060</small></td><td>2026</td><td>Ejecución</td><td>180</td></tr>
-<tr><td>Mejoramiento de canchas de pasto sintético, varios sectores<small>Código 40075608</small></td><td>2026</td><td>Ejecución</td><td>180</td></tr>
-<tr data-calle><td>Mejoramiento de la acera poniente de Carlos Condell, entre José Tomás Valencia y Coronel Marzán<small>Código 40075611</small></td><td>2026</td><td>Ejecución</td><td>180</td></tr>
-<tr data-calle><td>Mejoramiento de la acera oriente de Carlos Condell, entre José Tomás Valencia y Coronel Marzán<small>Código 40075610</small></td><td>2026</td><td>Ejecución</td><td>180</td></tr>
-<tr data-calle><td>Mejoramiento de la acera poniente de Colo-Colo, entre José Bisquertt y Ernesto Riquelme<small>Código 40041525</small></td><td>2026</td><td>Ejecución</td><td>163</td></tr>
-<tr><td>Adquisición de 2 buses de acercamiento para personas mayores<small>Código 40065106</small></td><td>2024</td><td>Ejecución</td><td>158</td></tr>
-<tr data-calle><td>Mejoramiento de la acera oriente de Colo-Colo, entre José Bisquertt y Ernesto Riquelme<small>Código 40041535</small></td><td>2026</td><td>Ejecución</td><td>156</td></tr>
-<tr data-calle><td>Mejoramiento de la acera de Diego Portales, entre Carlos Condell y Balmaceda<small>Código 40075612</small></td><td>2026</td><td>Ejecución</td><td>155</td></tr>
-<tr data-calle><td>Construcción de refugios peatonales en varios sectores<small>Código 40037018</small></td><td>2026</td><td>Ejecución</td><td>137</td></tr>
-<tr data-calle><td>Mejoramiento de demarcaciones viales, zona urbana y rural<small>Código 40021863</small></td><td>2026</td><td>Ejecución</td><td>126</td></tr>
-<tr><td>Construcción de plaza deportiva Villa El Salvador, eje Alonso de Ercilla<small>Código 40075609</small></td><td>2026</td><td>Ejecución</td><td>120</td></tr>
-<tr><td>Construcción de la sede comunitaria La Isla<small>Código 30480662</small></td><td>2017</td><td>Ejecución</td><td>108</td></tr>
-<tr><td>Recambio de luminarias a LED en áreas verdes rurales<small>Código 40018233</small></td><td>2026</td><td>Ejecución</td><td>108</td></tr>
-<tr data-calle><td>Construcción de veredas en Esmeralda y resalto en Rosario<small>Código 40002997</small></td><td>2026</td><td>Ejecución</td><td>108</td></tr>
-<tr data-calle><td>Iluminación del bandejón central de avenida Bisquertt<small>Código 40001814</small></td><td>2026</td><td>Ejecución</td><td>108</td></tr>
-<tr><td>Construcción de sistema de riego de áreas verdes, varios sectores<small>Código 40020689</small></td><td>2026</td><td>Ejecución</td><td>102</td></tr>
-<tr data-calle><td>Mejoramiento del espacio público del eje Libertad, Rosario<small>Código 40053046</small></td><td>2026</td><td>Diseño</td><td>100</td></tr>
-<tr><td>Mejoramiento del área verde Profesor Marchant<small>Código 40075614</small></td><td>2026</td><td>Ejecución</td><td>100</td></tr>
-<tr><td>Conservación del Teatro Municipal Hernán Quintanilla Méndez<small>Código 40081151</small></td><td>2026</td><td>Ejecución</td><td>100</td></tr>
-<tr><td>Conservación, plan comunal de recuperación urbana de barrios de alto valor social<small>Código 40084379</small></td><td>2026</td><td>Ejecución</td><td>100</td></tr>
-<tr><td>Reposición del Centro de Salud Familiar de Rosario<small>Código 30216472</small></td><td>2015</td><td>Diseño</td><td>89</td></tr>
-<tr><td>Conservación de la fachada del Liceo Bicentenario Tomás Marín de Poveda<small>Código 40076534</small></td><td>2026</td><td>Ejecución</td><td>70</td></tr>
-<tr><td>Conservación de la Escuela La Paz<small>Código 50001234</small></td><td>2026</td><td>Ejecución</td><td>38</td></tr>
-<tr><td>Reposición de la Posta de Salud Rural de Esmeralda<small>Código 40030986</small></td><td>2026</td><td>Diseño</td><td>32</td></tr>
+<tr data-calle><td>Construcción de colectores de aguas lluvias primarios, Rengo centro sur<small>Código 40031561</small></td><td>2021</td><td>Ejecución</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Sectorial<small>Dirección de Obras Hidráulicas, MOP</small></td><td>53.759</td></tr>
+<tr><td>Mejoramiento del sistema de riego del río Claro de Rengo<small>Código 30103268</small></td><td>2026</td><td>Diseño</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Sectorial<small>Dirección de Obras Hidráulicas, MOP</small></td><td>10.987</td></tr>
+<tr><td>Construcción y mejoramiento de parque urbano, piscinas abiertas y temperada<small>Código 40065447</small></td><td>2025</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>8.833</td></tr>
+<tr data-calle><td>Mejoramiento de la avenida Alonso de Ercilla<small>Código 30091584</small></td><td>2010</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>7.157</td></tr>
+<tr><td>Reposición con relocalización del 1.er Juzgado de Letras de Rengo<small>Código 30420427</small></td><td>2015</td><td>Ejecución</td><td>Corporación Administrativa del Poder Judicial</td><td>Corporación Administrativa del Poder Judicial</td><td>Sectorial<small>Corporación Administrativa del Poder Judicial</small></td><td>6.264</td></tr>
+<tr><td>Mejoramiento del agua potable, servicio sanitario rural La Alianza<small>Código 40047771</small></td><td>2022</td><td>Ejecución</td><td>Subdirección de Servicios Sanitarios Rurales, MOP O'Higgins</td><td>Subdirección de Servicios Sanitarios Rurales, MOP O'Higgins</td><td>Sectorial<small>Subdirección de Servicios Sanitarios Rurales, MOP</small></td><td>4.244</td></tr>
+<tr data-calle><td>Mejoramiento del espacio público del eje José Bisquertt<small>Código 40067236</small></td><td>2025</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>3.886</td></tr>
+<tr data-calle><td>Mejoramiento de la gestión vial y peatonal de Rengo<small>Código 30419226</small></td><td>2016</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR y Sectorial<small>Gobierno Regional de O'Higgins y Serviu O'Higgins</small></td><td>3.287</td></tr>
+<tr><td>Mejoramiento del agua potable, servicio sanitario rural Popeta<small>Código 40049419</small></td><td>2026</td><td>Ejecución</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Dirección de Obras Hidráulicas, MOP O'Higgins</td><td>Sectorial<small>Subdirección de Servicios Sanitarios Rurales, MOP</small></td><td>2.732</td></tr>
+<tr><td>Mejoramiento del agua potable, servicio sanitario rural Pueblo Hundido<small>Código 40065014</small></td><td>2026</td><td>Ejecución</td><td>Subdirección de Servicios Sanitarios Rurales, MOP</td><td>Subdirección de Servicios Sanitarios Rurales, MOP</td><td>Sectorial<small>Subdirección de Servicios Sanitarios Rurales, MOP</small></td><td>2.060</td></tr>
+<tr data-calle><td>Construcción de ciclovía General Baquedano, José Ramírez y Nuevo Amanecer<small>Código 40023631</small></td><td>2021</td><td>Ejecución</td><td>Seremi de Vivienda y Urbanismo de O'Higgins</td><td>Seremi de Vivienda y Urbanismo de O'Higgins</td><td>Sectorial<small>Serviu O'Higgins</small></td><td>1.656</td></tr>
+<tr><td>Construcción de la Facultad de Ingeniería de la Universidad de O'Higgins, campus Rengo<small>Código 30485246</small></td><td>2019</td><td>Diseño</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>773</td></tr>
+<tr><td>Adquisición de tomógrafo para el Hospital de Rengo<small>Código 40073509</small></td><td>2026</td><td>Ejecución</td><td>Servicio de Salud O'Higgins</td><td>Servicio de Salud O'Higgins</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>721</td></tr>
+<tr><td>Conservación del Parque Oriente de Rengo<small>Código 40059556</small></td><td>2024</td><td>Ejecución</td><td>Seremi de Vivienda y Urbanismo de O'Higgins</td><td>Seremi de Vivienda y Urbanismo de O'Higgins</td><td>Sectorial<small>Serviu O'Higgins</small></td><td>720</td></tr>
+<tr><td>Conservación de la estación de tren de Rengo<small>Código 40060034</small></td><td>2024</td><td>Ejecución</td><td>Dirección de Arquitectura, MOP O'Higgins</td><td>Dirección de Arquitectura, MOP O'Higgins</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>718</td></tr>
+<tr><td>Conservación de la estación de tren de Rosario<small>Código 40053798</small></td><td>2023</td><td>Ejecución</td><td>Dirección de Arquitectura, MOP O'Higgins</td><td>Dirección de Arquitectura, MOP O'Higgins</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>635</td></tr>
+<tr><td>Conservación de emergencia de la Escuela La Paz<small>Código 40083574</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Dirección de Educación Pública</small></td><td>603</td></tr>
+<tr><td>Conservación de emergencia del Liceo Luis Urbina Flores<small>Código 40084116</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Dirección de Educación Pública</small></td><td>570</td></tr>
+<tr><td>Mejoramiento del Teatro Municipal<small>Código 30402081</small></td><td>2016</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>300</td></tr>
+<tr><td>Actualización del Plan Regulador Comunal<small>Código 40023881</small></td><td>2021</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>291</td></tr>
+<tr><td>Diagnóstico del plan de movilidad activa y conectividad<small>Código 40027197</small></td><td>2021</td><td>Ejecución</td><td>Sectra, Ministerio de Transportes</td><td>Sectra, Ministerio de Transportes</td><td>Sectorial<small>Sectra, Ministerio de Transportes</small></td><td>260</td></tr>
+<tr><td>Conservación de emergencia de la Escuela Diferencial Teresa Naretto de Nicoletti<small>Código 40083571</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Dirección de Educación Pública</small></td><td>222</td></tr>
+<tr><td>Mejoramiento del Club de Rayuela El Volcán<small>Código 40011495</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>209</td></tr>
+<tr><td>Construcción de piscina municipal de entrenamiento y recreación<small>Código 40022722</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>194</td></tr>
+<tr data-calle><td>Iluminación peatonal de aceras de calle Manuel Rodríguez<small>Código 40053227</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>185</td></tr>
+<tr data-calle><td>Iluminación de avenida Bisquertt entre San Martín y la línea férrea<small>Código 40062060</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>180</td></tr>
+<tr><td>Mejoramiento de canchas de pasto sintético, varios sectores<small>Código 40075608</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>180</td></tr>
+<tr data-calle><td>Mejoramiento de la acera poniente de Carlos Condell, entre José Tomás Valencia y Coronel Marzán<small>Código 40075611</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>180</td></tr>
+<tr data-calle><td>Mejoramiento de la acera oriente de Carlos Condell, entre José Tomás Valencia y Coronel Marzán<small>Código 40075610</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>180</td></tr>
+<tr data-calle><td>Mejoramiento de la acera poniente de Colo-Colo, entre José Bisquertt y Ernesto Riquelme<small>Código 40041525</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>163</td></tr>
+<tr><td>Adquisición de 2 buses de acercamiento para personas mayores<small>Código 40065106</small></td><td>2024</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>158</td></tr>
+<tr data-calle><td>Mejoramiento de la acera oriente de Colo-Colo, entre José Bisquertt y Ernesto Riquelme<small>Código 40041535</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>156</td></tr>
+<tr data-calle><td>Mejoramiento de la acera de Diego Portales, entre Carlos Condell y Balmaceda<small>Código 40075612</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>155</td></tr>
+<tr data-calle><td>Construcción de refugios peatonales en varios sectores<small>Código 40037018</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>137</td></tr>
+<tr data-calle><td>Mejoramiento de demarcaciones viales, zona urbana y rural<small>Código 40021863</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>126</td></tr>
+<tr><td>Construcción de plaza deportiva Villa El Salvador, eje Alonso de Ercilla<small>Código 40075609</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>120</td></tr>
+<tr><td>Construcción de la sede comunitaria La Isla<small>Código 30480662</small></td><td>2017</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>108</td></tr>
+<tr><td>Recambio de luminarias a LED en áreas verdes rurales<small>Código 40018233</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>108</td></tr>
+<tr data-calle><td>Construcción de veredas en Esmeralda y resalto en Rosario<small>Código 40002997</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>108</td></tr>
+<tr data-calle><td>Iluminación del bandejón central de avenida Bisquertt<small>Código 40001814</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>108</td></tr>
+<tr><td>Construcción de sistema de riego de áreas verdes, varios sectores<small>Código 40020689</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>102</td></tr>
+<tr data-calle><td>Mejoramiento del espacio público del eje Libertad, Rosario<small>Código 40053046</small></td><td>2026</td><td>Diseño</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>100</td></tr>
+<tr><td>Mejoramiento del área verde Profesor Marchant<small>Código 40075614</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>100</td></tr>
+<tr><td>Conservación del Teatro Municipal Hernán Quintanilla Méndez<small>Código 40081151</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>100</td></tr>
+<tr><td>Conservación, plan comunal de recuperación urbana de barrios de alto valor social<small>Código 40084379</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Subdere</small></td><td>100</td></tr>
+<tr><td>Reposición del Centro de Salud Familiar de Rosario<small>Código 30216472</small></td><td>2015</td><td>Diseño</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>89</td></tr>
+<tr><td>Conservación de la fachada del Liceo Bicentenario Tomás Marín de Poveda<small>Código 40076534</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Subsecretaría de Educación</small></td><td>70</td></tr>
+<tr><td>Conservación de la Escuela La Paz<small>Código 50001234</small></td><td>2026</td><td>Ejecución</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>Sectorial<small>Dirección de Educación Pública</small></td><td>38</td></tr>
+<tr><td>Reposición de la Posta de Salud Rural de Esmeralda<small>Código 40030986</small></td><td>2026</td><td>Diseño</td><td>Municipalidad de Rengo</td><td>Municipalidad de Rengo</td><td>FNDR<small>Gobierno Regional de O'Higgins</small></td><td>32</td></tr>
 </tbody></table>
 <button type="button" class="bip-mas" id="bipM" hidden>Ver las 49 iniciativas</button>
 <p class="sec-fuente"><strong>Fuente:</strong> Ministerio de Desarrollo Social y Familia, <a href="https://bid-ckan.ministeriodesarrollosocial.gob.cl/dataset/registro-de-proyectos-de-inversion" target="_blank" rel="noopener noreferrer">Banco Integrado de Proyectos, iniciativas de inversión</a>, datos al <span id="bipCorte">30 de noviembre de 2026</span>. El costo es el total de la iniciativa y puede cubrir varios años. Los nombres se abreviaron para facilitar la lectura; el código permite buscar la ficha oficial en <a href="https://bip.ministeriodesarrollosocial.gob.cl" target="_blank" rel="noopener noreferrer">bip.ministeriodesarrollosocial.gob.cl</a>.</p>
+<div id="bipEt" class="bip-et" tabindex="-1">
+<h3>Qué significa cada etapa</h3>
+<p class="bip-tx">Un proyecto avanza en este orden, aunque puede saltarse etapas si ya tiene los estudios que necesita. «Postula a ejecución» quiere decir que pide recursos para ejecutarse, no que la obra haya comenzado.</p>
+<ol>
+<li><strong>Perfil</strong> <span class="bip-f">Preinversión</span><p>Se estudia el problema con información ya disponible y se identifican las alternativas de solución.</p><small data-e="PERFIL"></small></li>
+<li><strong>Prefactibilidad</strong> <span class="bip-f">Preinversión</span><p>Se comparan en detalle las alternativas, en lo técnico y lo económico, y se elige la mejor.</p><small data-e="PREFACTIBILIDAD"></small></li>
+<li><strong>Factibilidad</strong> <span class="bip-f">Preinversión</span><p>Se afina la alternativa elegida con datos levantados especialmente para el proyecto.</p><small data-e="FACTIBILIDAD"></small></li>
+<li><strong>Diseño</strong> <span class="bip-f">Inversión</span><p>Se preparan los antecedentes técnicos para dimensionar, valorizar y después construir. Puede incluir consultorías y compra o expropiación de terrenos.</p><small data-e="DISEÑO"></small></li>
+<li><strong>Ejecución</strong> <span class="bip-f">Inversión</span><p>Se construyen las obras y se compran los equipos, vehículos o terrenos. Si la iniciativa es un estudio, es cuando se realiza.</p><small data-e="EJECUCION"></small></li>
+<li><strong>Operación</strong><p>La obra o el servicio se pone en marcha, funciona y se mantiene.</p><small data-e="OPERACION"></small></li>
+</ol>
+<h3>Quién es quién</h3>
+<dl>
+<div><dt>Entidad formuladora</dt><dd>Prepara el proyecto, lo evalúa y entrega sus antecedentes.</dd></div>
+<div><dt>Entidad ejecutora</dt><dd>Licita, contrata y fiscaliza. La norma la llama institución técnica.</dd></div>
+<div><dt>Fuente de financiamiento</dt><dd>De dónde saldría el dinero. «Sectorial» son recursos de un ministerio o servicio; «FNDR» es el Fondo Nacional de Desarrollo Regional, del Gobierno Regional. Debajo va la institución que financia.</dd></div>
+</dl>
+<p class="bip-tx">Sobre la formuladora: la planilla pública trae esa columna vacía o con el departamento del Ministerio que revisa los proyectos. Por eso se muestra la institución responsable de la postulación. En las iniciativas de Rengo es la misma que figura como ejecutora.</p>
+<p class="sec-fuente"><strong>Fuente:</strong> Ministerio de Hacienda y Ministerio de Desarrollo Social y Familia, <a href="https://sni.gob.cl/wp-content/uploads/NIP_2026.pdf" target="_blank" rel="noopener noreferrer">Normas, instrucciones y procedimientos para el proceso de inversión pública 2026</a>, glosario (pág. 6) y ciclo de vida (págs. 16 a 18), resumidos.</p>
+</div>
 <script>
 (function(){
   var g=function(i){return document.getElementById(i);},todo=false,L=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');};
   function ver(){
     var q=L(g('bipQ').value.trim()),c=g('bipC').getAttribute('aria-pressed')==='true',n=0,libre=!q&&!c;
     [].forEach.call(g('bipT').rows,function(r){var s=(!q||L(r.textContent).indexOf(q)>=0)&&(!c||r.hasAttribute('data-calle'));if(s)n++;r.hidden=!s||(libre&&!todo&&n>10);});
-    g('bipM').hidden=!libre||todo;
-    g('bipN').textContent=!n?'Ninguna iniciativa coincide. Prueba con otra palabra.':libre&&!todo?'Las 10 de mayor costo':n+(n===1?' iniciativa':' iniciativas');
+    g('bipM').hidden=!libre||todo||n<=10;
+    g('bipN').textContent=!n?'Ninguna iniciativa coincide. Prueba con otra palabra.':libre&&!todo&&n>10?'Las 10 de mayor costo':n+(n===1?' iniciativa':' iniciativas');
   }
+  g('bipIr').onclick=function(){var e=g('bipEt');e.scrollIntoView();e.focus({preventScroll:true});};
   g('bipQ').oninput=ver;g('bipC').onclick=function(){this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');ver();};g('bipM').onclick=function(){todo=true;ver();};ver();
   window.bipVer=function(nuevo){if(nuevo)todo=false;ver();};
 })();
@@ -53723,7 +53759,7 @@ main .fx-panel section .sec-header>.badge:first-child{display:none!important}
   }
   /* 6 · plegar el detalle en las vistas largas */
   var LARGAS={'anexos':1,'recursos':1,'concejo':1,'voces':1,'mbht-bienestar':1,'bienestar':1,'por-que-este-plan':1};
-  var FIJOS=/(^|\s)(sg-ruta|sec-header|sg-breve|fx-tabs|pt-ctrl|sg-cierre|sec-fuente|nota-seccion|al-pliegue|me-tab-bar|me-tab-panel|fx-panel)(\s|$)/;
+  var FIJOS=/(^|\s)(sg-ruta|sec-header|sg-breve|fx-tabs|pt-ctrl|sg-cierre|sec-fuente|nota-seccion|al-pliegue|me-tab-bar|me-tab-panel|fx-panel|bip-et|bip-mas)(\s|$)/;
   function hojas(vista){
     var host=document.getElementById(vista); if(!host||!visible(host))return [];
     var panels=[].filter.call(host.querySelectorAll('.fx-panel > section[id]'),visible);
@@ -53735,7 +53771,7 @@ main .fx-panel section .sec-header>.badge:first-child{display:none!important}
     var acum=0, ocultar=[], kids=[].slice.call(sec.children), corte=-1;
     for(var i=0;i<kids.length;i++){
       var k=kids[i]; if(k.tagName==='SCRIPT'||k.tagName==='STYLE'||!k.offsetHeight)continue;
-      if(FIJOS.test(' '+k.className+' ')||k.matches('[role=tablist],[role=tabpanel]')){ if(corte>=0&&!/sg-cierre|sec-fuente|nota-seccion/.test(k.className))ocultar.push(k); continue; }
+      if(FIJOS.test(' '+k.className+' ')||k.matches('[role=tablist],[role=tabpanel]')){ if(corte>=0&&!/sg-cierre|sec-fuente|nota-seccion|bip-et|bip-mas/.test(k.className))ocultar.push(k); continue; }
       if(corte<0){acum+=k.offsetHeight; if(acum>H*1.4)corte=i; continue;}
       ocultar.push(k);
     }

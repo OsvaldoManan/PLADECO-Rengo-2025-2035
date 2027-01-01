@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v71.17
+// PLADECO Rengo 2025-2035 · Service Worker v71.18
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v71.18: v45.510 - Proyectos del Banco Integrado: entidad formuladora, entidad ejecutora y fuente de financiamiento de cada iniciativa, con explicación de las seis etapas y de quién es quién según la norma NIP 2026. La descarga semanal guarda esos datos. En celular la tabla se lee como fichas.
 // v71.17: v45.509 - Se retira el semáforo de metas. Las 16 metas y el tablero de gestión institucional quedan en «Metas año a año», y los enlaces antiguos llevan ahí.
 // v71.16: v45.508 - Fichas de acción más claras: sin campos «Sin información» ni avisos de falta de reporte, con los avances de 2026 primero. Los datos de SECPLAC aparecen cuando existan.
 // v71.15: v45.507 - Tablero de seguimiento: filtro por fecha de publicación, botones por trimestre, columna de fecha y orden por lo más reciente.
 // v71.14: v45.506 - Tablero de seguimiento: se retira el aviso de que aún no hay reportes. Volverá a mostrarse, con su fecha, cuando SECPLAC informe.
-// v71.13: v45.505 - Tablero de seguimiento más simple: sin cobertura ni recuadros «Sin información». Muestra lo realizado, en marcha y en gestión por eje. Los datos de SECPLAC aparecen cuando existan.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v71.17';
-const RELEASE='v45.509'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v71.18';
+const RELEASE='v45.510'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos

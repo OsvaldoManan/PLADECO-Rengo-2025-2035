@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.18: v45.510 (2027-01-01) - Proyectos del Banco Integrado: entidad formuladora, entidad ejecutora y fuente de financiamiento de cada iniciativa, con explicación de las seis etapas y de quién es quién según la norma NIP 2026. La descarga semanal guarda esos datos. En celular la tabla se lee como fichas.
 - v71.17: v45.509 (2027-01-01) - Se retira el semáforo de metas. Las 16 metas y el tablero de gestión institucional quedan en «Metas año a año», y los enlaces antiguos llevan ahí.
 - v71.16: v45.508 (2027-01-01) - Fichas de acción más claras: sin campos «Sin información» ni avisos de falta de reporte, con los avances de 2026 primero. Los datos de SECPLAC aparecen cuando existan.
 - v71.15: v45.507 (2027-01-01) - Tablero de seguimiento: filtro por fecha de publicación, botones por trimestre, columna de fecha y orden por lo más reciente.
