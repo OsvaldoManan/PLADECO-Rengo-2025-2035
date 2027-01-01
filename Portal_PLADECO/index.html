@@ -24523,7 +24523,7 @@ body.dark #poa .poa-est.e2{background:#052e16;color:#bbf7d0}
     <p>Qué se planificó, qué avances se informaron en 2026 y qué falta por reportar en las 225 acciones del plan.</p>
   </div>
   <div class="av-inf" id="poaInf" hidden></div>
-  <p class="nt-estado nt-pend" id="poaSegEstado" role="note"></p>
+  <p class="nt-estado nt-pend" id="poaSegEstado" role="note" hidden></p>
   <div id="avTablero">
     <div class="av-filtros" role="search" aria-label="Filtrar las acciones"></div>
     <div class="av-bar"><button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button><button type="button" class="av-btn" data-av="copiar">Copiar enlace a esta vista</button><button type="button" class="av-btn" data-av="csv">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir o guardar en PDF</button></div>
@@ -47489,6 +47489,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
 
   function aviso(elId,i,nombre,total,vacio){
     var el=document.getElementById(elId); if(!el) return;
+    if(!i.filas&&!vacio&&!i.descartadas.length){el.hidden=true;return;}   /* v45.506 · sin reportes, el tablero no muestra aviso */
     var h;
     if(i.filas>0){
       h='<strong>Último reporte'+(i.corte?' al '+fechaTxt(i.corte):'')+':</strong> '+i.filas+' '+nombre+' con dato de SECPLAC'+(total?' (de '+total+')':'')+'. Fuente: '+esc(i.origen)+'.';
@@ -47519,7 +47520,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
       });
       Promise.all([pA,pM]).then(function(){
         if(info.acciones.filas||info.metas.filas) redibujar();
-        aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'Sin los reportes de SECPLAC no se puede calcular qué porcentaje del plan está cumplido. La falta de reporte no equivale a un avance de 0 %.');
+        aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'');
         aviso('mtrSegEstado',info.metas,'valores anuales',0,'Cada meta muestra solo su línea base y sus metas hasta que SECPLAC informe el valor medido de cada año.');
       });
     });

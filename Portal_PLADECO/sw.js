@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v71.13
+// PLADECO Rengo 2025-2035 · Service Worker v71.14
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v71.14: v45.506 - Tablero de seguimiento: se retira el aviso de que aún no hay reportes. Volverá a mostrarse, con su fecha, cuando SECPLAC informe.
 // v71.13: v45.505 - Tablero de seguimiento más simple: sin cobertura ni recuadros «Sin información». Muestra lo realizado, en marcha y en gestión por eje. Los datos de SECPLAC aparecen cuando existan.
 // v71.12: v45.504 - Tablero de seguimiento con los avances informados en 2026: cuántas acciones los tienen por eje, filtro propio, detalle en cada acción y en la descarga. Se muestran aparte del reporte de SECPLAC y no cambian estados ni porcentajes.
 // v71.11: v45.503 - Avances 2026: el Teatro Municipal se presenta como recuperado, en un solo hecho que reúne su reapertura y el proyecto para modernizarlo.
 // v71.10: v45.502 - Avances informados en 2026: la vista de boletines pasa a reunir 71 hechos de las noticias, boletines y redes de la Municipalidad y de la prensa, unidos a 55 acciones del plan, con fecha y fuente. Agrega el balance municipal de inversión y avisa que se actualiza cada tres meses. Corrige que los boletines 01 y 02 sí están en el sitio municipal.
-// v71.09: v45.501 - Boletines municipales junto al plan, en Avances. Reúne 25 hechos de los boletines 03, 04 y 05 de 2026, ordenados por eje y unidos a 22 acciones, con la página de cada boletín. Tres indicadores se comparan con su meta 2028. Aparece también en la ficha de cada acción. No cambia el estado ni el avance oficial de ninguna acción, y la relación con el plan queda pendiente de validación por SECPLAC.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v71.13';
-const RELEASE='v45.505'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v71.14';
+const RELEASE='v45.506'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
