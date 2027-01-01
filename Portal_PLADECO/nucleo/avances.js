@@ -116,11 +116,12 @@
       +'<section><h4>Territorio</h4>'+(ter.length?'<p>El texto de la acción nombra: '+ter.map(function(t){return '<a href="#mapa/'+t.id+'">'+esc(t.n)+'</a>';}).join(', ')+'.</p>':'<p>El texto de la acción no nombra una localidad ni una unidad vecinal.</p>')+'<p class="nt-nota">La matriz no registra el lugar donde se ejecutará cada acción.</p></section>'
       +'<section><h4>Origen participativo</h4>'+(par.length?'<p>Su justificación cita: '+par.map(function(o){return o.t.toLowerCase();}).join(', ')+'.</p>':'<p>Su justificación no cita un instrumento de participación.</p>')+'</section>'
       +(r.nota||r.respaldo?'<section><h4>Reporte</h4><p>'+esc(r.nota)+'</p>'+(/^https:\/\//.test(r.respaldo||'')?'<p><a href="'+esc(r.respaldo)+'" target="_blank" rel="noopener">Documento de respaldo</a></p>':'')+'</section>':'')
+      +'<section data-bol="'+a.id+'" hidden></section>'   /* v45.501 · lo llena nucleo/boletines.js si un boletín municipal informa algo de esta acción */
       +(rel.length?'<section><h4>Otras acciones del mismo objetivo</h4><ul>'+rel.map(function(x){return '<li><a href="#accion/'+x.id+'">'+x.id+'. '+esc(x.titulo)+'</a></li>';}).join('')+'</ul></section>':'')
       +'<p class="nt-nota">Fuente: matriz estratégica del PLADECO 2025-2035 y planilla de seguimiento de SECPLAC. No hay fotografías ni historial de cambios registrados para esta acción.</p>'
       +'<div class="nt-acc"><button type="button" class="av-btn" data-av="copiar-accion">Copiar enlace</button><button type="button" class="av-btn" data-av="csv-accion">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir</button>'
       +(i>0?'<a class="av-btn" href="#accion/'+D[i-1].id+'">Acción anterior</a>':'')+(i<D.length-1?'<a class="av-btn" href="#accion/'+D[i+1].id+'">Acción siguiente</a>':'')+'</div></article>';
-    box.setAttribute('data-id',a.id);
+    box.setAttribute('data-id',a.id);if(window.Boletines)Boletines.ficha();
   }
 
   /* ── propuestas de la comunidad: qué instrumento cita la justificación de cada acción ── */
