@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.12: v45.504 (2027-01-01) - Tablero de seguimiento con los avances informados en 2026: cuántas acciones los tienen por eje, filtro propio, detalle en cada acción y en la descarga. Se muestran aparte del reporte de SECPLAC y no cambian estados ni porcentajes.
 - v71.11: v45.503 (2027-01-01) - Avances 2026: el Teatro Municipal se presenta como recuperado, en un solo hecho que reúne su reapertura y el proyecto para modernizarlo.
 - v71.10: v45.502 (2027-01-01) - Avances informados en 2026: la vista de boletines pasa a reunir 71 hechos de las noticias, boletines y redes de la Municipalidad y de la prensa, unidos a 55 acciones del plan, con fecha y fuente. Agrega el balance municipal de inversión y avisa que se actualiza cada tres meses. Corrige que los boletines 01 y 02 sí están en el sitio municipal.
 - v71.09: v45.501 (2027-01-01) - Boletines municipales junto al plan, en Avances. Reúne 25 hechos de los boletines 03, 04 y 05 de 2026, ordenados por eje y unidos a 22 acciones, con la página de cada boletín. Tres indicadores se comparan con su meta 2028. Aparece también en la ficha de cada acción. No cambia el estado ni el avance oficial de ninguna acción, y la relación con el plan queda pendiente de validación por SECPLAC.

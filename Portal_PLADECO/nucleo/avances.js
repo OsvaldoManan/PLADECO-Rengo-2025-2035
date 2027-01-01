@@ -27,13 +27,33 @@
   function prom(l,k){var v=l.filter(function(a){return a[k]!==null;});return v.length?{v:v.reduce(function(t,a){return t+a[k];},0)/v.length,n:v.length}:null;}
   function pct(p){return p?n1(p.v)+' %':'Sin información suficiente';}
 
+  /* ── avances informados en 2026 (boletines/boletines.json) · v45.504 · muestran actividad: no son reporte ni cambian estado o avance ── */
+  var INF=null,INFJ=null,IE={hecho:'Realizado o entregado',marcha:'En marcha',gestion:'En gestión'};
+  function inf(a){return (INF&&INF[a.id])||[];}
+  function conInf(l){return l.filter(function(a){return inf(a).length;}).length;}
+  function pasaInf(a){var h=inf(a);return !INF||!F.inf||(F.inf==='no'?!h.length:F.inf==='si'?h.length>0:h.some(function(x){return x.estado===F.inf;}));}
+  function celInf(a){var h=inf(a);return h.length?'<span class="av-i" data-e="'+h[0].estado+'">'+IE[h[0].estado]+'</span><small>'+esc(h[0].titulo)+(h.length>1?'. <a href="#accion/'+a.id+'">Y '+(h.length-1)+' más</a>':'')+'</small>':'Sin avances informados';}
+  function mesT(s){var p=String(s).split('-');return ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][p[1]-1]+' de '+p[0];}
+  function avisoInf(){
+    var x=document.getElementById('poaInf');if(!x||!INF)return;var c={hecho:0,marcha:0,gestion:0},s=0,n=conInf(D);INFJ.hechos.forEach(function(h){c[h.estado]++;if(!h.accion)s++;});
+    x.innerHTML='<div class="av-ip"><strong>'+n+' de las '+D.length+' acciones tienen avances informados en 2026.</strong> Son '+(INFJ.hechos.length-s)+' obras, entregas y gestiones publicadas por la Municipalidad, sus redes y la prensa. Otras '+s+' no corresponden a una acción del plan. En total hay '+c.hecho+' realizadas o entregadas, '+c.marcha+' en marcha y '+c.gestion+' en gestión.</div>'
+      +'<div class="av-ip">Se actualiza cada tres meses, porque hay que recopilar la información y los antecedentes. Última revisión: '+(+INFJ.revisado.slice(8))+' de '+mesT(INFJ.revisado)+'. Próxima: '+mesT(INFJ.proxima_revision)+'.</div>'
+      +'<div class="av-bar"><button type="button" class="av-btn" data-av="ver-inf">Ver las '+n+' acciones con avances</button><a class="av-btn" href="#boletines-municipales">Ver los avances por eje</a></div>';
+    x.hidden=false;
+  }
+  function informar(j){
+    if(INF)return;INFJ=j;INF={};j.hechos.forEach(function(h){if(h.accion)(INF[h.accion]=INF[h.accion]||[]).push(h);});
+    avisoInf();var e=document.activeElement,k=e&&e.matches&&e.matches('#avTablero [data-f]')?e.getAttribute('data-f'):'';if(k==='q')F.q=e.value;pinta(k);
+    var b=document.getElementById('avFicha');if(b&&b.getAttribute('data-id')){var ab=document.activeElement&&b.contains(document.activeElement);fichaAccion(b.getAttribute('data-id'));var h=ab&&b.querySelector('h3');if(h)h.focus({preventScroll:true});}
+  }
+
   /* ── tablero ── */
-  var F0={eje:'',oe:'',dir:'',estado:'',fin:'',plazo:'',anio:'',terr:'',q:''},F=Object.assign({},F0),AGR='eje',TODAS=false;
+  var F0={eje:'',oe:'',dir:'',inf:'',estado:'',fin:'',plazo:'',anio:'',terr:'',q:''},F=Object.assign({},F0),AGR='eje',TODAS=false;
   function terrIds(){var t=F.terr&&window.Territorio&&Territorio.porId(F.terr);if(!t)return null;return (Territorio.acciones(t)||[]).map(function(p){return p[0];});}
   function lista(){
     var q=norm(F.q),ids=terrIds();
     return D.filter(function(a){
-      if(F.eje&&a.eje!==+F.eje||F.oe&&a.oe!==F.oe||F.dir&&a.dirs.indexOf(F.dir)<0||F.estado&&a.estado!==F.estado||F.fin&&a.fuentes.indexOf(F.fin)<0||F.plazo&&a.plazo!==F.plazo)return false;
+      if(F.eje&&a.eje!==+F.eje||F.oe&&a.oe!==F.oe||F.dir&&a.dirs.indexOf(F.dir)<0||!pasaInf(a)||F.estado&&a.estado!==F.estado||F.fin&&a.fuentes.indexOf(F.fin)<0||F.plazo&&a.plazo!==F.plazo)return false;
       if(F.anio){var r=a.anio?[a.anio,a.anio]:RANGO[a.plazo];if(!r||+F.anio<r[0]||+F.anio>r[1])return false;}
       if(ids&&ids.indexOf(a.id)<0)return false;
       return !q||q===String(a.id)||q.split(' ').every(function(w){return norm(a.id+' '+a.titulo+' '+a.area+' '+a.oe+' '+a.oeNom+' '+a.resp+' '+a.ods).indexOf(w)>=0;});
@@ -49,7 +69,8 @@
       +campo('eje','Eje',[1,2,3,4,5,6].map(function(i){return op(i,i+'. '+ejeCorto(i),F.eje);}).join(''))
       +campo('oe','Objetivo',Object.keys(oes).sort(function(a,b){return a.localeCompare(b,'es',{numeric:true});}).map(function(k){return op(k,k+' '+oes[k].slice(0,60),F.oe);}).join(''))
       +campo('dir','Dirección o unidad',Object.keys(cd).sort(al).map(function(k){return op(k,k+' ('+cd[k]+')',F.dir);}).join(''))
-      +campo('estado','Estado',Object.keys(EST).map(function(k){return op(k,EST[k]+' ('+(ce[k]||0)+')',F.estado);}).join(''))
+      +(INF?campo('inf','Avances informados en 2026',[['si','Con avances'],['hecho','Realizado o entregado'],['marcha','En marcha'],['gestion','En gestión'],['no','Sin avances informados']].map(function(x){return op(x[0],x[1],F.inf);}).join('')):'')
+      +campo('estado','Estado según SECPLAC',Object.keys(EST).map(function(k){return op(k,EST[k]+' ('+(ce[k]||0)+')',F.estado);}).join(''))
       +'<details class="av-mas"'+(F.fin||F.plazo||F.anio||F.terr?' open':'')+'><summary>Más filtros</summary><div class="av-filtros">'
       +campo('plazo','Horizonte',Object.keys(PLAZO).map(function(k){return op(k,PLAZO[k],F.plazo);}).join(''))
       +campo('anio','Año previsto',an.map(function(y){return op(y,y,F.anio);}).join(''))
@@ -63,8 +84,8 @@
     l.forEach(function(a){(Array.isArray(a[AGR])?a[AGR]:[a[AGR]]).forEach(function(k){(g[k]=g[k]||[]).push(a);});});
     var ks=Object.keys(g);ks.sort(AGR==='eje'||AGR==='oe'?function(a,b){return a.localeCompare(b,'es',{numeric:true});}:AGR==='plazo'?function(a,b){return 'CML'.indexOf(a)-'CML'.indexOf(b);}:function(a,b){return g[b].length-g[a].length;});
     var mx=Math.max.apply(null,ks.map(function(k){return g[k].length;}).concat(1));
-    return '<div class="av-scroll" tabindex="0" role="region" aria-label="Resumen por grupo"><table class="av-t"><thead><tr><th scope="col">Grupo</th><th scope="col">Acciones planificadas</th><th scope="col">Con reporte</th><th scope="col">Cobertura</th><th scope="col">Avance físico</th></tr></thead><tbody>'
-      +ks.map(function(k){var r=g[k].filter(rep).length;return '<tr><th scope="row">'+esc(nom(k))+'</th><td><span class="av-b"><i style="width:'+(100*g[k].length/mx)+'%"></i></span>'+g[k].length+'</td><td>'+r+'</td><td>'+n1(100*r/g[k].length)+' %</td><td>'+pct(prom(g[k],'avance'))+'</td></tr>';}).join('')+'</tbody></table></div>'
+    return '<div class="av-scroll" tabindex="0" role="region" aria-label="Resumen por grupo"><table class="av-t"><thead><tr><th scope="col">Grupo</th><th scope="col">Acciones planificadas</th>'+(INF?'<th scope="col">Con avances informados en 2026</th>':'')+'<th scope="col">Con reporte</th><th scope="col">Cobertura</th><th scope="col">Avance físico</th></tr></thead><tbody>'
+      +ks.map(function(k){var r=g[k].filter(rep).length;return '<tr><th scope="row">'+esc(nom(k))+'</th><td><span class="av-b"><i style="width:'+(100*g[k].length/mx)+'%"></i></span>'+g[k].length+'</td>'+(INF?'<td>'+conInf(g[k])+'</td>':'')+'<td>'+r+'</td><td>'+n1(100*r/g[k].length)+' %</td><td>'+pct(prom(g[k],'avance'))+'</td></tr>';}).join('')+'</tbody></table></div>'
       +(AGR==='dirs'||AGR==='fuentes'?'<p class="nt-nota">Una acción puede tener varias '+(AGR==='dirs'?'unidades':'fuentes')+', así que la suma supera el total de acciones.'+(AGR==='fuentes'?' Son fuentes posibles que indica el plan. No significan que el dinero esté asignado.':'')+'</p>':'');
   }
   function pinta(foco){
@@ -72,23 +93,23 @@
     var l=lista(),r=l.filter(rep),filtrado=l.length!==D.length,S=window.seguimientoPlanilla&&seguimientoPlanilla.acciones,c={};l.forEach(function(a){c[a.estado]=(c[a.estado]||0)+1;});
     function cn(k){return r.length?String(c[k]||0):'Sin reporte';}
     box.querySelector('.av-filtros').innerHTML=filtros();
-    box.querySelector('.av-res').innerHTML='<dl class="av-ks">'+kpi(l.length,'Acciones planificadas',filtrado?'de '+D.length+' en todo el plan':'')+kpi(r.length,'Acciones con reporte','')+kpi(l.length?n1(100*r.length/l.length)+' %':'Sin acciones','Cobertura del seguimiento','Acciones con reporte sobre planificadas')
-      +kpi(pct(prom(l,'avance')),'Avance físico',prom(l,'avance')?'Promedio simple de '+prom(l,'avance').n+' acciones que informan avance':'Ninguna acción informa avance')+kpi(pct(prom(l,'avFin')),'Avance financiero',prom(l,'avFin')?'Promedio simple de '+prom(l,'avFin').n+' acciones':'Ninguna acción informa gasto')
+    box.querySelector('.av-res').innerHTML='<dl class="av-ks">'+kpi(l.length,'Acciones planificadas',filtrado?'de '+D.length+' en todo el plan':'')+(INF?kpi(conInf(l),'Acciones con avances informados en 2026',l.length?n1(100*conInf(l)/l.length)+' % de las planificadas':''):'')+kpi(r.length,'Acciones con reporte de SECPLAC','')+kpi(l.length?n1(100*r.length/l.length)+' %':'Sin acciones','Cobertura del seguimiento','Acciones con reporte sobre planificadas')
+      +kpi(pct(prom(l,'avance')),'Avance físico',prom(l,'avance')?'Promedio simple de '+prom(l,'avance').n+' acciones que informan avance':'Ningún reporte de SECPLAC lo informa')+kpi(pct(prom(l,'avFin')),'Avance financiero',prom(l,'avFin')?'Promedio simple de '+prom(l,'avFin').n+' acciones':'Ningún reporte de SECPLAC lo informa')
       +kpi(S&&S.corte?S.corte.toLocaleDateString('es-CL'):'Sin fecha','Fecha de corte',S&&S.corte?'Último reporte recibido':'No se ha recibido ningún reporte')+'</dl>'
-      +'<p class="av-est"><strong>Por estado:</strong> '+(r.length?Object.keys(EST).filter(function(k){return c[k];}).map(function(k){return EST[k].toLowerCase()+' '+c[k];}).join(', ')+'.':'todavía no se sabe cuántas acciones están programadas, en ejecución, atrasadas o finalizadas, porque ninguna tiene reporte.')+'</p>';
+      +'<p class="av-est"><strong>Por estado:</strong> '+(r.length?Object.keys(EST).filter(function(k){return c[k];}).map(function(k){return EST[k].toLowerCase()+' '+c[k];}).join(', ')+'.':'todavía no se sabe cuántas acciones están programadas, en ejecución, atrasadas o finalizadas, porque ninguna tiene reporte de SECPLAC.')+'</p>';
     box.querySelector('.av-grupos').innerHTML=l.length?grupos(l):'';
     var v=TODAS?l:l.slice(0,25);
     box.querySelector('.av-n').textContent=l.length===1?'1 acción':l.length+' acciones';
-    box.querySelector('.av-lista').innerHTML=l.length?'<table class="av-t av-acc"><thead><tr><th scope="col">N.º</th><th scope="col">Acción</th><th scope="col">Eje</th><th scope="col">Unidad responsable</th><th scope="col">Horizonte</th><th scope="col">Estado</th><th scope="col">Avance físico</th></tr></thead><tbody>'
-      +v.map(function(a){return '<tr><td data-l="N.º">'+a.id+'</td><th scope="row"><a href="#accion/'+a.id+'">'+esc(a.titulo)+'</a></th><td data-l="Eje">'+esc(ejeCorto(a.eje))+'</td><td data-l="Unidad">'+esc(a.dirs.join(', '))+'</td><td data-l="Horizonte">'+esc((PLAZO[a.plazo]||'Sin plazo').replace(/ \(.*/,''))+'</td><td data-l="Estado">'+estadoTag(a)+'</td><td data-l="Avance">'+(a.avance===null?'Sin información':n1(a.avance)+' %')+'</td></tr>';}).join('')+'</tbody></table>'
+    box.querySelector('.av-lista').innerHTML=l.length?'<table class="av-t av-acc"><thead><tr><th scope="col">N.º</th><th scope="col">Acción</th><th scope="col">Eje</th><th scope="col">Unidad responsable</th><th scope="col">Horizonte</th>'+(INF?'<th scope="col">Informado en 2026</th>':'')+'<th scope="col">Estado según SECPLAC</th><th scope="col">Avance físico</th></tr></thead><tbody>'
+      +v.map(function(a){return '<tr><td data-l="N.º">'+a.id+'</td><th scope="row"><a href="#accion/'+a.id+'">'+esc(a.titulo)+'</a></th><td data-l="Eje">'+esc(ejeCorto(a.eje))+'</td><td data-l="Unidad">'+esc(a.dirs.join(', '))+'</td><td data-l="Horizonte">'+esc((PLAZO[a.plazo]||'Sin plazo').replace(/ \(.*/,''))+'</td>'+(INF?'<td data-l="Informado en 2026">'+celInf(a)+'</td>':'')+'<td data-l="Estado según SECPLAC">'+estadoTag(a)+'</td><td data-l="Avance físico">'+(a.avance===null?'Sin información':n1(a.avance)+' %')+'</td></tr>';}).join('')+'</tbody></table>'
       +(l.length>v.length?'<button type="button" class="av-btn" data-av="todas">Mostrar las '+l.length+' acciones</button>':''):'<p class="av-vacio">Ninguna acción cumple con estos filtros. <button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button></p>';
     if(foco){var e=box.querySelector('[data-f="'+foco+'"]');if(e){e.focus();if(foco==='q')e.setSelectionRange(e.value.length,e.value.length);}}
   }
   function consulta(){return Object.keys(F).filter(function(k){return F[k]!=='';}).map(function(k){return k+'='+encodeURIComponent(F[k]);}).join('&');}
   function url(){try{var c=consulta();history.replaceState(null,'','#poa'+(c?'/'+c:''));}catch(e){}}
   function csv(l){
-    var f=[['numero','accion','eje','objetivo','unidad_responsable','horizonte','fuentes_posibles','ods','estado','avance_fisico','avance_financiero','fecha_corte','nota']];
-    l.forEach(function(a){f.push([a.id,a.titulo,a.eje+'. '+ejeNom(a.eje),a.oe+' '+a.oeNom,a.resp,PLAZO[a.plazo]||'',a.fin,a.ods,EST[a.estado],a.avance===null?'':n1(a.avance),a.avFin===null?'':n1(a.avFin),a.rep.corte||'',a.rep.nota||(rep(a)?'':'Sin reporte de seguimiento: no equivale a 0 %')]);});
+    var f=[['numero','accion','eje','objetivo','unidad_responsable','horizonte','fuentes_posibles','ods','avances_informados_2026','estado','avance_fisico','avance_financiero','fecha_corte','nota']];
+    l.forEach(function(a){f.push([a.id,a.titulo,a.eje+'. '+ejeNom(a.eje),a.oe+' '+a.oeNom,a.resp,PLAZO[a.plazo]||'',a.fin,a.ods,inf(a).map(function(h){return IE[h.estado]+': '+h.titulo+' ('+h.fecha+')';}).join(' | '),EST[a.estado],a.avance===null?'':n1(a.avance),a.avFin===null?'':n1(a.avFin),a.rep.corte||'',a.rep.nota||(rep(a)?'':'Sin reporte de seguimiento: no equivale a 0 %')]);});
     if(window.Territorio)Territorio.bajar('acciones-pladeco-rengo.csv',f);
   }
   function avisa(b,t){var x=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=x;},2500);}
@@ -105,7 +126,8 @@
     var fi=FIN.indexOf(r.estadoFin),i=D.indexOf(a);
     var rel=D.filter(function(x){return x!==a&&x.oe===a.oe;}).slice(0,5),par=origenes(a);
     box.innerHTML='<article class="av-ficha"><header><p class="av-num">Acción '+a.id+' de '+D.length+'</p><h3 tabindex="-1">'+esc(a.titulo)+'</h3><p>'+estadoTag(a)+'</p></header>'
-      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de seguimiento.</strong> No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.</p>')
+      +(rep(a)?'':'<p class="nt-estado nt-pend"><strong>Sin reporte de SECPLAC.</strong> '+(inf(a).length?'Hay avances informados en 2026, pero no se sabe qué parte de la acción está cumplida.':'No se sabe si esta acción comenzó. La falta de reporte no significa que su avance sea 0 %.')+'</p>')
+      +'<section data-bol="'+a.id+'" hidden></section>'   /* lo llena nucleo/boletines.js si hay algún avance informado en 2026 sobre esta acción */
       +'<section><h4>Qué se propone</h4><p>'+esc(a.desc)+'</p></section><section><h4>Qué problema aborda</h4><p>'+esc(a.diag)+'</p><p class="nt-nota">Texto de la matriz del plan. Algunas de sus cifras no indican la fuente.</p></section>'
       +'<section><h4>Ubicación en el plan</h4>'+dl([['Eje',a.eje+'. '+esc(ejeNom(a.eje))],['Objetivo',esc(a.oe+' '+a.oeNom)],['Área',esc(a.area)],['Objetivos de Desarrollo Sostenible',esc(a.ods)]])+'</section>'
       +'<section><h4>Quién responde y cuándo</h4>'+dl([['Unidades municipales',esc(a.dirs.join(', '))],['Horizonte',esc(PLAZO[a.plazo]||'')],['Fecha de inicio',esc(r.inicio)],['Fecha de término',esc(r.termino)],['Próximo hito',esc(r.hito)],['Último reporte',esc(r.corte)]])+'</section>'
@@ -116,7 +138,6 @@
       +'<section><h4>Territorio</h4>'+(ter.length?'<p>El texto de la acción nombra: '+ter.map(function(t){return '<a href="#mapa/'+t.id+'">'+esc(t.n)+'</a>';}).join(', ')+'.</p>':'<p>El texto de la acción no nombra una localidad ni una unidad vecinal.</p>')+'<p class="nt-nota">La matriz no registra el lugar donde se ejecutará cada acción.</p></section>'
       +'<section><h4>Origen participativo</h4>'+(par.length?'<p>Su justificación cita: '+par.map(function(o){return o.t.toLowerCase();}).join(', ')+'.</p>':'<p>Su justificación no cita un instrumento de participación.</p>')+'</section>'
       +(r.nota||r.respaldo?'<section><h4>Reporte</h4><p>'+esc(r.nota)+'</p>'+(/^https:\/\//.test(r.respaldo||'')?'<p><a href="'+esc(r.respaldo)+'" target="_blank" rel="noopener">Documento de respaldo</a></p>':'')+'</section>':'')
-      +'<section data-bol="'+a.id+'" hidden></section>'   /* v45.501 · lo llena nucleo/boletines.js si hay algún avance informado en 2026 sobre esta acción */
       +(rel.length?'<section><h4>Otras acciones del mismo objetivo</h4><ul>'+rel.map(function(x){return '<li><a href="#accion/'+x.id+'">'+x.id+'. '+esc(x.titulo)+'</a></li>';}).join('')+'</ul></section>':'')
       +'<p class="nt-nota">Fuente: matriz estratégica del PLADECO 2025-2035 y planilla de seguimiento de SECPLAC. No hay fotografías ni historial de cambios registrados para esta acción.</p>'
       +'<div class="nt-acc"><button type="button" class="av-btn" data-av="copiar-accion">Copiar enlace</button><button type="button" class="av-btn" data-av="csv-accion">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir</button>'
@@ -169,6 +190,7 @@
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-av]');if(!b)return;var k=b.getAttribute('data-av'),id=(document.getElementById('avFicha')||{getAttribute:function(){}}).getAttribute('data-id');
     if(k==='limpiar'){F=Object.assign({},F0);TODAS=false;pinta();url();}else if(k==='todas'){TODAS=true;pinta();}
+    else if(k==='ver-inf'){F=Object.assign({},F0,{inf:'si'});TODAS=true;pinta();url();var z=document.querySelector('#avTablero .av-n');if(z){z.tabIndex=-1;z.focus({preventScroll:true});z.parentNode.scrollIntoView({block:'center'});}}
     else if(k==='csv')csv(lista());else if(k==='csv-accion')csv(D.filter(function(a){return a.id===+id;}));
     else if(k==='copiar'){var c=consulta();copiar(b,RAIZ+'#poa'+(c?'/'+c:''));}else if(k==='copiar-accion')copiar(b,RAIZ+'#accion/'+id);
     else if(k==='imprimir')window.print();else if(k==='prop-todas')propuestas('todas');
@@ -178,7 +200,7 @@
   window.__pvSub.accion={aplicar:function(s){fichaAccion(parseInt(s,10));setTimeout(function(){try{history.replaceState(null,'','#accion/'+parseInt(s,10));}catch(e){}var h=document.querySelector('#avFicha h3');if(h)h.focus({preventScroll:true});},120);},estado:function(){return '';}};
   window.__poaRecargar=function(){D=armar();window.accionesPOA=D;pinta();propuestas();var b=document.getElementById('avFicha');if(b&&b.getAttribute('data-id'))fichaAccion(b.getAttribute('data-id'));};
   window.__poaReset=function(){F=Object.assign({},F0);pinta();};
-  window.Avances={estados:EST,acciones:function(){return D;},origenes:origenes,ejeNombre:ejeNom,ejeCorto:ejeCorto,plazo:PLAZO,filtrar:function(f){F=Object.assign({},F0,f);return lista();},resumen:function(){return {total:D.length,rep:D.filter(rep).length,fis:prom(D,'avance')};}};
+  window.Avances={informar:informar,estados:EST,acciones:function(){return D;},origenes:origenes,ejeNombre:ejeNom,ejeCorto:ejeCorto,plazo:PLAZO,filtrar:function(f){F=Object.assign({},F0,f);return lista();},resumen:function(){return {total:D.length,rep:D.filter(rep).length,fis:prom(D,'avance')};}};
   var hecho=false;
   function dibujar(){if(hecho)return;hecho=true;pinta();propuestas();etapas();var s=document.getElementById('avSel');if(s)s.innerHTML='<option value="">Elige una acción</option>'+D.map(function(a){return '<option value="'+a.id+'">'+a.id+'. '+esc(a.titulo)+'</option>';}).join('');var b=document.getElementById('avFicha');if(b&&!b.getAttribute('data-id'))fichaAccion(0);else if(b&&s)s.value=b.getAttribute('data-id');}
   /* el tablero se dibuja al abrir la vista de avances o la de propuestas, no en la portada */

@@ -34,6 +34,7 @@
   function dibujar(){
     var b=document.getElementById('boCuerpo');if(!b||b.getAttribute('data-ok'))return;
     datos().then(function(){
+      if(window.Avances&&Avances.informar)Avances.informar(J);
       if(!window.Avances||b.getAttribute('data-ok'))return;b.setAttribute('data-ok','1');
       var T=window.accionesPOA.length,k={hecho:0,marcha:0,gestion:0},bm=J.balance_municipal;J.hechos.forEach(function(h){k[h.estado]++;});
       b.innerHTML='<p class="bo-tx">Se encontraron <strong>'+J.hechos.length+' hechos</strong> de 2026, relacionados con <strong>'+cuantas(J.hechos)+' de las '+T+' acciones</strong> del plan: '+k.hecho+' realizados o entregados, '+k.marcha+' en marcha y '+k.gestion+' en gestión.</p>'

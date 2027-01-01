@@ -24520,10 +24520,10 @@ body.dark #poa .poa-est.e2{background:#052e16;color:#bbf7d0}
 <section id="poa" class="reveal" aria-labelledby="poaH">
   <div class="sec-header">
     <h2 id="poaH">Tablero de seguimiento</h2>
-    <p>Qué se planificó, qué tiene reporte y qué falta por informar en las 225 acciones del plan.</p>
+    <p>Qué se planificó, qué avances se informaron en 2026 y qué falta por reportar en las 225 acciones del plan.</p>
   </div>
+  <div class="av-inf" id="poaInf" hidden></div>
   <p class="nt-estado nt-pend" id="poaSegEstado" role="note"></p>
-  <p class="nt-nota">Mientras las unidades completan sus reportes, puedes ver <a href="#boletines-municipales">los avances informados en 2026</a> sobre cada eje.</p>
   <div id="avTablero">
     <div class="av-filtros" role="search" aria-label="Filtrar las acciones"></div>
     <div class="av-bar"><button type="button" class="av-btn" data-av="limpiar">Quitar los filtros</button><button type="button" class="av-btn" data-av="copiar">Copiar enlace a esta vista</button><button type="button" class="av-btn" data-av="csv">Descargar (CSV)</button><button type="button" class="av-btn" data-av="imprimir">Imprimir o guardar en PDF</button></div>
@@ -24534,13 +24534,14 @@ body.dark #poa .poa-est.e2{background:#052e16;color:#bbf7d0}
     <div class="av-lista"></div>
   </div>
   <details class="nt-det"><summary>Cómo se calcula</summary>
+    <p><strong>Avances informados en 2026:</strong> acciones relacionadas con al menos una obra, entrega o gestión publicada por la Municipalidad, sus redes o la prensa. Muestran actividad, no cumplimiento. El portal propuso la relación y falta que SECPLAC la valide. Se actualizan cada tres meses.</p>
     <p><strong>Cobertura del seguimiento:</strong> acciones con reporte divididas por acciones planificadas.</p>
     <p><strong>Avance físico y financiero:</strong> promedio simple de las acciones que informan ese dato. Todas pesan lo mismo, porque el plan no define ponderaciones. Se muestra cuántas acciones entran en el promedio. Las acciones sin reporte no cuentan como 0 %.</p>
     <p><strong>Año previsto:</strong> se deduce del horizonte que fija el plan. No es una programación aprobada.</p>
     <p><strong>Atrasada:</strong> solo cuando la unidad responsable lo informa y explica el motivo.</p>
     <p><strong>Metas:</strong> su cumplimiento se mide aparte, en el <a href="#semaforo">semáforo de metas</a> y su trayectoria <a href="#metas-trayectoria">año a año</a>.</p>
   </details>
-  <div class="sec-fuente"><strong>Fuentes:</strong> matriz estratégica del PLADECO 2025-2035 (225 acciones) y <a href="seguimiento/acciones.csv" download>planilla de seguimiento</a> que completa SECPLAC.</div>
+  <div class="sec-fuente"><strong>Fuentes:</strong> matriz estratégica del PLADECO 2025-2035 (225 acciones) y <a href="seguimiento/acciones.csv" download>planilla de seguimiento</a> que completa SECPLAC. Los avances de 2026 vienen de las fuentes enlazadas en <a href="#boletines-municipales">Avances 2026</a>.</div>
 </section>
 <section id="accion" class="reveal" aria-labelledby="accH">
   <div class="sec-header"><h2 id="accH">Ficha de cada acción</h2><p>Qué propone, quién responde, cómo se medirá y qué se sabe de su avance.</p></div>
@@ -47519,7 +47520,7 @@ body.dark .nota-seccion .nota-borrador{color:#fde68a;background:#422006}
       });
       Promise.all([pA,pM]).then(function(){
         if(info.acciones.filas||info.metas.filas) redibujar();
-        aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'No se sabe cuánto ha avanzado el plan: ninguna de las 225 acciones tiene reporte de SECPLAC. La falta de reporte no equivale a un avance de 0 %.');
+        aviso('poaSegEstado',info.acciones,'acciones',(window._POL||[]).length,'Sin los reportes de SECPLAC no se puede calcular qué porcentaje del plan está cumplido. La falta de reporte no equivale a un avance de 0 %.');
         aviso('mtrSegEstado',info.metas,'valores anuales',0,'Cada meta muestra solo su línea base y sus metas hasta que SECPLAC informe el valor medido de cada año.');
       });
     });
@@ -50300,6 +50301,9 @@ body.dark .nt-pend{background:#3A2C0A;color:#FBE3AE}body.dark .nt-ok{background:
 .av-t small{display:block;color:var(--text2);font-size:14px;margin-top:4px}
 .av-e{display:inline-block;padding:2px 10px;border:1px solid #8693A8;border-radius:999px;font-size:14px;white-space:nowrap}
 .av-e[data-e="finalizada"],.av-e[data-e="en ejecución"]{border-color:#147A45;background:#DDF3E5;color:#0F4A29}.av-e[data-e="atrasada"],.av-e[data-e="suspendida"]{border-color:#B42318;background:#FDECEA;color:#7A1810}.av-e[data-e="sin reporte"]{border-style:dashed}
+/* v45.504 · avances informados en 2026 dentro del tablero */
+.av-inf{margin:16px 0;padding:18px 22px;border:1px solid #245AC7;border-left-width:4px;border-radius:6px;background:#E4ECFB;color:#16377A}.av-ip{margin:0;max-width:110ch;color:inherit;font-size:16px;line-height:1.55;text-align:left!important}.av-ip+.av-ip{margin-top:8px}.av-inf .av-bar{margin:14px 0 0}.av-inf a:not(.av-btn){color:inherit}
+.av-i{display:inline-block;padding:2px 10px;border:1px solid #8693A8;border-radius:6px;font-size:14px;color:var(--text);white-space:nowrap}.av-i[data-e="hecho"]{border-color:#147A45;background:#DDF3E5;color:#0F4A29}.av-i[data-e="marcha"]{border-color:#245AC7;background:#E4ECFB;color:#16377A}.av-i[data-e="gestion"]{border-style:dashed}
 .av-vacio{padding:16px;border:1px dashed #8693A8;border-radius:8px}
 .av-ficha{max-width:860px}.av-ficha h3{font-size:clamp(22px,3vw,28px)!important;margin:0 0 8px}.av-ficha h4{font-size:18px;margin:28px 0 8px}.av-num{margin:0;color:var(--text2)}
 .av-dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 24px}.av-dl dt{font-size:14px;color:var(--text2)}.av-dl dd{margin:0;font-size:16px;line-height:1.5}.av-nd{color:var(--text2)}
