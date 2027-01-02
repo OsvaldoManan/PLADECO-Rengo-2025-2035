@@ -14,6 +14,8 @@ window.extraerBase=async function(parte,total){
     l.forEach(function(y){var k=y.toLowerCase().replace(/[^a-záéíóúñ0-9]/g,'');if(y.length<50||ya[k])return;ya[k]=1;B.push([t,u,f,y]);});}
   function esp(ms){return new Promise(function(r){setTimeout(r,ms);});}
   var S=[].slice.call(document.querySelectorAll('#main-content section[id]')).filter(function(s){return !FUERA.test(s.id);}).filter(function(s,i){return i%total===parte;}),lento=[];window.__lento=lento;
+  /* primera vuelta: cada sección pide sus datos antes de leerla */
+  for(var w=0;w<S.length;w++){try{PV.go(S[w].id);}catch(e){}await esp(120);}await esp(3000);
   for(var i=0;i<S.length;i++){var s=S[i],t0=performance.now();lento.push([s.id,0]);try{PV.go(s.id);}catch(e){}await esp(330);
     var h2=s.querySelector('h2'),nom=lim((window.MENU_DE&&MENU_DE(s.id)||{}).n||(h2?h2.textContent:s.id)),sub='',buf='',fu='',pie=s.querySelector('.sec-fuente');
     if(pie)fu=lim(pie.textContent).replace(/^\W*Fuentes?:\s*/i,'');

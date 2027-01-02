@@ -6,6 +6,7 @@ Prototipo del 25-12-2026. `maqueta_3d_rengo.html` funciona sin internet: lleva d
 
 - Se regenera con `python3 scripts/armar.py`. Lee `../06_Mapa_3D/datos` y `../censo2024-manzanas.json`; también lee `datos/`, que se baja con `python3 scripts/descargar.py edificios` y `calles`.
 - Parámetros en la dirección: `#vista=comuna|rengo|centro|rosario|esmeralda|valle|cordillera|arriba`, `exag=1` a `3`, `gente=1`, `curvas=1`, `ui=0`.
+- Movimiento (`scripts/mover.js`): arrastre, rueda, mando en pantalla y teclado. `#…&ir=n` cambia de mapa sin volver a cargar la maqueta; lo usa el portal.
 - Para sumar una capa: agregar sus datos en `armar.py`, su grupo en `GR` y una fila en `CAP` dentro de `scripts/plantilla.html`.
 
 Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas y edificios es de referencia; las casas son 36.308 contornos de Google Open Buildings v3 (CC BY 4.0; confianza mínima 0,75, elegida porque encuentra 722 de los 797 edificios de OpenStreetMap), con posibles errores y omisiones; el límite comunal es de referencia y no tiene valor legal.

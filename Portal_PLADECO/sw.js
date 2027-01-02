@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v71.22
+// PLADECO Rengo 2025-2035 · Service Worker v71.23
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v71.23: v45.515 - Maqueta 3D: el mapa se mueve arrastrando con el cursor; se agrega un mando con flechas, brújula, acercar y alejar, y los modos Mover y Girar, también con teclado y en celular. La rueda acerca hacia el punto señalado. En el portal, los temas van en cinco pestañas junto al mapa y cambiar de mapa ya no vuelve a cargar la maqueta
 // v71.22: v45.514 - Cifras de pobreza: el asistente y las fichas de las acciones distinguen la Casen 2022 (5,4% por ingresos y 13,6% multidimensional) de la Casen 2024 (19,7% y 17,0%), que usa otra forma de medir; se corrige el promedio regional que mostraba el asistente y una acción que llamaba multidimensional al 5,4% por ingresos
 // v71.21: v45.513 - El asistente responde con párrafos del propio portal, con su página y su fuente: busca en los textos publicados sin servicios externos ni costo; además responde bien cuántas acciones tiene el plan y cuántas personas viven en cada localidad
 // v71.20: v45.512 - El comparador de siete comunas y el diagnóstico decenal anterior de la cuenta pública, que repetían información con años estimados, se reemplazan por enlaces a «Rengo y otras comunas» y al «Histórico de la gestión municipal»
 // v71.19: v45.511 - Auditoría de todo el portal: se corrigen cifras, nombres y textos que se contradecían entre secciones (pobreza multidimensional, encuesta de seguridad, nacidos en otro país, responsables de las acciones, metas por eje, bienestar territorial, obras de 2026 y respuestas del asistente), se avisa en la página donde dos fuentes no coinciden y se actualiza el registro de datos pendientes
-// v71.18: v45.510 - Proyectos del Banco Integrado: entidad formuladora, entidad ejecutora y fuente de financiamiento de cada iniciativa, con explicación de las seis etapas y de quién es quién según la norma NIP 2026. La descarga semanal guarda esos datos. En celular la tabla se lee como fichas.
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v71.22';
-const RELEASE='v45.514'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v71.23';
+const RELEASE='v45.515'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos

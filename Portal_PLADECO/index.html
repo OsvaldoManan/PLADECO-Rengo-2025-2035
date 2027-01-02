@@ -17677,7 +17677,14 @@ html body #main-content #rengo-3d .r3d .r3d-cred ul.r3d-tit li{font-size:15px!im
 @media(max-width:1000px){#rengo-3d .r3d .r3d-cred ul.r3d-tit{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}}
 @media(max-width:760px){#rengo-3d .r3d-usos ul{grid-template-columns:1fr}}
 @media(max-width:760px){#rengo-3d .eel-marco{height:300px;min-height:0}}
-html body #main-content #rengo-3d .r3d p.r3d-gr{margin:14px 0 6px;font-weight:600;color:#13294a}
+/* v45.515 · [rengo-3d] · los temas van en pestañas y el mapa queda a la vista al elegir */
+#rengo-3d .r3d-eli{display:grid;gap:12px}html body #main-content #rengo-3d .r3d-eli h3{margin:0}#rengo-3d .eel-ctl[hidden]{display:none}
+#rengo-3d .r3d-tt{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid #d5dbe5}
+html body #main-content #rengo-3d .r3d-tt button{min-height:46px;padding:8px 14px;margin:0 0 -1px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#3d4f66;font:inherit;font-size:16px!important;cursor:pointer}
+html body #main-content #rengo-3d .r3d-tt button:hover{color:#13294a;border-bottom-color:#b9c3d1}html body #main-content #rengo-3d .r3d-tt button[aria-selected="true"]{color:#13294a;font-weight:700;border-bottom-color:#1e7b34}html body #main-content #rengo-3d .r3d-tt button:focus-visible{outline:3px solid #f0c64a;outline-offset:-3px}
+/* en pantallas grandes, temas y mapa caben juntos */
+#rengo-3d .r3d-eli{scroll-margin-top:84px}@media(min-width:761px){#rengo-3d .r3d>.r3d-eli{order:-9!important}#rengo-3d .r3d>.eel-marco{order:-8!important;height:clamp(500px,calc(100vh - 320px),820px)}}
+@media(max-width:760px){#rengo-3d .r3d-tt{display:grid;grid-template-columns:1fr 1fr;border:0;gap:6px}html body #main-content #rengo-3d .r3d-tt button{margin:0;border:1px solid #b9c3d1;border-radius:8px;text-align:left;font-size:15px!important;line-height:1.25}html body #main-content #rengo-3d .r3d-tt button[aria-selected="true"]{border-color:#1e7b34;box-shadow:inset 3px 0 0 #1e7b34}}
 #r3d-marco{scroll-margin-top:84px}#rengo-3d .r3d-todos{margin-top:18px;border-top:1px solid #d5dbe5;border-bottom:1px solid #d5dbe5}
 #rengo-3d .r3d-todos>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:600;font-size:16px;color:#13294a}
 #rengo-3d .r3d-todos>summary::after{content:'';width:8px;height:8px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}#rengo-3d .r3d-todos[open]>summary::after{transform:rotate(225deg);margin-top:4px}
@@ -17685,56 +17692,61 @@ html body #main-content #rengo-3d .r3d p.r3d-gr{margin:14px 0 6px;font-weight:60
 #rengo-3d .r3d-temas h4{margin:0 0 4px;font-size:16px;color:#13294a}#rengo-3d .r3d .r3d-temas ul{list-style:none;padding:0}
 html body #main-content #rengo-3d .r3d-l{display:block;width:100%;min-height:40px;padding:8px 0;border:0;background:none;color:#1a3d8f;font:inherit;font-size:15px!important;line-height:1.4;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 html body #main-content #rengo-3d .r3d-l[aria-pressed="true"]{font-weight:700;color:#13294a}#rengo-3d .r3d-l:focus-visible,#rengo-3d .r3d-todos>summary:focus-visible{outline:3px solid #f0c64a;outline-offset:2px}
-@media print{#rengo-3d .r3d-gr,#rengo-3d .r3d-todos,#rengo-3d .eel-ctl,#rengo-3d .eel-abrir{display:none!important}}
+@media print{#rengo-3d .r3d-eli,#rengo-3d .r3d-todos,#rengo-3d .eel-ctl,#rengo-3d .eel-abrir{display:none!important}}
 </style>
 <section id="rengo-3d" class="reveal">
   <div class="sec-header"><h2>Rengo en 3D</h2><p>Una maqueta de la comuna para recorrer sus barrios, cerros y ríos, y ver sobre el terreno lo que permiten los planes, dónde hay riesgos y qué servicios quedan cerca. La pestaña «Mapas» suma 64 mapas, ordenados en nueve temas: desde quiénes viven en cada manzana hasta cómo ha cambiado Rengo.</p></div>
   <div class="r3d">
-    <div>
+    <div class="r3d-eli">
       <h3>Elige qué mirar</h3>
-      <p class="r3d-gr" id="r3dg0">Para empezar</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg0">
-        <button type="button" class="eel-btn" data-r3d="" aria-pressed="true">Toda la comuna</button>
-        <button type="button" class="eel-btn" data-r3d="presentar=1" aria-pressed="false">Presentar los 64 mapas</button>
+      <div class="r3d-tt" role="tablist" aria-label="Temas de la maqueta">
+        <button type="button" role="tab" id="r3dt0" aria-controls="r3dp0" aria-selected="true">Para empezar</button>
+        <button type="button" role="tab" id="r3dt1" aria-controls="r3dp1" aria-selected="false">Planes y riesgos</button>
+        <button type="button" role="tab" id="r3dt2" aria-controls="r3dp2" aria-selected="false">Personas y servicios</button>
+        <button type="button" role="tab" id="r3dt3" aria-controls="r3dp3" aria-selected="false">Obras y calles</button>
+        <button type="button" role="tab" id="r3dt4" aria-controls="r3dp4" aria-selected="false">Territorio</button>
       </div>
-      <p class="r3d-gr" id="r3dg5">Áreas urbanas</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg5">
+      <div class="eel-ctl" role="tabpanel" id="r3dp0" aria-labelledby="r3dt0">
+        <button type="button" class="eel-btn" data-r3d="" aria-pressed="true">Toda la comuna</button>
         <button type="button" class="eel-btn" data-r3d="vista=rengo" aria-pressed="false">Rengo</button>
         <button type="button" class="eel-btn" data-r3d="vista=rosario" aria-pressed="false">Rosario</button>
         <button type="button" class="eel-btn" data-r3d="vista=esmeralda" aria-pressed="false">Esmeralda</button>
+        <button type="button" class="eel-btn" data-r3d="presentar=1" aria-pressed="false">Presentar los 64 mapas</button>
       </div>
-      <p class="r3d-gr" id="r3dg1">Planes y riesgos</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg1">
+      <div class="eel-ctl" role="tabpanel" id="r3dp1" aria-labelledby="r3dt1" hidden>
         <button type="button" class="eel-btn" data-r3d="prc=1" aria-pressed="false">Plan regulador</button>
         <button type="button" class="eel-btn" data-r3d="riesgo=1" aria-pressed="false">Inundación y remoción</button>
         <button type="button" class="eel-btn" data-r3d="riesgo=incendio" aria-pressed="false">Incendio forestal</button>
         <button type="button" class="eel-btn" data-r3d="mapa=puntos_criticos" aria-pressed="false">Puntos críticos de invierno</button>
         <button type="button" class="eel-btn" data-r3d="mapa=aguas_lluvias" aria-pressed="false">Sumideros y aguas lluvias</button>
       </div>
-      <p class="r3d-gr" id="r3dg2">Personas y servicios</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg2">
+      <div class="eel-ctl" role="tabpanel" id="r3dp2" aria-labelledby="r3dt2" hidden>
         <button type="button" class="eel-btn" data-r3d="mapa=mayores" aria-pressed="false">Personas mayores</button>
         <button type="button" class="eel-btn" data-r3d="mapa=ninez" aria-pressed="false">Niñas y niños</button>
         <button type="button" class="eel-btn" data-r3d="mapa=hospital" aria-pressed="false">Tiempo al hospital</button>
         <button type="button" class="eel-btn" data-r3d="cerca=escuela" aria-pressed="false">Qué queda cerca a pie</button>
         <button type="button" class="eel-btn" data-r3d="mapa=deficit" aria-pressed="false">Dónde faltan viviendas</button>
       </div>
-      <p class="r3d-gr" id="r3dg3">Obras y calles</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg3">
+      <div class="eel-ctl" role="tabpanel" id="r3dp3" aria-labelledby="r3dt3" hidden>
         <button type="button" class="eel-btn" data-r3d="invertir=1" aria-pressed="false">Dónde falta invertir</button>
         <button type="button" class="eel-btn" data-r3d="accidentes=1" aria-pressed="false">Accidentes y obras por calle</button>
         <button type="button" class="eel-btn" data-r3d="accidentes=colegios" aria-pressed="false">Accidentes cerca de colegios</button>
         <button type="button" class="eel-btn" data-r3d="mapa=obras_mop" aria-pressed="false">Obras del MOP</button>
         <button type="button" class="eel-btn" data-r3d="subdere=1" aria-pressed="false">Proyectos SUBDERE</button>
       </div>
-      <p class="r3d-gr" id="r3dg4">Territorio</p>
-      <div class="eel-ctl" role="group" aria-labelledby="r3dg4">
+      <div class="eel-ctl" role="tabpanel" id="r3dp4" aria-labelledby="r3dt4" hidden>
         <button type="button" class="eel-btn" data-r3d="mapa=limite_urbano" aria-pressed="false">Cómo creció la ciudad</button>
         <button type="button" class="eel-btn" data-r3d="mapa=canales" aria-pressed="false">Canales de riego</button>
         <button type="button" class="eel-btn" data-r3d="mapa=calor" aria-pressed="false">Calor del suelo</button>
         <button type="button" class="eel-btn" data-r3d="mapa=sismos" aria-pressed="false">Sismos bajo la comuna</button>
         <button type="button" class="eel-btn" data-r3d="mapa=atractivos" aria-pressed="false">Atractivos turísticos</button>
       </div>
+    </div>
+    <div class="eel-marco" id="r3d-marco">
+      <img src="07_Maqueta_3D/portada.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Vista 3D de la ciudad de Rengo, con sus casas, el río Claro, la línea férrea y los campos y cerros que la rodean.">
+      <button type="button" class="eel-btn eel-abrir" id="r3d-abrir">Abrir la maqueta 3D</button>
+    </div>
+    <div>
       <p style="margin:16px 0"><a href="#atlas-mapas">Ver y comparar los 58 mapas en el atlas</a></p>
         <details class="r3d-todos">
         <summary>Ver los 64 mapas por tema</summary>
@@ -17824,10 +17836,6 @@ html body #main-content #rengo-3d .r3d-l[aria-pressed="true"]{font-weight:700;co
         </div>
       </details>
     </div>
-    <div class="eel-marco" id="r3d-marco">
-      <img src="07_Maqueta_3D/portada.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Vista 3D de la ciudad de Rengo, con sus casas, el río Claro, la línea férrea y los campos y cerros que la rodean.">
-      <button type="button" class="eel-btn eel-abrir" id="r3d-abrir">Abrir la maqueta 3D</button>
-    </div>
     <p><a id="r3d-full" href="07_Maqueta_3D/maqueta_3d_rengo.html" target="_blank" rel="noopener">Ver la maqueta en pantalla completa</a>. Pesa unos 6,5 MB y se carga solo al abrirla.</p>
     <div class="r3d-usos" id="r3d-usos">
       <h3>Para qué sirve</h3>
@@ -17836,7 +17844,7 @@ html body #main-content #rengo-3d .r3d-l[aria-pressed="true"]{font-weight:700;co
         <li><strong>Organizaciones</strong> Preparar una reunión o una solicitud con datos de su sector y sus fuentes.</li>
         <li><strong>Equipos municipales y Concejo</strong> Comparar sectores, ver dónde falta inversión y qué obras hay en las calles con más accidentes.</li>
       </ul>
-      <p>Elige una vista, abre la maqueta y toca un lugar para ver su información. También puedes buscar una calle o un colegio, y exponer los puntos clave en una reunión.</p>
+      <p>Elige una vista, arrastra el mapa para moverte y toca un lugar para ver su información. También puedes buscar una calle o un colegio, y exponer los puntos clave en una reunión.</p>
     </div>
     <div class="r3d-dos">
       <div>
@@ -17885,16 +17893,21 @@ html body #main-content #rengo-3d .r3d-l[aria-pressed="true"]{font-weight:700;co
   <script id="r3d-js">
   (function(){
     'use strict';
-    var m=document.getElementById('r3d-marco'),L=document.getElementById('r3d-full'),b=document.querySelectorAll('[data-r3d]'),U='07_Maqueta_3D/maqueta_3d_rengo.html',h='';
+    var m=document.getElementById('r3d-marco'),L=document.getElementById('r3d-full'),b=document.querySelectorAll('[data-r3d]'),U='07_Maqueta_3D/maqueta_3d_rengo.html',h='',f=null,listo=0,n=0,T=document.querySelectorAll('.r3d-tt [role="tab"]');
     function url(){return U+(h?'#'+h:'');}
     function abrir(){
       if(window.matchMedia('(max-width:760px)').matches){window.open(url(),'_blank','noopener');return;}
-      var f=document.createElement('iframe');f.title='Maqueta 3D de Rengo';f.setAttribute('allowfullscreen','');f.src=url();
+      /* con la maqueta ya abierta solo cambia el mapa: no se vuelve a cargar */
+      if(f&&listo){f.contentWindow.location.replace(new URL(U+'#'+(h?h+'&':'')+'ir='+(++n),document.baseURI).href);return;}
+      if(f){f.src=url();return;}
+      f=document.createElement('iframe');f.title='Maqueta 3D de Rengo';f.setAttribute('allowfullscreen','');f.addEventListener('load',function(){listo=1;});f.src=url();
       m.textContent='';m.appendChild(f);f.focus({preventScroll:true});
     }
+    function tema(i,foco){Array.prototype.forEach.call(T,function(x,k){var s=k===i;x.setAttribute('aria-selected',s);x.tabIndex=s?0:-1;document.getElementById('r3dp'+k).hidden=!s;if(s&&foco)x.focus();});}
+    Array.prototype.forEach.call(T,function(x,i){x.tabIndex=i?-1:0;x.addEventListener('click',function(){tema(i);});x.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();tema((i+d+T.length)%T.length,1);});});
     document.getElementById('r3d-abrir').addEventListener('click',abrir);
     Array.prototype.forEach.call(b,function(x){x.addEventListener('click',function(){
-      h=x.getAttribute('data-r3d');L.href=url();Array.prototype.forEach.call(b,function(y){y.setAttribute('aria-pressed',y.getAttribute('data-r3d')===h?'true':'false');});abrir();if(x.className==='r3d-l')m.scrollIntoView({behavior:'instant',block:'start'});});});
+      h=x.getAttribute('data-r3d');L.href=url();Array.prototype.forEach.call(b,function(y){y.setAttribute('aria-pressed',y.getAttribute('data-r3d')===h?'true':'false');});abrir();var g=x.className==='r3d-l',r=m.getBoundingClientRect();if(g||window.innerWidth>760&&r.bottom>window.innerHeight)(g?m:document.querySelector('.r3d-eli')).scrollIntoView({behavior:'instant',block:'start'});});});
   })();
   </script>
 </section>
