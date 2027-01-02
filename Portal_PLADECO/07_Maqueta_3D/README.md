@@ -8,6 +8,7 @@ Prototipo del 25-12-2026. `maqueta_3d_rengo.html` funciona sin internet: lleva d
 - Parámetros en la dirección: `#vista=comuna|rengo|centro|rosario|esmeralda|valle|cordillera|arriba`, `exag=1` a `3`, `gente=1`, `curvas=1`, `ui=0`.
 - Movimiento (`scripts/mover.js`): arrastre, rueda, mando en pantalla y teclado. `#…&ir=n` cambia de mapa sin volver a cargar la maqueta; lo usa el portal.
 - Luz y sombra (`scripts/sombra.js`, `LDIA` y `LNOR` en `plantilla.html`): la sombra de contacto solo actúa en la vista de paisaje y de cerca, nunca sobre planes ni datos; no se usa en celulares y es lo primero que se apaga en equipos lentos.
+- Ciudad de cerca (en `plantilla.html`): fachadas y techos en `edificios()`, veredas y demarcación en el bloque de calles, y nombres por importancia en `nombres()`. Son dibujos de referencia y solo aparecen en la vista de paisaje: con planes o datos encendidos se usa el aspecto y los nombres de siempre.
 - Modo limpio (botón `#lim`): oculta los paneles. Con una capa de datos encendida el panel se mantiene, para no perder la leyenda ni la fuente.
 - Técnicas de luz y sombra adaptadas a three.js r147 a partir de las guías threejs-skills de CloudAI-X (licencia MIT); no se copió código.
 - Para sumar una capa: agregar sus datos en `armar.py`, su grupo en `GR` y una fila en `CAP` dentro de `scripts/plantilla.html`.
