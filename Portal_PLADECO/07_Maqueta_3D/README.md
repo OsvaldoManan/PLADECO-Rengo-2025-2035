@@ -7,6 +7,9 @@ Prototipo del 25-12-2026. `maqueta_3d_rengo.html` funciona sin internet: lleva d
 - Se regenera con `python3 scripts/armar.py`. Lee `../06_Mapa_3D/datos` y `../censo2024-manzanas.json`; también lee `datos/`, que se baja con `python3 scripts/descargar.py edificios` y `calles`.
 - Parámetros en la dirección: `#vista=comuna|rengo|centro|rosario|esmeralda|valle|cordillera|arriba`, `exag=1` a `3`, `gente=1`, `curvas=1`, `ui=0`.
 - Movimiento (`scripts/mover.js`): arrastre, rueda, mando en pantalla y teclado. `#…&ir=n` cambia de mapa sin volver a cargar la maqueta; lo usa el portal.
+- Luz y sombra (`scripts/sombra.js`, `LDIA` y `LNOR` en `plantilla.html`): la sombra de contacto solo actúa en la vista de paisaje y de cerca, nunca sobre planes ni datos; no se usa en celulares y es lo primero que se apaga en equipos lentos.
+- Modo limpio (botón `#lim`): oculta los paneles. Con una capa de datos encendida el panel se mantiene, para no perder la leyenda ni la fuente.
+- Técnicas de luz y sombra adaptadas a three.js r147 a partir de las guías threejs-skills de CloudAI-X (licencia MIT); no se copió código.
 - Para sumar una capa: agregar sus datos en `armar.py`, su grupo en `GR` y una fila en `CAP` dentro de `scripts/plantilla.html`.
 
 Límites: las alturas son aproximadas (puntos cada 100 m); la altura de manzanas y edificios es de referencia; las casas son 36.308 contornos de Google Open Buildings v3 (CC BY 4.0; confianza mínima 0,75, elegida porque encuentra 722 de los 797 edificios de OpenStreetMap), con posibles errores y omisiones; el límite comunal es de referencia y no tiene valor legal.
