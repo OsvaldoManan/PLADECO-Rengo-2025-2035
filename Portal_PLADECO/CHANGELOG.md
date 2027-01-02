@@ -12,6 +12,7 @@ Historial completo de versiones del portal (Service Worker / release visible en 
 
 ---
 
+- v71.26: v45.518 (2027-01-02) - Maqueta 3D, vista general y relieve: la comuna llena la pantalla inicial en diagonal, del valle a la cordillera; el corte del terreno parece el de una maqueta real; la cordillera gana roca, crestas y profundidad; y los cerros se notan bajo los mapas de datos, con colores más fieles a su leyenda. Las texturas agregadas son de referencia
 - v71.25: v45.517 (2027-01-02) - Maqueta 3D, la ciudad de cerca: casas y galpones con ventanas, puertas y techos de teja o zinc; calles con veredas, solera, línea central y pasos de cebra, todo como dibujo de referencia; y nombres ordenados por importancia, con los demás lugares como puntos que se pueden tocar. Los planes y mapas de datos se ven igual
 - v71.24: v45.516 (2027-01-02) - Maqueta 3D: luz con más carácter (atardecer dorado, mañana y cordillera con sombras marcadas), sombra de contacto en casas y árboles al mirar de cerca, y botón para ocultar los paneles. Con un mapa de datos el panel se queda, con su leyenda y su fuente. Se corrige que las vistas de la ciudad abrían en sombra
 - v71.23: v45.515 (2027-01-02) - Maqueta 3D: el mapa se mueve arrastrando con el cursor; se agrega un mando con flechas, brújula, acercar y alejar, y los modos Mover y Girar, también con teclado y en celular. La rueda acerca hacia el punto señalado. En el portal, los temas van en cinco pestañas junto al mapa y cambiar de mapa ya no vuelve a cargar la maqueta

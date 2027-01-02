@@ -1,17 +1,17 @@
 // ══════════════════════════════════════════════════════
-// PLADECO Rengo 2025-2035 · Service Worker v71.25
+// PLADECO Rengo 2025-2035 · Service Worker v71.26
 // Estrategia: network-first HTML · stale-while-revalidate assets · imágenes precache-first→cache-first · tiles cache-first
+// v71.26: v45.518 (2027-01-02) - Maqueta 3D, vista general y relieve: la comuna llena la pantalla inicial en diagonal, del valle a la cordillera; el corte del terreno parece el de una maqueta real; la cordillera gana roca, crestas y profundidad; y los cerros se notan bajo los mapas de datos, con colores más fieles a su leyenda. Las texturas agregadas son de referencia
 // v71.25: v45.517 (2027-01-02) - Maqueta 3D, la ciudad de cerca: casas y galpones con ventanas, puertas y techos de teja o zinc; calles con veredas, solera, línea central y pasos de cebra, todo como dibujo de referencia; y nombres ordenados por importancia, con los demás lugares como puntos que se pueden tocar. Los planes y mapas de datos se ven igual
 // v71.24: v45.516 (2027-01-02) - Maqueta 3D: luz con más carácter (atardecer dorado, mañana y cordillera con sombras marcadas), sombra de contacto en casas y árboles al mirar de cerca, y botón para ocultar los paneles. Con un mapa de datos el panel se queda, con su leyenda y su fuente. Se corrige que las vistas de la ciudad abrían en sombra
 // v71.23: v45.515 (2027-01-02) - Maqueta 3D: el mapa se mueve arrastrando con el cursor; se agrega un mando con flechas, brújula, acercar y alejar, y los modos Mover y Girar, también con teclado y en celular. La rueda acerca hacia el punto señalado. En el portal, los temas van en cinco pestañas junto al mapa y cambiar de mapa ya no vuelve a cargar la maqueta
 // v71.22: v45.514 (2027-01-02) - Cifras de pobreza: el asistente y las fichas de las acciones distinguen la Casen 2022 (5,4% por ingresos y 13,6% multidimensional) de la Casen 2024 (19,7% y 17,0%), que usa otra forma de medir; se corrige el promedio regional que mostraba el asistente y una acción que llamaba multidimensional al 5,4% por ingresos
-// v71.21: v45.513 - El asistente responde con párrafos del propio portal, con su página y su fuente: busca en los textos publicados sin servicios externos ni costo; además responde bien cuántas acciones tiene el plan y cuántas personas viven en cada localidad
 // (Historial completo de versiones: ver CHANGELOG.md en la raiz de Portal_PLADECO.
 //  Se conservan aqui solo las 5 ultimas entradas: el SW se re-descarga en cada chequeo
 //  de actualizacion y el changelog completo pesaba 286KB de los 289KB del archivo.)
 // ══════════════════════════════════════════════════════
-const CACHE_STATIC='pladeco-static-v71.25';
-const RELEASE='v45.517'; // version legible (user-facing), se muestra en el sello del footer
+const CACHE_STATIC='pladeco-static-v71.26';
+const RELEASE='v45.518'; // version legible (user-facing), se muestra en el sello del footer
 const CACHE_IMG='pladeco-img-v3';
 const CACHE_TILES='pladeco-tiles-v2';
 const CACHE_RUNTIME='pladeco-runtime-'+RELEASE; // cambia con cada versión: no quedan guiones antiguos
